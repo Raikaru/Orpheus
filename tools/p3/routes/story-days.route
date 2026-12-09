@@ -1,0 +1,12 @@
+# The story's day loop from a loaded community save (w4routes): lib/w4_days.route up to $N days (default 30) or the date $UNTIL (M/D); ends with `exit 0` at the lounge (`log W4 days-done`) or at the first place the loop cannot
+# take home (`log W4 stop`: the state line of the log has the field, the control and the date). ROUTE_PARAMS="N=30 UNTIL=1/1". Fixtures and where they stop: tools/p3/routes/README.md "Story days".
+default N 30
+include lib/load_slot1_any.route
+zero 0
+include lib/w4_days.route
+label done
+log W4 days-done
+exit 0
+label stop
+log W4 stop
+exit 0

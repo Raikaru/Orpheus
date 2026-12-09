@@ -1,0 +1,45 @@
+# Smoke test of a community-save fixture (docs/p3/SAVE-IMPORT.md): LOAD GAME slot 1, then what the state allows: the shot of the loaded scene, the COMMAND menu
+# (Triangle: the Status page's shot), a short walk. Never fails on the save's own state: `log` lines say what was reached (SMOKE loaded / control / menu / walk;
+# `no-menu` where Triangle opens nothing: the free day of 3/3-3/4 after the last boss has no menu in FES either, LP Archive "Persona 3 FES" update 118).
+# Run:  ROUTE_PARAMS="LOAD=any" (The Journey fixtures: lib/load_slot1_any.route; The Answer: ROUTE_PARAMS="LOAD=answer")
+include lib/load_slot1_$LOAD.route
+log SMOKE loaded
+sleep 120
+shot loaded
+talk idle=60 until control timeout=12000 else=smoke_end         # a save made at an event (the New Game+ 4/7 opening) plays it to the first control
+log SMOKE control
+press triangle
+wait task=H_CampRootDraw timeout=300 else=nomenu
+sleep 60
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press cross
+sleep 120
+shot status
+press circle
+sleep 60
+press circle
+wait task=H_CampRootDraw timeout=300
+sleep 60
+press circle
+wait control timeout=600
+log SMOKE menu
+goto walk
+label nomenu
+log SMOKE no-menu
+label walk
+hold up 40
+hold left 40
+hold down 40
+hold right 40
+wait control timeout=300 else=smoke_end
+log SMOKE walk
+label smoke_end
+shot end
+exit 0

@@ -1,0 +1,24 @@
+# Probe (nothing saved): the field COMMAND menu's Equip page (Triangle, Equip = the 4th entry) with shots; P4PC_INPUT_STATE_LOG=2 for the tasks.
+include lib/load_slot1.route
+wait field=f007_002 control timeout=3000
+press triangle
+wait task=H_CampRootDraw timeout=300
+sleep 60
+shot root
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 30
+shot eq0
+press cross
+sleep 120
+shot eq1
+press cross
+sleep 120
+shot eq2
+press cross
+sleep 120
+shot eq3
+exit 0

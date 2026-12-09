@@ -1,0 +1,9 @@
+# The Velvet Room from the Tartarus Entrance (a Dark Hour fixture at f032_002 with control; the door is hit box 3402 `into_velvet_room`, (-909,3,652), prompt 4, mode 1):
+# ends with Igor's first menu up (Fuse Personas / Check requests/compendium / Leave: a message choice, `choice_cursor` 0..2) after the welcome pages.
+# The scene is f008_003, the script `comu_velvet_room`; the facility tasks `fclCombine` / `fclCombineDraw` appear when Fuse Personas is taken.
+wait field=f032_002 control timeout=3000
+teleport -909 3 652 nudge=left post=3 press=cross
+sleep 60
+spam cross every=40 until proc=comu_velvet_room timeout=600
+talk idle=40 until choice_ready timeout=1500
+sleep 30

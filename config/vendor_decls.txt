@@ -1,0 +1,12 @@
+src/rw/rpworld.c func_004ca520
+src/rw/rpworld.c func_004c64b0
+src/rw/rwcore.c FUN_004f7f40
+src/rw/rwcore.c FUN_004f7560
+src/rw/rwcore.c FUN_004f87b0
+src/rw/rwcore.c FUN_004f8560
+src/rw/rwcore.c FUN_004f8690
+src/rw/rwplcore.c FUN_004c9ad0
+src/rw/rwplcore.c FUN_004c9ba0
+src/rw/rwplcore.c FUN_00524828
+src/rw/rwplcore.c FUN_00524a50
+src/rw/rwplcore.c FUN_00524388

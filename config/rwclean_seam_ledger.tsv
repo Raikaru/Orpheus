@@ -1,0 +1,2 @@
+# Reviewed findings of tools/p3/rwclean_seam_abi.py (docs/p3/RWCLEAN.md "The seam ABI guard"): <kind>TAB<key>TAB<reason>. A row that matches nothing is reported as stale (fails under --strict).
+result	004c4080:retail-void	rwcFreeListPurge (retail 0x004C4080) returns nothing and one retail caller reads $v0: that caller is 0x004C43B0, RwFreeListPurgeAllFreeLists (retail_sigs nc=1), which the layer defines itself (it calls the purge directly and the sum it returns in retail is read by none of its callers, docs/p3/RWCLEAN.md "RWClean-4 pin"); nothing else calls 0x004C4080

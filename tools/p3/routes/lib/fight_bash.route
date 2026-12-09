@@ -1,0 +1,33 @@
+# A fight where the hero casts Orpheus' Bash (Strike, 11 HP) every turn: the guardian of 10F (3 Dancing Hands: weak to Strike, Fire 0.1x). The wheel is on Skill and the skill list on Agi (the first cast of a
+# process picks the entry the cursor opened on): `up` once moves it to Bash, later turns just repeat. The All-Out Attack prompt takes Cross. Ends when the battle is over (nobattle).
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout1 if battle=allout
+press cross
+sleep 40
+press up
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+label turn
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+press cross
+sleep 30
+press cross
+sleep 30
+press cross
+sleep 90
+goto turn
+label allout1
+press cross
+sleep 100
+goto turn
+label allout
+press cross
+sleep 100
+goto turn
+label done

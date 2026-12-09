@@ -1,0 +1,15 @@
+# A long levelling night on 6/6: dorm-6-6-evening-strong* (the lounge of 6/6 (Sa) Evening) -> the lounge's NPCs (lib/lounge_reenter.route), Mitsuru in the armchair, $NFIGHTS fights of single Shadows (`GMAX=1`:
+# a party that tires down to the hero and one ally still wins one Shadow at a time) on Arqa 17F-21F, the Entrance saved after every visit, `exit 0` at the Entrance with control: the card of the run (rrun.sh --save-out)
+# is the fixture `tartarus-entrance-6-6-strong` that the Emperor routes start from (the last Entrance save of the night is the one `save_entrance` made after the last fight).
+# ROUTE_PARAMS="NFIGHTS=80 GMAX=1 GLT=2".
+default NFIGHTS 80
+default GMAX 1
+default GLT 2
+include lib/load_slot1.route
+include lib/lounge_reenter.route
+include lib/tartaros_night.route
+log night-over
+exit 0
+label skipped
+log no-night
+exit 3

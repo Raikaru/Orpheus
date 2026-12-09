@@ -1,0 +1,19 @@
+# Probe: tartarus-entrance-6-6 -> Thebel 14F (f051_003) by the stairs -> the guardian box 3401 (`tartaros_battle_02`, flag 3537: Rampage Drive) -> the fight with Agi -> the level and the experience.
+include lib/load_slot1.route
+include lib/tartaros_gate.route
+label climb
+goto at14 if floor=14
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto climb
+label at14
+sleep 100
+log at-14F
+teleport hit 3401 nudge=up post=3
+talk idle=60 until battle timeout=600
+log guardian-fight
+include lib/fight_skill.route
+talk idle=60 until control or field=f007_002 control timeout=8000
+log guardian-over
+exit 0

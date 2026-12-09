@@ -1,0 +1,6 @@
+# A shop's hit box was entered (the caller teleported onto it and pressed Cross: `spam cross every=40 until proc=NAME`): the shop task `fclShop` starts, Officer Kurosawa / the clerk's welcome pages play (no choice), then the
+# Shop Menu is up with no message window: BUY weapon / BUY armor / SELL / TALK / LEAVE (a custom menu, no readout: `press right` moves a tab, Cross takes it, Circle comes back).
+wait task=fclShop timeout=1500
+sleep 100
+talk idle=40 until msg_closed timeout=3000
+sleep 60

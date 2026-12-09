@@ -1,0 +1,4 @@
+{
+ "_doc": "RenderWare clean layer subsystems (docs/rw_clean.md). P3 units are src/rw/*.c; no subsystem is mapped yet.",
+ "subsystems": {}
+}

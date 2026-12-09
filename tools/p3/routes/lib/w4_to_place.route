@@ -1,0 +1,13 @@
+# From the 1F Lounge with control (a loaded fixture, a free daytime) to the Town Map's place $SLOT with control there (0 Gekkoukan High, 1 Paulownia Mall, 2 Port Island Station, 3 Iwatodai Station,
+# 4 Naganaki Shrine, 5 Dorm: the cursor starts on the Dorm): the front door (hit box 3400 `dormitory_entrance`), the street's Town Map box `get_out_here` (1007, 15, -317: Cross while standing in it).
+wait field=f007_002 control timeout=3000
+teleport -2 3 889 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f007_009 control timeout=3000
+teleport 1007 15 -317 nudge=right post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 60
+spam down every=10 hold=1 until slot=$SLOT timeout=300
+press cross
+wait control timeout=3000

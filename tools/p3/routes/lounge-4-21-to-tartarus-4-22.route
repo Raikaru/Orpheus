@@ -1,0 +1,28 @@
+# From dorm-4-21-evening.save.tar (the 1F Lounge, 4/21 Evening) to the Tartarus Entrance on the night of 4/22 (Wednesday), with control there.
+# 4/21 evening has no talkable Mitsuru (she is part of the arrival event); "Sleep earlier" passes the day: 4/22 school (cut-ins only) -> 4/22 Evening in the lounge, where she
+# sits in the armchair: "...Yes? How can I help you?" Check everyone's status / Go to Tartarus tonight / Talk / Done.
+include lib/load_slot1.route
+assert field=f007_002 control
+# the 2F hallway (stairs 3401 auto), then the door of the protagonist's room (3400 at (-297, 596): face `down`, press Cross on the one frame he stands on the spot)
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk until choice_ready timeout=800                      # "Will you go back to your room now?" Go back / Don't go back
+press cross
+talk until field=f007_001 timeout=800
+talk until choice_ready timeout=800                      # Late Night: "What will you do?" Sleep earlier / Study, then go to sleep
+shot sleep-menu
+press cross
+talk idle=60 until field=f007_002 control timeout=9000   # 4/22: the school day passes in cut-ins; control in the lounge, Evening
+shot lounge-4-22
+# Mitsuru in the armchair (497, 3, 315): the prompt exists only while he still walks toward her: teleport with `left` (+x/+z) held and Cross pressed with it
+teleport 400 3 415 nudge=left post=3 press=cross
+talk until choice_ready timeout=900
+shot mitsuru-menu
+press down                                               # Go to Tartarus tonight
+wait choice_cursor=1
+press cross
+talk idle=60 until field=f032_002 control timeout=6000
+shot entrance-night

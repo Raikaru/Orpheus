@@ -1,0 +1,133 @@
+# w5routes: the COMMAND menu's Equip page (fixture gf-24308-Save0-1-31; the page is the protagonist's: Weapon / Armor: Body / Armor: Feet / Accessory; the party members' equipment is the party talk's `equip_transfer`):
+# the slots (up / down, the cursor wraps), a slot's list of what fits (Cross: "Equip which item?", the item's text, the Defense / Attack column; up / down / L2 / R2), Cross equips the item under the cursor, and the
+# page shows it (all four slots changed, a second round on the weapon list and back). Task H_CampSoubi1Draw (the root list's cursor is read: `tw=`).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampSoubi1Draw timeout=900
+sleep 250
+log EQUIP slots
+press up
+sleep 50
+press down
+sleep 50
+press down
+sleep 50
+press down
+sleep 50
+press down
+sleep 50
+log EQUIP slot0
+press cross
+sleep 150
+press down
+sleep 50
+press down
+sleep 50
+press up
+sleep 50
+press l2
+sleep 50
+press r2
+sleep 50
+press down
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+log EQUIP slot1
+press cross
+sleep 150
+press down
+sleep 50
+press down
+sleep 50
+press up
+sleep 50
+press l2
+sleep 50
+press r2
+sleep 50
+press down
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+log EQUIP slot2
+press cross
+sleep 150
+press down
+sleep 50
+press down
+sleep 50
+press up
+sleep 50
+press l2
+sleep 50
+press r2
+sleep 50
+press down
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+log EQUIP slot3
+press cross
+sleep 150
+press down
+sleep 50
+press down
+sleep 50
+press up
+sleep 50
+press l2
+sleep 50
+press r2
+sleep 50
+press down
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+log EQUIP second-round
+press cross
+sleep 150
+press up
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+press cross
+sleep 150
+press up
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+press cross
+sleep 150
+press up
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+press cross
+sleep 150
+press up
+sleep 50
+press cross
+sleep 150
+press down
+sleep 60
+spam circle every=50 until control timeout=2000
+log EQUIP closed
+exit 0

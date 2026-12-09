@@ -1,0 +1,54 @@
+# w5routes: the start without a memory card (run with `P4PC_MC_NO_CARD=1`: `rrun.sh -e P4PC_MC_NO_CARD=1`; the card native reports "no card"; not a matrix route: the matrix has no environment column):
+# the boot check's window ("No memory card (for PS2) inserted in MEMORY CARD slot 1. In order to save, you need a memory card with at least 78KB of free space. Start the game anyway?": it opens on **No**, which
+# checks again and asks again; Left = Yes starts), the title, LOAD GAME on no card (the memory card window says "No memory card (for PS2) inserted in MEMORY CARD slot 1."; Cross closes it), NEW GAME:
+# "You may begin the story of Persona 3 from here with new features." (a page before the first question), "Do you want to know what was added?" (the cursor opens on Yes here: its pages), then the first answer of every question after it (the details, "Continue the game?", the difficulty, "Continue?") until the opening event begins (flip 5,751; the
+# questions are the ones of a card run less "Transfer your data?").
+wait task=BootupCheckMemcard timeout=600
+sleep 100
+log NOCARD boot-prompt
+press cross
+sleep 250
+log NOCARD boot-prompt-again
+press left
+sleep 30
+press cross
+sleep 200
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+press cross
+wait title=9 title_ready stable=3
+log NOCARD second-list
+press cross
+sleep 150
+log NOCARD load-no-card
+press cross
+sleep 300
+wait title=9 title_ready title_cursor=0 stable=3
+press down
+wait title=9 title_cursor=1 stable=3
+press cross
+talk until choice_ready timeout=3000
+log NOCARD added-ask
+press cross
+talk until choice_ready timeout=3000
+log NOCARD next-ask
+press cross
+talk until choice_ready timeout=3000
+log NOCARD next-ask-2
+press cross
+talk until choice_ready timeout=3000
+log NOCARD next-ask-3
+press cross
+talk until choice_ready timeout=3000
+log NOCARD next-ask-4
+press cross
+talk until choice_ready timeout=3000 else=done
+log NOCARD next-ask-5
+press cross
+talk until choice_ready timeout=3000 else=done
+label done
+log NOCARD end
+exit 0

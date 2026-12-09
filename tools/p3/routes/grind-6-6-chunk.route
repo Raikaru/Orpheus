@@ -1,0 +1,6 @@
+# A levelling chunk of the voluntary Tartarus night of 6/6 (lib/tartaros_grind.route): the Entrance fixture loaded, visits up to the Arqa floors 17F-21F (EXP at 17F: 24-47 per fight, 2-7 on Thebel's 15F), the Entrance saved
+# after each visit (slot 1), until the protagonist's level is the target. exit 5: a Game Over (start the chunk again from the last save, in a new process), exit 6: runaway guard.
+include lib/load_slot1.route
+sleep 0                      # the variation of an attempt (the shell loop rewrites it): another timeline, another fight
+include lib/tartaros_grind.route
+exit 0

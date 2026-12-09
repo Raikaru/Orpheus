@@ -1,0 +1,11 @@
+# From the 1F Lounge with control (any Evening) to the next Evening in the lounge with control: the room door on the 2F hallway; "Will you go back to your room now?" Go back and,
+# at Late Night, "Sleep earlier" are the first entries, which `talk` takes. The day passes in cut-ins; the control it ends with decides the rest (lib/to_evening.route): a day with
+# After School free time leaves it in Classroom 2-F (the walk home), a day off in the protagonist's room (the bed). Stops (the assertion, a state dump) when a day ends anywhere else.
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+include to_evening.route

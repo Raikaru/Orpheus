@@ -1,0 +1,2859 @@
+# P4 retail address -> P3 address (code via the identical-twin map, data via twin-reference votes); addresses only.
+# p4addr	kind	p3addr	method	confidence
+00100000	data	00100000	twin-ref	high
+001002c0	code	0035b0d0	edited	low
+00104c70	code	0016d9d0	near	medium
+00105510	code	0016cd60	near	medium
+00105690	code	0016cef0	near	medium
+00105990	code	0016d230	near	medium
+001059e0	code	0016d280	norm-exact	high
+00105c90	code	0016cf90	edited	low
+00105dc0	code	00170b90	edited	low
+00105ed0	code	0016dd50	norm-exact-ambig-resolved	medium
+00106020	code	0016e9b0	near	medium
+00106480	code	0016f2e0	near	medium
+001065c0	code	0016f450	near	medium
+00106600	code	0016dd20	edited	low
+00106620	code	00171390	weak	low
+001067f0	code	0011a810	norm-exact-ambiguous	low
+00106d40	code	00170b20	edited	low
+00107890	code		no-twin	
+00109360	code	002055a0	weak	low
+00109400	code	00173300	norm-exact	high
+001097c0	code	001733b0	near	medium
+00109870	code	00173460	near	medium
+0010a900	code	00174800	near	medium
+0010b5b0	code	00175410	edited	low
+0010be60	code	00175ce0	edited	low
+0010c5a0	code	00176100	weak	low
+0010c6f0	code	001761b0	norm-exact	high
+0010c980	code	001764b0	near	medium
+0010cc20	code	00176840	near	medium
+0010cd70	code	00171e90	edited	low
+0010ce10	code	00176990	near	medium
+0010d480	code	00177270	norm-exact-ambig-resolved	medium
+0010d490	code	00177410	norm-exact	high
+0010e710	code	00179030	edited	low
+0010e880	code	001791d0	near	medium
+0010f390	code	0017b2a0	near	medium
+0010f4c0	code	001028d0	norm-exact-ambiguous	low
+0010fc80	code	0017c190	near	medium
+0010ffa0	code		no-twin	
+00113520	code		no-twin	
+0011e490	code		no-twin	
+0011fbc0	code	0018e390	edited	low
+00138490	code		no-twin	
+0013d5d0	code		no-twin	
+00143ba0	code	00191d70	norm-exact	high
+0015a160	code	001bff20	near	medium
+00161630	code		no-twin	
+00161c80	code		no-twin	
+00170e50	code	001a9500	weak	low
+00172ba0	code	002d5cf0	weak	low
+00172e00	code		no-twin	
+001747d0	code		no-twin	
+00182bc0	code		no-twin	
+001852f0	code		no-twin	
+00185370	code	00329550	norm-exact	high
+00192b90	code	0027ced0	edited	low
+00192cd0	code	0027d020	edited	low
+00192e90	code	0027d1d0	edited	low
+00193840	code	0027dcd0	near	medium
+001a06d0	code		no-twin	
+001a2b50	code	0028ce50	near	medium
+001afa50	code	00299170	near	medium
+001b05d0	code	00299b00	near	medium
+001d69f0	code	002bb6f0	norm-exact	high
+001db360	code	002c2ed0	near	medium
+001f37d0	code	002d7f10	norm-exact	high
+001f5680	code		no-twin	
+001f6930	code	002dc180	edited	low
+001f7d90	code	002dd270	edited	low
+001f7e30	code	002dd2f0	near	medium
+001f99c0	code	002e2be0	norm-exact	high
+00200000	code		edited-twin-mid-function	
+0021e050	code		no-twin	
+0021e110	code		no-twin	
+0021e9a0	code		no-twin	
+0021eb60	code	001f5760	edited	low
+0021ec40	code	001ce880	weak	low
+002232a0	code		no-twin	
+002239a0	code		no-twin	
+00231630	code	002ff3e0	near	medium
+00231af0	code	002ff890	near	medium
+00231e20	code	002ffcc0	near	medium
+00231ef0	code		no-twin	
+00231f80	code	002ffdf0	near	medium
+00232290	code	00300100	near	medium
+00232680	code	003004f0	norm-exact	high
+00232c70	code	00300c90	near	medium
+00233bc0	code	00301880	edited	low
+00235520	code	00303130	weak	low
+00238940	code		no-twin	
+0023d9b0	code	003083f0	edited	low
+0023e6f0	code		no-twin	
+002411a0	code	0030a740	weak	low
+00242360	code	002d50c0	weak	low
+00242990	code		no-twin	
+00244f60	code	0030fc40	edited	low
+0026c310	code	003bb7a0	edited	low
+0026c620	code		edited-twin-mid-function	
+0026c658	code		edited-twin-mid-function	
+002e90d0	code		no-twin	
+00304580	code		no-twin	
+003096d0	code		no-twin	
+003130e0	code	003d7ac0	near	medium
+003133b0	code	003d7da0	near	medium
+0036f880	code		no-twin	
+0038fb50	code	0045ee00	norm-exact	high
+0038fd30	code	0045efe0	norm-exact	high
+0038fe90	code	0045f140	norm-prefix	medium
+003901e0	code		no-twin	
+00390210	code	0048dd50	norm-exact-ambiguous	low
+00390230	code	0045f4e0	norm-prefix	medium
+00390280	code		no-twin	
+00390290	code	0045f540	norm-exact	high
+003902d0	code	0045f580	norm-exact	high
+00390350	code	0045f600	norm-prefix	medium
+00390500	code		no-twin	
+00390520	code	0045f7d0	norm-exact	high
+00390680	code	0045f930	norm-exact	high
+00391400	code	004606b0	norm-exact	high
+00391c10	code	00460ec0	norm-exact	high
+00392650	code	00461900	norm-exact	high
+00392a50	code	00461d00	norm-exact	high
+00392bf0	code	00461ea0	norm-exact	high
+00393900	code	00462bb0	norm-exact	high
+003941e0	code	00463490	norm-exact	high
+00394870	code	00463b20	norm-exact	high
+00394c70	code	00463f20	norm-exact	high
+00394d70	code	00464020	norm-exact	high
+00394e70	code	00464120	norm-exact	high
+00394fd0	code	00464280	norm-exact	high
+00395100	code	004643b0	norm-exact	high
+00395290	code	00464540	edited	low
+003954b0	code		no-twin	
+003955a0	code	00464850	norm-exact	high
+00395bd0	code	00464e80	norm-exact-ambig-resolved	medium
+003961f0	code	004654a0	norm-exact	high
+003962e0	code	00465590	norm-prefix	medium
+003963b0	code		no-twin	
+003963c0	code	00465670	edited	low
+00396520	code		no-twin	
+00396680	code	00465930	norm-exact	high
+00396750	code	00465a00	norm-exact	high
+00396890	code	00465b40	norm-exact	high
+00396940	code	00465bf0	norm-exact	high
+00396a40	code	00465cf0	norm-exact	high
+00396c00	code	00465eb0	norm-prefix	medium
+00396e80	code		no-twin	
+00396f00	code	004661b0	norm-exact	high
+00396fb0	code	00466260	norm-exact	high
+00397120	code	004663d0	norm-exact	high
+003971d0	code	00466480	norm-exact	high
+00397390	code	00466640	norm-exact	high
+00397470	code	00466720	norm-exact-ambig-resolved	medium
+00397480	code	00466730	norm-exact	high
+00397c40	code	00466ef0	norm-exact	high
+003982e0	code	00467590	norm-exact	high
+00398350	code	00467600	norm-prefix	medium
+003983f0	code		no-twin	
+00398410	code	004676c0	norm-exact	high
+00398540	code	004677f0	norm-exact	high
+003985b0	code	00467860	norm-exact	high
+00398890	code	00467b40	norm-exact	high
+00398970	code	00467c20	norm-exact	high
+00398d20	code	00467fd0	norm-exact	high
+003990a0	code	00468350	norm-prefix	medium
+00399210	code		no-twin	
+00399230	code		no-twin	
+00399250	code	004b6270	edited	low
+00399280	code	00468530	norm-exact-ambig-resolved	medium
+003992b0	code	00468690	norm-prefix	medium
+00399320	code		no-twin	
+00399340	code		no-twin	
+00399360	code		no-twin	
+00399380	code		no-twin	
+003993b0	code	00468660	norm-exact-ambig-resolved	medium
+003993e0	code		no-twin	
+00399450	code		no-twin	
+00399470	code	00468720	norm-exact	high
+00399530	code	004687e0	norm-exact	high
+003999a0	code	00468c50	norm-exact	high
+00399bf0	code	00468ea0	norm-exact	high
+00399d80	code	00469030	norm-exact	high
+00399db0	code	00469060	norm-exact	high
+00399fd0	code	00469280	norm-exact	high
+0039a030	code	004692e0	norm-exact	high
+0039a090	code	00469340	norm-exact	high
+0039a0f0	code	004693a0	norm-exact	high
+0039a150	code	00469400	norm-exact	high
+0039a200	code	004694b0	norm-exact	high
+0039a260	code	00469510	norm-exact	high
+0039a2e0	code	00469590	norm-exact	high
+0039a340	code	004695f0	norm-exact	high
+0039a3a0	code	00469650	norm-exact	high
+0039a400	code	004696b0	norm-exact	high
+0039a460	code	00469710	norm-exact	high
+0039a4c0	code	00469770	norm-exact	high
+0039a590	code	00469840	norm-exact	high
+0039a630	code	004698e0	norm-exact	high
+0039a690	code	00469940	norm-exact	high
+0039a700	code	004699b0	norm-exact	high
+0039a760	code	00469a10	norm-exact	high
+0039a7f0	code	00469aa0	norm-exact	high
+0039a8a0	code	00469b50	norm-exact	high
+0039a910	code	00469bc0	norm-exact	high
+0039aa30	code	00469a90	norm-exact-ambiguous	low
+0039ab10	code	00474630	norm-exact-ambiguous	low
+0039ab20	code		no-twin	
+0039ac80	code	00469e30	norm-exact	high
+0039ae90	code	0046a040	norm-exact	high
+0039af40	code	0046a0f0	norm-exact	high
+0039b080	code	0046a230	norm-prefix	medium
+0039b2c0	code	0046a470	norm-exact	high
+0039b6e0	code	0046a890	norm-exact	high
+0039b720	code	0046a8d0	norm-exact	high
+0039b830	code	0046a9e0	norm-exact	high
+0039b8d0	code	0046aa80	norm-exact	high
+0039ba80	code	0046ac30	norm-exact	high
+0039bb70	code	0046ad20	norm-exact	high
+0039bbd0	code	0046ad80	norm-exact	high
+0039bdf0	code	0046afa0	norm-exact	high
+0039beb0	code	0046b060	norm-exact	high
+0039c000	code	0046b1b0	norm-exact	high
+0039c360	code	0046b510	norm-exact	high
+0039c900	code	0046c330	norm-exact	high
+0039f050	code	0046ea80	norm-exact	high
+0039f0e0	code	0046eb10	norm-exact	high
+003a14f0	code	004733c0	norm-prefix	medium
+003a1730	code	00473600	norm-exact	high
+003a1c40	code	00473b10	norm-exact	high
+003a20e0	code	00473fb0	norm-exact	high
+003a2290	code	00474160	norm-exact	high
+003a2340	code	00474210	norm-exact	high
+003a2390	code	00474260	norm-exact	high
+003a2770	code	00474640	norm-exact	high
+003a2920	code	004747f0	norm-exact	high
+003a2950	code	00474820	norm-exact	high
+003a29f0	code	004748c0	norm-exact	high
+003a2bb0	code	00474a80	norm-exact	high
+003a2ce0	code	00474bb0	norm-exact	high
+003a3500	code	004753d0	norm-exact	high
+003a3670	code	00475540	norm-exact	high
+003a3d50	code	00475c20	norm-exact	high
+003a3de0	code	00475cb0	norm-exact	high
+003a3e90	code	00475d60	norm-exact	high
+003a4270	code	00476140	norm-exact	high
+003a4850	code	00476720	norm-exact	high
+003a4ab0	code	00476980	norm-exact	high
+003a4d50	code	00476c20	norm-exact	high
+003a5180	code	00477050	norm-exact	high
+003a5740	code	00477610	norm-exact	high
+003a6570	code	00478440	norm-exact	high
+003a6650	code	00478520	near	medium
+003a6ba0	code	00478a70	norm-exact	high
+003a6df0	code	00478cc0	norm-exact-ambig-resolved	medium
+003a7160	code	00479030	norm-exact	high
+003a7970	code	00479840	norm-exact	high
+003a7a30	code	00479900	near	medium
+003a7f80	code	00479e50	norm-exact	high
+003a8180	code	0047a050	norm-exact-ambig-resolved	medium
+003a8500	code	0047a3d0	norm-exact	high
+003a8640	code	0047a510	norm-exact	high
+003a8840	code	0047a710	near	medium
+003a93b0	code	0047b280	near	medium
+003a9880	code	0047b750	near	medium
+003a9c70	code	0047bb40	norm-exact	high
+003a9f40	code	0047be10	norm-exact	high
+003b31a0	code	00485070	norm-exact	high
+003b3240	code	00485110	norm-exact	high
+003b3570	code	00485440	norm-exact	high
+003b3f50	code	00485e20	norm-exact	high
+003b4020	code	00485ef0	norm-exact	high
+003b4120	code	00485ff0	norm-prefix	medium
+003b4230	code		no-twin	
+003b42e0	code	004861b0	norm-exact	high
+003b4ab0	code		no-twin	
+003b4c10	code		no-twin	
+003b4db0	code	00486c80	edited	low
+003b4ff0	code		no-twin	
+003b5160	code	00487030	norm-exact	high
+003b53b0	code	00487280	edited	low
+003b5650	code		no-twin	
+003b5820	code	004876f0	edited	low
+003b5ac0	code		no-twin	
+003b5bf0	code		no-twin	
+003b5d20	code		no-twin	
+003b5fb0	code		no-twin	
+003b6020	code		no-twin	
+003b61e0	code		no-twin	
+003b6390	code		no-twin	
+003b6420	code		no-twin	
+003b64c0	code		no-twin	
+003b6540	code		no-twin	
+003b65d0	code		no-twin	
+003b6e00	code	00488cd0	norm-exact	high
+003b6e70	code	00488d40	norm-exact	high
+003b6f00	code	00488dd0	norm-exact	high
+003b7060	code	00488f30	norm-exact	high
+003b7110	code	00488fe0	norm-exact	high
+003b7150	code	00489020	norm-exact	high
+003b71b0	code	00489080	norm-exact	high
+003b7290	code	00489160	norm-exact	high
+003b7450	code	00489320	norm-exact	high
+003b7510	code	004893e0	norm-exact	high
+003b7590	code	00489460	norm-exact	high
+003b7680	code	00489550	norm-exact	high
+003b7ca0	code	00489b70	norm-exact	high
+003b8050	code	00489f20	norm-prefix	medium
+003b83f0	code	0048a2c0	norm-exact	high
+003b8410	code	0048a2e0	norm-exact	high
+003b8510	code	0048a3e0	norm-exact	high
+003b85e0	code	0048a4b0	norm-exact	high
+003b88c0	code	0048a790	norm-exact-ambig-resolved	medium
+003b8930	code	0048a800	norm-exact	high
+003b8ad0	code	0048a9a0	norm-exact	high
+003b8d40	code	0048ac10	norm-exact	high
+003b8e50	code	0048ad20	norm-exact	high
+003b90b0	code	0048af80	norm-exact	high
+003b9a40	code	0048b910	norm-exact	high
+003bb030	code	0048cf00	norm-exact	high
+003bb0d0	code	0048cfa0	norm-exact	high
+003bb210	code	0048d0e0	norm-exact	high
+003bb330	code	0048d200	norm-exact	high
+003bb3a0	code	0048d270	norm-exact	high
+003bb5b0	code	0048d480	norm-exact	high
+003bbbe0	code	0048dab0	norm-exact	high
+003bbe20	code	0048dcf0	norm-exact	high
+003bbe60	code	0048dd30	norm-exact	high
+003bbe80	code	0048dd50	norm-exact-ambig-resolved	medium
+003bbea0	code	0048dd70	norm-exact	high
+003bbf80	code	0048de50	norm-exact	high
+003bc150	code	0048e020	norm-exact	high
+003bc400	code	0048e2d0	norm-exact	high
+003bc620	code	0048e4f0	norm-exact	high
+003bc740	code	0048e610	norm-exact	high
+003bc880	code	0048e750	norm-exact	high
+003bc9c0	code	0048e890	norm-prefix	medium
+003bcbc0	code		no-twin	
+003bcbe0	code	0048eab0	norm-exact	high
+003bcc80	code	0048eb50	norm-exact	high
+003bcd50	code	0048ec20	norm-exact	high
+003bce20	code	0048ecf0	norm-exact	high
+003bce50	code	0048ed20	norm-exact	high
+003bd110	code	0048efe0	norm-exact	high
+003bd160	code	0048f030	norm-exact	high
+003bd6b0	code	0048f580	norm-exact	high
+003bdd00	code	0048fbd0	norm-exact	high
+003be180	code	00490050	near	medium
+003be940	code		no-twin	
+003be960	code		no-twin	
+003be980	code		no-twin	
+003bea60	code	004908d0	norm-exact	high
+003beb10	code	004c2130	edited	low
+003bebb0	code		no-twin	
+003bed10	code		no-twin	
+003bee80	code	00490980	norm-prefix	medium
+003bf200	code	00490d00	norm-exact-ambig-resolved	medium
+003bf240	code	00490d40	norm-exact-ambig-resolved	medium
+003bf280	code		no-twin	
+003bf2d0	code		no-twin	
+003bf330	code	00490d90	norm-exact-ambig-resolved	medium
+003bf360	code		no-twin	
+003bf3d0	code		no-twin	
+003bf5f0	code	00490dc0	norm-exact	high
+003bf930	code	00491100	norm-exact	high
+003bfae0	code	004912b0	norm-exact	high
+003bfc40	code	00491410	norm-exact	high
+003bfd00	code	004914d0	norm-exact	high
+003bfdec	code	004915bc	norm-exact+off	high
+003bfe60	code		no-twin	
+003bfe90	code	00491630	norm-exact	high
+003bffc0	code	00491760	norm-exact	high
+003c0050	code	004917f0	norm-exact	high
+003c00e0	code	00491880	norm-exact	high
+003c0210	code	004919b0	norm-exact	high
+003c02e0	code	00491a80	norm-exact	high
+003c0520	code	00491cc0	norm-exact	high
+003c0640	code	00491de0	norm-exact	high
+003c0700	code	00491ea0	norm-exact	high
+003c0880	code	00492020	norm-exact-ambiguous	low
+003c08c0	code	00492020	norm-exact-ambiguous	low
+003c0960	code		no-twin	
+003c0f20	code	004920a0	norm-exact	high
+003c1ab0	code	00492c30	norm-exact-ambiguous	low
+003c1b10	code	00492c90	norm-exact-ambig-resolved	medium
+003c1b80	code	00492d00	norm-exact-ambig-resolved	medium
+003c1d40	code	00492e20	norm-exact	high
+003c1ea0	code	00492f80	norm-exact	high
+003c22f0	code	004933d0	norm-exact	high
+003c2630	code	00493710	norm-exact	high
+003c2a60	code	00493b40	norm-exact	high
+003c2a80	code	00493b60	norm-exact	high
+003c2b70	code	00493c50	norm-exact-ambig-resolved	medium
+003c2ba0	code	00493c80	norm-exact-ambig-resolved	medium
+003c2c90	code		no-twin	
+003c30b0	code	00493cb0	norm-prefix	medium
+003c3920	code	00494520	norm-exact-ambig-resolved	medium
+003c3950	code	00494550	norm-exact-ambig-resolved	medium
+003c39c0	code		no-twin	
+003c3ae0	code	00494580	norm-exact	high
+003c3cc0	code	00494760	norm-exact-ambig-resolved	medium
+003c3d20	code	004947c0	norm-exact	high
+003c3e90	code	00494930	norm-exact-ambig-resolved	medium
+003c4140	code	00494be0	norm-exact	high
+003c4220	code	00494cc0	norm-exact	high
+003c42b0	code	00494d50	norm-exact	high
+003c4310	code	00494db0	norm-exact-ambig-resolved	medium
+003c4340	code	00494de0	norm-exact-ambig-resolved	medium
+003c4390	code	00494e30	norm-exact	high
+003c49a0	code	00495260	norm-exact	high
+003c4a40	code	00495300	norm-exact	high
+003c4a80	code	00495340	norm-exact	high
+003c4fa0	code	004954c0	norm-exact	high
+003c54a0	code	004959c0	norm-exact	high
+003c54c0	code	004959e0	norm-exact	high
+003c5510	code	00495a30	norm-exact	high
+003c55f0	code	00495b10	norm-exact	high
+003c5760	code	00495c80	norm-exact	high
+003c57d0	code	00495cf0	norm-exact	high
+003c59f0	code	00495f10	norm-exact	high
+003c6080	code	00496580	near	medium
+003c6280	code	004967a0	norm-exact	high
+003c65b0	code	00496ad0	norm-exact	high
+003c66c0	code	00496be0	norm-exact	high
+003c67b0	code	00496cd0	norm-exact	high
+003c6a40	code	00496f60	norm-exact	high
+003c6c10	code	00497130	norm-exact	high
+003c70e0	code	00497600	norm-exact	high
+003c7d90	code	004982b0	norm-exact	high
+003c8200	code	00498720	norm-exact	high
+003c8920	code	00498e70	norm-exact	high
+003c8ce0	code	00499230	norm-exact	high
+003c8d00	code	00499250	norm-exact-ambig-resolved	medium
+003c8d30	code	00499280	norm-exact-ambig-resolved	medium
+003c8dd0	code	00499320	norm-exact	high
+003c91d0	code	00499720	norm-exact	high
+003c9300	code	00499850	norm-exact	high
+003c9530	code	00499a80	norm-exact	high
+003c95a0	code	00499af0	norm-exact	high
+003c9638	code	00499b88	norm-exact+off	high
+003c9640	code	00499b90	norm-exact	high
+003c96d0	code	00499c20	norm-exact	high
+003c9750	code	00499ca0	norm-exact	high
+003c97e0	code	00499d30	norm-exact	high
+003c9940	code	00499e90	norm-exact	high
+003c99f0	code	00499f40	norm-exact	high
+003c9a80	code	00499fd0	norm-exact	high
+003c9b30	code	0049a080	norm-exact	high
+003c9c20	code	0049a170	norm-exact	high
+003c9d40	code	0049a290	norm-exact	high
+003c9e80	code	0049a3d0	norm-exact	high
+003c9eb0	code	0049a400	norm-exact	high
+003ca320	code	0049a870	norm-exact	high
+003ca5a0	code	0049aaf0	norm-exact	high
+003ca740	code		no-twin	
+003ca780	code		no-twin	
+003ca7a0	code		no-twin	
+003ca960	code	0049aeb0	norm-exact	high
+003ca9d0	code	0049af20	norm-exact	high
+003caa50	code	0049afa0	norm-exact	high
+003cac30	code	0049b180	norm-prefix	medium
+003cad90	code	0049b2e0	norm-prefix	medium
+003caef0	code	0049b440	norm-prefix	medium
+003cb300	code	0049b850	norm-exact	high
+003cb900	code	0049be50	norm-exact	high
+003cbf30	code	0049c480	norm-exact	high
+003cc170	code	0049c6c0	norm-exact	high
+003cc250	code	0049c7a0	norm-exact	high
+003cc2c0	code	0049c810	norm-exact	high
+003cc370	code	0049c8c0	norm-exact	high
+003cc500	code	0049ca50	norm-exact	high
+003cc6e0	code	0049cc30	norm-exact	high
+003cc720	code	0049cc70	norm-exact	high
+003cdfa0	code	0049e4f0	norm-exact	high
+003ce050	code	0049e5a0	norm-exact	high
+003ce170	code	0049e6c0	norm-exact	high
+003ce230	code	0049e780	norm-exact	high
+003ce2e0	code		no-twin	
+003ce3a0	code	0049e830	norm-exact	high
+003ce560	code	0049e9f0	norm-exact	high
+003ce840	code	0049ecd0	norm-exact	high
+003ce9e0	code	0049ee70	norm-exact	high
+003ceeb0	code	0049f340	norm-exact	high
+003cf070	code	0049f500	norm-exact	high
+003cf140	code	0049f5d0	norm-exact	high
+003cf610	code	0049faa0	norm-exact	high
+003cf9b0	code	0049fe40	norm-exact	high
+003cfa30	code	0049fec0	norm-exact	high
+003cfa70	code	0049ff00	norm-exact-ambig-resolved	medium
+003cfa80	code	0049ff10	norm-exact	high
+003cffa0	code	004a0430	norm-exact	high
+003cfff0	code	004a0480	norm-exact	high
+003d0140	code	004a05d0	norm-exact	high
+003d0230	code	004a06c0	norm-exact	high
+003d0460	code	004a08f0	norm-exact	high
+003d0540	code	004a09d0	norm-prefix	medium
+003d0790	code		no-twin	
+003d0850	code	004a0ce0	norm-exact	high
+003d0fa0	code	004a1430	norm-exact	high
+003d2010	code	004a24a0	norm-exact	high
+003d20d0	code	004a2560	norm-exact	high
+003d2c40	code	004a30d0	norm-exact	high
+003d30b0	code	004a3540	norm-prefix	medium
+003d3120	code		no-twin	
+003d3130	code	004a35c0	norm-exact	high
+003d3460	code	004a38f0	norm-exact	high
+003d35f0	code	004a3a80	norm-exact	high
+003d3780	code	004a3c10	norm-exact	high
+003d38e0	code	004a3d70	norm-exact	high
+003d3920	code	004a3db0	norm-exact	high
+003d39a0	code	004a3e30	norm-exact	high
+003d3a80	code	004a3f10	norm-exact-ambig-resolved	medium
+003d3a90	code	004a3f20	norm-exact	high
+003d3ae0	code	004a3f70	norm-exact	high
+003d3bd0	code	004a4060	norm-exact	high
+003d5000	code	004b6680	norm-exact	high
+003d5130	code	004b67b0	norm-exact	high
+003d51c0	code	004b6840	norm-exact	high
+003d5300	code	004b6980	norm-exact	high
+003d5330	code	004b69b0	norm-exact	high
+003d53c0	code	004b6a40	norm-exact	high
+003d5600	code	004b6c80	norm-exact	high
+003d5710	code	004b6d90	norm-exact	high
+003d5750	code	004b6dd0	norm-exact	high
+003d5790	code	004b6e10	norm-exact	high
+003d5830	code	004b6eb0	norm-exact-ambig-resolved	medium
+003d5840	code	004b6ec0	norm-exact	high
+003d59a0	code	004b7020	norm-exact	high
+003d59d0	code	004b7050	norm-exact	high
+003d5bc0	code	004b7240	norm-exact	high
+003d5e40	code	004b74c0	norm-exact	high
+003d5e90	code	004b7510	norm-exact	high
+003d5f50	code	004b75d0	norm-exact	high
+003d6030	code	004b76b0	norm-exact	high
+003d60d0	code	004b7750	norm-exact-ambig-resolved	medium
+003d60e0	code	004b7760	norm-exact	high
+003d60f0	code	004b7770	norm-exact	high
+003d6170	code	004b77f0	norm-exact	high
+003d6230	code	004b78b0	norm-exact	high
+003d6350	code	004b79d0	norm-exact	high
+003d63e4	code	004b7a64	norm-exact+off	high
+003d65e0	code	004b7c60	norm-exact	high
+003d6680	code	004b7d00	norm-exact	high
+003d6790	code	004b7e10	norm-exact	high
+003d68b0	code	004b7f30	norm-exact	high
+003d6900	code	004b7f80	norm-exact	high
+003d6950	code	004b7fd0	norm-exact	high
+003d6aa0	code	004b8120	norm-exact	high
+003d6c10	code	004b8290	norm-exact	high
+003d6c50	code	004b82d0	norm-exact	high
+003d6d50	code	004b83d0	norm-exact	high
+003d6e80	code	004b8500	norm-exact	high
+003d6fb0	code	004b8630	norm-exact	high
+003d72a0	code	004b8920	norm-exact	high
+003d7350	code	004b89d0	norm-exact	high
+003d7490	code	004b8b10	norm-exact	high
+003d75b0	code	004b8c30	norm-exact	high
+003d76d0	code	004b8d50	norm-exact	high
+003d77f0	code	004b8e70	norm-exact	high
+003d7a20	code	004b90a0	norm-exact	high
+003d7ac0	code	004b9140	norm-exact	high
+003d7b30	code	004b91b0	norm-exact	high
+003d7b40	code	004b91c0	norm-exact	high
+003d7c50	code	004b92d0	norm-exact	high
+003d7cd0	code	004b9350	norm-exact	high
+003d7cf0	code	004b9370	norm-exact	high
+003d8060	code	004b96e0	norm-exact-ambig-resolved	medium
+003d8070	code	004b96f0	norm-exact	high
+003d81d0	code	004b9870	norm-exact	high
+003d8300	code	004b99a0	norm-exact	high
+003d8500	code	004b9ba0	norm-exact	high
+003d86a0	code	004b9d40	norm-exact	high
+003d8760	code	004b9e00	norm-exact	high
+003d8c00	code	004ba2a0	norm-exact	high
+003d9760	code	004bae00	norm-exact	high
+003d9f30	code	004bb5d0	norm-exact	high
+003db190	code	004bc830	norm-exact	high
+003db360	code	004bca00	norm-exact	high
+003db440	code	004bcae0	norm-exact	high
+003db490	code	004bcb30	norm-exact	high
+003db550	code	004bcbf0	norm-exact	high
+003db630	code	004bccd0	norm-exact	high
+003dbbc0	code	004bd260	norm-exact	high
+003dbe40	code	004bd4e0	norm-exact	high
+003dc370	code	004bda10	norm-prefix	medium
+003dc490	code		no-twin	
+003dc510	code	004bdbb0	norm-exact	high
+003dc590	code	004bdc30	norm-exact	high
+003dc610	code	004bdcb0	norm-exact	high
+003dc740	code	004bdde0	norm-exact	high
+003dcb40	code	004be1e0	norm-exact	high
+003dcc70	code	004be310	norm-exact	high
+003dd290	code	004bf6e0	norm-exact	high
+003dd390	code	004bf7e0	norm-exact	high
+003dd430	code	004bf880	norm-exact	high
+003dd590	code		no-twin	
+003dd620	code	004bfa70	norm-exact	high
+003dd6d0	code	004bfb20	norm-exact	high
+003dd760	code	004bfbb0	norm-exact	high
+003dd7d0	code	004bfc20	norm-exact	high
+003dd900	code	004bfd50	norm-exact	high
+003dd990	code	004bfde0	norm-exact	high
+003dda50	code	004bfea0	norm-exact	high
+003ddc10	code	004c0060	norm-exact-ambig-resolved	medium
+003ddc20	code	004c0070	norm-exact	high
+003ddca0	code	004c00f0	norm-exact	high
+003dddf0	code	004c0240	norm-exact	high
+003ddf80	code	004c03d0	norm-exact	high
+003ddfd0	code	004c0420	norm-exact	high
+003de020	code	004c0470	norm-exact	high
+003de110	code	004c06c0	norm-exact	high
+003de280	code	004c0830	norm-exact	high
+003de2c0	code	004c0870	norm-exact	high
+003de2d0	code	004c08a0	near	medium
+003de2f0	code		near-twin-but-mid-function	
+003de4c0	code	004c0a70	norm-exact	high
+003de4d0	code	004c0a80	norm-exact	high
+003de6a0	code	004c0c50	norm-exact	high
+003de740	code	004c0cf0	norm-exact	high
+003de8c0	code	004c0e70	norm-prefix	medium
+003de9b0	code	00565230	edited	low
+003de9c0	code	004c0f70	norm-prefix	medium
+003dea10	code	00474630	norm-exact-ambiguous	low
+003dea20	code	004c0fd0	norm-exact	high
+003ded20	code	004c12d0	norm-exact	high
+003deea0	code	004c1450	norm-exact	high
+003deff0	code	004c15a0	norm-exact	high
+003df050	code	004c1600	norm-exact	high
+003df1a0	code	004c1750	norm-exact	high
+003df240	code	00490d90	norm-exact-ambiguous	low
+003df270	code	00490d90	norm-exact-ambiguous	low
+003df2a0	code	004c1850	norm-exact-ambig-resolved	medium
+003df300	code	004c18b0	norm-exact-ambig-resolved	medium
+003df360	code	004c1910	norm-exact-ambig-resolved	medium
+003df3c0	code	004c1970	norm-exact	high
+003df440	code	0048dd30	norm-exact	high
+003df460	code	0048dd50	norm-exact-ambig-resolved	medium
+003df4d0	code	004c1c50	norm-exact	high
+003df550	code	004c1cd0	norm-exact	high
+003df590	code	004c1d10	norm-exact	high
+003df5d0	code	004c1d50	norm-exact	high
+003df6e0	code	004c1e70	norm-exact	high
+003df7e0	code	004c2080	norm-exact	high
+003df7f0	code	004c20b0	norm-exact	high
+003df860	code	004c2120	norm-exact-ambig-resolved	medium
+003df870	code	004c21b0	norm-exact	high
+003df890	code	004c21d0	norm-exact-ambig-resolved	medium
+003df8a0	code	004c21e0	norm-exact	high
+003df8c0	code	004c2200	norm-exact	high
+003df9f0	code	004c2330	norm-exact	high
+003dff20	code	004c2860	norm-exact	high
+003e00f0	code	004c2a30	norm-exact	high
+003e0130	code	004c2a70	norm-exact	high
+003e0180	code	004c2ac0	norm-exact	high
+003e01e0	code	004c2b20	norm-exact	high
+003e0250	code	004c2b90	norm-exact-ambig-resolved	medium
+003e02c0	code	004c2c00	norm-exact	high
+003e0380	code	004c2cc0	norm-exact	high
+003e03b0	code	004c2cf0	norm-exact	high
+003e03e0	code	004c2d20	norm-exact	high
+003e05d0	code	004c2f10	norm-exact	high
+003e05f0	code	004c2f30	norm-exact	high
+003e0670	code	004c2fb0	norm-exact-ambig-resolved	medium
+003e0680	code	004c2fc0	norm-exact	high
+003e0870	code	004c31b0	norm-exact	high
+003e0960	code	004c32a0	norm-exact	high
+003e0a90	code	004c33d0	norm-exact	high
+003e0c90	code	004c35d0	norm-exact	high
+003e0e20	code	004c3760	norm-exact	high
+003e0f40	code	004c3880	norm-exact	high
+003e0f80	code	004c38c0	norm-exact	high
+003e1210	code	004c3b50	norm-exact	high
+003e1220	code	004c3b60	norm-exact-ambig-resolved	medium
+003e12f0	code	004c3c30	norm-exact	high
+003e18c0	code	004c4200	norm-exact	high
+003e1a70	code	004c43b0	norm-prefix	medium
+003e1ea0	code	004c47e0	norm-exact	high
+003e1ff0	code	004c4930	norm-exact	high
+003e22c0	code	004c4c00	norm-exact	high
+003e2910	code	004c5250	norm-exact	high
+003e2ab0	code	004c53f0	norm-exact	high
+003e2ce0	code	004c5620	norm-exact	high
+003e2e40	code	004c5780	norm-exact	high
+003e2f60	code	004c58a0	norm-exact	high
+003e3110	code	004c5a50	norm-exact	high
+003e32f0	code	004c5c30	norm-exact	high
+003e3370	code	004c5cb0	norm-exact	high
+003e33f0	code	004c5d30	norm-exact	high
+003e3560	code	004c5ea0	norm-exact	high
+003e3870	code	004c61b0	norm-exact	high
+003e3b70	code	004c64b0	norm-exact	high
+003e3c20	code	004c6560	norm-exact	high
+003e3c90	code	004c65d0	norm-exact	high
+003e3d00	code	004c6640	norm-exact	high
+003e3dc0	code	004c6700	norm-exact	high
+003e3e60	code	004c67a0	norm-exact	high
+003e3f00	code	004c6840	norm-exact	high
+003e3f80	code	004c68c0	norm-exact	high
+003e4030	code	004c6970	norm-exact	high
+003e40b0	code	004c69f0	norm-exact	high
+003e4180	code	004c6ac0	norm-exact	high
+003e41b0	code	004c6af0	norm-exact	high
+003e41e0	code	004c6b20	norm-exact	high
+003e42a0	code	004c6be0	norm-exact	high
+003e42e0	code	004c6c20	norm-exact	high
+003e4320	code	004c6c60	norm-exact	high
+003e4360	code	004c6ca0	norm-exact	high
+003e4ad0	code	004c7410	norm-exact	high
+003e4b20	code	004c7460	norm-exact	high
+003e4f60	code	004c78a0	norm-exact	high
+003e5110	code	004c7a50	norm-exact	high
+003e5220	code	004c7b60	norm-exact-ambig-resolved	medium
+003e5290	code		no-twin	
+003e53b0	code	004c7b90	norm-exact	high
+003e5520	code	004c7d00	norm-exact-ambig-resolved	medium
+003e5830	code		no-twin	
+003e5990	code		no-twin	
+003e59e0	code	004c7d30	norm-exact	high
+003e5a30	code		no-twin	
+003e5ae0	code		no-twin	
+003e5df0	code	004c7d80	norm-exact	high
+003e6210	code	004c81a0	norm-exact-ambig-resolved	medium
+003e6240	code	004c81d0	norm-exact	high
+003e62b0	code	004c8240	norm-exact	high
+003e6430	code	004c83c0	norm-exact	high
+003e6a90	code	004c8680	norm-exact	high
+003e8180	code	004c9d70	norm-exact	high
+003e81c0	code	004c9db0	norm-exact	high
+003e8200	code	004c9df0	norm-exact	high
+003e8410	code	004ca000	norm-exact-ambig-resolved	medium
+003e8440	code	004ca030	norm-exact-ambig-resolved	medium
+003e8920	code	004ca510	norm-exact	high
+003e8930	code	004ca520	norm-exact	high
+003e8970	code	004ca560	norm-exact	high
+003e89c0	code	004ca5b0	norm-exact	high
+003e90f0	code	004cace0	norm-exact	high
+003e9140	code	004cad30	norm-exact	high
+003e9240	code	004cae30	norm-exact	high
+003e9320	code	004caf10	norm-exact	high
+003e95c0	code	004cb1b0	norm-exact	high
+003e9680	code	004cb270	norm-exact	high
+003e9700	code	004cb2f0	norm-exact	high
+003e9af0	code	004cb6e0	norm-exact	high
+003e9c10	code	004cb750	norm-exact-ambig-resolved	medium
+003e9cb0	code	004cb7f0	norm-exact-ambig-resolved	medium
+003e9d50	code	004cb890	norm-exact-ambig-resolved	medium
+003e9df0	code	004cb930	norm-exact	high
+003e9eb0	code	00492c30	norm-exact-ambiguous	low
+003ea2c0	code	004cbe00	norm-exact	high
+003ea370	code	004cbeb0	norm-exact	high
+003ea3e0	code	004cbf20	norm-exact	high
+003ea560	code	004cc0a0	norm-exact	high
+003ea690	code	004cc1d0	norm-exact	high
+003ebbf0	code	004cd750	norm-exact	high
+003ebde0	code	004cd940	norm-exact	high
+003ec110	code	004cdc70	norm-exact	high
+003ec180	code	004cdce0	norm-exact	high
+003ec1f0	code	004cdd50	norm-exact	high
+003ec2a0	code	004cde00	norm-exact	high
+003ec2e0	code	004cde40	norm-exact	high
+003ec330	code	004cde90	norm-exact	high
+003ec3a0	code	004cdf00	norm-exact-ambig-resolved	medium
+003ec3d0	code	004cdf30	norm-exact	high
+003ec420	code	004cdf80	norm-exact	high
+003ec590	code	004ce0f0	norm-exact	high
+003ec6a0	code	004ce200	norm-exact	high
+003ed0b0	code	004cec10	norm-exact	high
+003ed2d0	code	004cee30	norm-exact	high
+003ed850	code	004cf3b0	norm-exact	high
+003ed960	code	004cf4c0	norm-exact	high
+003ef000	code	004d0b60	norm-exact	high
+003ef020	code	004d0b80	norm-exact	high
+003ef040	code	004d0ba0	norm-exact	high
+003ef060	code	004d0bc0	norm-exact	high
+003ef080	code	004d0be0	norm-exact	high
+003ef0d0	code	004d0c30	norm-exact	high
+003ef1b0	code	004d0d10	norm-exact	high
+003ef260	code	004d0dc0	norm-exact	high
+003ef2e0	code	004d0e40	norm-exact	high
+003ef3a0	code	004d0f00	norm-exact	high
+003ef470	code	004d0fd0	norm-exact	high
+003ef510	code	004d1070	norm-exact	high
+003ef5b0	code	004d1110	norm-exact	high
+003ef650	code	004d1170	norm-exact	high
+003ef6b0	code	004d11d0	norm-exact	high
+003ef6d0	code	004d11f0	norm-exact	high
+003ef890	code	004d13b0	norm-exact-ambig-resolved	medium
+003efd20	code	004d1840	norm-exact	high
+003eff30	code	004d1a50	norm-exact	high
+003f0110	code	004d1c30	norm-exact	high
+003f02d0	code	004d1df0	norm-exact	high
+003f03f0	code	004d1f10	norm-exact	high
+003f0510	code	004d2030	norm-exact	high
+003f0610	code	004d2130	norm-exact	high
+003f07d0	code	004d22f0	norm-exact	high
+003f0c10	code	004d2730	norm-exact	high
+003f0de0	code	004d2900	norm-exact	high
+003f1030	code	004d2b50	norm-exact	high
+003f1240	code	004d2d60	norm-exact	high
+003f13b0	code	004d2ed0	norm-exact	high
+003f1520	code	004d3040	norm-exact	high
+003f1600	code	004d3120	norm-exact	high
+003f1700	code	004d3220	norm-exact	high
+003f17e0	code	004d3300	norm-exact	high
+003f1ce0	code	004d3800	norm-exact	high
+003f24a0	code	004d3fc0	norm-exact	high
+003f25c0	code	004d40e0	norm-exact	high
+003f26c0	code	004d41e0	norm-exact	high
+003f3eb0	code	004d59d0	norm-exact	high
+003f5040	code	004d6b60	norm-exact	high
+003f5070	code	004d6b90	norm-exact	high
+003f5d90	code	004d78b0	norm-exact	high
+003f6440	code	004d7f60	norm-exact	high
+003f6690	code	004d81b0	norm-exact	high
+003f67e0	code	004d8300	norm-exact-ambiguous	low
+003f67f0	code	004d8300	norm-exact-ambiguous	low
+003f6800	code	004d8320	norm-exact	high
+003f68a0	code		no-twin	
+003f6910	code	004d83c0	norm-exact	high
+003f6990	code	004d8440	norm-prefix	medium
+003f69f0	code		no-twin	
+003f6a10	code	004d84c0	norm-exact	high
+003f73d0	code	004d8e80	norm-exact	high
+003f7490	code	004d8f40	norm-exact	high
+003f79b0	code	004d9460	norm-prefix	medium
+003f7a60	code	004d8300	near	medium
+003f98a0	code	004db350	near	medium
+003fb3f0	code		no-twin	
+003fb830	code	004dd2e0	norm-exact	high
+003fc5f0	code	004de0a0	norm-exact	high
+003fd230	code	004dece0	norm-exact	high
+003fd460	code	004def10	norm-exact	high
+003fd520	code	004defd0	norm-prefix	medium
+003fd630	code		no-twin	
+003fd690	code	004df140	norm-exact	high
+003fd940	code	004df3f0	norm-exact	high
+003fdd10	code	004df7c0	norm-exact	high
+003fddc0	code	004df870	norm-exact	high
+003fdf20	code	004df9d0	norm-prefix	medium
+003fe1f0	code	00469a90	norm-exact-ambiguous	low
+003fe630	code	004e00e0	norm-exact	high
+004010c0	code	004e2b70	norm-exact	high
+00401244	code	004e2cf4	norm-exact+off	high
+004012ac	code	004e2d5c	norm-exact+off	high
+00401450	code	004e2f00	norm-exact-ambig-resolved	medium
+00401b80	code	004e3630	norm-exact-ambig-resolved	medium
+00402390	code		no-twin	
+00402410	code		no-twin	
+00402470	code		no-twin	
+00402510	code		no-twin	
+00402570	code		no-twin	
+00407bd0	code		no-twin	
+00407c10	code		no-twin	
+00407d10	code		no-twin	
+00407df0	code	004e98a0	norm-exact	high
+00407ff0	code	004e9aa0	norm-exact	high
+0040a500	code	004ebfb0	norm-exact	high
+0040afb0	code	004eca60	norm-exact	high
+0040b230	code	004ecce0	norm-exact	high
+0040c0f0	code	004edba0	norm-exact	high
+0040d0a0	code	004eeb50	norm-exact	high
+0040f570	code	004f1020	norm-exact	high
+0040fcd0	code	004f1780	near	medium
+00410390	code	004f1e40	norm-exact	high
+00410420	code	004f1ed0	norm-exact	high
+004104d0	code	004f1f80	norm-exact	high
+00410520	code	004f1fd0	norm-exact	high
+004106a0	code	004f2150	norm-exact	high
+00410800	code		no-twin	
+00410930	code	004f22b0	norm-exact	high
+00411130	code	004f2ad0	norm-exact	high
+004114d0	code	004f2e70	norm-exact	high
+004115d0	code	004f2f70	norm-exact	high
+00411670	code	004f3010	norm-exact	high
+00411740	code	004f30e0	norm-exact	high
+004117b0	code	004f3150	norm-exact	high
+00411820	code	004f31c0	norm-exact	high
+004118c0	code	004f3260	norm-exact	high
+00411a70	code	004f3410	norm-exact	high
+00411ce0	code	004f3680	norm-exact	high
+004123c0	code	004f3d60	norm-exact	high
+00412520	code	004f3ec0	norm-exact	high
+004125d0	code	004f3f70	norm-exact	high
+004125e0	code	004f3f80	norm-exact	high
+00412ca0	code	004f4640	norm-exact	high
+00412e90	code	004f4830	norm-exact	high
+00412fb0	code	004f4950	norm-exact	high
+00413290	code	004f4c30	norm-exact	high
+00413350	code	004f4cf0	norm-exact	high
+00413410	code	004f4db0	norm-exact	high
+00413640	code	004f4fe0	norm-exact	high
+00413700	code	004f50a0	norm-exact	high
+00413b80	code	004f5520	norm-exact	high
+00413e50	code	004f57f0	norm-exact	high
+004140f0	code	004f5a90	norm-exact	high
+004141e0	code	004f5b80	norm-exact	high
+004142b0	code	004f5c50	norm-exact	high
+00414390	code	004f5d30	norm-exact	high
+004143f0	code	004f5d90	norm-exact	high
+004147a0	code	004f6140	norm-exact	high
+00414820	code	004f61c0	norm-exact	high
+00414930	code	004f62d0	norm-exact	high
+00414a30	code	004f63d0	norm-exact	high
+00414b50	code	004f64f0	norm-exact	high
+00414c10	code	004f65b0	norm-exact	high
+00414e10	code	004f67b0	norm-exact	high
+00414ef0	code	004f6890	norm-exact	high
+00414fd0	code	004f6970	norm-exact	high
+00415070	code	004f6a10	norm-exact	high
+004156e0	code	004f7080	norm-exact	high
+00415960	code	004f7300	edited	low
+00415ad0	code		no-twin	
+00415bc0	code	004f7560	norm-exact	high
+004165a0	code	004f7f40	norm-exact-ambig-resolved	medium
+00416bc0	code	004f8560	norm-exact	high
+00416cf0	code	004f8690	norm-prefix	medium
+00416df0	code		no-twin	
+00416e10	code	004f87b0	edited	low
+00417310	code		no-twin	
+00417470	code	004f8e10	norm-exact	high
+004176a0	code	004f9040	norm-exact-ambig-resolved	medium
+00418b18	code	004fa4b8	norm-exact	high
+00418df8	code	004fa798	norm-exact	high
+00418f50	code	004fa8f0	norm-exact	high
+004214c0	code	00502e40	norm-exact-ambiguous	low
+00421500	code	00502e70	norm-exact-ambiguous	low
+00421510	code	00502e90	norm-exact	high
+00421520	code	00502ea0	norm-exact	high
+00421530	code	00502eb0	norm-exact	high
+00421540	code	00502ec0	norm-exact	high
+00421550	code		no-twin	
+00421580	code	00502f00	norm-exact	high
+00421590	code	00502f10	norm-exact	high
+004215a0	code	00502f20	norm-exact	high
+004215b0	code		no-twin	
+004215e0	code	00502f60	norm-exact	high
+00421600	code		no-twin	
+00421610	code		no-twin	
+00421620	code	00502fa0	norm-exact	high
+00421650	code		no-twin	
+00421660	code		no-twin	
+00421670	code	00502ff0	norm-exact	high
+00421680	code	00503000	norm-exact	high
+00421690	code		no-twin	
+004216a0	code		no-twin	
+004216b0	code		no-twin	
+004216c0	code		no-twin	
+004216d0	code	00503050	norm-exact	high
+004216e0	code	00503060	norm-exact	high
+004216f0	code	00503070	norm-exact	high
+00421700	code	00503080	norm-exact	high
+00421710	code	00503090	norm-exact	high
+00421720	code		no-twin	
+00421730	code		no-twin	
+00421740	code		no-twin	
+00421750	code	005030d0	norm-exact	high
+00421760	code	005030e0	norm-exact	high
+00421770	code		no-twin	
+00421780	code		no-twin	
+004217d0	code		no-twin	
+004217e0	code	00503160	norm-exact	high
+004217f0	code	00503170	norm-exact	high
+00421800	code	00503180	norm-exact	high
+00421810	code	00503190	norm-exact	high
+00421820	code	005031a0	norm-exact	high
+00421830	code		no-twin	
+00421a60	code		no-twin	
+00421b80	code		no-twin	
+00422030	code	005039b0	norm-exact	high
+004220d8	code	00503b98	norm-prefix	medium
+00422170	code	00503af0	norm-exact	high
+00422218	code	00503a58	norm-prefix	medium
+004222c0	code	00503c40	norm-exact-ambig-resolved	medium
+00422328	code	00503ca8	norm-exact-ambig-resolved	medium
+00422390	code	00503d10	norm-exact-ambig-resolved	medium
+004226a8	code	00504028	norm-exact	high
+00422920	code	005042a0	norm-exact	high
+004244c8	code	00505e48	norm-exact	high
+00424708	code	00506088	norm-exact	high
+00424f28	code	005068a8	norm-exact	high
+004258b0	code	00507230	near	medium
+00426670	code	00507ff0	norm-exact	high
+004266c8	code	00508048	norm-exact	high
+004266f8	code	00508078	norm-exact	high
+00426cf0	code	00508670	near	medium
+00426f80	code	00508900	near	medium
+004270f8	code	00508a78	near	medium
+00427338	code	00508cb8	near	medium
+004275a8	code	00508f28	near	medium
+00427868	code	005091e8	near	medium
+00427dd8	code	00509758	norm-exact	high
+00428550	code	00509ed0	norm-exact	high
+00428618	code	00509f98	norm-exact	high
+00428780	code	0050a100	norm-exact	high
+004288d8	code	0050a258	norm-exact	high
+00428f08	code	0050a888	norm-exact	high
+00429358	code	0050acd8	near	medium
+00429c18	code	0050b598	norm-exact	high
+00429d10	code	0050b690	norm-exact	high
+00429d90	code	0050b710	norm-exact	high
+0042ab68	code	0050c4e8	norm-exact	high
+0042b098	code	0050ca18	norm-exact	high
+0042b3e0	code	0050cd60	norm-exact	high
+0042b3f0	code		no-twin	
+0042ba20	code	0050d3a0	norm-exact	high
+0042ba70	code	0050d3f0	norm-exact	high
+0042bcd8	code	0050d658	norm-exact	high
+0042e2b8	code	0050fc38	near	medium
+0042e5b8	code	0050ff38	norm-exact	high
+0042e7c8	code	00510148	norm-exact	high
+0042eae0	code	00510460	norm-exact	high
+0042efe0	code	00510960	near	medium
+0042f200	code	00510b80	norm-exact	high
+0042f3e0	code	00510d60	norm-exact	high
+0042f4b0	code	00510ef0	near	medium
+0042f548	code	00510f88	near	medium
+0042f600	code	00511040	norm-exact	high
+0042f6f8	code	00511138	near	medium
+0042fb50	code	00511590	norm-prefix	medium
+0042ffa0	code	005119e0	norm-exact	high
+00430018	code	00511a58	norm-prefix	medium
+00430180	code	00511bc0	norm-prefix	medium
+00430210	code		no-twin	
+00430578	code	00511fb8	norm-exact	high
+00430630	code	00512070	norm-exact	high
+004306f8	code	00512138	norm-prefix	medium
+00430e28	code	00512868	norm-exact	high
+00430f80	code	005129c0	near	medium
+004316a8	code	005130e8	near	medium
+00431928	code	00513368	norm-exact	high
+00431b58	code	00513598	norm-exact	high
+00431cb8	code	005136f8	norm-exact	high
+00431d78	code	005137b8	norm-exact	high
+00431f28	code	00513968	norm-exact	high
+00432288	code	00513cc8	norm-exact	high
+004323a8	code	00513de8	norm-exact	high
+004326b8	code	005140f8	norm-exact	high
+004327b0	code	005141f0	norm-exact	high
+00432e18	code	00514858	norm-exact	high
+00432ec0	code	00514900	norm-exact	high
+00432ee8	code	00514928	norm-exact	high
+0043a978	code	0051c3b8	near	medium
+0043bb70	code	0051d5b0	norm-prefix	medium
+0043bcb8	code	0051d6f8	edited	low
+0043bec8	code		no-twin	
+0043c010	code	0051da50	norm-prefix	medium
+0043c0c0	code	0051db00	norm-exact	high
+0043c180	code	0051dbc0	norm-exact	high
+0043c230	code	0051dc70	norm-exact	high
+0043c308	code	0051dd48	norm-exact-ambig-resolved	medium
+0043c3b0	code	0051ddf0	norm-exact	high
+0043c470	code	0051deb0	norm-exact-ambig-resolved	medium
+0043c518	code	0051df58	norm-exact	high
+0043c5e8	code	0051e028	norm-exact	high
+0043c6a0	code	0051e0e0	norm-exact	high
+0043c6b0	code	0051e0f0	norm-exact	high
+0043c710	code	0051e150	norm-exact-ambig-resolved	medium
+0043ca70	code	0051e4b0	norm-exact	high
+0043dc50	code	0051f690	norm-exact	high
+0043dc60	code	0051f6a0	norm-exact	high
+0043e170	code	0051fbb0	norm-exact	high
+0043ece8	code	00520728	norm-exact-ambiguous	low
+0043ed08	code	00520748	norm-exact-ambig-resolved	medium
+0043ef80	code	005209c0	near	medium
+0043f778	code	005211b8	norm-exact	high
+0043f810	code	00521250	norm-exact	high
+0043f8c0	code	00521300	norm-exact	high
+0043f9c8	code	00521408	norm-exact	high
+00440b68	code	005225a8	norm-exact	high
+00440bb8	code	005225f8	norm-exact	high
+00441558	code	00522f98	norm-exact-ambig-resolved	medium
+00441f40	code	00523980	norm-exact	high
+00441f68	code	005239a8	norm-exact	high
+00442088	code	00523ac8	norm-exact	high
+00442100	code	00523b40	norm-exact	high
+00442188	code	00523bc8	norm-exact	high
+004426e8	code	00524128	norm-exact	high
+00442830	code	00524270	norm-exact	high
+00442948	code	00524388	norm-exact	high
+00442a80	code	005244c0	norm-exact	high
+00442c30	code	00524670	norm-exact	high
+00442de8	code	00524828	norm-exact	high
+00443010	code	00524a50	norm-exact	high
+00443068	code	00524aa8	norm-exact	high
+00443f18	code		no-twin	
+00443f38	code	00525958	near	medium
+00443fd0	code	00525a10	norm-exact	high
+00444210	code	00525c50	norm-exact-ambig-resolved	medium
+00444240	code	00525c80	norm-exact	high
+00444458	code	00525e98	norm-exact-ambig-resolved	medium
+00446108	code	00527b48	norm-exact	high
+00446e88	code	0054d528	edited	low
+00446ed8	code	005288c8	norm-exact	high
+004470f0	code	00528ae0	norm-exact	high
+004476b0	code	005290a0	norm-exact	high
+00447b88	code	00529578	norm-exact	high
+00447d00	code	005296f0	norm-exact	high
+00448a00	code	0052a8c8	norm-exact	high
+00448d10	code	0052abd8	norm-exact	high
+00449120	code	0052afe8	norm-exact	high
+004494b8	code	0052b380	near	medium
+00449680	code	0052b548	norm-exact	high
+00449938	code	0052b800	norm-exact	high
+0044a138	code	0052c000	near	medium
+0044a4d0	code	0052c398	norm-exact	high
+0044a5b0	code	0052d2d8	norm-exact	high
+0044a700	code	0052d428	near	medium
+0044af20	code	0052dc48	norm-exact	high
+0044b018	code	0052dd40	norm-exact	high
+0044b310	code	0052e118	norm-exact	high
+0044b340	code	0052e408	norm-exact	high
+0044b610	code	0052e6d8	norm-exact	high
+0044b6c0	code	0052e788	norm-exact	high
+0044b6d8	code	0052e7a0	norm-exact	high
+0044b7b0	code	0052e878	norm-exact	high
+0044b868	code	0052e930	norm-exact	high
+0044b920	code	0052e9e8	norm-exact-ambig-resolved	medium
+0044b938	code	0052ea00	norm-exact-ambig-resolved	medium
+0044b950	code	00527b30	norm-exact-ambiguous	low
+0044b968	code	0052ea30	norm-exact-ambig-resolved	medium
+0044ba00	code	0052eac8	norm-exact	high
+0044bb60	code	0052ec28	norm-exact	high
+0044bc68	code	0052ed30	norm-exact	high
+0044db98	code	00530c60	norm-exact	high
+0044dc50	code	00530d18	norm-exact	high
+0044dca8	code	00530d70	norm-exact	high
+0044dd18	code	00530de0	norm-exact	high
+0044ddf0	code	00530eb8	norm-exact	high
+0044de80	code	00530f48	norm-exact	high
+0044e0a8	code	00531170	norm-exact-ambig-resolved	medium
+0044e168	code	00531230	norm-exact-ambig-resolved	medium
+0044e1c0	code	00531288	near	medium
+0044e410	code	005314d8	norm-exact	high
+0044e508	code	005315d0	norm-exact	high
+0044e7a8	code	00531870	norm-exact	high
+0044e830	code	005318f8	norm-prefix	medium
+00455230	code	00101520	norm-exact	high
+004561a0	code	001023f0	norm-exact	high
+004574d0	code	00195c80	norm-exact	high
+00463930	code	0010e0d0	norm-exact	high
+0046d730	code	001007f0	norm-exact-ambiguous	low
+004782b0	code	00316f70	edited	low
+0048569c	code		near-twin-but-mid-function	
+00485900	code		near-twin-but-mid-function	
+004861f0	code	00325c10	near	medium
+00486330	code	00325d60	near	medium
+00487fb0	code	003275d0	near	medium
+00488d70	code	003282e0	near	medium
+00489f80	code	003294d0	norm-exact	high
+0048a000	code	00329550	norm-exact	high
+0048a070	code	003295c0	norm-exact	high
+0048a0e0	code	00329630	norm-exact	high
+0048abd0	code	0032a120	norm-exact	high
+00495160	code	00334390	near	medium
+00496340	code	00335540	near	medium
+00497750	code	00336920	near	medium
+004a6e70	code	003473b0	near	medium
+004b55a0	code	00357c10	edited	low
+004b5620	code		no-twin	
+004bd658	code	005319c8	norm-exact-ambig-resolved	medium
+004bd670	code	00527b30	norm-exact-ambiguous	low
+004bd6a0	code	00531a10	norm-exact-ambig-resolved	medium
+004bd6b8	code	00531a28	norm-exact	high
+004bd720	code	00531a90	norm-exact-ambig-resolved	medium
+004bd748	code	00531ab8	norm-exact	high
+004bd750	code	00531ac0	norm-exact-ambig-resolved	medium
+004bd758	code	00531ac8	norm-exact-ambig-resolved	medium
+004bd760	code	00531ad0	norm-exact	high
+004bd790	code	00531b00	norm-exact	high
+004bd850	code	00531bc0	norm-exact	high
+004bd890	code	00531c00	norm-exact	high
+004bd9d0	code	00531d40	norm-exact	high
+004bd9d8	code	00531d48	norm-exact	high
+004bd9e8	code	00531d58	norm-exact	high
+004bd9f8	code	00531d68	norm-exact	high
+004bda68	code	00531dd8	norm-exact	high
+004bdaf0	code	00531e60	norm-exact	high
+004bdc20	code	00531f90	norm-exact	high
+004bdd48	code	005320b8	norm-exact	high
+004bdd78	code	005320e8	norm-exact	high
+004bdda8	code	00532118	norm-exact	high
+004bdfa0	code	00532310	near	medium
+004be0e8	code	00532458	norm-exact	high
+004be318	code	00532688	norm-exact	high
+004be3a8	code	00532718	norm-exact	high
+004be418	code	00532788	norm-exact	high
+004be480	code	005327f0	norm-exact-ambig-resolved	medium
+004be4a8	code	00532818	norm-exact	high
+004be9c0	code	00532d30	norm-exact	high
+004bea98	code	00532e08	norm-exact	high
+004bebf0	code	00532f60	norm-exact	high
+004bedf0	code	00533160	norm-exact	high
+004bee38	code	005331a8	norm-exact	high
+004beec0	code	00533230	norm-exact	high
+004beec8	code		no-twin	
+004befd0	code	00533238	edited	low
+004bf0e8	code	00533458	norm-exact	high
+004bf138	code	005334a8	norm-prefix	medium
+004bf240	code	005335b0	norm-exact	high
+004bf350	code	005336c0	norm-exact	high
+004bf438	code	005337a8	norm-exact	high
+004bf498	code	00533808	norm-exact	high
+004bf510	code	00533880	norm-exact	high
+004bf590	code	00533900	norm-exact	high
+004bf5e0	code	00533950	norm-exact	high
+004bf638	code	005339a8	norm-exact	high
+004bf6a8	code	00533a18	norm-exact	high
+004bf718	code	00533a88	norm-exact	high
+004bf758	code	00533ac8	norm-exact	high
+004bf930	code	00533ca0	norm-exact	high
+004bf938	code	00533ca8	norm-exact	high
+004bf950	code	00533cc0	norm-exact	high
+004bf960	code	00533cd0	norm-prefix	medium
+004bfb28	code		no-twin	
+004bfba0	code	00533f10	norm-exact	high
+004bfca0	code	00534010	norm-exact	high
+004bff98	code	00534308	norm-exact	high
+004c0068	code	005343d8	norm-exact	high
+004c0118	code	00534488	norm-exact	high
+004c01c0	code	00534530	norm-exact	high
+004c01c8	code	00534538	norm-exact	high
+004c0308	code	00534678	norm-exact	high
+004c03b8	code	00534728	norm-exact	high
+004c0450	code	005347c0	norm-exact	high
+004c0518	code	00534888	norm-exact	high
+004c05f0	code	00534960	norm-exact	high
+004c0658	code	005349c8	norm-exact	high
+004c0718	code	00534a88	norm-exact	high
+004c07f0	code	00534b60	norm-exact	high
+004c0928	code	00534c98	norm-exact	high
+004c0a40	code	00534db0	norm-exact	high
+004c0ab8	code	00534e28	norm-exact	high
+004c0ce0	code	00535050	norm-exact	high
+004c0d60	code	005350d0	norm-exact	high
+004c0e00	code	00535170	norm-exact-ambig-resolved	medium
+004c0e08	code	00535178	norm-exact	high
+004c0e40	code	005351b0	norm-exact	high
+004c0e50	code	005351c0	norm-exact	high
+004c0e78	code	005351e8	norm-exact	high
+004c0ee0	code	00535250	norm-exact-ambig-resolved	medium
+004c0f08	code	00535278	norm-exact	high
+004c0f88	code	005352f8	norm-exact-ambig-resolved	medium
+004c0fc0	code	00535330	norm-exact	high
+004c0fd0	code	00535340	norm-exact	high
+004c0fd8	code	00535348	norm-exact	high
+004c0fe0	code	00535350	norm-exact	high
+004c0fe8	code	00532268	norm-exact-ambiguous	low
+004c1030	code	005353a0	norm-exact-ambig-resolved	medium
+004c1038	code	005353a8	near	medium
+004c1248	code	005355b8	norm-exact	high
+004c12a0	code	00535610	norm-exact	high
+004c12a8	code	00535618	norm-exact	high
+004c12f8	code	00535668	norm-exact	high
+004c1a68	code	00535dd8	norm-exact-ambig-resolved	medium
+004c1a98	code	00535e08	norm-exact	high
+004c1ab8	code	00535e28	norm-exact-ambig-resolved	medium
+004c3178	code	005374e8	norm-exact-ambiguous	low
+004c3198	code	00537508	norm-exact-ambiguous	low
+004c31b8	code	00537528	norm-exact-ambiguous	low
+004c3d70	code	005380e0	norm-exact	high
+004c3dd8	code	00538148	norm-prefix	medium
+004c4088	code	005383f8	norm-exact	high
+004c54a8	code	00539818	norm-exact-ambig-resolved	medium
+004c54c0	code	00539830	norm-exact-ambig-resolved	medium
+004c54d8	code	00539848	norm-exact-ambiguous	low
+004c54e0	code	00539848	norm-exact-ambiguous	low
+004c54e8	code	00539858	norm-exact	high
+004c5648	code		no-twin	
+004c5770	code	00539ae0	norm-exact	high
+004c5870	code	00539be0	norm-exact	high
+004c58f0	code	00539c60	norm-exact	high
+004c5968	code	00539cd8	norm-exact	high
+004c5aa0	code	00539e10	norm-exact	high
+004c5b68	code	00539ed8	norm-exact	high
+004c5dc8	code	0053a138	norm-exact	high
+004c5fe8	code	0053a358	norm-exact	high
+004c6048	code	0053a3b8	norm-exact	high
+004c60a0	code	0053a410	norm-exact	high
+004c6a70	code	0053ade0	norm-exact	high
+004c6a98	code	0053ae08	norm-exact	high
+004c6af0	code	0053ae60	norm-exact	high
+004c6c68	code	0053afd8	norm-exact	high
+004c6eb0	code	0053b220	norm-exact-ambig-resolved	medium
+004c6ee0	code	0053b250	norm-exact	high
+004c6f08	code	0053b278	norm-exact-ambig-resolved	medium
+004c6f30	code	0053b2a0	norm-exact-ambig-resolved	medium
+004c6f50	code	0053b2c0	norm-exact-ambig-resolved	medium
+004c6fa8	code	0053b318	norm-exact	high
+004c7188	code	0053b4f8	norm-exact-ambig-resolved	medium
+004c71b8	code	0053b528	norm-exact	high
+004c7228	code	00539848	norm-exact-ambiguous	low
+004c7230	code	00539848	norm-exact-ambiguous	low
+004c7238	code	0053b5a8	norm-exact	high
+004c7260	code	0053b5d0	norm-exact	high
+004c7340	code	0053b6b0	norm-exact	high
+004c74f8	code	0053b868	norm-exact-ambig-resolved	medium
+004c7560	code	0053b8d0	norm-exact-ambig-resolved	medium
+004c78c8	code	0053bc38	norm-exact	high
+004c7b80	code	0053bef0	near	medium
+004c7e28	code	0053c198	norm-exact	high
+004c7ef8	code	0053c268	norm-exact-ambig-resolved	medium
+004c7f30	code	00527b30	norm-exact-ambiguous	low
+004c7f80	code	0053c2a0	near	medium
+004c85a0	code	0053c910	norm-exact-ambig-resolved	medium
+004c8770	code	0053cae0	norm-exact	high
+004c8830	code	0053cba0	norm-exact	high
+004c8950	code	0053ccc0	norm-exact	high
+004c8a60	code	0053cdd0	norm-exact-ambig-resolved	medium
+004c8a90	code	0053ce00	norm-exact	high
+004c9010	code	0053d380	norm-exact-ambig-resolved	medium
+004c9068	code	0053d3d8	norm-prefix	medium
+004c95f8	code	0053d968	norm-exact-ambig-resolved	medium
+004c9670	code	0053d9e0	norm-exact-ambig-resolved	medium
+004c9820	code	0053db90	norm-exact-ambig-resolved	medium
+004c9858	code	0053dbc8	norm-exact	high
+004c9888	code	0053dbf8	near	medium
+004c99a0	code	0053dd10	norm-exact-ambig-resolved	medium
+004c9a28	code	0053dd98	near	medium
+004c9b80	code	0053def0	norm-exact-ambig-resolved	medium
+004c9bb8	code	0053df28	edited	low
+004c9d18	code	00527b30	norm-exact-ambiguous	low
+004c9d30	code	00527b30	norm-exact-ambiguous	low
+004c9f20	code	0053e290	norm-exact	high
+004c9fe0	code	0053e350	norm-exact	high
+004ca000	code	0053e370	norm-exact	high
+004ca0f0	code	0053e460	norm-exact	high
+004ca1b0	code	0053e520	norm-exact	high
+004ca720	code	0053ea90	norm-exact	high
+004ca8b0	code	0053ec20	norm-exact	high
+004ca990	code	0053ed00	norm-exact	high
+004cb2d0	code	0053f640	norm-exact	high
+004cb360	code	0053f6d0	norm-exact	high
+004cb3f8	code	0053f768	norm-exact	high
+004cb510	code	0053f880	norm-exact	high
+004cb548	code	0053f8b8	norm-exact	high
+004cb5d0	code	0053f940	norm-exact	high
+004cb640	code	0053f9b0	norm-exact	high
+004cb728	code	0053fa98	norm-exact-ambiguous	low
+004cb750	code	0053fa98	norm-exact-ambiguous	low
+004cb778	code	0053fae8	norm-exact	high
+004cb790	code	0053fb00	norm-exact	high
+004cb880	code	0053fbf0	edited	low
+004cb988	code		no-twin	
+004cba78	code	0053fde8	norm-exact	high
+004cbc88	code	0053fff8	norm-exact-ambig-resolved	medium
+004cbcd8	code	00540048	norm-exact-ambig-resolved	medium
+004cbd28	code	00540098	norm-exact-ambig-resolved	medium
+004cbd40	code	005400b0	norm-exact	high
+004cbda8	code	00540118	norm-exact	high
+004cbe08	code	00540178	norm-exact	high
+004cbf68	code	005402d8	norm-exact-ambig-resolved	medium
+004cbff0	code	00540360	norm-exact-ambig-resolved	medium
+004cc078	code	005403e8	norm-exact	high
+004cc1e0	code	00540550	norm-exact-ambig-resolved	medium
+004cc1f0	code	00540560	norm-exact	high
+004cc200	code	00540570	norm-exact-ambig-resolved	medium
+004cc218	code	00540588	near	medium
+004cc3a4	code		near-twin-but-mid-function	
+004cc9d0	code	00540d40	norm-exact-ambig-resolved	medium
+004cc9e8	code	00540d40	norm-exact-ambig-resolved	medium
+004cca10	code	00540d80	norm-exact	high
+004ccb38	code	00540ea8	norm-exact-ambig-resolved	medium
+004ccb68	code	00540ed8	norm-exact	high
+004ccbf0	code	00540f60	norm-exact	high
+004ccc70	code	00540fe0	norm-exact	high
+004ccc98	code		no-twin	
+004ccff8	code		edited-twin-mid-function	
+004cd0b8	code	00541428	norm-exact+off	high
+004cd170	code	005414e0	norm-exact-ambiguous	low
+004cd1a0	code	005414e0	norm-exact-ambiguous	low
+004cd378	code	005416e8	norm-exact	high
+004cd3f0	code	00541760	norm-exact-ambig-resolved	medium
+004cd990	code	00541d00	norm-exact-ambig-resolved	medium
+004cebf0	code	00542f60	norm-exact-ambig-resolved	medium
+004cebf8	code	00542f68	norm-exact-ambig-resolved	medium
+004cec00	code	00542f70	norm-exact-ambig-resolved	medium
+004cec28	code	00542f98	norm-exact	high
+004cecc8	code	00543038	norm-exact	high
+004d18c8	code	00539848	norm-exact-ambiguous	low
+004d18d0	code	00539848	norm-exact-ambiguous	low
+004d1c58	code	00545fc8	norm-exact-ambig-resolved	medium
+004d1ce8	code	00546058	norm-exact-ambig-resolved	medium
+004d1d70	code	005460e0	norm-exact-ambig-resolved	medium
+004d1e58	code	005461c8	norm-exact-ambig-resolved	medium
+004d1ec8	code	00546238	norm-exact	high
+004d1f00	code	00546270	norm-exact-ambig-resolved	medium
+004d1ff8	code	00546368	norm-exact-ambig-resolved	medium
+004d2038	code	005463a8	norm-exact-ambig-resolved	medium
+004d20f0	code	00546460	norm-exact	high
+004d2128	code	00546498	norm-exact-ambig-resolved	medium
+004d2160	code	005464d0	norm-exact	high
+004d21a0	code	00546510	norm-exact-ambig-resolved	medium
+004d21e8	code	00546558	norm-exact	high
+004d2230	code	005465a0	norm-exact-ambig-resolved	medium
+004d2348	code	005466b8	norm-exact-ambig-resolved	medium
+004d23a8	code	00546718	norm-exact-ambig-resolved	medium
+004d2b80	code	00546ef0	norm-exact-ambig-resolved	medium
+004d2bd8	code	00546f48	norm-exact	high
+004d2c30	code	00546fa0	norm-exact-ambig-resolved	medium
+004d2c98	code	00547008	norm-exact-ambig-resolved	medium
+004d2ce0	code	00547050	norm-exact	high
+004d2cf8	code	00547068	norm-exact-ambig-resolved	medium
+004d2d30	code	005470a0	norm-exact-ambig-resolved	medium
+004d2d38	code	005470a8	norm-exact-ambig-resolved	medium
+004d2d70	code	005470e0	norm-exact-ambig-resolved	medium
+004d2d78	code	005470e8	norm-exact-ambig-resolved	medium
+004d2db0	code	00547120	norm-exact-ambig-resolved	medium
+004d2dc8	code	00547138	norm-exact-ambig-resolved	medium
+004d2fa8	code	00547318	norm-exact-ambig-resolved	medium
+004d2fe8	code	00547358	norm-exact	high
+004d31e8	code	00547558	norm-exact-ambig-resolved	medium
+004d3220	code	00547590	norm-exact-ambig-resolved	medium
+004d3228	code	00547598	norm-exact-ambig-resolved	medium
+004d3258	code	005475c8	norm-exact	high
+004d32e0	code	00547650	norm-exact-ambig-resolved	medium
+004d32f8	code	00547668	norm-exact	high
+004d3850	code	00547bc0	norm-exact-ambig-resolved	medium
+004d38a8	code	00547c18	near	medium
+004d3bc0	code	00547f30	norm-exact-ambig-resolved	medium
+004d3c08	code	00547f78	norm-exact	high
+004d3cd8	code	00548048	norm-exact-ambig-resolved	medium
+004d3d08	code	00548078	norm-exact	high
+004d3fa8	code	00548318	norm-exact	high
+004d40a0	code	00548410	norm-exact	high
+004d4170	code	005484e0	norm-exact-ambig-resolved	medium
+004d4308	code	00548678	norm-exact-ambig-resolved	medium
+004d43f8	code	00548768	norm-exact-ambig-resolved	medium
+004d4778	code	00548ae8	norm-exact-ambig-resolved	medium
+004d4b48	code	00548eb8	norm-exact-ambig-resolved	medium
+004d4bd0	code	00548f40	norm-exact-ambig-resolved	medium
+004d4c58	code	00548fc8	norm-exact-ambig-resolved	medium
+004d4c90	code	00549000	norm-exact-ambig-resolved	medium
+004d4d68	code	005490d8	norm-exact-ambig-resolved	medium
+004d4da0	code	00549110	norm-exact-ambig-resolved	medium
+004d5110	code	00549480	norm-exact-ambig-resolved	medium
+004d5370	code	005496e0	norm-exact	high
+004d5430	code	005497a0	norm-exact	high
+004d5440	code	005497b0	norm-exact-ambig-resolved	medium
+004d6050	code	0054a3c0	norm-exact-ambig-resolved	medium
+004d63a0	code	0054a710	norm-exact-ambig-resolved	medium
+004d6510	code	0054a880	norm-exact-ambig-resolved	medium
+004d65b8	code	0054a928	norm-exact-ambig-resolved	medium
+004d6910	code	0054ac80	norm-exact-ambig-resolved	medium
+004d6bc8	code	0054af38	norm-exact-ambig-resolved	medium
+004d6d18	code	0054b088	norm-exact-ambig-resolved	medium
+004d6d68	code	0054b0d8	norm-exact	high
+004d6ec0	code	0054b230	norm-exact	high
+004d6f78	code	0054b2e8	norm-exact-ambig-resolved	medium
+004d6fb8	code	0054b328	norm-exact-ambig-resolved	medium
+004d7030	code	0054b3a0	norm-exact-ambig-resolved	medium
+004d7080	code	0054b3f0	norm-exact	high
+004d7160	code	0054b4d0	norm-exact-ambig-resolved	medium
+004d71b0	code	0054b520	norm-exact	high
+004d7320	code	0054b690	norm-exact	high
+004d73d8	code	0054b748	norm-exact	high
+004d7570	code	0054b8e0	norm-exact	high
+004d7618	code	0054b988	norm-exact	high
+004d7680	code	0054b9f0	norm-exact	high
+004d7968	code	0054bcd8	norm-prefix	medium
+004d7d90	code	0054c100	norm-exact	high
+004d7f18	code	0054c288	norm-exact	high
+004d8000	code	0054c370	norm-exact	high
+004d8550	code	0054c8c0	norm-exact	high
+004d85d0	code	0054c940	near	medium
+004d8698	code	0054ca08	norm-prefix	medium
+004d8760	code	0053b468	norm-exact-ambiguous	low
+004d8830	code		no-twin	
+004d9348	code	0054d6b8	norm-exact	high
+004d9478	code		no-twin	
+004d94a8	code	0054d7e8	edited	low
+004d9528	code	0054d898	norm-exact	high
+004d9768	code	0054dad8	norm-exact	high
+004d97c8	code	0054db38	near	medium
+004d9880	code	0054dbf0	norm-exact	high
+004d98d8	code	0054dc48	near	medium
+004d9998	code	0054dd08	norm-exact	high
+004d9a58	code	0054ddc8	edited	low
+004d9a90	code		no-twin	
+004d9aa8	code	005374b0	norm-exact-ambiguous	low
+004d9ae0	code	005374e8	norm-exact-ambiguous	low
+004d9b20	code	00537528	norm-exact-ambiguous	low
+004d9cd8	code	0057bf08	norm-exact	high
+004d9d48	code	0057bf78	norm-exact	high
+004d9d68	code	0054e0d8	norm-exact	high
+004d9dc0	code	0054e130	norm-exact	high
+004d9e10	code	0054e180	norm-exact	high
+004d9ef0	code	0054e260	near	medium
+004d9f50	code	0054e2c0	norm-exact	high
+004da018	code	0054e388	norm-exact	high
+004da050	code	0054e3c0	norm-exact	high
+004da1f8	code	0054e568	norm-exact	high
+004da2e8	code	0054e658	norm-exact	high
+004da448	code	0054e7b8	norm-exact	high
+004da468	code	0054e7d8	norm-exact-ambig-resolved	medium
+004da4a0	code	0054e810	norm-exact	high
+004da4c8	code	0054e838	norm-exact	high
+004da630	code	0054e9a0	norm-exact	high
+004da748	code	0054eab8	norm-exact	high
+004da768	code	0054ead8	near	medium
+004da850	code	0054ebc0	norm-exact	high
+004da9d8	code	0054ed48	norm-exact	high
+004dacb8	code	0054f028	norm-exact	high
+004db250	code	0054f5c0	norm-exact	high
+004db398	code	0054f708	norm-exact-ambig-resolved	medium
+004db3c0	code	0054f730	norm-exact	high
+004db430	code	00527b30	norm-exact-ambiguous	low
+004db448	code	00527b30	norm-exact-ambiguous	low
+004db460	code	0054f7a0	near	medium
+004db558	code	0054f8c8	norm-exact	high
+004dd608	code	0051da48	norm-exact-ambiguous	low
+004dd620	code	00551990	norm-exact	high
+004dd678	code	005519e8	norm-exact	high
+004dd718	code	00551a88	norm-exact	high
+004dd768	code	00551ad8	norm-exact	high
+004dd840	code	00551bb0	near	medium
+004dd880	code	00551bf0	near	medium
+004dd9c8	code	00551d38	norm-exact	high
+004dda30	code	00551da0	norm-exact	high
+004dda88	code	00551df8	norm-exact	high
+004ddac0	code	00551e30	norm-exact	high
+004ddc10	code	00551f80	near	medium
+004ddc98	code	00552008	norm-exact	high
+004ddca0	code	00552010	norm-exact	high
+004ddcb8	code	00552028	norm-exact	high
+004ddd10	code	00552080	norm-exact	high
+004ddd40	code	005520b0	norm-exact	high
+004ddda0	code	00552110	norm-exact	high
+004de048	code	005523b8	norm-exact	high
+004de088	code	005523f8	norm-exact	high
+004de110	code	00552480	norm-exact-ambig-resolved	medium
+004de140	code	005524b0	norm-exact-ambig-resolved	medium
+004de148	code	005524b8	norm-exact-ambig-resolved	medium
+004de150	code	005524c0	norm-exact	high
+004de158	code	005524c8	norm-exact	high
+004de160	code	005524d0	norm-exact-ambig-resolved	medium
+004de290	code	005524d8	norm-exact-ambiguous	low
+004de2b0	code	00565248	edited	low
+004de2c0	code	00531a10	norm-exact-ambig-resolved	medium
+004de2e8	code	00552658	norm-exact-ambig-resolved	medium
+004de310	code	00552680	norm-exact-ambig-resolved	medium
+004de318	code	00552688	norm-exact	high
+004de340	code	005526b0	norm-exact	high
+004de3f0	code	00552760	norm-exact	high
+004de4c0	code	00552830	norm-exact	high
+004de540	code	005528b0	norm-exact	high
+004de5c0	code	00552930	norm-exact	high
+004de860	code	00552bd0	norm-prefix	medium
+004de998	code	00553fa8	norm-exact	high
+004de9f8	code	00552d68	norm-exact	high
+004deb38	code	00552ea8	norm-exact	high
+004deb58	code	00552ec8	norm-exact	high
+004dec30	code	00552fa0	norm-exact	high
+004decb8	code	00553028	norm-exact	high
+004ded60	code	005530d0	norm-exact	high
+004dee48	code	005531b8	norm-exact	high
+004deec0	code	00553230	norm-exact	high
+004def18	code		no-twin	
+004defa0	code		no-twin	
+004defe8	code		no-twin	
+004df068	code	0054a328	norm-exact-ambiguous	low
+004df098	code	0054a328	norm-exact-ambiguous	low
+004df0c8	code	00553438	norm-exact	high
+004df0f8	code	00553468	norm-exact-ambig-resolved	medium
+004df128	code	00553498	norm-prefix	medium
+004df1a0	code	00553408	edited	low
+004df220	code	00553590	norm-exact-ambig-resolved	medium
+004df260	code	005535d0	norm-exact	high
+004df320	code	00553690	norm-exact	high
+004df3c0	code	00553730	norm-exact-ambig-resolved	medium
+004df418	code	00553788	norm-exact-ambig-resolved	medium
+004df470	code	005537e0	norm-exact-ambig-resolved	medium
+004df4c8	code	00553838	norm-exact	high
+004df5b0	code	00553920	norm-exact	high
+004df708	code	00553a78	norm-exact	high
+004df800	code	00553b70	norm-exact	high
+004df850	code	00553bc0	norm-exact	high
+004dfc38	code	00553fa8	norm-exact	high
+004dfc98	code	00554008	norm-exact-ambig-resolved	medium
+004dfcd8	code	00554048	norm-exact	high
+004dfd78	code	005540e8	norm-exact-ambig-resolved	medium
+004dfdc8	code	00554138	norm-exact	high
+004dfe38	code	005541a8	norm-exact	high
+004dfe60	code	005541d0	norm-exact	high
+004dff78	code	005542e8	norm-exact	high
+004dfff0	code	00554360	norm-exact	high
+004e0058	code	005543c8	norm-exact	high
+004e00d8	code	00554448	norm-exact	high
+004e0158	code	005544c8	norm-exact	high
+004e01c0	code	00554530	norm-exact	high
+004e0268	code	005545d8	norm-exact	high
+004e0308	code	00554678	norm-exact	high
+004e0380	code	005546f0	norm-exact-ambig-resolved	medium
+004e0398	code	00554708	norm-exact-ambig-resolved	medium
+004e03b0	code	00554720	norm-exact	high
+004e0408	code	00554778	norm-exact	high
+004e0458	code	005547c8	norm-exact-ambig-resolved	medium
+004e04b0	code	00554820	norm-exact	high
+004e0560	code	005548d0	norm-exact	high
+004e0598	code	00554908	norm-exact	high
+004e05d8	code	00554948	norm-exact	high
+004e05e8	code	00554958	norm-exact	high
+004e05f0	code	00554960	norm-exact	high
+004e05f8	code	00554968	norm-exact	high
+004e0600	code	00554970	norm-exact	high
+004e0610	code	00554980	norm-exact	high
+004e0620	code	00554990	norm-exact	high
+004e0628	code	00554998	norm-exact	high
+004e0658	code	005549c8	norm-exact	high
+004e0688	code	005549f8	norm-exact	high
+004e0690	code	00554a00	norm-exact	high
+004e06f0	code	00554a60	norm-exact	high
+004e0728	code	00554a98	norm-exact	high
+004e0730	code	00554aa0	norm-exact	high
+004e0778	code	00554ae8	norm-exact	high
+004e0b30	code	00554ea0	norm-exact	high
+004e0b80	code	00554ef0	norm-exact	high
+004e0c60	code	00554fd0	norm-exact	high
+004e0db0	code	00555120	norm-exact	high
+004e1100	code	00555470	norm-exact	high
+004e1200	code	00555570	norm-exact-ambig-resolved	medium
+004e1230	code	005555a0	norm-exact	high
+004e1240	code	005555b0	norm-exact+off	high
+004e12e8	code	00555658	norm-exact	high
+004e1578	code	005558e8	norm-exact	high
+004e15a8	code		no-twin	
+004e17a0	code	00555b10	norm-exact	high
+004e1a00	code	00555d70	norm-exact	high
+004e1ad8	code	00555e48	norm-exact	high
+004e2108	code	00556478	near	medium
+004e22f8	code	00556668	near	medium
+004e2360	code	005566d0	near	medium
+004e2e28	code	00557198	norm-exact-ambig-resolved	medium
+004e3448	code	005577b8	norm-exact	high
+004e36b8	code	00557a28	norm-exact	high
+004e36e8	code	00557a58	norm-exact	high
+004e3770	code	00557ae0	norm-exact	high
+004e3810	code	00557b80	norm-exact	high
+004e3900	code	00557c70	norm-exact	high
+004e39b0	code	00557d20	norm-exact-ambig-resolved	medium
+004e39b8	code	00557d28	norm-exact	high
+004e39e8	code	00557d58	norm-exact	high
+004e3a10	code	00557d80	norm-exact	high
+004e3ae0	code	00557e50	norm-exact	high
+004e3c10	code	00557f80	norm-exact	high
+004e3c78	code	00557fe8	norm-prefix	medium
+004e4190	code	00558500	norm-prefix	medium
+004e42a0	code	00558610	norm-exact	high
+004e4618	code	00558988	norm-exact	high
+004e4698	code		no-twin	
+004e4700	code	00558a70	norm-exact-ambig-resolved	medium
+004e4738	code	00558aa8	norm-exact-ambig-resolved	medium
+004e4770	code	00558ae0	norm-exact	high
+004e47f8	code	00558b68	norm-exact	high
+004e48b0	code	00558c20	norm-exact-ambig-resolved	medium
+004e4928	code	00558c98	norm-exact	high
+004e4990	code	00558d00	norm-exact	high
+004e49e8	code	00558d58	norm-exact-ambig-resolved	medium
+004e58a0	code	00559c10	norm-exact	high
+004e5a08	code	00559d78	norm-exact	high
+004e5a38	code	00559da8	norm-exact-ambig-resolved	medium
+004e5a68	code	00559dd8	norm-prefix	medium
+004e5b10	code	00559e80	near	medium
+004e5bd8	code	00559f48	norm-prefix	medium
+004e5c68	code	00559fd8	norm-exact	high
+004e5ce0	code	0055a050	norm-exact	high
+004e5d68	code	0055a0d8	norm-prefix	medium
+004e5e28	code		no-twin	
+004e5e60	code		no-twin	
+004e5e80	code	0055a1d0	near	medium
+004e5ff8	code	0055a368	norm-exact	high
+004e6050	code	0055a3c0	norm-exact	high
+004e60e8	code	0055a458	norm-exact	high
+004e6120	code	0055a490	near	medium
+004e62c8	code	0055a638	norm-exact	high
+004e63b0	code	0055c338	norm-prefix	medium
+004e63f0	code	0055a760	norm-exact-ambig-resolved	medium
+004e6480	code	00537780	norm-exact-ambiguous	low
+004e6490	code	0055a800	norm-prefix	medium
+004e6528	code		no-twin	
+004e6538	code		no-twin	
+004e6558	code	0051da48	norm-exact-ambiguous	low
+004e6560	code	0055c3c8	norm-exact-ambig-resolved	medium
+004e6578	code	0055c480	norm-exact	high
+004e6640	code	0055a9b0	norm-exact	high
+004e66e8	code	0055aa58	norm-exact	high
+004e6720	code	0055aa90	norm-exact-ambig-resolved	medium
+004e6778	code	0055aae8	norm-exact-ambig-resolved	medium
+004e6cc0	code	0055b030	norm-exact-ambig-resolved	medium
+004e6db0	code	0055b120	norm-exact	high
+004e6df0	code	0055b160	norm-exact	high
+004e6eb0	code	0055b220	norm-exact	high
+004e7258	code	0055b5c8	norm-exact	high
+004e7280	code	0055b5f0	norm-exact	high
+004e72a0	code	0055b610	norm-prefix	medium
+004e7428	code	0055b798	norm-exact	high
+004e7458	code	0055b7c8	norm-exact-ambig-resolved	medium
+004e7488	code	0055b7f8	norm-exact	high
+004e7540	code	0055b8b0	norm-exact	high
+004e75a0	code	0055b910	near	medium
+004e7668	code	0055b9d8	norm-prefix	medium
+004e76f8	code	0055ba68	norm-exact	high
+004e77c0	code	0055bb30	norm-exact	high
+004e7a00	code		no-twin	
+004e7a38	code		no-twin	
+004e7a58	code	0055bda8	near	medium
+004e7bd0	code	0055bf40	norm-exact	high
+004e7c70	code	0055bfe0	norm-exact	high
+004e7d08	code	0055c078	norm-exact	high
+004e7d40	code	0055c0b0	norm-exact	high
+004e7ed0	code	0055c240	norm-exact	high
+004e7fc8	code	0055a720	norm-prefix	medium
+004e8008	code	0055c378	norm-exact-ambig-resolved	medium
+004e8058	code	0055c3c8	norm-exact-ambig-resolved	medium
+004e8070	code	0055c3e0	norm-exact	high
+004e8090	code	0055c400	norm-exact	high
+004e80c0	code	0055c430	norm-exact	high
+004e80e0	code	0055c450	norm-exact	high
+004e8110	code	0055c480	norm-exact	high
+004e81d8	code	0055c548	norm-exact	high
+004e8248	code	0055c5b8	norm-exact	high
+004e82a0	code	0055c610	norm-exact	high
+004e83b8	code	0055c728	norm-exact	high
+004e83d0	code	0055c740	norm-exact-ambig-resolved	medium
+004e8428	code	0055c798	norm-exact-ambig-resolved	medium
+004e8aa8	code	0055ce18	norm-exact-ambig-resolved	medium
+004e8b98	code	0055cf08	norm-exact	high
+004e9420	code	0055d790	norm-exact-ambig-resolved	medium
+004e9480	code	0055d7f0	norm-exact	high
+004e9510	code	0055d880	norm-exact	high
+004e9640	code	0055d9b0	norm-exact	high
+004e96d0	code	0055da40	norm-exact+off	high
+004e9878	code	0055dbe8	norm-exact	high
+004e9e20	code	0055e190	norm-exact-ambig-resolved	medium
+004e9e38	code	0055e190	norm-exact-ambig-resolved	medium
+004e9e50	code	0055e1a8	edited	low
+004e9e68	code	0055e1d8	norm-exact-ambig-resolved	medium
+004e9e98	code	0055e208	norm-exact-ambig-resolved	medium
+004e9eb0	code	0055e220	norm-exact	high
+004e9fa8	code	0055e318	norm-exact-ambig-resolved	medium
+004e9fb0	code	0055e320	norm-prefix	medium
+004ea020	code	0055e390	norm-exact	high
+004ea040	code	0055e3b0	norm-exact	high
+004ea098	code	0055e408	norm-exact	high
+004ea0b8	code	0055e428	norm-exact	high
+004ea128	code	0055e498	norm-exact	high
+004ea1c8	code	0055e538	norm-exact	high
+004ea210	code	0055e580	norm-exact	high
+004ea2d0	code	0055e640	norm-exact	high
+004ea308	code	0055e678	norm-exact	high
+004ea490	code	0055e800	norm-prefix	medium
+004ea4e0	code		no-twin	
+004ea518	code	0055e888	norm-exact	high
+004ea550	code	0055e8c0	norm-exact	high
+004ea5d0	code	0055e940	norm-exact	high
+004ea690	code	0055ea00	norm-exact	high
+004ea710	code	0055ea80	norm-exact-ambig-resolved	medium
+004ea728	code	0055ea98	norm-exact-ambig-resolved	medium
+004ea740	code	0055eab0	norm-exact-ambig-resolved	medium
+004ea780	code	0055eaf0	norm-exact-ambig-resolved	medium
+004ea798	code	0055eb08	norm-exact	high
+004ea7c8	code	0055eb38	norm-exact-ambig-resolved	medium
+004ea7f8	code	0055eb68	norm-exact	high
+004ea838	code	0055eba8	norm-exact-ambig-resolved	medium
+004ea868	code	0055ebd8	norm-exact-ambig-resolved	medium
+004ea880	code	0055ebf0	norm-exact-ambig-resolved	medium
+004ea8c8	code	0055ec38	norm-exact	high
+004ea9c8	code	0055ed38	norm-exact-ambig-resolved	medium
+004ea9f8	code	0055ed68	norm-exact	high
+004eaa18	code	0055ed88	norm-exact-ambig-resolved	medium
+004eaa48	code	0055edb8	norm-exact	high
+004eaa88	code	0055edf8	norm-exact	high
+004eaae8	code	0055ee58	norm-exact	high
+004eac58	code	0055efc8	norm-exact-ambig-resolved	medium
+004eacb8	code	0055f028	norm-exact	high
+004eae58	code	0055f1c8	norm-exact-ambig-resolved	medium
+004eaea8	code	0055f218	norm-exact	high
+004eaf58	code	0055f2c8	norm-exact-ambig-resolved	medium
+004eaf98	code	0055f308	norm-exact	high
+004eb020	code	0055f390	norm-exact	high
+004eb158	code	0055f4c8	norm-exact-ambig-resolved	medium
+004eb180	code	0055f4f0	norm-exact	high
+004eb228	code	0055f598	norm-exact	high
+004eb298	code	0055f608	norm-exact-ambig-resolved	medium
+004eb2b0	code	0055f620	norm-exact	high
+004eb2e8	code	0055f658	norm-exact-ambig-resolved	medium
+004eb300	code	0055f670	norm-exact-ambig-resolved	medium
+004eb318	code	0055f688	norm-exact	high
+004ec068	code	005603d8	norm-exact	high
+004ec140	code	005604b0	norm-exact	high
+004eca48	code	00560db8	norm-exact	high
+004ecb40	code	00560eb0	norm-exact	high
+004ecba8	code	00560f18	norm-exact	high
+004ed180	code		no-twin	
+004ed240	code	005615b0	norm-exact-ambig-resolved	medium
+004ed3e8	code	00561758	norm-exact	high
+004ed420	code	00561790	norm-exact	high
+004ed450	code	005617c0	norm-exact-ambig-resolved	medium
+004ed468	code	005617d8	norm-exact-ambig-resolved	medium
+004ed480	code	00527b30	norm-exact-ambiguous	low
+004ed600	code	00561970	norm-exact-ambig-resolved	medium
+004ee018	code	00562388	norm-exact-ambig-resolved	medium
+004eeab8	code	00562e28	norm-exact-ambig-resolved	medium
+004eead8	code	00562e48	norm-exact-ambig-resolved	medium
+004eeb20	code	00562e90	norm-exact-ambig-resolved	medium
+004eeb50	code	00562ec0	norm-exact	high
+004eeba0	code	00562f10	norm-exact-ambig-resolved	medium
+004eebd0	code	00562f40	norm-exact	high
+004eec20	code	00562f90	norm-exact-ambig-resolved	medium
+004eec78	code	00562fe8	norm-exact	high
+004eed60	code	005630d0	norm-exact-ambig-resolved	medium
+004eee18	code	00563188	norm-exact-ambig-resolved	medium
+004eeea8	code	00563218	norm-exact-ambig-resolved	medium
+004eef58	code	005632c8	norm-exact-ambig-resolved	medium
+004ef060	code	005633d0	norm-exact-ambig-resolved	medium
+004ef160	code	005634d0	norm-exact-ambig-resolved	medium
+004ef310	code	00563680	norm-exact-ambig-resolved	medium
+004ef488	code	005637f8	norm-exact-ambig-resolved	medium
+004ef5f8	code	00563968	norm-exact-ambig-resolved	medium
+004ef700	code	00563a70	norm-exact+off	high
+004f0518	code	00564888	norm-exact	high
+004f0578	code	005648e8	norm-exact	high
+004f0608	code	00564978	norm-exact-ambig-resolved	medium
+004f0620	code	00564990	norm-exact-ambig-resolved	medium
+004f0638	code	005649a8	norm-exact-ambig-resolved	medium
+004f0668	code	005649d8	norm-exact-ambig-resolved	medium
+004f06b0	code	00564a20	norm-exact-ambig-resolved	medium
+004f06e0	code	00564a50	norm-exact-ambig-resolved	medium
+004f07e0	code	00564b50	norm-exact	high
+004f0a60	code	00564dd0	norm-exact-ambig-resolved	medium
+004f0b88	code	00564ef8	norm-exact-ambig-resolved	medium
+004f0c78	code	00564fe8	norm-exact-ambig-resolved	medium
+004f0de8	code	00565158	norm-exact	high
+004f0e80	code	005651f0	norm-exact	high
+004f0ec0	code	00565230	norm-exact-ambiguous	low
+004f0ed8	code	00565230	norm-exact-ambiguous	low
+004f0ef0	code	00565260	norm-exact	high
+004f1050	code	005653c0	norm-exact-ambig-resolved	medium
+004f1068	code	005653d8	norm-exact-ambig-resolved	medium
+004f1080	code	005653f0	norm-exact-ambig-resolved	medium
+004f1098	code	00565408	norm-exact-ambig-resolved	medium
+004f10b0	code	00565420	norm-exact-ambig-resolved	medium
+004f10c8	code	00565438	norm-exact-ambig-resolved	medium
+004f10e0	code	00565450	norm-exact-ambig-resolved	medium
+004f10f8	code		no-twin	
+004f11e0	code	00565550	norm-exact	high
+004f1278	code	005655e8	norm-exact	high
+004f1350	code	005656c0	norm-exact-ambig-resolved	medium
+004f1380	code	005656c0	norm-exact-ambig-resolved	medium
+004f13c0	code	00565730	norm-exact	high
+004f1460	code	0056c970	edited	low
+004f14c8	code	00527b30	norm-exact-ambiguous	low
+004f14e0	code	00565820	edited	low
+004f1a08	code	00565d78	norm-exact	high
+004f1ce0	code	00566050	norm-exact	high
+004f1f80	code	005662f0	norm-exact	high
+004f2260	code	005665d0	norm-exact	high
+004f2370	code	005666e0	norm-exact-ambig-resolved	medium
+004f2398	code	00566708	norm-exact	high
+004f23e0	code	00566750	norm-exact-ambig-resolved	medium
+004f2408	code	00566778	norm-exact	high
+004f2460	code	005667d0	norm-exact	high
+004f2548	code	005668b8	norm-exact	high
+004f2798	code	00566b08	norm-exact	high
+004f28b0	code	00566c20	norm-exact	high
+004f2948	code	00566cb8	norm-exact	high
+004f34b0	code	00567820	norm-exact	high
+004f53c0	code	00569730	norm-exact	high
+004f5bf0	code	00569f60	near	medium
+004f8518	code	0056c888	norm-exact	high
+004f8548	code	0049ff00	norm-exact-ambiguous	low
+004f8558	code	00527b30	norm-exact-ambiguous	low
+004f85c0	code		no-twin	
+004f8648	code	00565788	edited	low
+004f86c8	code	00503988	edited	low
+004f8740	code	0056ca80	edited	low
+004f8848	code	0056cbb8	norm-prefix	medium
+004f8f60	code	0056d2d0	norm-exact	high
+004f9638	code		no-twin	
+004f96a0	code		no-twin	
+004f9770	code		no-twin	
+004f98a8	code		no-twin	
+004f9910	code		no-twin	
+004f9a88	code	0056ddf8	norm-exact	high
+00503918	code	00577c88	norm-exact+off	high
+00503938	code	00577ca8	norm-exact+off	high
+00503c58	code	00577fc8	norm-exact	high
+00503df0	code	00578160	norm-exact	high
+00504d08	code	00579078	norm-exact-ambig-resolved	medium
+00504d10	code	00579080	norm-exact	high
+00505078	code	005793e8	norm-exact	high
+00509268	code	0057d5d8	norm-exact	high
+005097e8	code	00527b30	norm-exact-ambiguous	low
+0050c008	code	00527b30	norm-exact-ambiguous	low
+0050d4d0	code	00581840	norm-exact	high
+00510630	code	005849a0	norm-exact	high
+00510660	code	005849d0	norm-exact	high
+00512528	code	00586898	norm-exact-ambig-resolved	medium
+005125e0	code	00527b30	norm-exact-ambiguous	low
+005125f8	code	00586950	near	medium
+00512730	code	00586aa0	norm-exact	high
+00512760	code	00586ad0	norm-exact	high
+005127e8	code	00586b58	norm-exact	high
+005128a0	code	00586c10	norm-exact	high
+00512b90	code		no-twin	
+00512bb0	code	00586f00	near	medium
+00512c70	code	00586fe0	norm-exact	high
+00512d90	code	00587100	norm-exact	high
+00512ea8	code	00587218	norm-exact	high
+00513380	code	005876f0	norm-exact	high
+00513a58	code	00587dc8	norm-exact	high
+00513aa0	code	00587e10	norm-exact	high
+00513b90	code	00587f00	norm-exact	high
+00513be0	code	00587f50	norm-exact	high
+00513c68	code	00587fd8	norm-exact	high
+00513d38	code	00588028	edited	low
+00513dc8	code	00588138	norm-exact	high
+005141a8	code	00588518	norm-exact	high
+005141e8	code	00588558	norm-exact-ambig-resolved	medium
+005141f8	code	00588568	norm-exact	high
+00514240	code	005885b0	norm-exact	high
+00514288	code	005885f8	norm-exact	high
+005142d0	code	00588640	norm-exact	high
+00514bd8	code	00588f48	norm-exact	high
+00514cc0	code	00589030	norm-exact	high
+00514d98	code	00589108	norm-exact	high
+00514ee8	code	00589258	norm-exact	high
+00514f78	code	005892e8	norm-exact	high
+00515070	code	005893e0	norm-exact-ambig-resolved	medium
+00515870	code	00589be0	norm-exact	high
+005158d0	code	00589c40	norm-exact	high
+00515940	code	00589cb0	norm-exact	high
+00515980	code	00589cf0	norm-exact	high
+005159a0	code	00589d10	norm-exact	high
+00515c60	code	00589fd0	norm-exact	high
+00515cc8	code	0058a038	norm-exact	high
+00517840	code	0058bbb0	norm-exact	high
+00517ad0	code	0058be40	norm-exact	high
+00517b40	code	0058beb0	norm-exact	high
+00517cf0	code	0058c060	norm-exact	high
+0051e0f0	code	00592460	norm-exact+off	high
+0051e150	code		near-twin-but-mid-function	
+0051fdc0	code	00594130	norm-exact	high
+00520748	code	00594ab8	norm-exact+off	high
+005207f8	code	00594b68	norm-exact-ambig-resolved	medium
+00520818	code	00594b88	norm-exact	high
+005208c8	code	00594c38	norm-exact	high
+00520bf8	code	00594f68	norm-exact	high
+00520d78	code	005950e8	norm-exact	high
+00520da0	code	00595110	norm-exact	high
+005211b8	code	00595528	norm-exact+off	high
+00521250	code	005955c0	norm-exact+off	high
+00521300	code	00595670	norm-exact+off	high
+005213a8	code	00595718	norm-prefix	medium
+00521408	code		edited-twin-mid-function	
+005225a8	code	00596918	norm-exact+off	high
+005225f8	code	00596968	norm-exact+off	high
+00522f98	code	00597308	norm-exact+off	high
+005230c8	code	00597438	norm-exact-ambig-resolved	medium
+00523ac8	code	00597e38	norm-exact+off	high
+00523b40	code	00597eb0	norm-exact+off	high
+00524128	code	00598498	norm-exact+off	high
+00524388	code	005986f8	norm-exact+off	high
+005244c0	code	00598830	norm-exact+off	high
+00524670	code	005989e0	norm-exact+off	high
+00524828	code	00598b98	norm-prefix+off	medium
+00524a50	code	00598dc0	norm-exact+off	high
+005265a0	code	0059a910	norm-exact	high
+005266d8	code		no-twin	
+00526778	code		no-twin	
+00526810	code		no-twin	
+005277a0	code	0059bb10	norm-exact	high
+005277e0	code	0059bb50	norm-exact	high
+005278b0	code	0059bc20	norm-exact	high
+00527960	code	0059bcd0	norm-exact	high
+00527aa0	code	0059be10	norm-exact-ambig-resolved	medium
+00527b28	code	0059be98	norm-exact	high
+00528570	code	0059c8e0	norm-prefix	medium
+00528690	code	0059ca00	norm-exact	high
+005286d8	code	0059ca48	norm-exact-ambig-resolved	medium
+00528760	code	0059cad0	norm-exact-ambig-resolved	medium
+005287e8	code	0059cb58	norm-exact-ambig-resolved	medium
+005287f0	code	0059cb60	norm-exact	high
+00528820	code	0059cb90	norm-exact	high
+005288c0	code	0059cc30	norm-exact	high
+005288c8	code	0059cc38	norm-exact+off	high
+00528998	code	0059cd08	norm-exact	high
+005289f0	code	0059cd60	norm-exact-ambig-resolved	medium
+00528ab8	code	0059ce28	norm-exact-ambig-resolved	medium
+00528b40	code	0051da48	norm-exact-ambiguous	low
+00528b78	code	0059cc70	norm-exact-ambiguous	low
+00528b98	code	0059cc70	norm-exact-ambiguous	low
+00528bb8	code	0059cf28	norm-exact	high
+00528c00	code	0059cf70	norm-exact	high
+0052a668	code	0059e9d8	norm-exact	high
+0052a688	code	0059e9f8	norm-exact	high
+0052c398	code		near-twin-but-mid-function	
+0052e408	data		unmapped	
+0052e6d8	data		unmapped	
+0052e788	data		unmapped	
+0052e878	data		unmapped	
+0052e930	data		unmapped	
+00559800	data		unmapped	
+005e2200	data		unmapped	
+005e4298	data		unmapped	
+005e45c0	data		unmapped	
+005e4630	data		unmapped	
+005e4650	data		unmapped	
+005e46a0	data		unmapped	
+005e4868	data		unmapped	
+005e5890	data		unmapped	
+005e76c8	data		unmapped	
+005e9fa0	data		unmapped	
+005f17d0	data		unmapped	
+005f17d4	data		unmapped	
+005f1d10	data		unmapped	
+005f1d70	data		unmapped	
+005f1d80	data		unmapped	
+005f4090	data		unmapped	
+005f65b0	data		unmapped	
+005f65c0	data		unmapped	
+005f66c0	data		unmapped	
+005f6be0	data		unmapped	
+006094b0	data	00696440	twin-ref	high
+006094d0	data	00696460	twin-ref	high
+00609850	data	006971b0	twin-ref	high
+0060a0e0	data	00697880	twin-ref	high
+0060a0f0	data	00697890	twin-ref	high
+00626500	data		unmapped	
+006265b0	data		unmapped	
+00635928	data		unmapped	
+00635938	data		unmapped	
+00635950	data		unmapped	
+00635980	data		unmapped	
+0063b5f0	data		unmapped	
+0063bc88	data		unmapped	
+0063bce0	data		unmapped	
+0063bde0	data	006a1a40	delta-near(64)	low
+0063f110	data		unmapped	
+0063f2b0	data	006a3e50	twin-ref	high
+0063f2c0	data	006a3e60	delta-near(16)	low
+0063f2f0	data	006a3e90	delta-near(64)	low
+0063f310	data		unmapped	
+0063f3c8	data		unmapped	
+0063f3e0	data		unmapped	
+0063fc48	data		unmapped	
+0063fc58	data		unmapped	
+0063fc80	data		unmapped	
+0063fc90	data		unmapped	
+00640760	data		unmapped	
+00640790	data		unmapped	
+0064079c	data		unmapped	
+006407a8	data		unmapped	
+006407c0	data		unmapped	
+006407f0	data		unmapped	
+00640c50	data		unmapped	
+00640c58	data		unmapped	
+00641660	data		unmapped	
+00641870	data		unmapped	
+00641e60	data		unmapped	
+006420a0	data		unmapped	
+00642147	data		unmapped	
+00642387	data		unmapped	
+00642727	data		unmapped	
+00642967	data		unmapped	
+00642ef0	data		unmapped	
+00642f00	data		unmapped	
+00642f04	data		unmapped	
+00642f30	data		unmapped	
+00642f50	data		unmapped	
+00645240	data		unmapped	
+0064a078	data		unmapped	
+0064a07c	data		unmapped	
+0064a080	data		unmapped	
+0064b2e0	data		unmapped	
+0064b2e8	data		unmapped	
+0064b2ec	data		unmapped	
+0064b304	data		unmapped	
+0064d230	data		unmapped	
+0064d380	data		unmapped	
+0064f280	data	006b4eb0	twin-ref	high
+0064f2b4	data	006b4ee4	twin-ref	high
+0064f3c0	data		unmapped	
+00707e50	data	0077abc0	twin-ref	high
+00707ed0	data	0077ac40	twin-ref	high
+007083d0	data	0077b140	twin-ref	high
+00708460	data	0077b1d0	twin-ref	high
+00708470	data	0077b1e0	twin-ref	high
+00708480	data	0077b1f0	twin-ref	high
+0070af50	data	0077dcc0	twin-ref	high
+0070af70	data	0077dce0	twin-ref	high
+0070af90	data	0077dd00	twin-ref	high
+0070afb0	data	0077dd20	twin-ref	high
+0070afd0	data	0077dd40	twin-ref	high
+0070aff0	data	0077dd60	twin-ref	high
+0070b008	data	0077dd78	twin-ref	high
+0070b00c	data	0077dd7c	twin-ref	high
+0070b010	data	0077dd80	twin-ref	high
+0070b040	data	0077ddb0	twin-ref	high
+0070b060	data	0077ddd0	twin-ref	high
+0070b150	data	0077dec0	twin-ref	high
+0070b170	data	0077dee0	twin-ref	high
+0070b520	data	0077e290	twin-ref	high
+0070b550	data	0077e2c0	twin-ref	high
+0070b570	data	0077e2e0	twin-ref	high
+0070b580	data	0077e2f0	twin-ref	high
+0070b5f8	data	0077e4d0	twin-ref	high
+0070b5fc	data	0077e4d4	twin-ref	high
+0070b600	data	0077e4d8	twin-ref	high
+0070b610	data	0077e4e0	twin-ref	high
+0070b650	data	0077e520	twin-ref	high
+0070b680	data	0077e550	twin-ref	high
+0070b6b0	data	0077e580	twin-ref	high
+0070b6b4	data	0077e584	twin-ref	high
+0070b6b8	data	0077e588	twin-ref	high
+0070b6c0	data	0077e590	twin-ref	high
+0070b6f0	data	0077e5c0	twin-ref	high
+0070b7a0	data	0077e670	twin-ref	high
+0070b7c0	data	0077e690	twin-ref	high
+0070b7e0	data	0077e6b0	twin-ref	high
+0070b800	data	0077e6d0	twin-ref	high
+0070b840	data	0077e710	twin-ref	high
+0070c140	data	0077f010	twin-ref	high
+0070c220	data	0077f0f0	twin-ref	high
+0070c260	data	0077f130	twin-ref	high
+0070c410	data	0077f2d0	twin-ref	high
+0070fcc0	data	00782b80	twin-ref	high
+0070fd00	data	00782bc0	twin-ref	high
+0070fd40	data	00782c00	twin-ref	high
+00710000	data	006a0000	delta-near(1)	low
+00710070	data	00782f30	twin-ref	medium
+007107b0	data	005cdd80	twin-ref	high
+00710800	data	005cddf0	twin-ref	high
+00711190	data	005ce590	twin-ref	high
+007113e0	data	005ce780	twin-ref	high
+00711630	data	005ce970	twin-ref	high
+00713138	data	0069ab78	delta-near(40)	low
+00713408	data		unmapped	
+00713470	data		unmapped	
+00713480	data		unmapped	
+00713cd0	data	0069c490	delta-near(16)	low
+00713ce0	data	0069c4a0	twin-ref	high
+00713cf0	data	0069c4b0	delta-between(32)	medium
+00713d00	data	0069c4c0	twin-ref	high
+00713d10	data	0069c4d0	twin-ref	high
+00713d14	data	0069c4d4	twin-ref	high
+00713d18	data	0069c4d8	twin-ref	high
+00713d20	data	0069c4e0	delta-between(24)	medium
+00713d24	data	0069c4e4	delta-between(24)	medium
+00713d28	data	0069c4e8	delta-between(24)	medium
+00713d58	data	0069c518	delta-near(4)	low
+00713d5c	data	0069c51c	delta-near(8)	low
+00713e10	data		unmapped	
+00713e50	data	0069c5b0	delta-near(32)	low
+00713e70	data	0069c5d0	twin-ref	high
+00713e74	data	0069c5d4	delta-between(8)	medium
+00713e84	data	0069c5e4	delta-near(4)	low
+00713ef0	data	0069c630	delta-near(32)	low
+00713f10	data	0069c650	twin-ref	high
+00713f14	data	0069c654	delta-between(8)	medium
+00713f24	data	0069c664	delta-between(80)	medium
+00713f70	data	0069c6b0	twin-ref	high
+00713fb0	data	0069c6f0	twin-ref	high
+00713ff0	data	0069c730	delta-near(64)	low
+00714028	data	0069c868	delta-between(268)	medium
+00714110	data	0069c950	delta-between(268)	medium
+00714148	data	0069c988	delta-near(4)	low
+007141a0	data		unmapped	
+007141b0	data		unmapped	
+00714350	data		unmapped	
+00714380	data	0069cb80	delta-near(20)	low
+00714390	data	0069cb90	delta-near(4)	low
+007143a4	data	0069cba4	delta-near(8)	low
+00714450	data	0069cc40	delta-near(24)	low
+00714460	data	0069cc50	delta-near(8)	low
+00714474	data	0069cc64	delta-near(8)	low
+007144a8	data	0069cc98	delta-near(60)	low
+007144b8	data		unmapped	
+007144f8	data		unmapped	
+00714520	data		unmapped	
+00714550	data		unmapped	
+00714570	data		unmapped	
+00714574	data		unmapped	
+00714578	data		unmapped	
+0071457c	data		unmapped	
+00714580	data		unmapped	
+00714584	data		unmapped	
+00714588	data		unmapped	
+0071458c	data		unmapped	
+00714628	data	0069cc98	delta-near(40)	low
+00714638	data	0069cca8	delta-near(24)	low
+00714640	data	0069ccb0	delta-near(16)	low
+00714650	data	0069ccc0	twin-ref	high
+00714654	data	0069ccc4	delta-between(12)	medium
+00714664	data	0069ccd4	delta-near(4)	low
+007146a0	data	0069cd10	delta-near(64)	low
+007149f8	data	007836a8	twin-ref	high
+007149fc	data	007836ac	twin-ref	high
+00714c1c	data	007838cc	twin-ref	high
+00714c2c	data	007838dc	twin-ref	high
+00714c30	data	007838e0	twin-ref	high
+00714c34	data	007838e4	twin-ref	high
+00714c36	data	007838e6	twin-ref	high
+00714c38	data	007838e8	twin-ref	high
+00715ca0	data	00784950	twin-ref	high
+00715ca4	data	00784954	twin-ref	high
+007161f0	data	00784ea0	twin-ref	high
+007165f8	data	007852a8	twin-ref	high
+007166f8	data	007853a8	twin-ref	high
+00716718	data	007853c8	twin-ref	high
+0071671c	data	007853cc	twin-ref	high
+00716720	data	007853d0	twin-ref	high
+00716724	data	007853d4	twin-ref	high
+00716728	data	007853d8	twin-ref	high
+00716730	data	007853e0	delta-between(12)	medium
+00716734	data	007853e4	twin-ref	high
+00716780	data	00785430	delta-between(148)	medium
+007188b8	data	00787568	twin-ref	high
+007188c0	data	00787570	twin-ref	high
+00719980	data	00788630	twin-ref	high
+00719994	data	00788644	twin-ref	high
+00719998	data	00788648	twin-ref	high
+007199a0	data	00788650	twin-ref	high
+007199a4	data	00788654	twin-ref	high
+007199ac	data	0078865c	twin-ref	high
+007199b0	data	00788660	twin-ref	high
+007199b4	data	00788664	delta-between(8)	medium
+007199b8	data	00788668	twin-ref	high
+007199bc	data	0078866c	twin-ref	high
+007199d0	data	00788680	twin-ref	high
+007199d4	data	00788684	twin-ref	high
+007199d8	data	00788688	twin-ref	high
+007199dc	data	0078868c	twin-ref	high
+007199e0	data	00788690	twin-ref	high
+007199e4	data	00788694	twin-ref	high
+007199ec	data	0078869c	twin-ref	high
+007199f0	data	007886a0	twin-ref	high
+00719a00	data	007886b0	delta-between(24)	medium
+00719a08	data	007886b8	delta-between(24)	medium
+00719a10	data	007886c0	twin-ref	high
+00719a20	data	007886d0	twin-ref	high
+00719a28	data	007886d8	twin-ref	high
+00719a2c	data	007886dc	twin-ref	high
+00719a30	data	007886e0	twin-ref	high
+00719a34	data	007886e4	twin-ref	high
+00719a38	data	007886e8	twin-ref	high
+00719a3c	data	007886ec	twin-ref	high
+00719a40	data	007886f0	twin-ref	high
+00719a48	data	007886f8	twin-ref	high
+00719a50	data	00788700	twin-ref	high
+00719a68	data	00788718	twin-ref	high
+00719a70	data	00788720	delta-between(16)	medium
+00719a78	data	00788728	twin-ref	high
+00719a80	data	00788730	delta-between(16)	medium
+00719a88	data	00788738	twin-ref	high
+00719a90	data	00788740	twin-ref	high
+00719aac	data	0078875c	twin-ref	high
+00719ab0	data	00788760	twin-ref	high
+00719ab4	data	00788764	delta-between(8)	medium
+00719ab8	data	00788768	twin-ref	high
+00719ac0	data	00788770	twin-ref	high
+0071b2c0	data	00789f70	twin-ref	high
+0071c2c0	data	0078af70	twin-ref	high
+0071d2c0	data	0078bf70	twin-ref	high
+007212c0	data	0078ff70	twin-ref	high
+007212c4	data	0078ff74	twin-ref	high
+007212c8	data	0078ff78	twin-ref	high
+007212d0	data	0078ff80	twin-ref	high
+007212e4	data	0078ff94	twin-ref	high
+00724504	data	007931b4	delta-between-far(3840)	low
+00724b88	data	00793838	delta-between-far(3840)	low
+00724e28	data	00793ad8	twin-ref	high
+00724e38	data	00793ae8	twin-ref	high
+00724e6c	data	00793b1c	twin-ref	high
+00724e80	data	00793b30	twin-ref	high
+00724eb8	data	00793b68	delta-between(12)	medium
+00724ebc	data	00793b6c	twin-ref	high
+00724ec0	data	00793b70	twin-ref	high
+00724ec4	data	00793b74	twin-ref	high
+00724ed0	data	00793b80	twin-ref	high
+007282d8	data	00796f88	twin-ref	high
+00728330	data	00796fe0	twin-ref	high
+007286f0	data	007973a0	twin-ref	high
+007286f4	data	007b2e14	delta-near(4)	low
+007286f8	data	007b2e18	delta-near(8)	low
+007288b8	data	00797568	twin-ref	high
+007288e8	data	00797598	twin-ref	high
+00728950	data	00797600	delta-between(39)	medium
+00728960	data	00797610	delta-between(39)	medium
+00729990	data	00798640	twin-ref	high
+00729994	data	00798644	twin-ref	high
+00729998	data	00798648	twin-ref	high
+007299d8	data	00798688	twin-ref	high
+007299dc	data	0079868c	twin-ref	high
+00729a38	data	007986e8	twin-ref	high
+00729a40	data	007986f0	twin-ref	high
+0072a870	data	00799520	delta-between-far(3103)	low
+0072a880	data	00799530	delta-between-far(3103)	low
+0072acb4	data	00799964	twin-ref	high
+0072acb8	data	00799968	twin-ref	high
+0072acc8	data	00799978	twin-ref	high
+0072b678	data	0079a328	twin-ref	high
+0072b680	data	0079a330	twin-ref	high
+00731bf0	data	007a08a0	twin-ref	high
+00731c00	data	007a08b0	twin-ref	high
+00731c3c	data	007a08ec	twin-ref	high
+00731c44	data	007a08f4	delta-between(20)	medium
+00731c48	data	007a08f8	delta-between(20)	medium
+00731c4c	data	007a08fc	delta-between(20)	medium
+00731c54	data	007a0904	delta-near(4)	low
+00731c5c	data	007a0920	delta-near(4)	low
+00731c60	data	007a0910	twin-ref	high
+00731c64	data	007a0914	twin-ref	high
+00731c70	data	007a0920	twin-ref	high
+00731c74	data	007a0924	twin-ref	high
+0073249c	data	007a114c	twin-ref	high
+00732d30	data	007a19e0	twin-ref	high
+007330c4	data	007a1d74	twin-ref	high
+007330c8	data	007a1d78	twin-ref	high
+007330cc	data	007a1d7c	twin-ref	high
+007330d0	data	007a1d80	delta-between(12)	medium
+007330d8	data	007a1d88	twin-ref	high
+00733140	data	007a1df0	delta-between-far(2984)	low
+00733c80	data	007a2930	twin-ref	high
+00733db0	data	007a2a60	twin-ref	high
+00733db4	data	007a2a64	delta-between(16)	medium
+00733db8	data	007a2a68	delta-between(16)	medium
+00733dbc	data	007a2a6c	delta-between(16)	medium
+00733dc0	data	007a2a70	twin-ref	high
+00733dc1	data	007a2a71	delta-between(4)	medium
+00733dc2	data	007a2a72	delta-between(4)	medium
+00733dc4	data	007a2a74	twin-ref	high
+00733dd0	data	007a2a80	twin-ref	high
+00733f5c	data	007a2c0c	twin-ref	high
+00733f60	data	007a2c10	twin-ref	high
+00733f64	data	007a2c14	delta-between(112)	medium
+00733fd0	data	007a2c80	twin-ref	high
+00734240	data	007a2ef0	twin-ref	high
+00734370	data	007a3020	twin-ref	high
+00734374	data	007a3024	delta-between(16)	medium
+00734378	data	007a3028	delta-between(16)	medium
+0073437c	data	007a302c	delta-between(16)	medium
+00734380	data	007a3030	twin-ref	medium
+00734388	data	007a3038	twin-ref	high
+00734490	data	007a3140	twin-ref	high
+007344c8	data	007a3178	twin-ref	high
+007344cc	data	007a317c	twin-ref	high
+007344d0	data	007a3180	twin-ref	high
+00738cf4	data	007a79a4	twin-ref	high
+00738cf8	data	007a79a8	twin-ref	high
+00738d00	data	007a79b0	delta-between(112)	medium
+00738d68	data	007a7a18	twin-ref	high
+00739628	data	007a82d8	twin-ref	high
+00739788	data	007a8438	twin-ref	high
+0073978c	data	007a843c	twin-ref	high
+00739790	data	007a8440	twin-ref	high
+0073a740	data	007a93f0	twin-ref	high
+0073a744	data	007a93f4	twin-ref	high
+0073a748	data	007a93f8	twin-ref	high
+0073a768	data	007a9418	twin-ref	high
+0073a76c	data	007a941c	twin-ref	high
+0073a770	data	007a9420	twin-ref	high
+0073dac0	data	007ac770	twin-ref	high
+0073dac8	data	007ac778	twin-ref	high
+007439a8	data	007b2658	twin-ref	high
+00743a48	data	007b26f8	twin-ref	high
+00743a50	data	007b2700	twin-ref	high
+00743a54	data	007b2704	twin-ref	high
+00743b60	data	007b2810	twin-ref	high
+00743bc8	data		unmapped	
+007458c0	data	007b4570	twin-ref	high
+00745a5c	data	007b470c	twin-ref	high
+00748530	data		unmapped	
+00748534	data		unmapped	
+007488c0	data		unmapped	
+00750000	data	007c0000	twin-ref	high
+00752ca0	data	007bc880	twin-ref	high
+00752cd0	data	007bc8b0	twin-ref	high
+00752d20	data	007bc900	twin-ref	high
+00752d24	data	007bc904	twin-ref	high
+00752d28	data	007bc908	twin-ref	high
+00752d2c	data	007bc90c	twin-ref	high
+00752d30	data	007bc910	twin-ref	high
+00752d34	data	007bc914	twin-ref	high
+00752d38	data	007bc918	twin-ref	high
+00752d3c	data	007bc91c	twin-ref	high
+00752d40	data	007bc920	twin-ref	high
+00752f88	data	007bcbc8	twin-ref	high
+00752f98	data	007bcbd8	twin-ref	high
+00755098	data	007becd8	twin-ref	high
+007550a0	data	007bece0	twin-ref	high
+00755b90	data	007bf9e0	twin-ref	high
+00755ee8	data	007bfd38	delta-between(1012)	medium
+007560f8	data	007bff48	delta-between(1012)	medium
+007563e8	data	007c0388	twin-ref	high
+007564e8	data	007c0488	twin-ref	high
+00756f48	data	007c0b28	delta-between(200)	medium
+00756f78	data	007c0b58	delta-between(200)	medium
+00756fb0	data	007c0b90	delta-between(200)	medium
+00756fe0	data	007c0bc0	twin-ref	high
+00757010	data	007c0bf0	twin-ref	high
+00757040	data	007c0c20	twin-ref	high
+00757070	data	007c0c50	twin-ref	high
+007570a0	data	007c0c80	twin-ref	high
+007570d8	data	007c0cb8	twin-ref	high
+00757110	data	007c0cf0	twin-ref	high
+00757140	data	007c0d20	twin-ref	high
+00757178	data	007c0d58	twin-ref	high
+007571b0	data	007c0d90	twin-ref	high
+007571e8	data	007c0dc8	twin-ref	high
+00757218	data	007c0df8	twin-ref	high
+00757250	data	007c0e30	twin-ref	high
+007572c0	data	007c0ea0	twin-ref	high
+007575d8	data	007c11b8	twin-ref	high
+007576d8	data		unmapped	
+007577d8	data		unmapped	
+007579d8	data		unmapped	
+00757bd8	data		unmapped	
+00757ef8	data	007c1ad8	twin-ref	high
+00759318	data	007c2ef8	twin-ref	high
+00759348	data	007c2f28	twin-ref	high
+00759370	data	007c2f50	twin-ref	high
+007593a0	data	007c2f80	twin-ref	high
+007593d0	data	007c2fb0	twin-ref	high
+00759400	data	007c2fe0	twin-ref	high
+00759430	data	007c3010	twin-ref	high
+00759558	data	007c7ad0	twin-ref	high
+00759e28	data	007c3a08	twin-ref	high
+0075a9e0	data	007c45c0	twin-ref	high
+0075aa60	data	007c4640	twin-ref	high
+0075aaa0	data	007c4680	twin-ref	high
+0075aac0	data	007c46a0	twin-ref	high
+0075aae0	data	007c46c0	twin-ref	high
+0075ab00	data	007c46e0	twin-ref	high
+0075ab18	data	007c46f8	delta-between(200)	medium
+0075ace8	data	007c48c8	delta-between(312)	medium
+0075ad00	data	007c48e0	twin-ref	high
+0075ad20	data	007c4900	twin-ref	high
+0075ad40	data	007c4920	twin-ref	high
+0075ad60	data	007c4940	twin-ref	high
+0075ad80	data	007c4960	twin-ref	high
+0075ada0	data	007c4980	twin-ref	high
+0075b068	data	007c4c48	delta-between(496)	medium
+0075b098	data	007c4c78	delta-between(496)	medium
+0075b0c0	data	007c4ca0	delta-between(496)	medium
+0075b0f0	data	007c4cd0	delta-between(496)	medium
+0075b118	data	007c4cf8	delta-between(496)	medium
+0075b140	data	007c4d20	delta-between(496)	medium
+0075b170	data	007c4d50	delta-between(496)	medium
+0075b198	data	007c4d78	delta-between(496)	medium
+0075b1c8	data	007c4da8	twin-ref	high
+0075b1e0	data	007c4dc0	delta-between(96)	medium
+0075b200	data	007c4de0	delta-between(96)	medium
+0075b228	data	007c4e08	twin-ref	high
+0075b250	data	007c4e30	twin-ref	high
+0075b251	data	007c4e31	delta-between(8)	medium
+0075b258	data	007c4e38	twin-ref	high
+0075b2e0	data	007c4ec0	twin-ref	high
+0075b2f8	data	007c4ed8	twin-ref	high
+0075b308	data	007c4ee8	twin-ref	high
+0075b320	data	007c4f00	twin-ref	high
+0075b328	data	007c4f08	twin-ref	high
+0075b478	data	007c5058	twin-ref	high
+0075b4a8	data	007c5088	twin-ref	high
+0075b4c8	data	007c50a8	twin-ref	high
+0075b4f0	data	007c50d0	twin-ref	high
+0075b528	data	007c5108	twin-ref	high
+0075b550	data	007c5130	twin-ref	high
+0075b588	data	007c5168	twin-ref	high
+0075b5b8	data	007c5198	twin-ref	high
+0075b5e8	data	007c51c8	delta-between(256)	medium
+0075b610	data	007c51f0	delta-between(256)	medium
+0075b638	data	007c5218	delta-between(256)	medium
+0075b668	data	007c5248	delta-between(256)	medium
+0075b690	data	007c5270	delta-between(256)	medium
+0075b6b8	data	007c5298	twin-ref	high
+0075b6d0	data	007c52b0	twin-ref	high
+0075b6e8	data	007c52c8	twin-ref	high
+0075b708	data	007c52e8	twin-ref	high
+0075b730	data	007c5310	twin-ref	high
+0075b748	data	007c5328	twin-ref	high
+0075b768	data	007c5348	twin-ref	high
+0075b770	data	007c5350	twin-ref	high
+0075baa8	data	007c5688	twin-ref	high
+0075bb08	data	007c56e8	twin-ref	high
+0075bb38	data	007c5718	twin-ref	high
+0075bb60	data	007c5740	twin-ref	high
+0075bb90	data	007c5770	twin-ref	high
+0075bc20	data	007c5800	twin-ref	high
+0075bc50	data	007c5830	twin-ref	high
+0075be00	data	007c59e0	twin-ref	high
+0075be40	data	007c5a20	twin-ref	high
+0075be80	data	007c5a60	twin-ref	high
+0075bea8	data	007c5a88	twin-ref	high
+0075bed0	data	007c5ab0	twin-ref	high
+0075bf00	data	007c5ae0	twin-ref	high
+0075bf20	data	007c5b00	twin-ref	high
+0075bf40	data	007c5b20	twin-ref	high
+0075bf60	data	007c5b40	twin-ref	high
+0075bf80	data	007c5b60	twin-ref	high
+0075bfa8	data	007c5b88	twin-ref	high
+0075bfc0	data	007c5ba0	twin-ref	high
+0075bfd8	data	007c5bb8	twin-ref	high
+0075c080	data	007c5c60	twin-ref	high
+0075c4f8	data	007c60d8	twin-ref	high
+0075c520	data	007c6100	twin-ref	high
+0075c550	data	007c6130	twin-ref	high
+0075c578	data	007c6158	twin-ref	high
+0075cb90	data	007c6770	twin-ref	high
+0075d3e0	data	007c6fc0	twin-ref	high
+0075d3f8	data	007c6fd8	twin-ref	high
+0075d938	data	007c7518	twin-ref	high
+0075d950	data	007c7530	twin-ref	high
+007601d0	data	007c9db0	twin-ref	high
+00761134	data	007cae4c	twin-ref	medium
+00761138	data	007cadc0	twin-ref	high
+0076113c	data	007cade4	twin-ref	high
+0076116c	data	007cadb0	twin-ref	high
+00761170	data	007cae50	twin-ref	high
+00761174	data	007cae58	twin-ref	high
+00761178	data	007cae5c	twin-ref	high
+0076117c	data	007cae60	twin-ref	high
+00761180	data	007cae64	twin-ref	high
+00761184	data	007cae00	twin-ref	high
+00761188	data	007cad7c	twin-ref	high
+0076118c	data	007cadd0	twin-ref	high
+00761190	data	007cadd4	delta-near(4)	low
+00761194	data	007cadd8	delta-near(8)	low
+00761198	data	007caddc	delta-near(12)	low
+0076119c	data	007cade0	delta-near(16)	low
+007611a0	data	007cade4	delta-near(20)	low
+007611a4	data	007cade8	delta-near(24)	low
+007611a8	data	007cadec	delta-near(28)	low
+007611ac	data	007cae84	twin-ref	high
+007611b0	data	007cae88	delta-between(8)	medium
+007611b8	data	007cad4c	twin-ref	high
+007611bc	data	007cad94	twin-ref	high
+007611c0	data	007cae90	twin-ref	high
+007611c4	data	007cae18	twin-ref	high
+007611c8	data	007cae94	twin-ref	high
+007611cc	data	007cadc4	twin-ref	high
+007611d0	data	007cae98	twin-ref	high
+007611d4	data	007cae9c	twin-ref	high
+007611d8	data	007cad6c	twin-ref	high
+007611dc	data	007caea0	twin-ref	high
+007611e0	data	007cada0	twin-ref	medium
+00761200	data	007cad60	twin-ref	high
+0076120c	data	007cad88	delta-near(4)	low
+0076124c	data	007cade0	twin-ref	high
+00761260	data	007cadb4	twin-ref	high
+00761288	data	007cae24	delta-near(4)	low
+007612e4	data	007caf08	twin-ref	high
+0076133c	data	007cb020	delta-near(52)	low
+007613b0	data	007caf08	delta-near(12)	low
+007613b4	data	007caf0c	delta-near(16)	low
+007613b8	data	007caf10	delta-near(20)	low
+007613bc	data	007caf14	delta-near(24)	low
+00761450	data	007cb094	delta-near(12)	low
+0076145c	data	007caf14	twin-ref	high
+0076150c	data	007cb040	delta-near(32)	low
+00762c08	data		unmapped	
+00762ca0	data	007cc078	twin-ref	high
+00762ca8	data	007cc080	delta-near(8)	low
+00762cb0	data	007cc088	delta-near(16)	low
+00762cb8	data	007cc090	delta-near(24)	low
+00762cc0	data	007cc098	delta-near(32)	low
+00762da0	data		unmapped	
+00762da4	data		unmapped	
+00762da8	data		unmapped	
+00763178	data	007cc508	delta-near(8)	low
+00763190	data	007cc520	delta-near(8)	low
+00763990	data		unmapped	
+007639c0	data		unmapped	
+00763af8	data	007cdb20	delta-near(4)	low
+00763afc	data	007cdb24	delta-near(8)	low
+00763b60	data	007cdbb8	twin-ref	high
+00763b68	data	007cdbc0	twin-ref	high
+00763b78	data	007cdbd0	twin-ref	high
+00763b7c	data	007cdbd4	twin-ref	high
+00763b80	data	007cdbd8	twin-ref	high
+00763b84	data	007cdbdc	twin-ref	high
+00763ba8	data	007cdc00	twin-ref	high
+00763bac	data	007cdc04	twin-ref	high
+00763bb8	data	007cdc10	twin-ref	high
+00763bbc	data	007cdc14	delta-between(8)	medium
+00763c08	data	007cdc60	twin-ref	high
+00763c2c	data	007cdd14	twin-ref	high
+00763c30	data	007cdd18	twin-ref	high
+00763c34	data	007cdd1c	twin-ref	high
+00763c38	data	007cdd20	twin-ref	high
+00763c3c	data	007cdd24	twin-ref	high
+00763cf0	data	007cddd8	twin-ref	high
+00763d00	data	007cdde8	delta-between(16)	medium
+00763d48	data	007cb2a0	delta-near(24)	low
+00764280	data	007cde80	twin-ref	high
+0076428c	data	007cde8c	delta-near(12)	low
+00764290	data	007cde90	delta-near(16)	low
+007642cc	data	007cdefc	delta-near(4)	low
+007642dc	data	007cdf0c	delta-near(20)	low
+007642e0	data	007cdf10	delta-near(24)	low
+00764304	data	007ce170	delta-near(16)	low
+0076449c	data	007ce3ec	twin-ref	high
+007644a4	data	007ce3f4	delta-near(8)	low
+007644a8	data	007ce3f8	delta-near(12)	low
+007644b4	data	007ce404	delta-near(24)	low
+007644b8	data	007ce408	delta-near(28)	low
+007644bc	data	007ce40c	delta-near(32)	low
+007644c0	data	007ce41c	twin-ref	high
+007644c4	data	007ce420	twin-ref	high
+007644c8	data	007ce424	delta-near(4)	low
+007644cc	data	007ce428	delta-near(8)	low
+007644d0	data	007ce42c	delta-near(12)	low
+007644dc	data	007ce438	delta-near(24)	low
+007644e0	data	007ce43c	delta-near(28)	low
+007644e4	data	007ce440	delta-near(32)	low
+007644e8	data	007ce444	delta-near(36)	low
+007644f0	data	007ce44c	delta-near(44)	low
+007644f4	data	007ce450	delta-near(48)	low
+007644f8	data	007ce454	delta-near(52)	low
+00764504	data	007ce460	delta-near(64)	low
+00764508	data	007ce4bc	delta-near(16)	low
+0076450c	data	007ce4c0	delta-near(12)	low
+00764510	data	007ce4c4	delta-near(8)	low
+00764514	data	007ce4c8	delta-near(4)	low
+00764520	data	007ce4d4	delta-between(20)	medium
+00764524	data	007ce4d8	delta-between(20)	medium
+00764530	data	007ce4e4	twin-ref	high
+00764534	data	007ce4e8	delta-near(4)	low
+00764538	data	007ce4ec	delta-near(8)	low
+00764604	data	007ce5ac	delta-near(4)	low
+00764678	data	007cd500	delta-near(8)	low
+0076467c	data	007cd504	delta-near(12)	low
+00764680	data	007cd508	delta-near(16)	low
+007646b4	data	007ce720	twin-ref	high
+007646b8	data	007ce724	twin-ref	high
+007646bc	data	007ce728	twin-ref	high
+007646c0	data	007ce72c	twin-ref	high
+007646c8	data	007ce730	twin-ref	high
+007646cc	data	007ce734	twin-ref	high
+007646d0	data	007ce738	twin-ref	high
+007646d4	data	007ce73c	twin-ref	high
+007646d8	data	007ce740	twin-ref	high
+007646dc	data	007ce744	twin-ref	high
+007646e0	data	007ce748	twin-ref	high
+007646f0	data	007ce760	twin-ref	high
+007646f4	data	007ce764	twin-ref	high
+007646f8	data	007ce768	twin-ref	high
+00764700	data	007ce770	twin-ref	high
+00764704	data	007ce774	twin-ref	high
+00764708	data	007ce778	twin-ref	high
+0076470c	data	007ce77c	twin-ref	high
+00764710	data	007ce780	twin-ref	high
+00764714	data	007ce784	twin-ref	high
+00764718	data	007ce788	twin-ref	high
+0076471c	data	007ce78c	twin-ref	high
+00764720	data	007ce790	twin-ref	high
+00764724	data	007ce794	twin-ref	high
+00764728	data	007ce798	twin-ref	high
+00764788	data	007ce7f8	twin-ref	high
+0076478c	data	007ce7fc	twin-ref	high
+00764790	data	007ce800	twin-ref	high
+00764794	data	007ce804	twin-ref	high
+007647a0	data	007ce810	twin-ref	high
+007647a4	data	007ce814	twin-ref	high
+007647b0	data	007ce820	twin-ref	high
+007647b4	data	007ce824	twin-ref	high
+007647c8	data	007ce838	twin-ref	high
+007647cc	data	007ce83c	twin-ref	high
+007647d0	data	007ce840	twin-ref	high
+007647d8	data	007ce848	twin-ref	high
+007647e0	data	007ce850	twin-ref	high
+007647e4	data	007ce854	twin-ref	high
+007647f0	data	007ce860	twin-ref	high
+007647f4	data	007ce864	twin-ref	high
+007647f8	data	007ce868	twin-ref	high
+007647fc	data	007ce86c	twin-ref	high
+00764804	data	007ce874	twin-ref	high
+00764808	data	007ce878	twin-ref	high
+00764810	data	007ce880	twin-ref	high
+00764814	data	007ce884	twin-ref	high
+00764818	data	007ce888	twin-ref	high
+0076481c	data	007ce88c	twin-ref	high
+00764820	data	007ce890	twin-ref	high
+00764824	data	007ce8a0	twin-ref	high
+00764838	data	007ce8b0	twin-ref	high
+0076483c	data	007ce8b4	twin-ref	high
+00764840	data	007ce8bc	twin-ref	high
+00764844	data	007ce8c0	twin-ref	high
+0076484c	data	007ce7f4	twin-ref-collapsed	none
+00764858	data	007ce8d8	twin-ref	high
+00764890	data	007ce910	twin-ref	high
+00764974	data	007ce9f4	twin-ref	high
+007649b8	data	007cea38	twin-ref	high
+007649c0	data	007cea40	twin-ref	high
+007649d8	data	007cea58	twin-ref	high
+007649e0	data	007cea60	twin-ref	high
+007649f0	data	007cea70	twin-ref	high
+007649f4	data	007cea74	twin-ref	high
+00764a24	data	007ceaa4	twin-ref	high
+00764a28	data	007ceaa8	twin-ref	high
+00764a3c	data	007ceabc	twin-ref	high
+00764a48	data	007ceac8	twin-ref	high
+00764a70	data	007ceaf0	twin-ref	high
+00764a74	data	007ceaf4	twin-ref	high
+00764a84	data	007ceb04	delta-between(28)	medium
+00764aa8	data	007ceb28	twin-ref	high
+00764ab8	data	007ceb38	twin-ref	high
+00764abc	data	007ceb3c	twin-ref	high
+00764b28	data	007cdeac	delta-near(4)	low
+00764b30	data	007cdeb4	delta-near(12)	low
+00764b70	data	007ce144	delta-near(16)	low
+00764ba0	data	007ce00c	twin-ref	high
+00764ba4	data	007ce024	twin-ref	high
+00764bac	data	007ce028	twin-ref	high
+00764bb0	data	007ce030	twin-ref-collapsed	none
+00764bb4	data	007ce030	twin-ref-collapsed	none
+00764bb8	data	007ce034	twin-ref	high
+00764bbc	data	007ce038	twin-ref	high
+00764bc0	data	007ce03c	twin-ref	high
+00764c54	data	007ce544	twin-ref	high
+00764c80	data	007ce570	delta-between(8)	medium
+00764c90	data	007ce580	delta-near(8)	low
+00764c94	data	007ce584	delta-near(12)	low
+007690f0	data	007d2cf0	twin-ref	high
+00793e80	data		unmapped	
+00794420	data		unmapped	
+00794e70	data		unmapped	
+00795e60	data		unmapped	
+00796460	data		unmapped	
+00796700	data		unmapped	
+00796d8c	data		unmapped	
+00796de0	data	00833bb0	twin-ref	high
+00796e00	data	00833bd0	twin-ref	high
+00796e20	data	00833bf0	twin-ref	high
+00796e50	data	00833c20	delta-near(48)	low
+007973a0	data	00836200	twin-ref	high
+007973b2	data	00836212	twin-ref	high
+00797560	data	0083a6e8	twin-ref	high
+00797574	data	0083a6fc	delta-near(20)	low
+0079757a	data	0083a702	delta-near(26)	low
+00797f88	data	00836ba8	twin-ref	high
+00797f8c	data	00836bac	delta-near(4)	low
+007981cc	data		unmapped	
+0079b1cc	data	0083a21c	twin-ref	high
+0079b67c	data	0083a6cc	delta-between-far(1216)	low
+0079b6a8	data	0083a6f8	delta-near(24)	low
+0079b6d8	data	005e38d0	twin-ref	high
+0079bf00	data	0083aaa4	delta-near(12)	low
+007d2510	data		unmapped	
+007e8060	data		unmapped	
+007ef9f8	data		unmapped	
+007efa00	data		unmapped	
+007efb64	data		unmapped	
+007f17b0	data		unmapped	
+00800000	data	00800000	delta-between(11)	medium
+00881460	data	00957bf0	delta-near(16)	low
+00881464	data	00957bf4	delta-near(20)	low
+00881468	data	00957198	twin-ref	high
+0088146c	data	0095719c	delta-between(12)	medium
+00881470	data	009571a0	delta-between(12)	medium
+00881474	data	009571a4	twin-ref	high
+008817e0	data	00959ec4	delta-near(4)	low
+00882f60	data	0095be90	twin-ref	high
+00882f70	data	0095bea0	delta-near(3)	low
+00884a50	data	0095c3d0	twin-ref	high
+00884a7c	data	0095c3fc	twin-ref	high
+00884a80	data	0095c400	twin-ref	high
+00884a90	data	0095c410	delta-between(64)	medium
+00884ae0	data	0095c460	twin-ref	high
+00884aec	data	0095c46c	twin-ref	high
+00884b20	data	0095c4a0	delta-between-far(3892)	low
+00885a20	data	0095d3a0	twin-ref	high
+00885a28	data	0095d3a8	twin-ref	high
+00885a30	data	0095d3b0	twin-ref	high
+00885a38	data	0095d3b8	twin-ref	high
+00885a40	data	0095d3c0	twin-ref	high
+00885a48	data	0095d3c8	twin-ref	high
+00885a50	data	0095d3d0	twin-ref	high
+00885a58	data	0095d3d8	twin-ref	high
+00885a5f	data	0095d3df	delta-between(8)	medium
+00885a60	data	0095d3e0	twin-ref	high
+00885a68	data	0095d3e8	twin-ref	high
+00885a70	data	0095d3f0	twin-ref	high
+00885a78	data	0095d3f8	twin-ref	high
+00885a80	data	0095d400	twin-ref	high
+00885a88	data	0095d408	twin-ref	high
+00885a8f	data	0095d40f	delta-between(8)	medium
+00885a90	data	0095d410	twin-ref	high
+00886494	data	0095de14	twin-ref	high
+00886498	data	0095de18	twin-ref	high
+0088649c	data	0095de1c	twin-ref	high
+008864a8	data	0095de28	twin-ref	high
+008864c0	data	0095de40	twin-ref	high
+008864d0	data	0095de50	twin-ref	high
+008864f0	data	0095de70	twin-ref	high
+00886520	data	0095dea0	twin-ref	high
+008865b0	data	0095df30	twin-ref	high
+008865e0	data	0095df60	twin-ref	high
+00886610	data	0095df90	twin-ref	high
+00886e50	data	0095fbe0	twin-ref	high
+00887180	data	0095ff10	twin-ref	high
+00887184	data	0095ff14	twin-ref	high
+00887188	data	0095ff18	twin-ref	high
+0088718c	data	0095ff1c	twin-ref	high
+00887194	data	0095ff24	twin-ref	high
+008871a0	data	0095ff30	twin-ref	high
+008871a4	data	0095ff34	twin-ref	high
+008871a8	data	0095ff38	twin-ref	high
+008871c0	data	0095ff50	twin-ref	high
+008872e0	data	00960070	twin-ref	high
+008872e4	data	00960074	twin-ref	high
+008872e8	data	00960078	twin-ref	high
+008872ea	data	0096007a	twin-ref	high
+008872f8	data	00960088	twin-ref	high
+008872fc	data	0096008c	twin-ref	high
+00887300	data	00960090	twin-ref	high
+00887304	data	00960094	twin-ref	high
+00887310	data	009600a0	twin-ref	high
+00887380	data	00960110	delta-between(8)	medium
+0088739c	data	0096012c	twin-ref	high
+008873ac	data	0096013c	twin-ref	high
+008873b0	data	00960140	twin-ref	high
+008873c8	data	00960158	twin-ref	high
+008873d0	data	00960160	twin-ref	high
+008873d4	data	00960164	twin-ref	high
+008873e8	data	00960178	twin-ref	high
+008873ec	data	0096017c	twin-ref	high
+008873f0	data	00960180	twin-ref	high
+008873f4	data	00960184	twin-ref	high
+008873f8	data	00960188	twin-ref	high
+008873fc	data	0096018c	twin-ref	high
+0088b400	data	00964190	twin-ref	high
+0088c9b0	data	00965730	twin-ref	high
+0088cac0	data	00965840	twin-ref	high
+0088cac4	data	00965844	twin-ref	high
+0088cac8	data	00965848	twin-ref	high
+0088cacc	data	0096584c	twin-ref	high
+008c024e	data		unmapped	
+008c0276	data		unmapped	
+008c027a	data		unmapped	
+008d2b90	data	007e4430	twin-ref	high
+008e4910	data		unmapped	
+008e4b24	data	00846ea4	twin-ref	high
+00922d70	data	00957a80	twin-ref	high
+00922d80	data	00957a90	twin-ref	high
+00922e20	data	00997038	delta-between(24)	medium
+00922e24	data	0099703c	delta-between(24)	medium
+00922e28	data	00997040	delta-between(24)	medium
+00922e2c	data	00997044	delta-between(24)	medium
+00922e30	data	00997048	twin-ref	high
+00922ef0	data	00997108	twin-ref	high
+00923440	data	00997658	twin-ref	high
+00923444	data	0099765c	twin-ref	high
+00923780	data	009979c0	twin-ref	high
+00923880	data	00997ac0	twin-ref	high
+00925e60	data	0099a0a0	twin-ref	high
+00925e68	data	0099a0a8	twin-ref	high
+00925ea0	data	0099a0e0	twin-ref	high
+00925ea8	data	0099a0e8	twin-ref	high

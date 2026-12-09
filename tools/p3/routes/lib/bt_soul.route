@@ -1,0 +1,7 @@
+# Snuff Soul (item 4004, "Slightly restores an ally's SP": +34) on the protagonist: the Item list, the soul, the target cursor on id 1. `goto ^cast` when a wait times out.
+include bt_item.route ITEM=4004
+include bt_aim.route TGT=1
+goto ^turn
+label fail
+include bt_backout.route
+goto ^cast

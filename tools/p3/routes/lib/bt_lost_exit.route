@@ -1,0 +1,3 @@
+# A lost fight ends the run (`ROUTE_PARAMS="LOST=exit"`: a sweep that measures the first attempt's outcome only; exit 7 = lost).
+log LOST
+exit 7

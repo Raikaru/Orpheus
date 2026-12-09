@@ -1,0 +1,30 @@
+# lib/w4_party_door.route X= Z= PROC= [Y=] (w4routes): a `mode 1` door with a party in tow (the Abyss, Tartarus' Entrance): a Cross while he does not face the door's area point meets the member standing beside him (`procedure start
+# <party_aragaki>` ... and its pages), so each facing is one press, `wait proc=PROC` (90 flips) and, when it did not start, the member's pages are played to the control (`talk until control`) before the next facing
+# (docs/p3/INPUT-SCRIPTS.md "A door that answers with the party"). `goto ^nodoor` (the includer's label) when no facing started it.
+default Y 3
+teleport $X $Y $Z nudge=up post=2
+press cross
+wait proc=$PROC timeout=90 else=p2
+goto ok
+label p2
+talk idle=40 until control timeout=2500 else=^nodoor
+teleport $X $Y $Z nudge=left post=2
+press cross
+wait proc=$PROC timeout=90 else=p3
+goto ok
+label p3
+talk idle=40 until control timeout=2500 else=^nodoor
+teleport $X $Y $Z nudge=down post=2
+press cross
+wait proc=$PROC timeout=90 else=p4
+goto ok
+label p4
+talk idle=40 until control timeout=2500 else=^nodoor
+teleport $X $Y $Z nudge=right post=2
+press cross
+wait proc=$PROC timeout=120 else=p5
+goto ok
+label p5
+talk idle=40 until control timeout=2500 else=^nodoor
+goto ^nodoor
+label ok

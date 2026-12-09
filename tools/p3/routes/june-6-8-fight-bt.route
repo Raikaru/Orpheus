@@ -1,0 +1,33 @@
+# june-6-8-fight-l10.route with a bounded retry loop (the matrix row `l10bt`): dorm-6-6-evening-strong3 -> the day loop to the Emperor and the Empress (lib/to_emperor_from_lounge.route) -> lib/bt_emperor_lock.route after $W flips
+# (the first attempt) -> Classroom 2-F on 6/9 After School, `exit 0`. A lost fight is the game's Game Over -> LOAD DATA -> the sheet again (`goto attempt`): `inc 0`, the next attempt waits 50 flips longer, `$TRIES` attempts at most
+# (exit 8). ROUTE_PARAMS="LOST=exit" would make the first lost fight end the run with exit 7: not used here, `TRIES=1` does the same.
+default W 0
+default TRIES 3
+include lib/load_slot1.route
+zero 0
+label attempt
+log attempt
+zero 1                                       # counter 1: the casts of this fight (lib/bt_emperor*.route)
+include lib/to_emperor_from_lounge.route
+log emperor-start
+sleep $W
+goto v0 if !ctr0>=1
+sleep 50
+goto v0 if !ctr0>=2
+sleep 50
+label v0
+include lib/bt_emperor_lock.route ALLOUT=relent
+log emperor-fight-over
+talk idle=60 until control timeout=12000
+goto won if field=f006_003 control
+log LOST
+inc 0
+goto giveup if ctr0>=$TRIES
+goto attempt
+label giveup
+log GIVEUP
+exit 8
+label won
+assert date=6/9
+log after-emperor
+exit 0

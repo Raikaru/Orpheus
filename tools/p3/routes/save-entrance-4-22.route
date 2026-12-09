@@ -1,0 +1,18 @@
+# The Tartarus Entrance fixture of 4/22 night: the lounge-to-Tartarus route, then the Entrance's save point (hit box 3404 at (-794, 3, -121), area point = its centre):
+# teleport to its south end and walk toward the centre with Cross held for the walking flips (the hero is facing it then); Save -> slot 1 (overwrite Yes).
+include lounge-4-21-to-tartarus-4-22.route
+teleport -794 3 -300 nudge=down post=4 press=cross
+sleep 150                                                  # "Checking memory card (8MB)"
+shot sv-slots
+press cross                                                # slot 1
+sleep 80
+shot sv-overwrite
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+shot sv-saved
+press cross                                                # "Save successful."
+sleep 100
+wait control timeout=600
+shot sv-end
+exit 0

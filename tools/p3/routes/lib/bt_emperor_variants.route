@@ -1,0 +1,21 @@
+# The Emperor and Empress by attempt number (counter 0 of `inc 0` in june-6-8-fight-bt.route: the lost fights so far): every lost fight reloads the Entrance save and the next attempt chooses otherwise.
+#   attempt 0: lib/bt_emperor_dia.route (Pixie's Dia for the hero under 90 HP / an ally under 80, Tarunda first: the policy that WON on 173d423 with `sleep 0`, after class 20 had broken the tuned fight)
+#   attempt 1: Tarunda first, no Medicine    attempt 2: no special first turn, no Medicine
+#   attempt 3: Tarunda first, Medicine for the hero under 40 HP    attempt 4 on: no first turn, Medicine under 40 (the hero takes 100 in a round: a heal at 40 mostly only delays; attempts 1-4 are the policies of July, which lost 0 of 57 fights)
+goto v4 if ctr0>=4
+goto v3 if ctr0>=3
+goto v2 if ctr0>=2
+goto v1 if ctr0>=1
+include bt_emperor_dia.route
+goto ^afterfight
+label v1
+include bt_emperor.route FIRST=1 HEALHP=0 ALLYHP=0
+goto ^afterfight
+label v2
+include bt_emperor.route FIRST=0 HEALHP=0 ALLYHP=0
+goto ^afterfight
+label v3
+include bt_emperor.route FIRST=1 HEALHP=40 ALLYHP=0
+goto ^afterfight
+label v4
+include bt_emperor.route FIRST=0 HEALHP=40 ALLYHP=0

@@ -1,0 +1,18 @@
+# Tartarus' blocks through the Entrance's Terminal Point list (w4routes): fixture gf-23592-Save2-1-31 (1/31 Dark Hour at the Tartarus Entrance, PLv 99, Mitsuru, Koromaru and Aigis in the party: every block is open, the
+# list holds 1F, 5F, 10F, 14F, 25F, 36F ...). lib/w4_terminal_visit.route K=1..$KMAX: warp to the K-th listed floor, a fight, up to two floors by their stairs, back to the Entrance by the Access Point: the fixed floors and the
+# random floors of several blocks (Thebel, Arqa, Yabbashah ...), the arrival scenes of the pad, the floors' gates. ROUTE_PARAMS="KMAX=5". Exit 0 at the Entrance; exit 3: a step did not come (`log W4 stuck`).
+default KMAX 5
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+include lib/w4_terminal_visit.route K=1
+include lib/w4_terminal_visit.route K=2
+include lib/w4_terminal_visit.route K=3
+include lib/w4_terminal_visit.route K=4
+include lib/w4_terminal_visit.route K=5
+include lib/w4_terminal_visit.route K=6
+include lib/w4_terminal_visit.route K=7
+log W4 blocks-done
+exit 0
+label stuck
+log W4 stuck
+exit 3

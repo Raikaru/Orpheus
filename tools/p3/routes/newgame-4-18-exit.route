@@ -1,0 +1,5 @@
+# The New Game route to 4/18 (Sa) Evening in the lounge, then `exit 0` (newgame-to-lounge-4-18.route runs on after its last step until the run's time limit): a route that ends by itself, for timings
+# and for the TURBO=2 / llvmpipe neutrality check (docs/p3/REMOTE.md): 53,482 flips, 74 step lines. It has `shot` steps (rrun.sh sends it to <picture-host>; `--no-pictures` sends it to <shared-host> / <build-host>, where
+# the shots are blank under P4PC_TURBO=2: nothing is drawn outside a capture window).
+include newgame-to-lounge-4-18.route
+exit 0

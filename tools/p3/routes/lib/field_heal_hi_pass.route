@@ -1,0 +1,42 @@
+# One cast of field_heal_hi.route: Dia on whoever is under the threshold (the protagonist 110, Yukari 60, Junpei 70), the Skill list open on its Dia entry. `goto ^close` when nobody is low or the protagonist has under 4 SP. The includer runs
+# it at most three times, so a cast that does not heal (the list's cursor on another skill, a window of another order, a member that is not in the party) cannot loop for ever (thebel-grind-5-12.route stopped in the
+# old unbounded `cast` loop of this file at flip 12,700 from dorm-5-11-evening-b: docs/p3/M3-REPORT.md "July").
+goto ^close if fsp1<4
+default HH 110
+default HY 60
+default HJ 70
+goto hero if fpc1<$HH
+goto yuk if fpc2<$HY
+goto jun if fpc5<$HJ
+goto ^close
+label hero
+press cross
+sleep 50
+press cross
+sleep 150
+goto done
+label yuk
+press cross
+sleep 50
+press down
+sleep 14
+press cross
+sleep 150
+goto done
+label jun
+press cross
+sleep 50
+goto jun2 if fpc2<500                   # Yukari is in the party: the window is A, Yukari, Junpei (on a night she is away: A, Junpei)
+press down
+sleep 14
+press cross
+sleep 150
+goto done
+label jun2
+press down
+sleep 14
+press down
+sleep 14
+press cross
+sleep 150
+label done

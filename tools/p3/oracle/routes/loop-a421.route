@@ -1,0 +1,287 @@
+# dayloop.py: the Orpheus side of the retail stretch 'a421' (generated: dayloop.py route). A `log SEG<k>` marker starts each segment, a `dump c<k>` ends it.
+# One segment per line of segments.json: the kinds are in tools/p3/oracle/dayloop.py (L the sign-in sheet to the next control, F a day off, S1..S5 the walk home from Classroom 2-F).
+include ../../routes/lib/load_slot1.route
+log SEG1 Lload begin
+wait field=f007_002 control timeout=3000
+hold up 10
+hold right 6
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c1
+log SEG1 end
+log SEG2 L begin
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c2
+log SEG2 end
+log SEG3 S1 begin
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+sleep 30
+dump c3
+log SEG3 end
+log SEG4 S2 begin
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+sleep 30
+dump c4
+log SEG4 end
+log SEG5 S3 begin
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+sleep 30
+dump c5
+log SEG5 end
+log SEG6 S4 begin
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam up every=10 hold=1 until slot=5 timeout=300
+press cross
+wait field=f007_009 control timeout=3000
+sleep 30
+dump c6
+log SEG6 end
+log SEG7 S5 begin
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 or field=f006_003 flag=3680 timeout=6000
+talk idle=60 until control timeout=14000
+sleep 30
+dump c7
+log SEG7 end
+log SEG8 L begin
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c8
+log SEG8 end
+log SEG9 S1 begin
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+sleep 30
+dump c9
+log SEG9 end
+log SEG10 S2 begin
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+sleep 30
+dump c10
+log SEG10 end
+log SEG11 S3 begin
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+sleep 30
+dump c11
+log SEG11 end
+log SEG12 S4 begin
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam up every=10 hold=1 until slot=5 timeout=300
+press cross
+wait field=f007_009 control timeout=3000
+sleep 30
+dump c12
+log SEG12 end
+log SEG13 S5 begin
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 or field=f006_003 flag=3680 timeout=6000
+talk idle=60 until control timeout=14000
+sleep 30
+dump c13
+log SEG13 end
+log SEG14 L begin
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c14
+log SEG14 end
+log SEG15 S1 begin
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+sleep 30
+dump c15
+log SEG15 end
+log SEG16 S2 begin
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+sleep 30
+dump c16
+log SEG16 end
+log SEG17 S3 begin
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+sleep 30
+dump c17
+log SEG17 end
+log SEG18 S4 begin
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam up every=10 hold=1 until slot=5 timeout=300
+press cross
+wait field=f007_009 control timeout=3000
+sleep 30
+dump c18
+log SEG18 end
+log SEG19 S5 begin
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 or field=f006_003 flag=3680 timeout=6000
+talk idle=60 until control timeout=14000
+sleep 30
+dump c19
+log SEG19 end
+log SEG20 L begin
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c20
+log SEG20 end
+log SEG21 F begin
+wait field=f007_001 control timeout=600
+teleport -85 3 -101 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c21
+log SEG21 end
+log SEG22 S1 begin
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+sleep 30
+dump c22
+log SEG22 end
+log SEG23 S2 begin
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+sleep 30
+dump c23
+log SEG23 end
+log SEG24 S3 begin
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+sleep 30
+dump c24
+log SEG24 end
+log SEG25 S4 begin
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam up every=10 hold=1 until slot=5 timeout=300
+press cross
+wait field=f007_009 control timeout=3000
+sleep 30
+dump c25
+log SEG25 end
+log SEG26 S5 begin
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 or field=f006_003 flag=3680 timeout=6000
+talk idle=60 until control timeout=14000
+sleep 30
+dump c26
+log SEG26 end
+log SEG27 L begin
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c27
+log SEG27 end
+log SEG28 S1 begin
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+sleep 30
+dump c28
+log SEG28 end
+log SEG29 S2 begin
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+sleep 30
+dump c29
+log SEG29 end
+log SEG30 S3 begin
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+sleep 30
+dump c30
+log SEG30 end
+log SEG31 S4 begin
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam up every=10 hold=1 until slot=5 timeout=300
+press cross
+wait field=f007_009 control timeout=3000
+sleep 30
+dump c31
+log SEG31 end
+log SEG32 S5 begin
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 or field=f006_003 flag=3680 timeout=6000
+talk idle=60 until control timeout=14000
+sleep 30
+dump c32
+log SEG32 end
+log SEG33 L begin
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until control timeout=12000
+sleep 30
+dump c33
+log SEG33 end
+sleep 20
+exit 0

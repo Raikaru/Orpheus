@@ -1,0 +1,94 @@
+# The field's COMMAND menu with things to do (fixture gf-p3v-15538-Save7-11-1: PLv 51, 11 Personas, 62 kinds of items, 925,477 yen, the 1F lounge on a Sunday afternoon): Triangle -> Skill (the skill list, the target
+# window of a heal), Item (the bag's Expendable list, the target window), Persona (the list, a Persona's page, Assign: "Equip this Persona?" Yes), Equip (the slots, the weapon list), Status, S.Link, System; every
+# screen left with Circle (lib/camp_root.route). The menu has no state words below its root (tasks H_CampDraw / H_CampRootDraw: the list; H_NewCampSkillDraw: Skill; H_CampNewItem: Item): waits are sleeps and
+# `choice_ready` for the question.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+sleep 60
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 90
+log CAMP root
+press cross
+sleep 150
+log CAMP skill
+press down
+sleep 30
+press cross
+sleep 120
+log CAMP skill-target
+press cross
+sleep 120
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP item
+press cross
+sleep 120
+log CAMP item-target
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP persona
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP persona-details
+press cross
+sleep 150
+talk idle=40 until choice_ready timeout=500 else=noassign
+include lib/choice_to.route N=0
+press cross
+sleep 300
+label noassign
+log CAMP persona-assigned
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP equip
+press cross
+sleep 150
+log CAMP equip-slots
+press cross
+sleep 150
+log CAMP equip-weapons
+press cross
+sleep 200
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP status
+press right
+sleep 40
+press left
+sleep 40
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP slink
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP slink-detail
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP system
+include lib/camp_root.route
+press circle
+wait control timeout=900
+log CAMP closed

@@ -1,0 +1,9 @@
+# The hero's turn, part 1 with an item: the wheel's Item entry, the list's item $ITEM (4000 + the consumable's number in sDatConsumableNames: Medicine 4001, Snuff Soul 4004, Revival Bead 4009), the target cursor.
+wait wheel_ready stable=3 timeout=1500 else=^fail
+nav down until wheel=2 timeout=900 else=^fail
+press cross
+wait bstate=2 ui_ready stable=3 timeout=300 else=^fail
+nav down until itemid=$ITEM timeout=900 else=^fail
+press cross
+wait battle=target timeout=400 else=^fail
+wait ui_ready stable=3 timeout=300 else=^fail

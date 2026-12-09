@@ -1,0 +1,21 @@
+# w5routes: a harmless pass over a menu page's buttons (the d-pad both ways, the shoulder buttons, Triangle; never Cross, Circle or Square: Cross enters, Circle leaves, Square is Dismiss / Discard
+# on the Persona and Item pages): what the page binds shows in the coverage, not in the state. A message window a button opened is answered with its default (talk).
+press down
+sleep 30
+press down
+sleep 30
+press up
+sleep 30
+press right
+sleep 40
+press left
+sleep 40
+press r1
+sleep 40
+press l1
+sleep 40
+press triangle
+sleep 40
+goto ok if msg_closed
+talk idle=40 until msg_closed timeout=400 else=ok
+label ok

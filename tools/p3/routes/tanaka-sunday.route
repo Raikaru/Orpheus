@@ -1,0 +1,25 @@
+# Sunday daytime at the room's TV (w3routes): fixture gf-p3v-15536-Save5-9-11 (an original Persona 3 save in the FES layout: Fri 9/11 Evening, 1F Lounge, PLv 40). The day loop (lib/sleep_day.route) to 9/26 (Sat)
+# Evening, the night's sleep, control in the protagonist's room (f007_001) on 9/27 (Su) Daytime: the TV (hit box 3403, script `check_tv`, area 2, the facing is looked for): the singers, "The home shopping show is
+# evidently about to start", TV Tanaka's pages (the event `comu_check_tv`), until control. (The TV in the lounge shows the news; Tanaka's show is the room's, every Sunday from 5/3.)
+# Exit 3: the day did not leave control in the room, 4: the TV did not answer.
+include lib/load_slot1_any.route
+label loop
+goto sat if date=9/26 time=6
+include lib/sleep_day.route
+goto loop
+label sat
+include lib/w3_to_school.route
+log W3 school
+exit 3
+label freeday
+log W3 sunday-room
+assert date=9/27
+hold up 12
+include lib/mall_door.route X=-205 Z=189 PROC=check_tv
+log W3 tv
+talk idle=40 until control timeout=3000 else=stuck
+log W3 tv-over
+exit 0
+label stuck
+log W3 stuck
+exit 4

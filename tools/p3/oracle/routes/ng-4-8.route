@@ -1,0 +1,19 @@
+# retail oracle: New Game to the 4/7 school day, the lounge at Evening, the sign-in sheet, "Go back to your room", the 4/8 morning at the school gate.
+include ../../routes/lib/boot_newgame.route
+talk idle=60 until field=f006_001 control timeout=20000
+hold left 100
+wait field=f006_007 control timeout=3000
+hold up+left 118
+hold left 82
+talk idle=60 until field=f007_002 control timeout=20000
+log NG3 lounge 4/7 evening with control
+hold up 40
+hold right 14
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until field=f006_002 timeout=9000
+log NG4 4/8 school gate
+sleep 100
+exit 0

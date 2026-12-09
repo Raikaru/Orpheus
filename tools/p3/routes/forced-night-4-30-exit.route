@@ -1,0 +1,5 @@
+# From tartarus-entrance-4-30 (the Entrance of the forced night, flag 3562): the whole night (lib/forced_night.route: Thebel 2F-5F by the up stairs, the guardian of 5F, the Access Point's list, the Entrance) and `exit 0`:
+# a short run with fights for the differential-build hunt (docs/p3/bug-classes.md class 22).
+include lib/load_slot1.route
+include lib/forced_night.route
+exit 0

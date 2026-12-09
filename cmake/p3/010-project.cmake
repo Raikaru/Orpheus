@@ -1,0 +1,46 @@
+# The decomp checkout (the p3fes-decomp submodule) and the optional retail executable.
+set(P4_DECOMP "${CMAKE_SOURCE_DIR}/decomp" CACHE PATH
+    "Persona 3 FES decompilation checkout (provides src/, include/, config/)")
+set(P4_RETAIL "" CACHE FILEPATH
+    "Optional retail SLUS_216.21 executable (never committed): checks config/retail_fnptr_words.txt")
+set(P4_LIBC32 "/usr/lib32/libc.so.6" CACHE FILEPATH
+    "32-bit libc used to exclude libc names from the undefined set (Linux build)")
+set(P4_WIN32_PREFIX "/opt/p4win32" CACHE PATH
+    "SDL3 and FFmpeg for i686-w64-mingw32 (ci/win32/build_deps.sh); Windows build only")
+set(P4_WIN64_PREFIX "/opt/p4win64" CACHE PATH
+    "SDL3 and FFmpeg for x86_64-w64-mingw32 (ci/win32/build_deps.sh <prefix> <llvm-mingw> x86_64-w64-mingw32); 64-bit Windows build only")
+
+if(NOT EXISTS "${P4_DECOMP}/config/symbol_addrs.txt")
+  message(FATAL_ERROR "P4_DECOMP is not a Persona 3 decomp checkout (git submodule update --init decomp): ${P4_DECOMP}")
+endif()
+set(P4_RETAIL_ARGS)
+if(P4_RETAIL)
+  if(NOT EXISTS "${P4_RETAIL}")
+    message(FATAL_ERROR "P4_RETAIL is missing: '${P4_RETAIL}'")
+  endif()
+  set(P4_RETAIL_ARGS --retail "${P4_RETAIL}")
+else()
+  message(STATUS "P4_RETAIL unset: the tables use config/retail_fnptr_words.txt")
+endif()
+
+find_program(P4_PYTHON NAMES python3 python REQUIRED)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(P4_GEN "${CMAKE_BINARY_DIR}/gen")
+file(MAKE_DIRECTORY "${P4_GEN}")
+
+# The Linux i386 build (docs/p3/M1-REPORT.md) and the 32-bit Windows build (llvm-mingw i686-w64-mingw32, selected by
+# -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-win32.cmake; docs/p3/WINDOWS.md).
+# The 64-bit Windows build (-DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-win64.cmake, x86_64-w64-mingw32) is the 64-bit guest-memory model of Izanagi's
+# docs/port64.md: the mirror is rewritten per unit (tools/port64) instead of compiled as is, and the tables are generated with --ptr64 --coff64.
+set(P4_WIN64 FALSE)
+if(CMAKE_SYSTEM_NAME STREQUAL "Windows" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(AMD64|x86_64)$")
+  set(P4_WIN64 TRUE)
+  set(P4_WIN32 FALSE)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+  set(P4_WIN32 TRUE)
+else()
+  set(P4_WIN32 FALSE)
+endif()
+set(P4_ANDROID FALSE)
+set(P4_ANDROID64 FALSE)
+set(P4_APPLE FALSE)

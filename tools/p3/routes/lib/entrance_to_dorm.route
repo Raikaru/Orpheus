@@ -1,0 +1,7 @@
+# From the Tartarus Entrance (f032_002, a night) with control to the control the next day leaves: the south zone (hit box 3400, script 10 `get_out_here`, prompt 3: Cross while he stands in
+# it): HELP "It will be the next day when you stop exploring...", "Would you like to return to the dorm?" Yes (the first entry); the night ends. The control comes back in Classroom 2-F
+# after school (a school day), the room (a day off) or the lounge.
+wait field=f032_002 control timeout=600
+teleport -3 3 1839 nudge=left post=4
+spam cross every=30 until proc=get_out_here timeout=300
+talk idle=60 until control timeout=20000

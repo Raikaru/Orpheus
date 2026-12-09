@@ -1,0 +1,15 @@
+# The Monorail's first fight alone (dorm-5-8-evening: Yukari, three Shadows), the hero's state-keyed policy (lib/bt_policy.route) after a wait of $W flips at its first wheel; exit 0 = won, exit 7 = lost (Game Over).
+# A sweep over W (tools/p3/routes/sweep.sh) samples the fight's RNG: the outcome follows the flips at which the first command comes. ROUTE_PARAMS: W, HEALHP, ALLYHP, FOCUS.
+include lib/load_slot1.route
+include lib/to_monorail.route
+include lib/priestess.route
+talk idle=60 until battle=command timeout=3000
+sleep $W
+include lib/bt_policy.route
+talk idle=60 until control or field=f007_002 control timeout=8000
+goto lost if field=f007_002
+log fight-1-won
+exit 0
+label lost
+log LOST
+exit 7

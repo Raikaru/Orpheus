@@ -1,0 +1,7 @@
+# retail oracle: New Game on a fresh card to the school lobby (f006_001) with control: the opening, Yukari's scenes in the dorm lobby, the first night, the first morning.
+include ../../routes/lib/boot_newgame.route
+log NG1 dorm lobby running
+talk idle=60 until field=f006_001 control timeout=20000
+log NG2 school lobby with control
+sleep 100
+exit 0

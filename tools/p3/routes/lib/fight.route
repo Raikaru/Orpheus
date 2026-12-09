@@ -1,0 +1,5 @@
+# One fight, from the contact to control on the floor: the party's turns and the result screens advance on their own, the hero's COMMAND wheel (battle=command: an action in
+# state 5) takes Cross = Attack and the target window (battle=target) Cross = the first foe; `talk` presses Cross when a page waits and every 40 flips otherwise.
+wait battle timeout=900
+talk idle=40 until nobattle timeout=9000
+talk idle=60 until control timeout=3000

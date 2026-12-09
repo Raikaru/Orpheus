@@ -1,0 +1,61 @@
+# Elizabeth's requests (fixture gf-24308-Save0-1-31: an authentic FES save, 1/31 Dark Hour at the Tartarus Entrance, PLv 99, 9,722,722 yen, request 55 "Defeat the ultimate opponent" taken: the first Shadow's death of
+# its fights used to be a SIGSEGV through these same tables, docs/p3/bug-classes.md class 28): Igor's "Check requests/compendium" -> Cancel request (the taken one: "a cancellation fee of 9000 yen will apply", Yes)
+# -> Accept request (the list of 99 requests, all Done / Closed: Cross does nothing, scrolling) -> View Compendium (the list only) -> Done -> Leave.
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=1
+press cross
+sleep 150
+log VR requests-menu
+press down
+sleep 30
+press cross
+sleep 150
+log VR cancel-list
+press cross
+talk idle=40 until choice_ready timeout=600
+include lib/choice_to.route N=0
+press cross
+sleep 250
+log VR canceled
+press cross
+sleep 150
+log VR back-in-menu
+press up
+sleep 30
+press cross
+sleep 150
+log VR accept-list
+press cross
+sleep 60
+press down
+sleep 20
+press up
+sleep 20
+press up
+sleep 60
+log VR accept-scrolled
+press circle
+sleep 150
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 150
+log VR compendium
+press circle
+sleep 150
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 120
+talk idle=40 until choice_ready timeout=1500
+include lib/choice_to.route N=2
+press cross
+talk idle=60 until field=f032_002 control timeout=3000
+log VR left

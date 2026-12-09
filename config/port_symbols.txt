@@ -1,0 +1,89 @@
+# Placements for undefined names that the decomp's symbol lists do not give (tools/gen_port.py tables). `name 0xADDR data|func`.
+# Persona 3 addresses reached from Izanagi's Persona 4 names through the identical-twin map (tools/p3/data/): a function by its byte-identical
+# twin, data by the twin functions' own references.
+HAnimClose 0x00465AE0 func  # p4func->norm-exact/high
+PL2LINK_DetachDolbyProLogicII 0x0055F598 func  # p4func->norm-exact/high
+PL2LINK_Encode 0x0055F620 func  # p4func->norm-exact/high
+ahxsbf_mult_win0 0x0054FA78 data  # p4func->norm-exact/high
+ahxsbf_mult_win1 0x0054FC68 data  # p4func->norm-exact/high
+ahxsbf_mult_win10 0x00550DD8 data  # p4func->norm-exact/high
+ahxsbf_mult_win11 0x00550FC8 data  # p4func->norm-exact/high
+ahxsbf_mult_win12 0x005511B8 data  # p4func->norm-exact/high
+ahxsbf_mult_win13 0x005513A8 data  # p4func->norm-exact/high
+ahxsbf_mult_win14 0x00551598 data  # p4func->norm-exact/high
+ahxsbf_mult_win15 0x00551788 data  # p4func->norm-exact/high
+ahxsbf_mult_win2 0x0054FE58 data  # p4func->norm-exact/high
+ahxsbf_mult_win3 0x00550048 data  # p4func->norm-exact/high
+ahxsbf_mult_win4 0x00550238 data  # p4func->norm-exact/high
+ahxsbf_mult_win5 0x00550428 data  # p4func->norm-exact/high
+ahxsbf_mult_win6 0x00550618 data  # p4func->norm-exact/high
+ahxsbf_mult_win7 0x00550808 data  # p4func->norm-exact/high
+ahxsbf_mult_win8 0x005509F8 data  # p4func->norm-exact/high
+ahxsbf_mult_win9 0x00550BE8 data  # p4func->norm-exact/high
+sfbuf_sjrbf_uuid 0x009A6EF0 data  # p4data->twin-ref/high
+kwlnHandleTimerInterrupt 0x00196FE0 func  # near twin kwlnT0OverflowHandler (edited, opcode shape .89): the TIMER0 INTC callback; M2 re-measures the boot constants
+kwlnTaskDumpAll 0x001948B0 func  # near twin (medium): the task-tree dump used by P4PC_DUMP_TASKS_FRAMES
+ADXRNA_GetNumRoom 0x00541AD8 func  # retail wrapper block 0x005419C0.. read by hand (the twin map had it at 0x00540098, a thunk to a syscall stub)
+ADXRNA_SetBitPerSmpl 0x00541BD0 func  # retail wrapper block read by hand: 0x00541BB8 is PS2RNA_SetOutBalance (P3 has a balance the P4 twin lacks)
+ADXRNA_Create 0x005419F8 func  # retail wrapper block
+ADXRNA_GetNumData 0x00541AC0 func  # retail wrapper block
+ADXRNA_SetPlaySw 0x00541A90 func  # retail wrapper block (AXRNA_SetPlaySw tail call)
+ADXRNA_SetTransSw 0x00541A78 func  # retail wrapper block (AXRNA_SetTransSw tail call)
+ADXRNA_SetNumChan 0x00541B58 func  # p4func->norm-exact-ambig-resolved/medium
+ADXRNA_SetSfreq 0x00541B70 func  # p4func->norm-exact-ambig-resolved/medium
+ADXRNA_SetStmHdInfo 0x00541CC8 func  # p4func->norm-exact-ambig-resolved/medium
+ADXSJD_Create 0x00541E28 func  # p4func->norm-exact/high
+ADXSJD_GetNumChan 0x00543118 func  # p4func->norm-exact-ambig-resolved/medium
+ADXSJD_GetTotalNumSmpl 0x00543178 func  # p4func->norm-exact-ambig-resolved/medium
+ADXSTM_GetStat 0x00546368 func  # p4func->norm-exact-ambig-resolved/medium
+ADXT_ExecFsSvr 0x0053E0B8 func  # the twin map's 0x0053B278 is the ROFS device removal (a 24-byte wrapper shape shared with it); 0x0053E0B8 is the file-server step the ADXSTM bind loop calls
+ADXT_Finish 0x00555658 func  # p4func->norm-exact/high
+ADXT_GetStat 0x005487A0 func  # p4func->norm-exact-ambig-resolved/medium
+ADXT_SetLnkSw 0x0054A928 func  # p4func->norm-exact-ambig-resolved/medium
+ADXT_Stop 0x00548678 func  # p4func->norm-exact-ambig-resolved/medium
+RwRasterDestroy 0x004CDE90 func  # p4func->norm-exact/high
+RwRasterLock 0x004CE200 func  # p4func->norm-exact/high
+RwRasterLockPalette 0x004CDF30 func  # p4func->norm-exact/high
+RwRasterUnlock 0x004CDE00 func  # p4func->norm-exact/high
+RwRasterUnlockPalette 0x004CDE40 func  # p4func->norm-exact/high
+_rwMatrixSetMultFn 0x004C2A30 func  # p4func->norm-exact/high
+_rwVectorSetMultFn 0x004C68C0 func  # p4func->norm-exact/high
+chkmemInitRenderWareMemoryFunctions 0x001040F0 func  # near twin (medium): the RenderWare allocator install
+memcardInitBackend 0x0018F100 func  # near twin (medium)
+sdkPadInit 0x00103000 func  # near twin (medium)
+# Izanagi's port_symbols.txt / port_symbols_manual.txt rows, translated (tools/p3/data twin map; 'twin-ref' = reached by the twin functions' own references):
+_rwFrameFreeListBlockSize 0x007CDD6C data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+_rwFrameFreeListPreallocBlocks 0x007CDD70 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+_rwPluginRegFreeListBlockSize 0x007CDD50 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+_rwPluginRegListPreallocBlocks 0x007CDD54 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+_rwStreamFreeList 0x0095FFB0 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+_rwStreamFreeListBlockSize 0x007CDD3C data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+_rwStreamFreeListPreallocBlocks 0x007CDD40 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+toolkitRegEntriesSpace 0x0095FFE0 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+mwsfd_init_flag 0x007B2F4C data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+sjuni_vtbl 0x007B0CA0 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+ADXM_IsSetupThrd 0x00540550 func  # translated from Izanagi's placement through the twin map (norm-exact-ambig-resolved/medium)
+ADXM_WaitVsync 0x00540FE0 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+_rpGeometryNativeWrite 0x0049E830 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+_rpGeometryNativeSize 0x0049ECD0 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+_rpWorldSectorNativeWrite 0x0049EE70 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+_rpWorldSectorNativeSize 0x0049F340 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+_rwpathisabsolute 0x004C79E0 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+_rxWorldDevicePluginAttach 0x004A5100 func  # translated from Izanagi's placement through the twin map (norm-exact/high)
+clumpModule 0x007CE820 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+lightModule 0x007CE830 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+materialModule 0x007CE840 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+worldModule 0x007CE860 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+worldObjModule 0x007CE878 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+clumpTKList 0x0077DD00 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+worldTKList 0x0077DDD0 data  # translated from Izanagi's placement through the twin map (twin-ref/high)
+# M3 audio: the P4 names that src/cri/adxt_svr.c (translated from retail adxt_ExecHndl and its state steps) calls, at the P3 functions the retail `jal`s name (read off the asm of 0x0054BCD8, state DECINFO, in call order)
+ADXSJD_GetNumLoop 0x005431A8 func  # adxt_stat_decinfo
+ADXSJD_GetBlkSmpl 0x00543148 func  # adxt_stat_decinfo
+ADXSJD_GetLpEndOfst 0x00543238 func  # adxt_stat_decinfo
+ADXSJD_GetFormat 0x005430E8 func  # adxt_stat_decinfo
+ADXSJD_GetSpsdInfo 0x005433A0 func  # adxt_stat_decinfo
+ADXT_SetOutVol 0x00549480 func  # adxt_stat_decinfo
+ADXT_GetTranspose 0x0054A638 func  # adxt_stat_decinfo
+ADXT_SetTranspose 0x0054A630 func  # adxt_stat_decinfo
+ADXAMP_SetSfreq 0x00535DA8 func  # adxt_stat_decinfo

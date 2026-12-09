@@ -1,0 +1,15 @@
+# The Kyoto inn's hot spring, hiding (w4routes): the same fixture and way in as kyoto-hotspring.route (lib/w4_kyoto_bath.route), then the hide spot (`bathhouse_hide`, the box 3400 at (-145, -97, 1475): "Should we hide here?",
+# the first answer Yes: fade out, `Y_Misc_ScrCmd_CLEAR_FOLLOWER_MOVE_POINTS` starts the search, the party NPCs hide with him: Cross beside one of them is its own talk, `party_junpei` / `party_sanada` / `party_koromaru`). The route stops 3,000 flips after the hide
+# with exit 0: the branch's own end was not found (12,000 flips of Cross and the left stick in a probe: control comes and goes, the search does not end; the girls' events `f014_kyoto_mini_game_*` do not start). Exit 3: a step did not come.
+include lib/load_slot1_any.route
+include lib/w4_kyoto_bath.route
+teleport hit 3400 nudge=up post=3 press=cross
+sleep 30
+talk idle=60 until control or battle timeout=9000 else=stuck
+log W4 hidden
+sleep 3000
+log W4 hide-done
+exit 0
+label stuck
+log W4 stuck
+exit 3

@@ -1,0 +1,5 @@
+# w5routes: the memory card list (task mcProc: the list's cursor node is at work +0x39c > +0xc, its id +0 is the slot number 1..16): move the cursor to slot $N with `down` (the list wraps).
+wait tw=mcProc:0x39c>0xc>0:!0 timeout=900
+sleep 20
+spam down every=40 until tw=mcProc:0x39c>0xc>0:$N timeout=2400
+sleep 20

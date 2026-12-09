@@ -1,0 +1,13 @@
+# From the Tartarus Entrance (f032_002, a night) with control: the save point (hit box 3404 `save_point`, at (-794, -121)): Save -> slot 1 -> "Save file already exists. Overwrite?" Yes ->
+# "Save successful." The card of the run then holds the Entrance as slot 1 (rrun.sh --save-out); a fixture for a levelling chunk (lib/tartaros_grind.route) that a Game Over or a new process starts from.
+wait field=f032_002 control timeout=600
+teleport -794 3 -300 nudge=down post=4 press=cross
+sleep 150                                                  # "Checking memory card (8MB)"
+press cross                                                # slot 1
+sleep 80
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+press cross                                                # "Save successful."
+sleep 100
+wait control timeout=600

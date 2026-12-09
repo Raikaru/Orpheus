@@ -1,0 +1,22 @@
+# At the command wheel with its cursor on Attack (a fresh start: the wheel remembers the last command): Persona (down x4) -> the list (the cursor starts on Orpheus) -> Orpheus: the hero casts
+# Orpheus' Bash (6 HP) and Agi (3 SP) instead of Pixie's Dia ("Persona changed"; the turn goes on), then back to Skill (up x3), where lib/fight_skill.route expects the wheel.
+press down
+sleep 12
+press down
+sleep 12
+press down
+sleep 12
+press down
+sleep 15
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+press up
+sleep 12
+press up
+sleep 12
+press up
+sleep 15

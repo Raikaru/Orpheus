@@ -1,0 +1,65 @@
+# w5routes: the save screens (the memory card UI: tasks mcProc / mcWNDProc and their draws), from a community save at the Tartarus Entrance (gf-23592-Save2-1-31: 1/31 Dark Hour, the save point = hit box 3404
+# at (-794, -121); standing on it a Cross opens it again). The card has 16 slots ("Save where?"; the list's cursor node is read: `lib/w5_mc_slot.route`): the EMPTY slot 2 (saved at once: "Save successful."),
+# slot 1 EXISTING ("Save file already exists. Overwrite the file?" opens on No: Cross = No = back to the list; Left + Cross = Yes), Circle out of the list (nothing saved),
+# and an empty slot far down (16) saved. Ends with slots 1, 2 and 16 on the card (`--save-out`: the fixture of ui-load.route).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+teleport -794 3 -300 nudge=down post=4 press=cross
+wait task=mcProc timeout=900
+sleep 200
+include lib/w5_mc_slot.route N=2
+log SAVE list
+press cross
+sleep 200
+log SAVE slot2-new
+press cross
+wait notask=mcProc timeout=900
+wait control timeout=900
+sleep 30
+# second visit: slot 1 exists: Overwrite? No (back to the list), then Yes
+press cross
+wait task=mcProc timeout=900
+sleep 200
+include lib/w5_mc_slot.route N=1
+press cross
+sleep 120
+log SAVE overwrite-ask
+press cross
+sleep 120
+log SAVE overwrite-no
+press cross
+sleep 120
+press left
+sleep 40
+press cross
+sleep 200
+log SAVE slot1-overwritten
+press cross
+wait notask=mcProc timeout=900
+wait control timeout=900
+sleep 30
+# third visit: Circle out of the list ("Save where?": Back) without saving
+press cross
+wait task=mcProc timeout=900
+sleep 200
+include lib/w5_mc_slot.route N=2
+log SAVE list-back
+press circle
+wait notask=mcProc timeout=900
+wait control timeout=900
+sleep 30
+# fourth visit: the far slot
+press cross
+wait task=mcProc timeout=900
+sleep 200
+include lib/w5_mc_slot.route N=16
+log SAVE list-far
+press cross
+sleep 200
+log SAVE far-slot
+press cross
+wait notask=mcProc timeout=900
+wait control timeout=900
+log SAVE done
+exit 0

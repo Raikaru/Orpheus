@@ -1,0 +1,41 @@
+# Translated from Izanagi's native_names.txt through the identical-twin map (tools/p3/xlate_config.py).
+0x00562308 SJRBF_Finish  # P3 twin of P4 0x004EDF98 | sj_rbf retail lock wrapper + inner; E-codes none agree with re4/sj_rbf.c; retail also counts SJ init levels (0x004ED3E8/0x004ED420), not modelled
+0x00562F10 SJUNI_Finish  # P3 twin of P4 0x004EEBA0 | retail SJUNI_Finish wrapper: src/cri/sj_uni.c
+0x00562F90 SJUNI_Create  # P3 twin of P4 0x004EEC20 | retail SJUNI_Create(mode, work, wksize) wrapper of 0x004EEC78: src/cri/sj_uni.c
+0x00555E48 cvFsSetDefDev  # P3 twin of P4 0x004E1AD8 | retail cvFsSetDefDev: same error texts (#1, #2) and logic as re4/cri_cvfs.c
+0x00546058 ADXSTM_Destroy  # P3 twin of P4 0x004D1CE8 | retail wrapper (empty ADX lock pair around the inner 0x004d1d18, which re4/adx_stmc.c marks as ADXSTM_Destroy)
+0x00546718 ADXSTM_SetEos  # P3 twin of P4 0x004D23A8 | retail wrapper of the inner 0x004d23e8: eos sector = n, or the sector count (+0x14) when n < 0, as re4 ADXSTM_SetEos
+0x00546FA0 ADXSTM_SetBufSize  # P3 twin of P4 0x004D2C30 | retail wrapper of the inner 0x004d2c88: +0x1c = a1, +0x18 = a2, returns 1, as re4 ADXSTM_SetBufSize (rd_min, rd_max)
+0x00545FC8 ADXSTM_Create  # P3 twin of P4 0x004D1C58 | retail wrapper (empty ADX lock pair) of the inner 0x004d1ca0: mode < 256 takes a real-time slot (0x004d1ab0), else a normal one (0x004d1b88), as re4 ADXSTM_Create (sj, mode)
+0x005466B8 ADXSTM_EntryEosFunc  # P3 twin of P4 0x004D2348 | retail wrapper of the inner 0x004d2398: +0x38 = function, +0x3c = object, as re4 ADXSTM_EntryEosFunc
+0x0053CEB8 ADXF_CloseAll  # P3 twin of P4 0x004C8B48 | retail empty-lock wrapper around 004c8b70: close every used retail ADXF handle
+0x005492C8 ADXT_GetOutPan  # P3 twin of P4 0x004D4F58 | retail wrapper of the inner 0x004d4fa0 (marker): outpan[ch], 0 and the error text for NULL
+0x005497F8 ADXT_SetSvrFreq  # P3 twin of P4 0x004D5488 | retail wrapper of the inner 0x004d54c8 (marker): svrfreq (+0x38) and the last-frequency word 0x00724e70
+0x0054CA08 ADXT_ExecHndl  # P3 twin of P4 0x004D8698 | retail adxt_ExecHndl, translated in src/cri/adxt_svr.c with its state steps (re4/adx_tsvr.c is excluded); re4 ADXT_ExecServer calls it by this name
+0x0054A530 ADXT_GetStatPause  # P3 twin of P4 0x004D61C0 | retail wrapper of the inner 0x004d61f8 (marker): the pause byte (+0x72), 0 and the error text for NULL
+0x0053A138 ADX_DecodeInfoAinf  # P3 twin of P4 0x004C5DC8 | retail 0x004c5dc8 is the AINF block reader that src/cri/adx_hdr.c defines under the decomp name; the retail-address name used by src/cri/adxt_start.c and the ADXT callers resolved to a trap stub
+0x0053CEE0 ADXF_CloseAll  # P3 twin of P4 0x004C8B70 | inner of the existing 0x004c8b48 wrapper
+0x00546E38 cvFsExecServer  # P3 twin of P4 0x004D2AC8 | locked CVFS server pump wrapper
+# native CRI audio (docs/p3/AUDIO-NATIVE.md): ADXSTM, CVFS natives replace their translations; this line changes when overrides/ shrinks so that every build regenerates the mirror
+# nadx: overrides/ now has 684 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 683 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 679 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 665 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 665 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+0x00532F60 ACSSND_Stop  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x005334A8 ACSSND_SetLpFlg  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x005337A8 ACSSND_GetActiveAdxt  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x00533808 ACSSND_GetNextAdxt  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x00533880 ACSSND_GetAdxt  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x00533900 ACSSND_GetNumAdxt  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x00534A88 ACSSVR_Init  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x00534B60 ACSSVR_Finish  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+0x00534DB0 ACSSVR_DestroySnd  # ACS hand port (src/cri/acs.c, acssnd.c, from the retail instructions at this address) replaces the literal translation
+# nadx: overrides/ now has 636 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+0x00533238 ACSSND_SetOutVol  # ACS hand port (src/cri/acssnd.c, from the retail instructions at this address; the retail function at 0x00533340, ACSSND_SetTrackVol, was the dead second half of the translation) replaces the literal translation
+0x00534E28 ACSSVR_CalcWorkCprm  # hand port src/platform/cri_asm_callees.c (the same arithmetic as the translation, checked against it line by line)
+# nadx: overrides/ now has 623 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 615 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 597 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 591 translations (a changed input: deleted overrides alone do not regenerate the mirror)
+# nadx: overrides/ now has 590 translations (a changed input: deleted overrides alone do not regenerate the mirror)

@@ -1,0 +1,104 @@
+# The Velvet Room's special fusion (fixture rd-u38az6-1102-Save0-11-2: PLv 47, a full stock of 12): Black Frost (Fool, Lv 34) = Jack Frost + Pyro Jack + King Frost + Queen Mab, the Cross Spread (4 cards), no Social Link
+# needed (Megami Tensei wiki "Special fusion", Persona 3 table). The stock holds a Black Frost already (a Persona the stock has cannot be made again: "You already seem to have that Persona."), and is full:
+# (with the four in the stock Igor says "This is an interesting combination..." and the Cross Spread shows the result by itself: "If you perform a Cross Spread fusion, the following will result...", no cards are picked, a "Which Persona?" list of the three recipes the four could make: Alice and Girimehkala are dashed, Black Frost is the third)
+# so a normal fusion first (Black Frost + Orpheus -> Slime: 12 -> 11), then Queen Mab from the compendium (View Compendium, By LV, Summon: Elizabeth's price, Yes), then the Cross Spread.
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+press cross
+sleep 100
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 120
+press cross
+sleep 60
+include lib/vr_fuse_commit.route
+log VR black-frost-used
+press circle
+sleep 100
+talk idle=40 until choice_ready timeout=1500
+include lib/choice_to.route N=1
+press cross
+sleep 150
+press down
+sleep 25
+press down
+sleep 30
+press cross
+sleep 150
+press r1
+sleep 150
+press down
+sleep 25
+press down
+sleep 25
+press down
+sleep 25
+press down
+sleep 25
+press down
+sleep 40
+log VR queen-mab-selected
+press cross
+sleep 150
+press cross
+talk idle=40 until choice_ready timeout=800
+include lib/choice_to.route N=0
+press cross
+sleep 250
+press cross
+sleep 150
+log VR queen-mab-summoned
+press circle
+sleep 120
+press circle
+sleep 100
+talk idle=40 until choice_ready timeout=1500
+include lib/choice_to.route N=0
+press cross
+wait msg_ready timeout=1500
+log VR igor-remark
+press cross
+sleep 200
+press right
+sleep 25
+press right
+sleep 40
+log VR cross-spread
+press cross
+sleep 120
+wait msg_ready timeout=800
+press cross
+sleep 150
+log VR which-persona
+press down
+sleep 25
+press down
+sleep 40
+press cross
+sleep 100
+include lib/vr_fuse_commit.route
+log VR special-fused
+press circle
+sleep 100
+talk idle=40 until choice_ready timeout=1500
+include lib/choice_to.route N=2
+press cross
+talk idle=60 until field=f032_002 control timeout=3000
+log VR left

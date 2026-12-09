@@ -1,0 +1,19 @@
+# lib/fight_skill.route after fights with Bash (lib/fight_bash.route): the skill list remembers Bash, so the first turn moves the cursor to Agi (`down`: Bash, Agi, Tarunda) before the casts; later turns repeat it.
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+press cross
+sleep 40
+press down
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+include fight_skill.route
+goto done
+label allout
+press cross
+sleep 100
+include fight_skill.route
+label done

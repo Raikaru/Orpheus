@@ -1,0 +1,49 @@
+# config/ronly_ledger.tsv: host data objects that C reads and no C function writes (tools/p3/audit_ronly.py, docs/p3/bug-classes.md class 28). name <TAB> reason <TAB> what was checked
+# A symbol that holds retail data (a table pointer that retail's .sdata initialises: gFclShopSlots) must NOT be here: place it (config/port_symbols_manual.txt). Regenerate the list with `audit_ronly.py --list`.
+gFrameDuration	C initialiser (a constant table or value of the decomp)	the definition has an initialiser; the matched decomp's bytes are retail's
+g18deg	C initialiser (a constant table or value of the decomp)	the definition has an initialiser; the matched decomp's bytes are retail's
+gScrMemory	C initialiser (a constant table or value of the decomp)	the definition has an initialiser; the matched decomp's bytes are retail's
+gNumOfDaysInMonths	C initialiser (a constant table or value of the decomp)	the definition has an initialiser; the matched decomp's bytes are retail's
+sAspectWidth	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4gl_layout_model_scale.previousRatio	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4gl_layout_model_scale.fit	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+__environ@GLIBC_2.0	host libc object	not game data
+stderr@GLIBC_2.0	host libc object	not game data
+stdout@GLIBC_2.0	host libc object	not game data
+htg_ci_err_func	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+htg_ci_err_obj	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+ahxexecfunc	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+ahxsetdecsmplfunc	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+ahxsetsjifunc	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+lsc_stat_func	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+lsc_stat_obj1	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+lsc_stat_obj2	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+pl2enc_err_obj	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)
+p4pc_trap_hook	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4pc_flip_observer	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4pc_kt_host_now	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4pc_clock_hold	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4report_crc32.table	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sOriginShift	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sTelePos.0	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sTelePos.1	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sTelePos.2	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sHero.0	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sHero.1	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sHero.2	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4_battle_sim_renderless	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4_battle_live_active	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4pc_align_rng_calls_enabled	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+pending	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+selected	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+frame_driven	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4_os_fault_note	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4pc_movie_replay	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+p4_sfd_invalid_condition_key.reported	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sDiagVolumeRatio	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+sModelAnchor	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+scene_fov_log.lastIn	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+scene_fov_log.lastOut	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+im2d_canvas.solidOffset	port-side host variable (platform, renderer, input script, audio, crash handler, movie): not a retail word	no retail address; defined and read in src/
+adxt_def_svrfreq	port-owned storage (src/cri/p3_cri_storage.c); retail keeps the default server frequency at 0x00793b1c	ELF word is 0 (measured, SLUS_216.21)
+pl2enc_err_func	CRI callback / object slot that library code reads; the mirror has no writer (a setter nothing in a P3 route calls)	port-owned or decomp-defined zero; retail's word not measured (only adxt_def_svrfreq: ELF 0 at 0x00793b1c)

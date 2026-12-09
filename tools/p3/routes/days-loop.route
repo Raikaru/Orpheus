@@ -1,0 +1,14 @@
+# The day loop over a stretch of the year (w3routes): `lib/sleep_day.route` $N times from a loaded Evening fixture (default 16): every day passes in its own way (classes, lunch, the week's school days, Sundays and
+# holidays at the bed, the free days of the Silver Week), the Evening's date is in the state log (`P4PC_INPUT_STATE_LOG=1`). Stops at the first state `lib/to_evening.route` cannot take home (its assertion; the full moons
+# and the story days: a fixture's next operation). ROUTE_PARAMS="N=24". Fixtures: gf-p3v-15536-Save5-9-11 (9/11 -> 10/3, N=16), gf-24308-Save8-1-10 (1/10 -> 1/30, N=18), dorm-5-11-evening-b (5/11 -> 6/8, N=24: the midterm exams of 5/18-5/23, the club day of 5/27; the last day ends at the Emperor's wheel).
+default N 16
+include lib/load_slot1_any.route
+zero 0
+label loop
+goto done if ctr0>=$N
+include lib/sleep_day.route
+inc 0
+log W3 day-done
+goto loop
+label done
+exit 0

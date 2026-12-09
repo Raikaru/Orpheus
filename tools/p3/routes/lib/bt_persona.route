@@ -1,0 +1,9 @@
+# Switch the Persona (the wheel's Persona entry, the list's persona $PERSONA): free, the wheel comes back for the same turn. Ends at a ready wheel.
+wait wheel_ready stable=3 timeout=1500 else=^fail
+nav down until wheel=4 timeout=900 else=^fail
+press cross
+wait bstate=3 bsub=0 ui_ready stable=3 timeout=300 else=^fail
+nav down until personaid=$PERSONA timeout=900 else=^fail
+press cross
+sleep 20
+wait wheel_ready stable=3 timeout=900 else=^fail

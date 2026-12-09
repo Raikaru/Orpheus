@@ -1,0 +1,10 @@
+# One visit of Thebel from the Entrance (control, healed): the Clock gate ("Are you ready?" Yes), the fights and the climb of lib/grind_loop.route, the Access Point back to the Entrance.
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+hold up 6
+include grind_loop.route

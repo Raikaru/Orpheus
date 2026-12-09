@@ -1,0 +1,6 @@
+# Callees the decomp mirror defines (a C body, not stripped, no override) with a narrow result type, called by a translated override that reads the result
+# (tools/p3/mips2c_ee.py declares them with this type; EE_S32() then extends the value as the MIPS callee's $v0 was). Izanagi 001286 did the same for the port's
+# own externs (func_004beec0 and friends: src/cri). Found by comparing the generated mirror (gen/decomp/src) against the extern lines of overrides/.
+004a9bd0 uint8_t    # u8  FUN_004a9bd0 (rpworld.c)
+004ae1e0 uint8_t    # u8  FUN_004ae1e0 (rpworld.c)
+004b1b90 uint8_t    # bool (u8) FUN_004b1b90 (rt2d.c)

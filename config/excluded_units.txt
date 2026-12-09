@@ -1,0 +1,3 @@
+# Units removed from config/units.txt. Format: <unit> <reason>.
+# The functions of an excluded unit are traps (tools/gen_port.py tables).
+

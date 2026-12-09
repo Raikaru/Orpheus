@@ -1,0 +1,99 @@
+# The Velvet Room's second menu (fixture rd-u38az6-1102-Save0-11-2: 11/2 Dark Hour at the Tartarus Entrance, PLv 47, stock of 12, compendium 23%, 333,583 yen, every Elizabeth request closed):
+# one normal fusion to free a slot of the full stock (Orpheus + Narcissus -> Unicorn: velvet-fuse.route's), then "Check requests/compendium": Accept request (the list: all closed), View Compendium (By LV, a Persona's status,
+# Summon: Elizabeth's price, Yes), Register Persona (the stock's list, a status page, "replace the record?" Yes), Talk (the conversation topics), Done; then Leave (the Entrance with control again).
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+press cross
+sleep 100
+press cross
+sleep 100
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 60
+include lib/vr_fuse_commit.route
+log VR fused
+press circle
+sleep 100
+talk idle=40 until choice_ready timeout=1500
+include lib/choice_to.route N=1
+press cross
+sleep 150
+log VR requests-menu
+press cross
+sleep 150
+press cross
+sleep 60
+log VR accept-list
+press circle
+sleep 120
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 150
+press r1
+sleep 60
+press down
+sleep 30
+press cross
+sleep 150
+log VR status
+press cross
+talk idle=40 until choice_ready timeout=800
+include lib/choice_to.route N=0
+press cross
+sleep 200
+press cross
+sleep 200
+log VR summoned
+press circle
+sleep 120
+press down
+sleep 30
+press cross
+sleep 150
+press cross
+sleep 150
+log VR register-status
+press cross
+talk idle=40 until choice_ready timeout=800
+include lib/choice_to.route N=0
+press cross
+sleep 250
+log VR registered
+press cross
+sleep 200
+log VR after-register
+press circle
+sleep 120
+log VR registration-closed
+press down
+sleep 30
+press cross
+sleep 150
+log VR talk-topics
+press cross
+sleep 100
+talk idle=40 until msg_closed timeout=3000
+sleep 60
+log VR talked
+press circle
+sleep 150
+log VR back-in-menu
+press down
+sleep 30
+press cross
+sleep 120
+talk idle=40 until choice_ready timeout=1500
+include lib/choice_to.route N=2
+press cross
+talk idle=60 until field=f032_002 control timeout=3000
+log VR left

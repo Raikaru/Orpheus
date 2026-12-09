@@ -1,0 +1,11 @@
+# retail addresses never translated (an SDK syscall wrapper, an IOP call, a function with a hand-written native): one per line
+0057f768 # mwPlyInitSfdFx: src/movie/mwply.c
+00507050 # sceSifBindRpc: src/platform/p3_iop_stubs.c
+00506a70 # SIF packet internals
+0050b620 # sceSifAllocIopHeap: src/platform/p3_iop_stubs.c
+0055ff70 # PS2RNA_Init and the PS2RNA entries behind the ADXRNA wrappers: src/cri/adxrna_port.c (AXRNA, as Izanagi); no IOP renderer, no DTX
+00560698 # PS2RNA_Finish: src/cri/adxrna_port.c
+00560758 # PS2RNA_Create: src/cri/adxrna_port.c
+00524270 # strcpy: the host's (config/host_symbols_allow.txt), aliased by the tables step
+004adca0 # RwFreeListAlloc tail call through the allocator slot: overrides/004adca0.c (hand-written)
+004f1780 # RpSkyTexCacheRasterLock: overrides/004f1780.c (hand-written: the port has no GS texture ring, as Izanagi's 0x0040fcd0)

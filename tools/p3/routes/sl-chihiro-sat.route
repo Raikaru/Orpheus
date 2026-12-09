@@ -1,0 +1,22 @@
+# Social Link rank-up of the Justice link (w3routes): fixture gf-p3v-15536-Save5-9-11 (an original Persona 3 save in the FES layout: Fri 9/11 Evening, 1F Lounge, PLv 40): the Justice link (Chihiro, link 11) is at rank 9
+# with the rank-up due. The day loop to 9/12 (Sat), the 2F Hallway: the girl with the long brown hair and the red ! above her head is the type-3 resource 0c34 of that day at (-308, -262) (a red ! over an NPC = a rank-up
+# is due; Fuuka's has one too): rank 9 -> 10. Exit 4: the rank did not rise, 3: the walk or the day went another way.
+include lib/load_slot1_any.route
+include lib/w3_to_hall.route
+log W3 day
+assert date=9/12
+assert slrank=11:9
+include lib/w3_npc.route X=-308 Z=-262
+talk idle=60 until control timeout=14000
+goto j10 if slrank=11:10
+log W3 chihiro-no-rankup
+exit 4
+label j10
+log W3 chihiro-rank-10
+exit 0
+label freeday
+log W3 free-day
+exit 3
+label nonpc
+log W3 no-npc
+exit 3

@@ -1,0 +1,17 @@
+# The dorm lounge's TV (w3routes): fixture gf-p3v-15536-Save5-9-11 (an original Persona 3 save in the FES layout: Fri 9/11 Evening, 1F Lounge, PLv 40): the TV beside the sofa (hit box 3406, script `lounge_tv`, area 2: the
+# facing is looked for), the broadcast's pages until control, a second look at it (the news differs by the day). Exit 4: the TV did not answer.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+hold up 10
+include lib/mall_door.route X=-140 Z=-469 PROC=lounge_tv
+log W3 lounge-tv
+talk idle=40 until control timeout=3000 else=stuck
+log W3 tv-over
+sleep 60
+include lib/mall_door.route X=-140 Z=-469 PROC=lounge_tv
+talk idle=40 until control timeout=3000 else=stuck
+log W3 tv-over-2
+exit 0
+label stuck
+log W3 stuck
+exit 4

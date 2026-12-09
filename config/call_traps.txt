@@ -1,0 +1,29 @@
+# Exact surviving addressless call/address traps (tools/gen_port.py tables): Persona 4 names the port code uses that Persona 3 has no function
+# for. Each is a logged trap until M2 binds it to a P3 equivalent or the port code that uses it is rewritten for P3.
+p4only_func_004db430
+p4only_func_004de290
+# Persona 4 CRI/RenderWare/kernel names the port's glue calls whose Persona 3 twin is absent or not unique (tiny stubs the twin map cannot tell apart):
+ADXAMP_SetSfreq
+ADXB_EntryAhxFunc
+ADXB_SetAhxExtFunc
+ADXSJD_GetBlkSmpl
+ADXSJD_GetFormat
+ADXSJD_GetLpEndOfst
+ADXSJD_GetNumLoop
+ADXSJD_GetSpsdInfo
+ADXSTMF_ExecHndl
+ADXT_GetObj
+ADXT_GetTime
+ADXT_GetTranspose
+ADXT_SetOutVol
+ADXT_SetTranspose
+LSC_SetStmHndl
+RpMaterialCreate
+RwFrameRegisterPlugin
+RwFreeListForAllUsed
+SFTIM_GetVideoStartSample
+SFTIM_SetStartTime
+calGetDayEntryByPhase
+shdSpriteDrawNow
+# Persona 4-only functions of the port's CRI/RenderWare translations (no P3 twin; the retargeter renamed them p4only_*):
+p4only_func_005125f8

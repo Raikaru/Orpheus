@@ -1,0 +1,45 @@
+# lib/tartaros_floors.route: Thebel floors 6-9 from a floor >= 6 with control (after lib/tartaros_gate.route): a fight with every living Shadow with the player's advantage (the swing hits first:
+# `teleport enemy off=0,120 nudge=up post=3 press=cross`) and Orpheus' Agi (lib/fight_skill.route, the wheel on Skill); the party is healed from the field menu between the fights (lib/field_heal.route:
+# Pixie's Dia, lib/field_soul.route: Snuff Soul) and goes up when the floor has no Shadow left; it leaves by the floor's Access Point (`teleport ap`: the marker of gFldDungeonTeleport, not a hit box of the table: "Good, you found the Access Point." / Yes: the
+# Entrance heals the party) when it is hurt (the protagonist under 35 HP, a member dead) or the floor is 9 (the guardian of 10F, Dancing Hand, is not met). Ends at the Entrance with control.
+label next
+goto done if field=f032_002 control
+goto heal if fpc1<80 or fpc2<50 or fpc5<50
+label healed
+goto leave if fhero<35 or fdead
+goto fight if enemy
+goto leave if floor=9
+label up
+goto leave if floor=9                     # never beyond in-game 8F
+label upgo
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto next
+label heal
+include field_heal.route
+include field_soul.route
+goto healed
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=nofight
+talk idle=60 until battle=command timeout=3000
+include fight_skill.route
+talk idle=60 until control timeout=6000
+goto next
+label nofight
+spam circle every=20 until control timeout=900
+goto up
+label leave
+goto ap if access
+goto stuck if floor=9
+goto upgo
+label ap
+teleport ap nudge=up post=3 press=cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until field=f032_002 control timeout=4000
+goto next
+label stuck
+assert access
+label done

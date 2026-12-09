@@ -1,0 +1,3 @@
+# Translated from Izanagi's unbound_natives.txt through the identical-twin map (tools/p3/xlate_config.py).
+0x005994F0 SFD_GetPlyInf  # P3 twin of P4 0x00525180 | RE4 body differs from retail. Callers are the mwPlyGetNumSkipDec / mwPlyGetNumDropFrm / mwPlyGetPlyInf / mwPlyGetFlowInf getters, which nothing calls.
+0x0059B4F0 SFTRN_Init  # P3 twin of P4 0x00527180 | RE4 body differs from retail. Retail: mwPlyInitSfdFx -> mwPlySfdInit -> SFLIB_Init; the port replaces mwPlyInitSfdFx by the no-op seam (config/mirror_fixes.txt, p4pc_mwply_init).

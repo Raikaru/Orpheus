@@ -1,0 +1,9 @@
+# From dorm-4-21-evening (the lounge, 4/21 Evening): four days of "Sleep earlier" (4/22 and 4/24 pass in cut-ins, 4/23 has After School free time: the walk home), to 4/25 (Sa)
+# Evening in the lounge with control. The next day, a Sunday, ends with control in the protagonist's room (f007_001) instead: a free day needs its own fragment.
+include lib/load_slot1.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+assert field=f007_002 control
+shot lounge-4-25

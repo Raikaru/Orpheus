@@ -1,0 +1,15 @@
+# The fusion's last steps: the preview pages, Igor's "Is this Persona acceptable?" (Yes), the effect (tasks fclCmbEffCalc ... psModel: ~520 flips) and what comes with it: the pages, the bonus EXP's level-up
+# screens (a result that levels up asks "Forget <skill>?" for each of its 8 skills when it has learned a 9th: the choice's cursor starts on No, so every one is moved to Yes, which ends the round);
+# ends at the spread menu ("What will you do?": Normal Spread, Triangle, Cross, Pentagon, Talk, Back) with the fusion done (the cards are gone from the stock, the result is in it).
+talk idle=40 until choice_ready timeout=3000
+include choice_to.route N=0
+press cross
+wait task=fclCmbEffCalc timeout=600
+label pages
+talk idle=40 until choice_ready or notask=fclCmbEffCalc timeout=3000
+goto done if notask=fclCmbEffCalc
+spam up every=12 until choice_cursor=0 timeout=300
+press cross
+goto pages
+label done
+sleep 100

@@ -1,0 +1,17 @@
+# dayloop.py: the Orpheus side of the retail stretch 'b407' (generated: dayloop.py route). A `log SEG<k>` marker starts each segment, a `dump c<k>` ends it.
+# One segment per line of segments.json: the kinds are in tools/p3/oracle/dayloop.py (L the sign-in sheet to the next control, F a day off, S1..S5 the walk home from Classroom 2-F).
+include ../../routes/lib/load_slot1.route
+log SEG1 L begin
+wait field=f007_002 control timeout=3000
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500
+press down
+wait choice_cursor=1
+press cross
+talk idle=60 until proc_end=f009_001_init timeout=14000
+sleep 30
+dump c1
+log SEG1 end
+sleep 20
+exit 0

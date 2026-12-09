@@ -1,0 +1,26 @@
+# Thebel 2F-4F with control, the guardian of 5F beaten: fight every living Shadow of the floor with the player's advantage (the swing hits first: `teleport enemy off=0,120 nudge=up post=3 press=cross`)
+# and Orpheus' Agi (lib/fight_skill.route) while the party is fit; when the floor has no Shadow left go up (`teleport hit 3400`: the stairs, floors 2, 3, 4, then Thebel 5F); when the hero is below
+# 60 HP, an ally below 45 or someone is dead (a fight of three Shadows costs the party about 40 HP each), climb without fighting. On Thebel 5F: the Access Point (lib/dungeon_pad.route): the Entrance heals the party.
+label next
+goto done if field=f032_002 control
+goto pad if field=f051_004
+goto up if herohp<60 or allylow<45 or anydead
+goto fight if enemy
+label up
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto next
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=nofight
+include fight_skill.route
+talk idle=60 until control timeout=6000
+goto next
+# the swing found nothing (the Shadow is gone, or a party member stood closer: his menu opens): back out and go up instead
+label nofight
+spam circle every=20 until control timeout=900
+goto up
+label pad
+include dungeon_pad.route
+label done

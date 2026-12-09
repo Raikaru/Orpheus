@@ -1,0 +1,10 @@
+# From the 1F Lounge with control on 6/6 (a loaded sheet: dorm-6-6-evening-strong*) to the first command wheel of the Emperor and the Empress: lib/sleep_day.route up to its to_evening (which ends the run at the wheel with a shot and `exit 0`):
+# the room door, "Go back", Sleep earlier, then lib/to_emperor.route (6/7 the bed, 6/8 the walk home, the Command Room, the school at night, the three Arqa floors, Fuuka; no exit).
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+include to_emperor.route

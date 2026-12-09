@@ -1,0 +1,274 @@
+# Reviewed P4 -> P3 pairs for the P4 RenderWare library that the identical-twin map cannot give: `code|data <p4 addr> <p3 addr>  # why`.
+code 003e9eb0 004cb9f0   # RwFrameRegisterPlugin: P3's port native (src/platform/rw_frame_register.c) forwards to the library's API function
+# P4 SDK/IOP natives re-addressed in M2 (the address-offset runs of the SDK blocks; instruction shape >= 0.95, same length): the library's calls to them
+code 003bcbc0 0048ea90   # p4only native, shape 1.00
+code 003dc490 004bdb30   # p4only native, shape 1.00
+code 003de2d0 004c08a0   # p4only native, shape 1.00
+code 003de2f0 004c08a0   # p4only native, shape 1.00
+code 003df240 004c17f0   # p4only native, shape 1.00
+code 003e9eb0 004cb9f0   # p4only native, shape 1.00
+code 003f69f0 004d84a0   # p4only native, shape 1.00
+code 003f98a0 004db350   # p4only native, shape 0.99
+code 003fb3f0 004dcea0   # p4only native, shape 0.99
+code 003fd630 004df0e0   # p4only native, shape 0.96
+code 003fe1f0 004dfca0   # p4only native, shape 1.00
+code 00402390 004e3e40   # p4only native, shape 1.00
+code 00402410 004e3ec0   # p4only native, shape 1.00
+code 00402470 004e3f20   # p4only native, shape 1.00
+code 00402510 004e3fc0   # p4only native, shape 1.00
+code 00402570 004e4020   # p4only native, shape 1.00
+code 00407c10 004e96c0   # p4only native, shape 1.00
+code 00407d10 004e97c0   # p4only native, shape 1.00
+code 004214c0 00502e40   # p4only native, shape 1.00
+code 00421500 00502e80   # p4only native, shape 1.00
+code 00421550 00502ed0   # p4only native, shape 1.00
+code 004215b0 00502f30   # p4only native, shape 1.00
+code 00421600 00502f80   # p4only native, shape 1.00
+code 00421610 00502f90   # p4only native, shape 1.00
+code 00421650 00502fd0   # p4only native, shape 1.00
+code 00421660 00502fe0   # p4only native, shape 1.00
+code 00421690 00503010   # p4only native, shape 1.00
+code 004216a0 00503020   # p4only native, shape 1.00
+code 004216b0 00503030   # p4only native, shape 1.00
+code 004216c0 00503040   # p4only native, shape 1.00
+code 00421720 005030a0   # p4only native, shape 1.00
+code 00421730 005030b0   # p4only native, shape 1.00
+code 00421740 005030c0   # p4only native, shape 1.00
+code 00421770 005030f0   # p4only native, shape 1.00
+code 00421780 00503100   # p4only native, shape 1.00
+code 00421830 005031b0   # p4only native, shape 1.00
+code 00421a60 005033e0   # p4only native, shape 1.00
+code 00421b80 00503500   # p4only native, shape 1.00
+code 004244c8 00505e48   # p4only native, shape 1.00
+code 004258b0 00507230   # p4only native, shape 0.96
+code 00426cf0 00508670   # p4only native, shape 0.99
+code 00426f80 00508900   # p4only native, shape 0.99
+code 004270f8 00508a78   # p4only native, shape 0.99
+code 00427338 00508cb8   # p4only native, shape 0.99
+code 004275a8 00508f28   # p4only native, shape 0.99
+code 00427868 005091e8   # p4only native, shape 1.00
+code 00429358 0050acd8   # p4only native, shape 0.99
+code 0042b3e0 0050cd60   # p4only native, shape 1.00
+code 0042b3f0 0050cd70   # p4only native, shape 1.00
+code 0042e2b8 0050fc38   # p4only native, shape 1.00
+code 0042efe0 00510960   # p4only native, shape 1.00
+code 0042f4b0 00510ef0   # p4only native, shape 1.00
+code 0042f548 00510f88   # p4only native, shape 1.00
+code 0042f6f8 00511138   # p4only native, shape 1.00
+code 00430210 00511c50   # p4only native, shape 1.00
+code 00430f80 005129c0   # p4only native, shape 1.00
+code 004316a8 005130e8   # p4only native, shape 1.00
+code 0043a978 0051c3b8   # p4only native, shape 0.99
+code 0043bcb8 0051d6f8   # p4only native, shape 1.00
+code 0043ef80 005209c0   # p4only native, shape 1.00
+code 00443f18 00525958   # p4only native, shape 1.00
+code 004494b8 0052b380   # p4only native, shape 0.98
+code 0044a138 0052c000   # p4only native, shape 1.00
+code 0044a700 0052d428   # p4only native, shape 0.99
+code 0044e1c0 00531288   # p4only native, shape 1.00
+code 004bd658 005319c8   # p4only native, shape 1.00
+code 004bd670 005319e0   # p4only native, shape 1.00
+code 004bd6a0 00531a10   # p4only native, shape 1.00
+code 004bdfa0 00532310   # p4only native, shape 1.00
+code 004bfb28 00533e98   # p4only native, shape 1.00
+code 004c0fe8 00535358   # p4only native, shape 1.00
+code 004c1038 005353a8   # p4only native, shape 0.95
+code 004c3178 005374e8   # p4only native, shape 1.00
+code 004c31b8 00537528   # p4only native, shape 1.00
+code 004c54d8 00539848   # p4only native, shape 1.00
+code 004c54e0 00539850   # p4only native, shape 1.00
+code 004c7228 0053b598   # p4only native, shape 1.00
+code 004c7230 0053b5a0   # p4only native, shape 1.00
+code 004c7b80 0053bef0   # p4only native, shape 0.97
+code 004c7ef8 0053c268   # p4only native, shape 1.00
+code 004c9888 0053dbf8   # p4only native, shape 1.00
+code 004c9a28 0053dd98   # p4only native, shape 0.99
+code 004c9bb8 0053df28   # p4only native, shape 1.00
+code 004c9d18 0053e088   # p4only native, shape 1.00
+code 004c9d30 0053e0a0   # p4only native, shape 1.00
+code 004cb728 0053fa98   # p4only native, shape 1.00
+code 004cb750 0053fac0   # p4only native, shape 1.00
+code 004cb880 0053fbf0   # p4only native, shape 0.95
+code 004cb988 0053fcf8   # p4only native, shape 0.98
+code 004cc218 00540588   # p4only native, shape 1.00
+code 004cc9d0 00540d40   # p4only native, shape 1.00
+code 004cc9e8 00540d58   # p4only native, shape 1.00
+code 004ccc98 00541008   # p4only native, shape 1.00
+code 004cd170 005414e0   # p4only native, shape 1.00
+code 004cd1a0 00541510   # p4only native, shape 1.00
+code 004d18c8 00545c38   # p4only native, shape 1.00
+code 004d18d0 00545c40   # p4only native, shape 1.00
+code 004d2db0 00547120   # p4only native, shape 1.00
+code 004d3228 00547598   # p4only native, shape 1.00
+code 004d8830 0054cba0   # p4only native, shape 1.00
+code 004d9478 0054d7e8   # p4only native, shape 1.00
+code 004d94a8 0054d818   # p4only native, shape 1.00
+code 004d97c8 0054db38   # p4only native, shape 0.98
+code 004d98d8 0054dc48   # p4only native, shape 0.96
+code 004d9a58 0054ddc8   # p4only native, shape 1.00
+code 004d9a90 0054de00   # p4only native, shape 1.00
+code 004d9aa8 0054de18   # p4only native, shape 1.00
+code 004d9ae0 0054de50   # p4only native, shape 1.00
+code 004d9b20 0054de90   # p4only native, shape 1.00
+code 004d9cd8 0054e048   # p4only native, shape 1.00
+code 004d9d48 0057bf78   # p4only native, shape 1.00
+code 004d9ef0 0054e260   # p4only native, shape 1.00
+code 004da768 0054ead8   # p4only native, shape 0.98
+code 004db430 0054f7a0   # p4only native, shape 1.00
+code 004db448 0054f7b8   # p4only native, shape 1.00
+code 004dd608 00551978   # p4only native, shape 1.00
+code 004dd840 00551bb0   # p4only native, shape 1.00
+code 004dd880 00551bf0   # p4only native, shape 0.99
+code 004ddc10 00551f80   # p4only native, shape 1.00
+code 004ddc98 00552008   # p4only native, shape 1.00
+code 004de2c0 00552630   # p4only native, shape 1.00
+code 004de998 00553fa8   # p4only native, shape 1.00
+code 004def18 00553288   # p4only native, shape 0.97
+code 004defa0 00553310   # p4only native, shape 1.00
+code 004defe8 00553358   # p4only native, shape 0.97
+code 004df068 005533d8   # p4only native, shape 1.00
+code 004df098 00553408   # p4only native, shape 1.00
+code 004df1a0 00553510   # p4only native, shape 1.00
+code 004dfc38 00553fa8   # p4only native, shape 1.00
+code 004e2360 005566d0   # p4only native, shape 0.98
+code 004e4698 00558a08   # p4only native, shape 1.00
+code 004e5b10 00559e80   # p4only native, shape 1.00
+code 004e5e28 0055a198   # p4only native, shape 1.00
+code 004e5e60 0055a1d0   # p4only native, shape 1.00
+code 004e6480 0055a7f0   # p4only native, shape 1.00
+code 004e6528 0055a898   # p4only native, shape 1.00
+code 004e6538 0055a8a8   # p4only native, shape 1.00
+code 004e6558 0055a8c8   # p4only native, shape 1.00
+code 004e6560 0055c3c8   # p4only native, shape 1.00
+code 004e6578 0055c480   # p4only native, shape 1.00
+code 004e75a0 0055b910   # p4only native, shape 1.00
+code 004e7a00 0055bd70   # p4only native, shape 1.00
+code 004e7a38 0055bda8   # p4only native, shape 1.00
+code 004e9e20 0055e190   # p4only native, shape 1.00
+code 004e9e38 0055e1a8   # p4only native, shape 1.00
+code 004e9e50 0055e1c0   # p4only native, shape 1.00
+code 004ea4e0 0055e850   # p4only native, shape 1.00
+code 004ed180 005614f0   # p4only native, shape 1.00
+code 004ed480 005617f0   # p4only native, shape 1.00
+code 004f0ec0 00565230   # p4only native, shape 1.00
+code 004f0ed8 00565248   # p4only native, shape 1.00
+code 004f1350 005656c0   # p4only native, shape 1.00
+code 004f1380 005656c0   # p4only native, shape 1.00
+code 004f5bf0 00569f60   # p4only native, shape 1.00
+code 004f8548 0056c8b8   # p4only native, shape 1.00
+code 004f8648 0056c9b8   # p4only native, shape 1.00
+code 004f86c8 0056ca38   # p4only native, shape 1.00
+code 00504d10 00579080   # p4only native, shape 1.00
+code 005097e8 0057db58   # p4only native, shape 1.00
+code 005125e0 00586950   # p4only native, shape 1.00
+code 00512b90 00586f00   # p4only native, shape 1.00
+code 00513d38 005880a8   # p4only native, shape 0.97
+code 005266d8 0059aa48   # p4only native, shape 1.00
+code 00526778 0059aae8   # p4only native, shape 1.00
+code 00526810 0059ab80   # p4only native, shape 1.00
+code 00528b40 0059ceb0   # p4only native, shape 1.00
+code 00528b78 0059cee8   # p4only native, shape 1.00
+code 00528b98 0059cf08   # p4only native, shape 1.00
+# names with no entry in the P4 symbol files
+name _rwDeviceGetHandle 00401450
+code 00401450 004e2f00   # P3 port native src/platform/rw_device_handle.c
+code 00415930 004f72d0   # `jr ra; li v0,1` (src/platform/rw_plugin_wrappers.c)
+code 00415950 004f72f0   # same
+# Shape-identical small asm functions that differ only in gp-relative displacements (instruction shape with gp offsets, %hi/%lo and call targets masked: exactly one P3 function has it)
+code 003b6680 00488550   # same shape, 396 instructions
+code 003c1d00 00492de0   # _rpGeometryOpen: lw/sw of geometryModule globalsOffset and numInstances (gp displacement +0x470, the same shift as worldModule 0x7647xx -> 0x7ce8xx)
+code 003c4010 00494ab0
+code 003ca830 0049ad80
+code 003cb1e0 0049b730
+# The two plugin registrations of func_003bfdf0 (P4) and func_004915c0 (P3) are the same code: first constructor 003bf1a0 -> 00490ca0, second 003bf1d0 -> 00490cd0 (read off the callers' lui/addiu pairs in order)
+code 003bf1a0 00490ca0
+code 003bf1d0 00490cd0
+data 00724840 007ce8bc   # RwFileSystemSetDefault's global (P4 absolute, P3 gp-relative: sw a0, -0x4434($28) at 0x004C0234): the device the file functions fall back to
+# The P3 platform pipeline creators (the kwln pipelines 0x1001 material, 0x1002 atomic, 0x1003 world sector, from func_0049c6c0 = _rpWorldPipelineOpen and its close, 0x0049c680).
+# The library's _rpWorldPipelineOpen/_rpWorldPipelineClose (identical twins of 0x0049c6c0/0x0049c680) call these by name; the P4 decomp has no symbol for them.
+bind _rpCreatePlatformMaterialPipelines 004a5210
+bind _rpCreatePlatformAtomicPipelines 004a5330
+bind _rpCreatePlatformWorldSectorPipelines 004a52a0
+bind _rpDestroyPlatformMaterialPipelines 004a5200
+bind _rpDestroyPlatformAtomicPipelines 004a5320
+bind _rpDestroyPlatformWorldSectorPipelines 004a5290
+# The RpUVAnim material extension offset (P4 D_0072483C = gp-0x48B4): the library's UVAnimConstructor/Attach stored it in zeroed library storage while the retail-twin destroyer
+# (func_003d72a0, literal 0x007CE8B4, P3's twin func_004b8920 reads gp-0x443C) read the retail word: the destroyer found offset 0 and RpClumpDestroy crashed on a material.
+data 0072483c 007ce8b4   # P3 gp-0x443C, read by the twin destroyer 0x004b8920 and the other P3 UV animation code
+# The nine remaining data imports of the library that had no P3 word (M3; tools/p3/data_import_map.py gives the evidence: the *registering* function of each module has an exact
+# high-confidence twin and registers the same plugin id and size, so the Open/Close wrappers that the twin map cannot tell apart are fixed by context, and the P3 words are read off them).
+# The P4 `D_007246B0` names are not their addresses (D_007246B0 = 0x007646b0 = gp-0x4A40): the key is the name's number as for 0072483c above.
+data 007246b0 007ce71c   # module 0x11D (size 4) open counter: P4 0x003901e0/0x00390210 registered by 0x00390520, P3 0x0045f490/0x0045f4c0 registered by 0x0045f7d0 (gp-0x45D4)
+data 007246b4 007ce720   # the same module's engine-block offset (the registrar stores the handle): P4 sw -0x4A3C at 0x00390544, P3 sw -0x45D0 at 0x0045f7f4
+data 007246ec 007ce754   # module 0x105 open counter: P4 0x0039ac20/0x0039ac40 registered by 0x0039b380, P3 0x00469dd0/0x00469df0 registered by 0x0046a530 (gp-0x459C)
+data 00764848 007ce8c8   # colorModule (RwModuleInfo of module 0x40D, `_rwColorOpen/Close`): the 8-byte struct whose second word is 0072484c
+data 0072484c 007ce8cc   # colorModule.numInstances: P4 0x003df440/0x003df460 registered by 0x003e85a0 (id 0x40D), P3 0x004c1bc0/0x004c1be0 registered by 0x004ca190 (gp-0x4424)
+data 008866d8 007cdd38   # the free list's prealloc flag (RwFreeListSetFlags/FreeListCreate): P4 0x003e1020 + 0x003e1030, P3 0x004c3960 + 0x004c3970 (FreeListCreate reads gp-0x4FB8)
+data 00886700 007cdd60   # the frame list stream flag (setter 0x003e5510, _rwFrameListStreamRead 0x003e5df0 high twin 0x004c7d80, gp-0x4F90)
+data 00763af8 007cdb20   # entriesPerBlock of the 0x90-byte-entry free list of module 0x120 (the open callback, registered by P4 0x003999a0 / P3 0x00468c50): P4 0x00398350 lw -0x55F8, P3 0x00467600 lw -0x51D0 (initial word 0x80); the freelist was created with 0 entries
+data 00763afc 007cdb24   # numBlocksToPrealloc of that free list (P3 gp-0x51CC, initial word 1)
+data 0076484c 007ce7f4   # RWC_COLOR_INSTANCES, the colour module open count: _rwColorOpen twin 0x0048dd30 increments and _rwColorClose twin 0x0048dd50 decrements gp-0x44FC (lw/addiu/sw $3, -0x44FC($28)); P3 gp 0x007D2CF0 - 0x44FC = 0x007CE7F4. Confirms the collapsed datamap2/addrmap row for this word.
+# Izanagi's RenderWare clean layer, plcore-error / plcore-mem (docs/p3/RWCLEAN.md): the functions and data words of the plcore sources that the identical-twin map has no row for
+code 003df480 004c1c00   # _rwErrorOpen: P3 0x004C1C00 stores the module offset at gp-17440, {0, 0x80000000} at 0x00960070 + offset, and counts the open at gp-17436 (read off the retail instructions)
+code 003df4b0 004c1c30   # _rwErrorClose: P3 0x004C1C30 counts the module open down at gp-17436 and returns its argument
+code 003e13d0 004c3d10   # _rwFreeListAllocReal: P3 0x004C3D10, the bitmap walk over the blocks of the list (descriptor +8 entries per block, +0x10 the block ring), the twin of RwFreeListDestroy 0x004C3C30's neighbour (P4 0x003E12F0 -> 0x004C3C30)
+code 003e15a0 004c3ee0   # _rwFreeListFreeReal: P3 0x004C3EE0 (list, entry): the block search and the bit clear
+data 00764850 007ce8d0   # the error module's record (offset, open count): P3 gp-17440 / gp-17436 (datamap2.tsv has it with 4 votes, no conflict)
+data 00764868 007ce8e8   # the engine's list of every free list, head link (next, prev): P3 stores the prev word at gp-17412 = 0x007CE8EC in the engine's open (datamap2.tsv: 7 votes)
+data 008871f0 0095ff80   # the free list the free list descriptors come from: P3 0x004C4488 passes lui 0x96 / addiu -0x80 = 0x0095FF80 to the creation and stores the result at gp-17420 (the word RwFreeListDestroy 0x004C3C30 reads)
+# Izanagi's RenderWare clean layer at dac821ce0c (docs/p3/RWCLEAN.md "RWClean-4: streams, plcore-res, bastream"): the functions and data words of the new and extended plcore sources
+# (rwc_mem.c creation/purge/module, rwc_stream.c, rwc_bastream.c, rwc_res.c, rwc_resmem.c) that addrmap.tsv has no trusted row for. The code pairs are rows of twinmap.tsv (norm-exact, high, equal sizes:
+# the P3 unit order is the P4 one shifted by 0xE2940 from 0x003E1030 to 0x003E45F0 and by 0xE25B0 in babinary.c); the data words are read off the P3 retail instructions that use them (gp = 0x007D2CF0).
+code 003e1030 004c3970   # FreeListCreate (twinmap norm-exact high, 480 B both; the manual note above: P3 reads gp-0x4FB8 there)
+code 003e1230 004c3b70   # _RwFreeListFree (twinmap norm-exact high, 192 B)
+code 003e1740 004c4080   # the free list purge (twinmap norm-exact high, 384 B; P3 0x004C4080 has one caller, 0x004C43B0)
+code 003e1a70 004c43b0   # RwFreeListPurgeAllFreeLists (twinmap norm-prefix medium: 112 B against 160 B; P3 walks the list of lists from gp-0x4408 (= 0x007CE8E8), calls 0x004C4080 on link - 0x1C and sums the counts; the three callers 0x001C5980, 0x001C8620, 0x003B5AB0 ignore the result)
+code 003e1b10 004c4450   # _rwMemoryOpen (twinmap norm-exact high, 288 B; stores 1 at gp-0x4410, the list head at gp-0x4408/-0x4404, creates the descriptors' list at 0x0095FF80 and stores it at gp-0x440C)
+code 003e1c30 004c4570   # _rwMemoryClose (twinmap norm-exact high, 128 B; frees every list, then the descriptors' list, zeroes gp-0x440C and gp-0x4410)
+code 003e1cb0 004c45f0   # ResourcesInit (twinmap norm-exact high, 256 B)
+code 003e1db0 004c46f0   # _rwResourcesOpen (twinmap norm-exact high, 96 B; offset to gp-0x4400, arena size from 0x00960198, count at gp-0x43FC)
+code 003e1e10 004c4750   # _rwResourcesClose (twinmap norm-exact high, 144 B)
+code 003e1f50 004c4890   # _rwResourcesPurge (twinmap norm-exact high, 160 B)
+code 003e23e0 004c4d20   # RwResourcesGetArenaUsage (twinmap norm-exact high, 80 B)
+code 003e2430 004c4d70   # the resource arena's free entry (twinmap norm-exact high, 320 B)
+code 003e2570 004c4eb0   # the stream module's open (twinmap norm-exact high, 128 B; offset to gp-0x43F8, free list at 0x0095FFB0, count at gp-0x43F4)
+code 003e25f0 004c4f30   # the stream module's close (twinmap norm-exact-ambig-resolved medium, 96 B P4 / 84 B code P3; destroys the list at the module offset, count down at gp-0x43F4)
+code 003e2650 004c4f90   # StreamFileNameInitialize (twinmap norm-exact high, 256 B)
+code 003e2750 004c5090   # StreamMemoryInitialize (twinmap norm-exact high, 176 B)
+code 003e2800 004c5140   # _rwStreamInitialize (twinmap norm-exact high, 272 B)
+code 003e4420 004c6d60   # splitBlock (twinmap norm-exact high, 144 B)
+code 003e44b0 004c6df0   # _rwResHeapInit (twinmap norm-exact high, 96 B)
+code 003e4520 004c6e60   # _rwResHeapFree (twinmap norm-exact high, 208 B)
+code 003e45f0 004c6f30   # _rwResHeapAlloc (twinmap norm-exact high, 240 B)
+code 003df270 004c1820   # RwStreamWriteInt16: the twin of 003df240 -> 004c17f0 above (identical 40-byte bodies at 0x004C17F0 and 0x004C1820, both jal 0x004C53F0 = RwStreamWrite and return the stream); addrmap has both on 0x00490d90, an ambiguous low row
+data 00764860 007ce8e0   # the memory module's open flag: P3 0x004C4450 stores 1 at gp-0x4410, 0x004C4570 zeroes it
+data 00764864 007ce8e4   # the word holding the descriptors' free list: P3 0x004C4450 stores the created list at gp-0x440C, 0x004C4570 zeroes it
+data 00764870 007ce8f0   # the resource module's record (offset, count): P3 0x004C46F0 stores the offset at gp-0x4400 and counts at gp-0x43FC, 0x004C4750 counts down
+data 00764878 007ce8f8   # the stream module's record (offset, count): P3 0x004C4EB0 stores the offset at gp-0x43F8 and counts at gp-0x43F4, 0x004C4F30 counts down
+data 00887220 0095ffb0   # the stream free list's descriptor: P3 0x004C4EB0 passes lui 0x96 / addiu -0x50 = 0x0095FFB0 to the creation (the engine block's neighbours move by 0xD8D90: 0x008871F0 -> 0x0095FF80)
+data 00887408 00960198   # RwGlobals.resArenaSize (engine block + 0x128): P3 0x004C46F0 loads it from lui 0x96 / lw 0x198; the slot table of rwclean-p3-facts.md has it
+# Izanagi's RWClean6-coldopen (the cold-start rule): the layer's _rwMemoryOpen takes the application's RwMemoryFunctions* and, for a NULL pointer, stores clean default wrappers into the allocator slots. The three
+# defaults are 16-byte thunks of the memory unit right before _rwMemoryOpen (P4 0x003E1AE0, 0x003E1AF0, 0x003E1B00); the twin map has them only as an ambiguous low row (identical thunk shapes). Evidence for the P3 pairs:
+# P3's open (0x004C4450, the twin of 0x003E1B10) stores, when its argument is NULL, 0x004C4420 into the malloc slot 0x00960178, 0x00520748 (libc free, the twin-map row of P4 0x0043ED08) into the free slot
+# 0x0096017C, 0x004C4430 into the realloc slot 0x00960180 and 0x004C4440 into the calloc slot 0x00960184; the three are the 8-byte tail-call thunks (j malloc, j realloc, j calloc) at the same unit offset
+# as the P4 thunks (0x003E1AE0 + 0xE2940 = 0x004C4420, the shift of every function of the unit between 0x003E1030 and 0x003E45F0).
+code 003e1ae0 004c4420   # the default malloc wrapper: tail call of malloc (P3 0x00520728)
+code 003e1af0 004c4430   # the default realloc wrapper: tail call of realloc
+code 003e1b00 004c4440   # the default calloc wrapper: tail call of calloc (P3 0x0051E150)
+# Izanagi's plcore-registry (pin 55eae06e65, docs/p3/RWCLEAN.md "plcore-registry"): the three default callbacks, the module close, and the module's four data words, which addrmap.tsv has no trusted row for
+# (datamap2.tsv has the data words with 1..3 votes; the twin map has the callbacks only as an ambiguous low row on 0x0048A790 and the close as norm-prefix, 320 B against 368 B). Evidence, read off the P3 retail
+# instructions (gp = 0x007D2CF0): the registry's code is the P4 unit (batkreg.c) shifted by 0xE2940 (0x003E3630 -> 0x004C5F70, 0x003E3680 -> 0x004C5FC0, 0x003E3870 -> 0x004C61B0, all norm-exact).
+code 003e36c0 004c6000   # _rwPluginRegistryClose: P3 0x004C6000..0x004C613F is 320 B like the P4 body (the twin map's 368 B takes the three 16-byte callbacks that follow it in P3 into the body); it loads the entries' list from gp-0x43E8, calls 0x004C4200 (RwFreeListForAllUsed) with 0x004C5FC0 (rwDestroyEntry), then 0x004C3C30 (RwFreeListDestroy) and zeroes the word; nobody calls it
+code 003e3800 004c6140   # the default construct callback: jr ra / move v0,a0 (returns its first argument); the add stores it into entry +0x20 (lui/addiu 0x004C6140) when the argument is NULL
+code 003e3810 004c6150   # the default destruct callback, the same body; stored into entry +0x24 (0x004C6150)
+code 003e3820 004c6160   # the default copy callback, the same body; stored into entry +0x28 (0x004C6160)
+data 00763c68 007cdd50   # entries per block of the entries' free list: P3 0x004C5F70 loads gp-0x4FA0 (the ELF's initial word is 0x40)
+data 00764888 007ce908   # the word holding the entries' free list: P3 0x004C5F70 stores the created list at gp-0x43E8, 0x004C6000 and 0x004C61B0 read it
+data 007648a8 007ce928   # the engine's open word: P3 0x004C61B0 calls 0x004CA500, which is `lw v0, -0x43C8(gp)` (0x007CE928); the add is refused once it is not 0
+data 00887250 0095ffe0   # the entries' free list descriptor: P3 0x004C5F70 passes lui 0x96 / addiu -0x20 = 0x0095FFE0 (the engine block's neighbours move by 0xD8D90: 0x00887250 -> 0x0095FFE0)
+code 003e3020 004c5960   # _rwPluginRegistryAddPluginStream (twinmap norm-exact high, 80 B both; the P3 unit order is the P4 one shifted by 0xE2940)
+code 003e3070 004c59b0   # _rwPluginRegistryAddPlgnStrmAlwaysCB (twinmap norm-exact high, 80 B; the same shift)
+code 003e30c0 004c5a00   # _rwPluginRegistryAddPlgnStrmRightsCB (twinmap norm-exact high, 80 B; the same shift)
+code 003e3630 004c5f70   # _rwPluginRegistryOpen (twinmap norm-exact high, 80 B; creates the entries' list: 60-byte entries, 4-aligned, the two parameter words gp-0x4FA0/-0x4F9C, descriptor 0x0095FFE0, hint 0x40000, stores it at gp-0x43E8 and zeroes gp-0x43EC, the count of an array of registries that the add and the close keep only while the allocator slot 0x00960188 holds something other than 0x004C3D10: the layer has no such array)
+code 003e3680 004c5fc0   # rwDestroyEntry (twinmap norm-exact high, 64 B; the entry's registry forgets all its plugins, then the entry goes back to the list: the tail call through the free slot 0x0096018C)
+code 003e3830 004c6170   # _rwPluginRegistryGetPluginOffset (twinmap norm-exact high, 64 B; the same shift)

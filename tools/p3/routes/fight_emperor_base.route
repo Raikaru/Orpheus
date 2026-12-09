@@ -1,0 +1,120 @@
+# Template of lib/fight_emperor.route (the early phase of the policy: Tarunda first, Bash on the Empress, the three cursor states sA / sB / sT; docs/p3/M3-REPORT.md "June, again"); genend_emperor.py adds the unrolled cast sequence for the Emperor.
+# the first turn: Tarunda (6 SP, "Decreases 1 foe's Attack") on the Emperor, whose Swift Strike is his big hit
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+press cross
+sleep 40
+press down
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+goto sT
+label sT
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout_T if battle=allout
+goto panic_T if herobad
+goto agi_T if herohp<30 or herosp<10
+goto bash_T if efoe257
+goto agi_T
+label bash_T
+press cross
+sleep 40
+press down
+sleep 14
+press cross
+sleep 30
+press down
+sleep 14
+press cross
+sleep 90
+goto sB
+label agi_T
+press cross
+sleep 40
+press up
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+goto sA
+label allout_T
+press cross
+sleep 100
+goto sT
+label panic_T
+include fight_emperor_panic.route
+goto sT
+label sA
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout_A if battle=allout
+goto panic_A if herobad
+goto agi_A if herohp<30 or herosp<10
+goto bash_A if efoe257
+goto agi_A
+label bash_A
+press cross
+sleep 40
+press up
+sleep 14
+press cross
+sleep 30
+press down
+sleep 14
+press cross
+sleep 90
+goto sB
+label agi_A
+press cross
+sleep 40
+press cross
+sleep 30
+press cross
+sleep 90
+goto sA
+label allout_A
+press cross
+sleep 100
+goto sA
+label panic_A
+include fight_emperor_panic.route
+goto sA
+label sB
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout_B if battle=allout
+goto panic_B if herobad
+goto agi_B if herohp<30 or herosp<10
+goto bash_B if efoe257
+goto agi_B
+label bash_B
+press cross
+sleep 40
+press cross
+sleep 30
+press down
+sleep 14
+press cross
+sleep 90
+goto sB
+label agi_B
+press cross
+sleep 40
+press down
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+goto sA
+label allout_B
+press cross
+sleep 100
+goto sB
+label panic_B
+include fight_emperor_panic.route
+goto sB
+label done

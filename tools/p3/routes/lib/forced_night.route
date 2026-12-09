@@ -1,0 +1,63 @@
+# The night the story sends the team into Tartarus (30 April: Mitsuru, "It's been 10 days since you first entered Tartarus, and you haven't done a thing... We are going to Tartarus
+# tonight."; flag 3562 = 1: the south exit of the Entrance answers "Stop." until the boss of Thebel 5F is beaten). From the Entrance (Dark Hour, control) to the Entrance again with the
+# boss beaten and the flag cleared. The floors are the same on every run: the up stairs are the type-13 hit box 3400 of each floor (`teleport hit 3400`: Thebel 2F, 3F, 4F), Thebel 5F
+# (f051_004) is a fixed floor: hit box 3401 starts the guardian's fight (3 Venus Eagles: Garu; Yukari's arrows are their weakness, the knock-downs end in the All-Out Attack prompt), 3403 the
+# Access Point's tutorial (Mitsuru, Junpei), 3402 the Access Point itself (a Terminal Point list; the cursor starts on the floor he stands on, `up` is the Entrance).
+# The guardian's fight is played by the state-keyed policy (lib/bt_policy.route: the wheel's cursor is read, Pixie's Dia when the hero is under 45 HP or an ally under 35, else Orpheus' Agi at the first foe,
+# the All-Out Attack prompt Cross); the fixed `talk` of the old route (Cross at the wheel = Attack, every 40 flips) won on the builds before docs/p3/bug-classes.md class 20 and LOST on the i386 builds after it (the party's AI
+# decisions changed where a narrow result had returned stale bits: the hero and Junpei fell, flip 22,087 of remote-rc1-fn-lx.out). A lost fight is the game's own Game Over and LOAD DATA of slot 1, i.e. the lounge of the
+# fixture's day, not the Entrance: the route cannot go up again from there, so it ends with exit 7 (log LOST) instead of a timeout 600 flips later in the lounge.
+default W 0
+default FCASTTO cast1                                     # the guardian fight's cast: `cast1` Orpheus' skill $FMAIN (Bash 112: Strike, the Eagles' Fire is Drain), `atk` the weapon
+default FMAIN 112
+default FAGI 112
+default FHEAL 45
+default FALLY 35
+default LNF 0                                            # levelling fights before the guardian (lib/tartaros_visits.route: Thebel 2F-4F, one fight per visit, the Entrance saved after each): the party of PLv 3 cannot beat three Venus Eagles (150 HP each, Garu / Magaru) without luck
+default LFLO 2
+default LFLP 3
+default LFLX 4
+default LGMAX 2
+default LGLT 3
+include tartaros_visits.route NFIGHTS=$LNF FLO=$LFLO FLP=$LFLP FLX=$LFLX HH=50 HY=35 HJ=40 HEALHP=45 ALLYHP=35 GMAX=$LGMAX GLT=$LGLT
+default TRIES 3                                           # attempts at the guardian (a Game Over loads the Entrance saved by the levelling visits: `inc 0`, the next attempt waits 50 flips longer): ROUTE_PARAMS="TRIES=1" measures the first attempt alone
+zero 0
+label attempt
+wait field=f032_002 control timeout=600
+goto v0 if !ctr0>=1
+sleep 50
+goto v0 if !ctr0>=2
+sleep 50
+label v0
+teleport -3 628 -663 nudge=up post=0                      # the Clock gate (3401, prompt 6): "Are you ready?" Yes
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+hold up 6
+label climb
+goto floor5 if field=f051_004
+teleport hit 3400 nudge=up post=3 press=cross             # the stairs of this floor
+talk idle=60 until control timeout=3000
+hold up 6
+goto climb
+label floor5
+teleport hit 3401 nudge=up post=3                         # the guardian: auto box, the fight starts
+talk idle=60 until battle timeout=900
+talk idle=60 until battle=command timeout=3000
+sleep $W                                                  # the first-wheel wait of the robustness sweeps (default 0): the fight is won over W = 0..400
+include bt_policy.route CASTTO=$FCASTTO MAIN=$FMAIN AGI=$FAGI HEALHP=$FHEAL ALLYHP=$FALLY                       # the hero's turns by what the menus say; ends with nobattle. ATTACK, not Agi: the Venus Eagles drain Fire (the guide: Fire Drain, Wind Null, Pierce weak) and Orpheus' Agi healed them by 38 HP
+talk idle=60 until control timeout=6000
+goto won if field=f051_004
+log LOST
+inc 0
+goto giveup if ctr0>=$TRIES
+goto attempt
+label giveup
+log GIVEUP
+exit 7
+label won
+teleport hit 3403 nudge=up post=3                         # the Access Point's tutorial zone (auto)
+talk idle=60 until control timeout=3000
+include dungeon_pad.route

@@ -1,0 +1,22 @@
+# Social Link rank-up on a school day (w3routes): fixture gf-24308-Save5-9-3 (9/3 Thu Evening, 1F Lounge, PLv 99; the Magician link, Kenji = link 1, is at rank 7 with the rank-up due).
+# The day loop to 9/4 (Fri) After School in Classroom 2-F (Kenji is in the classroom Tue / Thu / Fri), Cross at him ("H-Hi...", the invitation, Yes), the hang-out and the rank-up event, the lounge's Evening:
+# rank 7 -> 8. Exit 4: the rank did not rise, 3: the walk or the day went another way. (9/5, the next day, is the Hermit's full moon: the story takes the afternoon, no free time.)
+include lib/load_slot1_any.route
+include lib/w3_to_school.route
+log W3 school-day
+assert date=9/4 time=5
+assert slrank=1:7
+include lib/w3_npc.route X=49 Z=314
+talk idle=60 until control timeout=14000
+goto k8 if slrank=1:8
+log W3 kenji-no-rankup
+exit 4
+label k8
+log W3 kenji-rank-8
+exit 0
+label freeday
+log W3 free-day
+exit 3
+label nonpc
+log W3 no-npc
+exit 3

@@ -1,0 +1,28 @@
+# On Thebel 5F (f051_004, the guardian beaten, the Access Point's tutorial zone walked) with control: the Access Point to the Entrance: the pad (hit box 3402, prompt 2, mode 1: he must face its middle:
+# the camera of the floor decides which d-pad direction is +z: `right` after the fight, `up` before it, so the four are tried in turn with `else=`), "The device is similar to the one at the entrance.",
+# the Terminal Point list (`task=y_StratumParts_proc`: the cursor starts on the floor he stands on, `up` + Cross = the Entrance), the warp; the party is healed at the Entrance.
+label pad_right
+teleport 3198 3 5450 nudge=right post=4 press=cross
+wait proc=fix_dungeon_warp_00 timeout=60 else=pad_up
+goto pad_ok
+label pad_up
+spam circle every=20 until control timeout=900
+teleport 3198 3 5450 nudge=up post=4 press=cross
+wait proc=fix_dungeon_warp_00 timeout=60 else=pad_left
+goto pad_ok
+label pad_left
+spam circle every=20 until control timeout=900
+teleport 3198 3 5450 nudge=left post=4 press=cross
+wait proc=fix_dungeon_warp_00 timeout=60 else=pad_down
+goto pad_ok
+label pad_down
+spam circle every=20 until control timeout=900
+teleport 3198 3 5450 nudge=down post=4 press=cross
+wait proc=fix_dungeon_warp_00 timeout=60
+label pad_ok
+talk idle=300 until task=y_StratumParts_proc timeout=900  # "The device is similar to the one at the entrance."
+sleep 100
+press down                                               # the Terminal Point list: the cursor starts on 5F and the Entrance is the bottom entry (14F, once its pad was used, is the top one; with two entries `down` and `up` are the same)
+sleep 20
+press cross
+talk idle=60 until field=f032_002 control timeout=3000   # the warp; Junpei: "Sorry, dude, I'm beat... I'm going back to the dorm."

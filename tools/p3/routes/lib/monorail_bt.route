@@ -1,0 +1,97 @@
+# lib/monorail.route with the state-keyed fight policy (lib/bt_policy.route: docs/p3/INPUT-SCRIPTS.md "The battle command menu"): the 5/9 operation from dorm-5-8-evening to control in the room of 5/10, the High Priestess
+# beaten. Every battle command is a press that waited for the UI and looked at the cursor it moved; the Persona is changed to Orpheus by the policy itself when Pixie is equipped (the save has Pixie), so the first
+# wheel needs no special case, and the hero heals himself and his allies with Pixie's Dia, drinks Snuff Soul and revives with the Revival Bead by what the party's HP, SP and bag say. $W is the wait before the first
+# command of the Priestess' fight (the old policy won it only for 170-400 flips: lib/monorail.route); this one is meant to win for any. A lost fight is the game's own Game Over -> LOAD DATA -> `goto attempt`.
+default W 200
+default HEALHP 0
+default ALLYHP 0
+default TRIES 24
+default LOST retry
+label attempt
+log attempt
+include to_monorail.route
+include priestess.route
+talk idle=60 until battle=command timeout=3000
+label fight1
+log fight-1-start
+include bt_policy.route HEALHP=$HEALHP ALLYHP=$ALLYHP FOCUS=0
+talk idle=60 until control timeout=8000                        # won: control in the carriage; lost: Game Over -> LOAD DATA -> the lounge
+goto lost if field=f007_002
+log fight-1-won
+include field_heal.route
+hold up 6
+label walk1
+talk idle=90 hold=up until field=f031_004 control or field=f007_002 control or battle=command timeout=30000
+goto lost if field=f007_002
+goto fightA if battle=command
+log carriage-6-7
+include field_heal.route
+hold up 6
+label walk2
+talk idle=90 hold=up until field=f031_005 control or field=f007_002 control or battle=command timeout=40000     # eve_151: Junpei joins, two fights (the second has the operation's Time Limit)
+goto lost if field=f007_002
+goto fightB if battle=command
+log carriage-4-5
+include field_heal.route
+hold up 6
+label walk3
+talk idle=90 hold=up until field=f031_006 control or field=f007_002 control or battle=command timeout=60000
+goto lost if field=f007_002
+goto fightC if battle=command
+log carriage-2-3
+include field_heal.route
+hold up 6
+label walk4
+talk idle=60 hold=up until battle=command or field=f007_002 control timeout=20000                       # the last carriage's first fight (3 robed Shadows)
+goto lost if field=f007_002
+goto fightD if battle=command
+label fightD
+log fight-4-start
+include bt_policy.route HEALHP=$HEALHP ALLYHP=$ALLYHP FOCUS=0
+talk idle=60 until control timeout=20000                       # won: control; lost: Game Over -> the lounge
+goto lost if field=f007_002
+log fight-4-won
+include field_heal.route
+include field_soul.route
+include field_heal.route
+log before-boss
+hold up 6
+label walk5
+talk idle=90 hold=up until battle=command or field=f007_002 control timeout=20000      # walking on: one more ordinary fight (f231_001: a Shadow reaches him while he stands in the menu) or the High Priestess (f231_002)
+goto lost if field=f007_002
+goto boss if field=f231_002
+log fight-5-start
+include bt_policy.route HEALHP=$HEALHP ALLYHP=$ALLYHP FOCUS=0
+talk idle=60 until control timeout=20000
+goto lost if field=f007_002
+log fight-5-won
+include field_heal.route
+hold up 6
+goto walk5
+label boss
+log priestess-start
+sleep $W
+include bt_boss_variants.route
+label afterboss
+talk idle=60 until control or field=f007_002 control timeout=20000                       # won: control in the carriage (f031_007); lost: Game Over -> the lounge
+goto lost if field=f007_002
+log operation-won
+goto monorail_end
+label fightA
+include bt_policy.route HEALHP=$HEALHP ALLYHP=$ALLYHP FOCUS=0
+goto walk1
+label fightB
+include bt_policy.route HEALHP=$HEALHP ALLYHP=$ALLYHP FOCUS=0
+goto walk2
+label fightC
+include bt_policy.route HEALHP=$HEALHP ALLYHP=$ALLYHP FOCUS=0
+goto walk3
+goto monorail_end
+label lost
+inc 0
+goto giveup if ctr0>=$TRIES
+include bt_lost_$LOST.route
+label giveup
+log GIVEUP
+exit 8
+label monorail_end

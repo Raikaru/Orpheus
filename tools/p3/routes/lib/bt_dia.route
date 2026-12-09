@@ -1,0 +1,11 @@
+# Heal $WHO (a party member's character id: 1 the protagonist, 2 Yukari, 5 Junpei, 7 Akihiko) with Pixie's Dia (skill 192, 4 SP, "Slightly restores 1 ally's HP": +48): the Persona is changed to Pixie
+# (id 46) first when it is not the equipped one (free, the wheel comes back), then the Skill list's Dia, then the target cursor. The next turn's fragment changes it back to Orpheus. `goto ^cast`: a wait timed out (the includer's `cast` label: the turn goes on without the heal).
+goto pixie if equipped=46
+include bt_persona.route PERSONA=46
+label pixie
+include bt_skill.route SKILL=192
+include bt_aim.route TGT=$WHO
+goto ^turn
+label fail
+include bt_backout.route
+goto ^cast

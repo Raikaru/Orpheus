@@ -1,0 +1,8 @@
+# Pages that wait for a button, one Cross each, until none comes for 400 flips (a shop's TALK / LEAVE lines: how many there are does not matter; the menu or the field is back after the last one;
+# `talk` would press Cross on the Shop Menu again once the pages are over).
+label shop_page
+wait msg_ready timeout=400 else=pages_done
+press cross
+sleep 20
+goto shop_page
+label pages_done

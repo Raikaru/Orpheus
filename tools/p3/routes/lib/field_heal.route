@@ -1,0 +1,25 @@
+# Healing from the field's COMMAND menu (Triangle -> Skill): Pixie's Dia (4 SP, "Slightly restores 1 ally's HP": +48 on the protagonist) on whoever is under a threshold (the party in the field:
+# fpcID<N, the id: 1 the protagonist, 2 Yukari, 5 Junpei), the targets of the window in the order A, Yukari, Junpei. The Skill list keeps its cursor on Dia after a cast; Circle twice closes the menu.
+# Needs control in a field scene (a carriage of the Monorail) and Pixie equipped (the wheel's Persona switch of lib/persona_from_*.route is a battle thing: the menu's list shows Dia, Agi, Bash).
+goto heal if fpc1<80 or fpc2<50 or fpc5<50
+goto done
+label heal
+press triangle
+wait task=H_CampRootDraw timeout=300
+sleep 50
+press cross
+wait task=H_NewCampSkillDraw timeout=300
+sleep 50
+include field_heal_pass.route
+include field_heal_pass.route
+include field_heal_pass.route
+label close
+press circle
+wait task=H_CampRootDraw timeout=300 else=closeall
+sleep 60
+press circle
+wait control timeout=600 else=closeall
+goto done
+label closeall                           # a window of the menu was still open (a cast aimed at a member who is not in the party leaves its target window up): Circle until the field has control again
+spam circle every=70 until control timeout=1500
+label done

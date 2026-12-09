@@ -1,0 +1,9 @@
+# bench (e), short: the Tartarus Entrance on the Dark Hour (fixture tartarus-entrance-4-22), 900 flips of settling, then a 1500-flip window (50 s at 30 flips/s): the A/B runs of the
+# frame-drop configurations (render thread, vsync, queue depth: tools/p3/perf, docs/p3/OVERHEAD.md) that must alternate in time because the machine's GPU load moves.
+include ../lib/load_slot1.route
+sleep 900
+log BENCH_START
+sleep 1500
+log BENCH_END
+sleep 300
+exit

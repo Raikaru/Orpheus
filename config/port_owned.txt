@@ -1,0 +1,11 @@
+# Vendor (CRI/RenderWare) extern storage that the port defines (tools/gen_port.py port_owned_storage).
+#
+# The Persona 3 decomp declares each name `extern` in its vendor units and nothing compiled defines it: retail's definitions live in the
+# retail data image, and the decomp's own link places them by section. The port defines them as zero-initialised host storage, exactly as
+# Izanagi's P4 build does for the same names (there the decomp C defines them). A name whose retail initial value matters
+# (adxt_def_svrfreq, the *_open_mode / *_err_func slots) is listed in docs/p3/M1-REPORT.md as an M2 item: retail's value is in the ELF.
+# One C identifier per line.
+adxpd_obj
+htg_ci_err_func
+htg_ci_err_obj
+pl2enc_err_obj

@@ -1,0 +1,24 @@
+# lib/w4_gate.route X= Z= SLOT= [Y=] (w4routes): from a town place with control to the Town Map's place $SLOT (0 Gekkoukan High, 1 Paulownia Mall, 2 Port Island Station, 3 Iwatodai Station, 4 Naganaki Shrine, 5 Dorm)
+# with control there: the place's Town Map gate (a `mode 0` box with prompt 3: Cross while standing in it; its centre is X, Y (3), Z; the d-pad direction held while standing in it is tried in four ways), the map's list (the
+# cursor is moved with `down` until `slot=$SLOT`), Cross. `goto ^nogate` (the includer's label) when no way opened the map.
+default Y 3
+teleport $X $Y $Z nudge=right post=2
+spam cross every=40 until menu=townmap timeout=200 else=g2
+goto ok
+label g2
+teleport $X $Y $Z nudge=up post=2
+spam cross every=40 until menu=townmap timeout=200 else=g3
+goto ok
+label g3
+teleport $X $Y $Z nudge=left post=2
+spam cross every=40 until menu=townmap timeout=200 else=g4
+goto ok
+label g4
+teleport $X $Y $Z nudge=down post=2
+spam cross every=40 until menu=townmap timeout=300 else=^nogate
+label ok
+sleep 60
+spam down every=10 hold=1 until slot=$SLOT timeout=400
+press cross
+wait control timeout=3000
+hold up 12

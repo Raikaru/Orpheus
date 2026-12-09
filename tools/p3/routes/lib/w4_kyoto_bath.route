@@ -1,0 +1,10 @@
+# lib/w4_kyoto_bath.route (w4routes): from the 2F hallway of the Kyoto inn (f014_003, the fixture gf-p3v-15539-Save8-11-19: Thu 11/19 Evening) to control in the Big Hot Spring (f014_005): the door of "our room"
+# (`gointo_ourroom`, the box 3402 at (-3749, -204): four facings) plays the evening's events (~2,400 flips) and ends in the hot spring with the girls searching it (the mini game `f014_kyoto_mini_game_*`).
+# `goto ^stuck` (the includer's label) when the scene did not come.
+hold up 20
+sleep 40
+include mall_door.route X=-3749 Z=-204 PROC=gointo_ourroom
+talk idle=60 until field=f014_005 control timeout=9000 else=^stuck
+log W4 bath-scene
+hold up 20
+sleep 60

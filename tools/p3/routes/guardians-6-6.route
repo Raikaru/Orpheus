@@ -1,0 +1,46 @@
+# tartarus-entrance-6-6 (the Entrance of the night of 6/6, PLv 7, a fresh party of four in the guardians' fights): both guardians of Thebel are fought: the 3 Dancing Hands of 10F (zone 3401 `tartaros_battle_01`, flag 3536;
+# lib/fight_bash.route: Strike) and Rampage Drive of 14F (zone 3401 `tartaros_battle_02`, flag 3537; Agi), the stairs by `teleport hit 3400` between them, the way back by the 14F pad (lib/pad14.route: the Terminal Point
+# list), the Entrance saved: fixture `tartarus-entrance-6-6-g` (Thebel's guardians beaten, as a player has them at 6/8).
+include lib/load_slot1.route
+assert field=f032_002 control
+include lib/tartaros_gate.route
+label climb10
+goto at10 if floor=10
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto climb10
+label at10
+sleep 100
+log at-10F
+teleport hit 3401 nudge=up post=3
+talk idle=60 until battle timeout=600
+log guardian-10-fight
+include lib/fight_bash.route
+talk idle=60 until control or field=f007_002 control timeout=8000
+goto lost if field=f007_002 control
+log guardian-10-over
+label climb14
+goto at14 if floor=14
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto climb14
+label at14
+sleep 100
+log at-14F
+teleport hit 3401 nudge=up post=3
+talk idle=60 until battle timeout=600
+log guardian-14-fight
+include lib/fight_agi_after_bash.route
+talk idle=60 until control or field=f007_002 control timeout=8000
+goto lost if field=f007_002 control
+log guardian-14-over
+include lib/pad14.route
+assert field=f032_002 control
+log at-entrance
+include lib/save_entrance.route
+exit 0
+label lost
+log guardian-lost
+exit 5

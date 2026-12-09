@@ -1,0 +1,34 @@
+# Probe (nothing saved): the Tactics lists of the command wheel in the Monorail's first fight (dorm-5-8-evening) by state words: the member list is menu state 4, the tactic list 5 (`sel=` of the state log: the
+# cursor words of the six BpListWorks). Presses with sleeps so the log shows each cursor.
+include lib/load_slot1.route
+include lib/to_monorail.route
+include lib/priestess.route
+talk idle=60 until battle=command timeout=3000
+wait wheel_ready stable=3 timeout=1500
+nav down until wheel=3 timeout=900
+spam cross every=60 until bstate=4 ui_ready timeout=900 else=out
+log member-list
+sleep 60
+press down
+sleep 60
+press up
+sleep 60
+press cross
+sleep 120
+log tactic-list
+press down
+sleep 80
+press cross
+sleep 150
+log after-select-row1
+press circle
+sleep 100
+log after-circle
+nav down until wheel=0 timeout=900
+press cross
+sleep 60
+press cross
+sleep 600
+log later
+label out
+exit 0

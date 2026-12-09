@@ -1,0 +1,74 @@
+# Talk to the NPC (a type-3 resource of the scene, P4PC_SCENE_LOG=1 lists its centre; or step on a `mode 1` hit box with area 0: a door the walk-in does not open) at ($X, $Y (3), $Z): the hero is teleported to a standing point $D (90) units beside it, facing each of the four directions in turn, until
+# the field's event task shows a prompt (Cross acts: `wait prompt`), then Cross. The d-pad direction that faces the NPC depends on the scene's camera. When no standing point gives a prompt: `goto ^nonpc` (the includer's label).
+default D 90
+default Y 3
+teleport {$X+$D} $Y $Z nudge=left post=3
+wait prompt timeout=24 stable=1 else=np2
+goto npc_ok
+label np2
+teleport {$X+$D} $Y $Z nudge=up post=3
+wait prompt timeout=24 stable=1 else=np3
+goto npc_ok
+label np3
+teleport {$X+$D} $Y $Z nudge=right post=3
+wait prompt timeout=24 stable=1 else=np4
+goto npc_ok
+label np4
+teleport {$X+$D} $Y $Z nudge=down post=3
+wait prompt timeout=24 stable=1 else=np5
+goto npc_ok
+label np5
+teleport {$X-$D} $Y $Z nudge=left post=3
+wait prompt timeout=24 stable=1 else=np6
+goto npc_ok
+label np6
+teleport {$X-$D} $Y $Z nudge=up post=3
+wait prompt timeout=24 stable=1 else=np7
+goto npc_ok
+label np7
+teleport {$X-$D} $Y $Z nudge=right post=3
+wait prompt timeout=24 stable=1 else=np8
+goto npc_ok
+label np8
+teleport {$X-$D} $Y $Z nudge=down post=3
+wait prompt timeout=24 stable=1 else=np9
+goto npc_ok
+label np9
+teleport $X $Y {$Z+$D} nudge=left post=3
+wait prompt timeout=24 stable=1 else=np10
+goto npc_ok
+label np10
+teleport $X $Y {$Z+$D} nudge=up post=3
+wait prompt timeout=24 stable=1 else=np11
+goto npc_ok
+label np11
+teleport $X $Y {$Z+$D} nudge=right post=3
+wait prompt timeout=24 stable=1 else=np12
+goto npc_ok
+label np12
+teleport $X $Y {$Z+$D} nudge=down post=3
+wait prompt timeout=24 stable=1 else=np13
+goto npc_ok
+label np13
+teleport $X $Y {$Z-$D} nudge=left post=3
+wait prompt timeout=24 stable=1 else=np14
+goto npc_ok
+label np14
+teleport $X $Y {$Z-$D} nudge=up post=3
+wait prompt timeout=24 stable=1 else=np15
+goto npc_ok
+label np15
+teleport $X $Y {$Z-$D} nudge=right post=3
+wait prompt timeout=24 stable=1 else=np16
+goto npc_ok
+label np16
+teleport $X $Y {$Z-$D} nudge=down post=3
+wait prompt timeout=24 stable=1 else=np17
+goto npc_ok
+label np17
+log W3 npc-not-found $X $Z
+goto ^nonpc
+label npc_ok
+log W3 npc-prompt $X $Z
+press cross
+sleep 20

@@ -1,0 +1,6 @@
+# Probe (nothing saved): dorm-7-6-evening-strong (the lounge on 7/6 Evening after levelling-6-9-to-7-6.route) -> lib/sleep_day.route -> the day loop of lib/to_evening.route until it meets a state it does not know (the assertion's
+# state dump says where the operation of 7/7 starts: docs/p3/M3-REPORT.md "Strength", July).
+include lib/load_slot1.route
+include lib/sleep_day.route
+log reached-lounge
+exit 0

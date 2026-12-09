@@ -1,0 +1,36 @@
+# The fixture after the 6/8 operation, PLAYED: dorm-6-6-evening-strong3 -> june-6-8-fight-l10.route (the Emperor and the Empress beaten, lib/bt_emperor_lock.route) -> Classroom 2-F on 6/9 (Tu) After School -> lib/to_evening.route (the walk home) -> the
+# lounge of 6/9 Evening and its sign-in sheet: Save slot 1 (overwrite Yes). Fixture `dorm-6-9-evening-strong3` (no debug step; `dorm-6-9-evening` is the one of the PLv 10 route of an earlier batch).
+default W 0
+include lib/load_slot1.route
+zero 1                                       # counter 1: the casts of this fight (lib/bt_emperor*.route)
+include lib/to_emperor_from_lounge.route
+log emperor-start
+sleep $W
+include lib/bt_emperor_lock.route ALLOUT=relent
+log emperor-fight-over
+talk idle=60 until control timeout=12000
+goto won if field=f006_003 control
+log LOST                                   # Game Over -> LOAD DATA -> the lounge of 6/6: the day loop would play the night again
+exit 7
+label won
+include lib/to_evening.route
+assert field=f007_002 control
+assert date=6/9
+log sheet-date
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500        # "What will you do?" Save / Go back to your room / Do nothing
+press cross                                                # Save
+sleep 150
+shot sv-slots
+press cross                                                # slot 1
+sleep 80
+shot sv-overwrite
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+shot sv-saved
+press cross                                                # "Save successful."
+wait control timeout=600
+shot sv-end
+exit 0

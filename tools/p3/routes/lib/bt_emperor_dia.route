@@ -1,0 +1,100 @@
+# The Emperor (258) and the Empress (257) of 6/8 with Pixie's Dia as the healing: lib/bt_emperor.route (the same turn order: ailment Attack, a dead ally and a bead, SP under 8 and a Snuff Soul, Bash at the Empress while she lives and the hero is over
+# 20 HP, then the cast sequence A A B B A B B T B A by counter 1) but the heal is Pixie's Dia (skill 192, 4 SP: the Persona is switched to Pixie and back, free) on the hero under $HEALHP HP and on Junpei (5) / Akihiko (7) under $ALLYHP,
+# not the bag's Medicine (two of them): the hero has 100+ SP, so the party can be kept up the whole fight. Added by an earlier batch (docs/p3/M3-REPORT.md "Routes re-proved on 173d423"): the tuned fixed-sleep fight (lib/fight_emperor.route) and
+# the Medicine policy both LOST on every i386 build after docs/p3/bug-classes.md class 20 (the allies' AI decisions changed: the Empress was not killed by them any more, 0 of 27 first attempts over first-wheel waits of 0-400 flips),
+# the first attempt of THIS policy with $FIRST 1, $HEALHP 90, $ALLYHP 80 and no first-wheel wait won (one of 28 tries: first-wheel waits W = 0, 30, 60, 90, 130, 200, 320 x FIRST 0/1 x thresholds 60/60 and 90/80; the other 27 lost). Ends when the battle is over (nobattle).
+default HEALHP 90
+default ALLYHP 80
+default FIRST 1
+include bt_emperor_first_$FIRST.route
+label turn
+talk idle=60 nomenu until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=turn
+goto atk if herobad
+goto revive if anydead have=4009
+goto soul if herosp<8 have=4004
+goto med if herohp<$HEALHP !herosp<4
+goto medj if bpc5<$ALLYHP !herosp<4
+goto meda if bpc7<$ALLYHP !herosp<4
+goto cast
+label revive
+include bt_revive.route
+label soul
+include bt_soul.route
+label med
+include bt_dia.route WHO=1
+label medj
+include bt_dia.route WHO=5
+label meda
+include bt_dia.route WHO=7
+label cast
+goto cast2 if equipped=1
+include bt_persona.route PERSONA=1
+label cast2
+goto bash if efoe257 !herohp<20
+goto agi
+label bash
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=257
+goto turn
+label agi
+inc 1
+goto seq if !herosp<4
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label seq
+goto q9 if ctr1>=10
+goto q8 if ctr1>=9
+goto q7 if ctr1>=8
+goto q6 if ctr1>=7
+goto q5 if ctr1>=6
+goto q4 if ctr1>=5
+goto q3 if ctr1>=4
+goto q2 if ctr1>=3
+goto q1 if ctr1>=2
+goto qa
+label q1
+goto qa
+label q2
+goto qb
+label q3
+goto qb
+label q4
+goto qa
+label q5
+goto qb
+label q6
+goto qb
+label q7
+goto qt
+label q8
+goto qb
+label q9
+goto qa
+label qa
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=258
+goto turn
+label qb
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label qt
+include bt_skill.route SKILL=206
+include bt_aim.route TGT=258
+goto turn
+label atk
+include bt_attack.route
+include bt_first.route
+goto turn
+label allout
+press cross
+sleep 100
+goto turn
+label fail
+include bt_backout.route
+goto turn
+label done

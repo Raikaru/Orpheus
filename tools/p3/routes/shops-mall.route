@@ -1,0 +1,108 @@
+# Paulownia Mall's other shops on a day off (fixture gf-p3v-15538-Save7-11-1: 11/1 (Su) afternoon, PLv 51, 925,477 yen): Be Blue V (hit box 3405 `accessory_shop`: BUY accessory (equip it), SELL, TALK, LEAVE; 25% off on Sundays),
+# Aohige Pharmacy (340a `drugstore`: BUY item, SELL, TALK, LEAVE) and Shinshoudo Antiques (3409 `antique_shop`: FUSE weapons (no materials: the owner says so), TRADE for card (Sword of Page for an Onyx), TRADE for item, TALK, LEAVE).
+# Each door: lib/mall_door.route (the facing that works differs per box: the pharmacy's and the antique shop's is `left`).
+include lib/load_slot1_any.route
+include lib/to_mall.route
+include lib/mall_door.route X=-1032 Z=-944 PROC=accessory_shop
+include lib/shop_open.route
+log MALL accessory-menu
+press cross
+sleep 150
+log MALL accessory-buy
+include lib/shop_buy_equip.route
+wait msg_ready timeout=600
+press cross
+sleep 60
+log MALL accessory-bought
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 150
+log MALL accessory-sell
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+log MALL accessory-talk
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+talk idle=60 until control timeout=3000
+log MALL accessory-left
+include lib/mall_door.route X=952 Z=-995 PROC=drugstore
+include lib/shop_open.route
+log MALL drug-menu
+press cross
+sleep 150
+log MALL drug-buy
+include lib/shop_buy_item.route
+log MALL drug-bought
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 150
+log MALL drug-sell
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+log MALL drug-talk
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+talk idle=60 until control timeout=3000
+log MALL drug-left
+include lib/mall_door.route X=707 Z=-1211 PROC=antique_shop
+include lib/shop_open.route
+log MALL antique-menu
+press cross
+sleep 100
+include lib/shop_pages.route
+log MALL antique-fuse
+press right
+sleep 30
+press cross
+sleep 150
+log MALL antique-card-list
+press cross
+talk idle=40 until choice_ready timeout=800
+include lib/choice_to.route N=0
+press cross
+sleep 200
+log MALL antique-card-traded
+press circle
+sleep 150
+press right
+sleep 30
+press cross
+sleep 150
+log MALL antique-item-list
+press circle
+sleep 150
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+log MALL antique-talk
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+talk idle=60 until control timeout=3000
+log MALL antique-left

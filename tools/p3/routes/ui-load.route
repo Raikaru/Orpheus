@@ -1,0 +1,45 @@
+# w5routes: the load screens (LOAD GAME of the title's second menu, the memory card UI: tasks mcProc / mcWNDProc, the list's cursor node read by `lib/w5_mc_slot.route`): from the fixture
+# `w5-ui3slots` (made by ui-save.route with --save-out: slots 1, 2 and 16 hold the Entrance of gf-23592-Save2-1-31): an EMPTY slot (slot 3: "NO DATA": Cross does nothing), slot 16 "Load this file?" answered
+# No (Right + Cross: back to the list), Circle out of the list to the title's menu, LOAD GAME again, slot 2 "Load this file?" Yes, "Load successful.", the Entrance with control.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+press cross
+wait title=9 title_ready title_cursor=0 stable=3
+press cross
+wait task=mcProc timeout=900
+sleep 300
+log LOAD list
+include lib/w5_mc_slot.route N=3
+press cross
+sleep 100
+log LOAD empty-slot
+include lib/w5_mc_slot.route N=16
+press cross
+sleep 150
+log LOAD ask
+press right
+sleep 40
+press cross
+sleep 150
+log LOAD declined
+press circle
+wait notask=mcProc timeout=900
+wait title=9 title_ready stable=3 timeout=900
+log LOAD back-at-title
+wait title=9 title_ready title_cursor=0 stable=3
+press cross
+wait task=mcProc timeout=900
+sleep 300
+include lib/w5_mc_slot.route N=2
+press cross
+sleep 150
+log LOAD ask-2
+press cross
+sleep 150
+log LOAD successful
+spam cross every=60 until control timeout=5000
+log LOAD control
+exit 0

@@ -1,0 +1,2 @@
+# Accepted findings of tools/port64/seam_calls.py (the 64-bit seam check): `callee<TAB>kind<TAB>reason`. kind is argN, ret, va, sig or * for every finding of the callee.
+# A row is for a call that is right and a definition row that is not (say why); a call that disagrees with the definition is fixed, not listed.

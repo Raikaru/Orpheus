@@ -1,0 +1,8 @@
+# Medicine (item 4001, "Slightly restores 1 ally's HP") on the party member with the character id $WHO (1 the protagonist, 5 Junpei, 7 Akihiko): the Item list, the medicine, the target cursor. `goto ^cast` when a wait
+# times out (no Medicine in the list): the menus are backed out of and the turn goes on without it.
+include bt_item.route ITEM=4001
+include bt_aim.route TGT=$WHO
+goto ^turn
+label fail
+include bt_backout.route
+goto ^cast

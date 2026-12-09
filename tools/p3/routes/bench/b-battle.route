@@ -1,0 +1,21 @@
+# bench (b): a Tartarus fight at its COMMAND wheel (Thebel 2F; the hero is teleported onto the nearest Shadow as in tartarus-4-22-visit.route). 300 flips after the wheel is up, then a 3000-flip window with the wheel waiting.
+include ../lib/load_slot1.route
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+sleep 600
+teleport enemy nudge=up post=6
+wait battle timeout=900
+wait battle=command timeout=3000 stable=1
+sleep 300
+shot b-battle
+log BENCH_START
+sleep 3000
+log BENCH_END
+shot b-battle-end
+sleep 600
+exit

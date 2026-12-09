@@ -1,0 +1,9 @@
+# From the 1F Lounge on 5/8 (F) Evening with control to the Monorail Bridge (f031_001) on the Dark Hour of 5/9 (Sa) with control: the room door, Go back, Sleep earlier, then the day of the full
+# moon passes in cut-ins (the Command Room briefing e144/e145, Iwatodai Station, e146 `toKF`) and the team stands on the bridge. (The same first steps as lib/sleep_day.route.)
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f031_001 control timeout=20000

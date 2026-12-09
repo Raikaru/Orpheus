@@ -1,0 +1,13 @@
+# Orpheus' Cadenza (skill 279 of the list: "restores 50% of the party's HP and raises their evasion", 20% of the hero's SP: Megami Tensei wiki "Cadenza", megamitensei.fandom.com/wiki/Cadenza; the Persona must be Orpheus, the wheel ready):
+# the Skill list, the row with the id 279, Cross; a party-wide skill may skip the target cursor, so a target window is answered only when one comes. Ends when the action is decided (no command and no target cursor any more).
+wait wheel_ready stable=3 timeout=1500 else=^fail
+nav down until wheel=1 timeout=900 else=^fail
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300 else=^fail
+nav down until skill=279 timeout=900 else=^fail
+press cross
+wait battle=target timeout=60 else=cdone
+wait ui_ready stable=3 timeout=300 else=^fail
+press cross
+label cdone
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail

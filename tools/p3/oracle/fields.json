@@ -1,0 +1,8529 @@
+{
+ "generator": "tools/p3/oracle/gen_fields.py",
+ "decomp": "f4496d0c63661e04690b71504161c2d324f3f299 Sync with the working branch (gate 562)",
+ "headers": [
+  "Main/g_data.h",
+  "Kernel/Kwln/kwlnTask.h",
+  "Scene/mt_scene.h",
+  "pcId.h",
+  "Kosaka/Field/k_unit.h",
+  "Graphics/Model/mdlManager.h",
+  "Battle/battle.h",
+  "Battle/btlUnit.h",
+  "Battle/btlAction.h",
+  "Main/Battle/Data/datUnit.h"
+ ],
+ "target": "mipsel-unknown-linux-gnu",
+ "roots": {
+  "gGlobalWork": {
+   "symbol": "gGlobalWork",
+   "record": "DatGlobal",
+   "count": 1
+  },
+  "gPcs": {
+   "symbol": "gPcs",
+   "record": "DatPc",
+   "count": 11
+  },
+  "gMtScene": {
+   "symbol": "gMtSceneData",
+   "record": "MtScene",
+   "count": 1
+  }
+ },
+ "symbols": {
+  "gBtl": "0x007ce3ec",
+  "gFldUnitsPc": "0x008717a0",
+  "gFrameCount": "0x007ce108",
+  "gGlobalWork": "0x00836200",
+  "gMtScene": "0x007cd540",
+  "gMtSceneData": "0x0095afc0",
+  "gPcs": "0x00833948",
+  "iGpffffba88": "0x007ce778",
+  "rwGlobals": "0x00960070",
+  "sMdlListTails": "0x009571f0",
+  "sRunningTaskHead": "0x007ce07c",
+  "sStagedTaskHead": "0x007ce064"
+ },
+ "unresolved": [],
+ "constants": {
+  "PC_MAX": 11,
+  "RNG_WORDS": 31,
+  "MODEL_TYPE_MAX": 12
+ },
+ "flagNames": {
+  "7": "FLG_OPT_COUNT",
+  "36": "FLG_EVENT_APR_21_STARTED",
+  "168": "FLG_SHINJIRO_DEAD",
+  "266": "FLG_EVENT_APR_27_STARTED",
+  "320": "FLG_NAVI_FUUKA",
+  "321": "FLG_NAVI_MITSURU",
+  "322": "FLG_PARTY_CHECK_YUKARI",
+  "323": "FLG_PARTY_CHECK_AIGIS",
+  "324": "FLG_PARTY_CHECK_MITSURU",
+  "325": "FLG_PARTY_CHECK_JUNPEI",
+  "326": "FLG_PARTY_CHECK_AKIHIKO",
+  "327": "FLG_PARTY_CHECK_KEN",
+  "328": "FLG_PARTY_CHECK_SHINJIRO_OR_METIS",
+  "329": "FLG_PARTY_CHECK_KOROMARU",
+  "330": "FLG_PARTY_CHECK_FUUKA",
+  "336": "FLG_MENU_MEMBER_YUKARI",
+  "337": "FLG_MENU_MEMBER_AIGIS",
+  "338": "FLG_MENU_MEMBER_MITSURU",
+  "339": "FLG_MENU_MEMBER_JUNPEI",
+  "340": "FLG_MENU_MEMBER_FUUKA",
+  "341": "FLG_MENU_MEMBER_AKIHIKO",
+  "342": "FLG_MENU_MEMBER_KEN",
+  "343": "FLG_MENU_MEMBER_SHINJIRO_OR_METIS",
+  "344": "FLG_MENU_MEMBER_KOROMARU",
+  "369": "FLG_CAMP_MENU_DISABLED",
+  "387": "FLG_OPT_FIRST",
+  "388": "FLG_OPT_VOICE",
+  "390": "FLG_OPT_BATTLE_COMMAND_MEMORY",
+  "391": "FLG_OPT_TACTICS_MEMORY",
+  "393": "FLG_OPT_CAMERA_INVERT",
+  "2400": "FLG_COMU_INVITED_BASE",
+  "2432": "FLG_COMU_EVENT_SET",
+  "2435": "FLG_COMU_EVENT_248_SET",
+  "2444": "FLG_COMU_MORNING_CLASS_DONE",
+  "2560": "FLG_CLND_SKIP_SOUCHOU_ACTION",
+  "2561": "FLG_CLND_SKIP_EVENING_SEQ",
+  "2562": "FLG_CLND_SKIP_LATE_NIGHT_SEQ",
+  "2563": "FLG_CLND_DARK_HOUR_SEQ_ENABLED",
+  "2565": "FLG_PENDING_DUNGEON",
+  "2568": "FLG_DAY_IS_MONDAY",
+  "2569": "FLG_DAY_IS_TUESDAY",
+  "2570": "FLG_DAY_IS_WEDNESDAY",
+  "2571": "FLG_DAY_IS_THURSDAY",
+  "2572": "FLG_DAY_IS_FRIDAY",
+  "2573": "FLG_DAY_IS_SATURDAY",
+  "2574": "FLG_DAY_IS_SUNDAY",
+  "2575": "FLG_DAY_IS_DAYOFF",
+  "2580": "FLG_COMU_REQ_REVERSE_LINK",
+  "2581": "FLG_COMU_REQ_REPAIR_LINK",
+  "2582": "FLG_COMU_REQ_BREAK_LINK",
+  "2583": "FLG_COMU_REQ_MEND_LINK",
+  "2605": "FLG_COMU_NEGLECTED",
+  "2606": "FLG_SICK_RECOVERY_30_BASE",
+  "2624": "FLG_SICK_RECOVERY_60_BASE",
+  "2680": "FLG_MAP_STUD_HELP_SEEN",
+  "2682": "FLG_HERO_FORCE_GREAT",
+  "2688": "FLG_TIME_IS_EARLY_MORN",
+  "2689": "FLG_TIME_IS_MORNING",
+  "2690": "FLG_TIME_IS_LUNCH",
+  "2691": "FLG_TIME_IS_AFTERNOON",
+  "2692": "FLG_TIME_IS_AFTER_SCHOOL",
+  "2693": "FLG_TIME_IS_EVENING",
+  "2694": "FLG_TIME_IS_LATE_NIGHT",
+  "2695": "FLG_TIME_IS_DARK_HOUR",
+  "2702": "FLG_HERO_SICK_RECOVERY_30",
+  "2703": "FLG_HERO_SICK_RECOVERY_60",
+  "2709": "FLG_COND_HELP_SICK_TO_GOOD",
+  "2710": "FLG_COND_HELP_STAY_SICK",
+  "2711": "FLG_COND_HELP_TIRED_TO_SICK",
+  "2712": "FLG_COND_HELP_SCHEDULED_SICK",
+  "2713": "FLG_COND_HELP_SCHEDULED_TIRED",
+  "2714": "FLG_COND_HELP_TIRED_TO_GOOD",
+  "2715": "FLG_COND_HELP_GOOD_TO_GREAT",
+  "2716": "FLG_COND_HELP_GREAT_TO_GOOD",
+  "2717": "FLG_COND_HELP_STAY_TIRED",
+  "2718": "FLG_HERO_CURED",
+  "2719": "FLG_COND_HELP_SICK_CURED",
+  "2765": "FLG_COND_HELP_TIRED_CURED",
+  "2766": "FLG_COND_HELP_SICK_RECOVERY_BONUS",
+  "3024": "FLG_ENEMY_EXP_X1_3",
+  "3025": "FLG_SHUFFLE_MONEY_DOUBLE",
+  "3026": "FLG_FATIGUE_DOUBLE",
+  "3028": "FLG_CLND_EVENING_IN_ROOM",
+  "3038": "FLG_CLND_MORNING_EVENT_321_DUE",
+  "3086": "FLG_ROOM_HELP_SEEN",
+  "3105": "FLG_FIELD_REVIVE_DEAD_PC",
+  "3125": "FLG_HERO_HANDS_IN_POCKET",
+  "3574": "FLG_TARTARUS_TUTORIAL_SHADOW_1",
+  "3575": "FLG_TARTARUS_TUTORIAL_SHADOW_2",
+  "3576": "FLG_TARTARUS_TUTORIAL_SHADOW_3",
+  "3577": "FLG_TARTARUS_TUTORIAL_SHADOW_4",
+  "4101": "FLG_SCENARIO_ANSWER",
+  "4102": "FLG_SCENARIO_JOURNEY",
+  "4608": "FLG_PERSONA_STOCK_9",
+  "4609": "FLG_PERSONA_STOCK_10",
+  "4610": "FLG_PERSONA_STOCK_12",
+  "4617": "FLG_FUSION_MULTI_UNLOCKED",
+  "4620": "FLG_PERSONA_STOCK_6",
+  "4621": "FLG_PERSONA_STOCK_8",
+  "4622": "FLG_FUSION_HEART_ITEM_EXPLAINED",
+  "4634": "FLG_TACTIC_CONSERVE_SP",
+  "4635": "FLG_TACTIC_KNOCK_DOWN",
+  "4636": "FLG_TACTIC_ATTACK_FALLEN",
+  "4637": "FLG_TACTIC_FULL_ASSAULT",
+  "4638": "FLG_TACTIC_SAME_TARGET",
+  "4864": "FLG_ORACLE_USED",
+  "4870": "FLG_BATTLE_TUTORIAL_BASIC_SEEN",
+  "4871": "FLG_BATTLE_TUTORIAL_1_SEEN",
+  "4872": "FLG_BATTLE_TUTORIAL_2_SEEN",
+  "4873": "FLG_BATTLE_TUTORIAL_3_SEEN",
+  "4874": "FLG_BATTLE_TUTORIAL_4_SEEN",
+  "4881": "FLG_DIFFICULTY_EASY",
+  "4887": "FLG_NAVI_DISABLED",
+  "4888": "FLG_SHUFFLE_DOUBLE_DRAW",
+  "4889": "FLG_DIFFICULTY_HARD",
+  "4951": "FLG_BTL_FIRST_VOICE_YUKARI",
+  "4952": "FLG_BTL_FIRST_VOICE_AIGIS",
+  "4953": "FLG_BTL_FIRST_VOICE_MITSURU",
+  "4954": "FLG_BTL_FIRST_VOICE_JUNPEI",
+  "4955": "FLG_BTL_FIRST_VOICE_AKIHIKO",
+  "4956": "FLG_BTL_FIRST_VOICE_KEN",
+  "4957": "FLG_BTL_FIRST_VOICE_SHINJIRO_OR_METIS",
+  "4958": "FLG_BTL_FIRST_VOICE_KOROMARU",
+  "5072": "FLG_FUSION_SPELL_FIRST",
+  "5122": "FLG_CLND_MORNING_ROLL_DONE",
+  "5123": "FLG_CLND_SKIP_TARGET_SET",
+  "5125": "FLG_CLND_SCHEDULED_CONDITION_DONE",
+  "5126": "FLG_CLND_CONDITION_UPDATE_DONE",
+  "5127": "FLG_HIDE_DATE_HUD",
+  "5136": "FLG_CLND_ACTION_RUNNING",
+  "5141": "FLG_FIELD_ENEMY_SPAWN_OFF",
+  "5143": "FLG_CAMP_PORTAL_ITEM_USED",
+  "5146": "FLG_SFD_ALLOC_MAY_FAIL",
+  "5147": "FLG_BATTLE_MC",
+  "5148": "FLG_CLND_CONDITION_UPDATED",
+  "5149": "FLG_HERO_DIED",
+  "5152": "FLG_CLND_HIDE_MOON_COUNTDOWN",
+  "5153": "FLG_NOW_LOADING_HIDDEN",
+  "5154": "FLG_MC_ALT_SAVE_ID",
+  "5155": "FLG_REAPER_SPAWNED",
+  "5156": "FLG_MES_RW_ALLOC",
+  "5632": "FLG_MAX"
+ },
+ "records": {
+  "B64CameraWork": {
+   "kind": "struct",
+   "size": 20,
+   "align": 4,
+   "fields": [
+    {
+     "name": "firstAction",
+     "off": 0,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "secondAction",
+     "off": 4,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "elapsedFrames",
+     "off": 8,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "index",
+     "off": 10,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "frame",
+     "off": 12,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 14,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "script",
+     "off": 16,
+     "ctype": "B64CameraScript *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "B64CameraScript *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "Battle": {
+   "kind": "struct",
+   "size": 3440,
+   "align": 4,
+   "fields": [
+    {
+     "name": "unkData1",
+     "off": 0,
+     "ctype": "u8[12]",
+     "count": 12,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 12
+    },
+    {
+     "name": "flags",
+     "off": 12,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "scriptFlags",
+     "off": 16,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "flags2",
+     "off": 20,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pendingResetFlags",
+     "off": 24,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "openingSide",
+     "off": 26,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "endMode",
+     "off": 28,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData2b",
+     "off": 30,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "camera",
+     "off": 32,
+     "ctype": "struct BtlCamera",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlCamera",
+     "esize": 296,
+     "size": 296
+    },
+    {
+     "name": "actionList",
+     "off": 328,
+     "ctype": "struct BtlActionList",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlActionList",
+     "esize": 8,
+     "size": 8
+    },
+    {
+     "name": "unitLists",
+     "off": 336,
+     "ctype": "BtlUnitList[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "BtlUnitList",
+     "esize": 8,
+     "size": 32
+    },
+    {
+     "name": "packetLists",
+     "off": 368,
+     "ctype": "BtlPacketList[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "BtlPacketList",
+     "esize": 8,
+     "size": 32
+    },
+    {
+     "name": "effectList",
+     "off": 400,
+     "ctype": "BtlEffectNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlEffectNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "lightSets",
+     "off": 404,
+     "ctype": "BtlLightSet[3]",
+     "count": 3,
+     "kind": "record",
+     "elem": "BtlLightSet",
+     "esize": 48,
+     "size": 144
+    },
+    {
+     "name": "tints",
+     "off": 548,
+     "ctype": "RwRGBAReal[2]",
+     "count": 2,
+     "kind": "record",
+     "elem": "RwRGBAReal",
+     "esize": 16,
+     "size": 32
+    },
+    {
+     "name": "fldMajorId",
+     "off": 580,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "fldMinorId",
+     "off": 582,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "order",
+     "off": 584,
+     "ctype": "struct BtlOrder",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlOrder",
+     "esize": 108,
+     "size": 108
+    },
+    {
+     "name": "stateWork",
+     "off": 692,
+     "ctype": "struct BtlStateWork",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlStateWork",
+     "esize": 24,
+     "size": 24
+    },
+    {
+     "name": "obstacleList",
+     "off": 716,
+     "ctype": "BtlTargetObstacle *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetObstacle *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "partyNodes",
+     "off": 720,
+     "ctype": "BtlTargetNode[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "BtlTargetNode",
+     "esize": 304,
+     "size": 1216
+    },
+    {
+     "name": "routeStart",
+     "off": 1936,
+     "ctype": "struct BtlTargetNode",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlTargetNode",
+     "esize": 304,
+     "size": 304
+    },
+    {
+     "name": "routeGoal",
+     "off": 2240,
+     "ctype": "struct BtlTargetNode",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlTargetNode",
+     "esize": 304,
+     "size": 304
+    },
+    {
+     "name": "openList",
+     "off": 2544,
+     "ctype": "BtlTargetNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "closedList",
+     "off": 2548,
+     "ctype": "BtlTargetNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "turnTimers",
+     "off": 2552,
+     "ctype": "BtlTimerSlot[3]",
+     "count": 3,
+     "kind": "record",
+     "elem": "BtlTimerSlot",
+     "esize": 4,
+     "size": 12
+    },
+    {
+     "name": "turnTimerMask",
+     "off": 2564,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_a06",
+     "off": 2566,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "preloadTarget",
+     "off": 2568,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "preloadCharId",
+     "off": 2572,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_a0e",
+     "off": 2574,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "reinforceUnit",
+     "off": 2576,
+     "ctype": "DatUnitPc *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "DatUnitPc *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "soundBank",
+     "off": 2580,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "preloadFlags",
+     "off": 2582,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "preloadResult",
+     "off": 2584,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData5c",
+     "off": 2586,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "soundBankCdvd",
+     "off": 2588,
+     "ctype": "HCdvd *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "HCdvd *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "preloadSlots",
+     "off": 2592,
+     "ctype": "BtlPreloadSlot[3]",
+     "count": 3,
+     "kind": "record",
+     "elem": "BtlPreloadSlot",
+     "esize": 8,
+     "size": 24
+    },
+    {
+     "name": "formSelected",
+     "off": 2616,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "formResult",
+     "off": 2618,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "formationOccupancy",
+     "off": 2620,
+     "ctype": "s32[9]",
+     "count": 9,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 36
+    },
+    {
+     "name": "voiceChars",
+     "off": 2656,
+     "ctype": "BtlVoiceCharSlot[12]",
+     "count": 12,
+     "kind": "record",
+     "elem": "BtlVoiceCharSlot",
+     "esize": 4,
+     "size": 48
+    },
+    {
+     "name": "sound",
+     "off": 2704,
+     "ctype": "struct BtlSoundState",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlSoundState",
+     "esize": 100,
+     "size": 100
+    },
+    {
+     "name": "voicePlayback",
+     "off": 2804,
+     "ctype": "struct BtlVoicePlayback",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlVoicePlayback",
+     "esize": 20,
+     "size": 20
+    },
+    {
+     "name": "voiceInitFunc",
+     "off": 2824,
+     "ctype": "void (*)(BtlAction *)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void (*)(BtlAction *)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "voiceUpdateFunc",
+     "off": 2828,
+     "ctype": "u32 (*)(BtlAction *)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "u32 (*)(BtlAction *)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "voiceAction",
+     "off": 2832,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossPakCdvd",
+     "off": 2836,
+     "ctype": "HCdvd *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "HCdvd *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossScript",
+     "off": 2840,
+     "ctype": "u8 *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "u8 *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossScriptData",
+     "off": 2840,
+     "ctype": "BtlBossScript *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlBossScript *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossEventProcedure",
+     "off": 2844,
+     "ctype": "u32[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 12
+    },
+    {
+     "name": "bossEventTask",
+     "off": 2856,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossVoiceActionId",
+     "off": 2860,
+     "ctype": "u32[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 12
+    },
+    {
+     "name": "bossVoiceActionTarget",
+     "off": 2872,
+     "ctype": "u32[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 12
+    },
+    {
+     "name": "bossSlots",
+     "off": 2884,
+     "ctype": "BtlBossSlot[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "BtlBossSlot",
+     "esize": 4,
+     "size": 16
+    },
+    {
+     "name": "bossFlag",
+     "off": 2900,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "",
+     "off": 2900,
+     "ctype": "struct Battle::(anonymous at include/Battle/battle.h:255:9)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Battle::(anonymous at include/Battle/battle.h:255:9)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "",
+     "off": 2904,
+     "ctype": "struct Battle::(anonymous at include/Battle/battle.h:263:9)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Battle::(anonymous at include/Battle/battle.h:263:9)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossFadeIn",
+     "off": 2904,
+     "ctype": "u32[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 8
+    },
+    {
+     "name": "targetedAction",
+     "off": 2932,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_b78",
+     "off": 2936,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData6c",
+     "off": 2938,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "unk_b7c",
+     "off": 2940,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_b80",
+     "off": 2944,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "bossCameraSet",
+     "off": 2948,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData6d",
+     "off": 2950,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "roundUpActions",
+     "off": 2952,
+     "ctype": "BtlAction *[4]",
+     "count": 4,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 16
+    },
+    {
+     "name": "roundUpCount",
+     "off": 2968,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "killCount",
+     "off": 2970,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "weaknessKillCount",
+     "off": 2972,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "escapeAttempts",
+     "off": 2974,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "mesHandleIdx",
+     "off": 2976,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "partyCount",
+     "off": 2980,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "hasNoStartInfo",
+     "off": 2981,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "startInfo",
+     "off": 2984,
+     "ctype": "struct BtlStartInfo",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlStartInfo",
+     "esize": 52,
+     "size": 52
+    },
+    {
+     "name": "result",
+     "off": 3036,
+     "ctype": "struct BtlResult",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlResult",
+     "esize": 68,
+     "size": 68
+    },
+    {
+     "name": "resultBonusFlags",
+     "off": 3104,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "effectFormations",
+     "off": 3108,
+     "ctype": "struct BtlFormationState *[60]",
+     "count": 60,
+     "kind": "ptr",
+     "elem": "BtlFormationState *",
+     "esize": 4,
+     "size": 240
+    },
+    {
+     "name": "effectResource",
+     "off": 3348,
+     "ctype": "HCdvd *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "HCdvd *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "btlTask",
+     "off": 3352,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "menuTask",
+     "off": 3356,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "voiceMovie",
+     "off": 3360,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "voiceMovie2",
+     "off": 3364,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "resultHandle",
+     "off": 3368,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "btlPanelTask",
+     "off": 3372,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "scriptVars",
+     "off": 3376,
+     "ctype": "u32[16]",
+     "count": 16,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 64
+    }
+   ]
+  },
+  "BtlAction": {
+   "kind": "struct",
+   "size": 1200,
+   "align": 8,
+   "fields": [
+    {
+     "name": "uid",
+     "off": 0,
+     "ctype": "u64",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u64",
+     "esize": 8,
+     "size": 8
+    },
+    {
+     "name": "id",
+     "off": 8,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "currState",
+     "off": 12,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "pendingState",
+     "off": 14,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "oldState",
+     "off": 16,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "pendingStateTimer",
+     "off": 18,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "state",
+     "off": 20,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "queuedState",
+     "off": 22,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 24,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_1a",
+     "off": 26,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "stateTimer",
+     "off": 28,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "turnCount",
+     "off": 32,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "idleWeaponAnimTimer",
+     "off": 36,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_28",
+     "off": 40,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_29",
+     "off": 41,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_2c",
+     "off": 44,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unit",
+     "off": 48,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "idleTurnCount",
+     "off": 52,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rand",
+     "off": 54,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "target",
+     "off": 56,
+     "ctype": "struct BtlTarget",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlTarget",
+     "esize": 80,
+     "size": 80
+    },
+    {
+     "name": "selection",
+     "off": 136,
+     "ctype": "struct BtlTargetSelection",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlTargetSelection",
+     "esize": 64,
+     "size": 64
+    },
+    {
+     "name": "resultCount",
+     "off": 200,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_c9",
+     "off": 201,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_ca",
+     "off": 202,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unkData3b",
+     "off": 203,
+     "ctype": "u8[1]",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "hitOutcome",
+     "off": 204,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "hitKind",
+     "off": 206,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_d0",
+     "off": 208,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "repelled",
+     "off": 212,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_d8",
+     "off": 216,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "messageId",
+     "off": 220,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_de",
+     "off": 222,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "results",
+     "off": 224,
+     "ctype": "BtlTargetResult[32]",
+     "count": 32,
+     "kind": "record",
+     "elem": "BtlTargetResult",
+     "esize": 28,
+     "size": 896
+    },
+    {
+     "name": "skillId",
+     "off": 1120,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "badStatusTurns",
+     "off": 1122,
+     "ctype": "u8[24]",
+     "count": 24,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 24
+    },
+    {
+     "name": "unkData3f",
+     "off": 1146,
+     "ctype": "u8[10]",
+     "count": 10,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 10
+    },
+    {
+     "name": "roundUpLead",
+     "off": 1156,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "movedAwayFromHome",
+     "off": 1156,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "analyzeStep",
+     "off": 1156,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "passiveSkillsFlags",
+     "off": 1156,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "commandTimer",
+     "off": 1156,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_488",
+     "off": 1160,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_48c",
+     "off": 1164,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "escapeTimer",
+     "off": 1164,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "roundUpTimer",
+     "off": 1168,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData4",
+     "off": 1170,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "roundUpTarget",
+     "off": 1172,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_498",
+     "off": 1176,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stateAfterEvt",
+     "off": 1180,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "evtFunc",
+     "off": 1184,
+     "ctype": "u32 (*)()",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "u32 (*)()",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "next",
+     "off": 1188,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "prev",
+     "off": 1192,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_4ac",
+     "off": 1196,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlActionList": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "head",
+     "off": 0,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "tail",
+     "off": 4,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlBossSlot": {
+   "kind": "union",
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "name": "object",
+     "off": 0,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "value",
+     "off": 0,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "state",
+     "off": 0,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "count",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "shortValue",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unit",
+     "off": 0,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "formation",
+     "off": 0,
+     "ctype": "struct BtlFormationState *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlFormationState *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlCamera": {
+   "kind": "struct",
+   "size": 296,
+   "align": 4,
+   "fields": [
+    {
+     "name": "curve",
+     "off": 0,
+     "ctype": "struct BtlCameraCurve",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlCameraCurve",
+     "esize": 156,
+     "size": 156
+    },
+    {
+     "name": "pose",
+     "off": 156,
+     "ctype": "struct BtlCameraKeyFrame",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlCameraKeyFrame",
+     "esize": 28,
+     "size": 28
+    },
+    {
+     "name": "fovRad",
+     "off": 184,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unkData2",
+     "off": 188,
+     "ctype": "u8[20]",
+     "count": 20,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 20
+    },
+    {
+     "name": "state",
+     "off": 208,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 212,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "updateCounter",
+     "off": 216,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "framesUntilUpdate",
+     "off": 220,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "action",
+     "off": 224,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stateHistory",
+     "off": 228,
+     "ctype": "u16[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 6
+    },
+    {
+     "name": "sameStateCount",
+     "off": 234,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "seqWork",
+     "off": 236,
+     "ctype": "struct B64CameraWork",
+     "count": 1,
+     "kind": "record",
+     "elem": "B64CameraWork",
+     "esize": 20,
+     "size": 20
+    },
+    {
+     "name": "focus",
+     "off": 256,
+     "ctype": "struct BtlCameraFocus",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlCameraFocus",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "orbit",
+     "off": 256,
+     "ctype": "struct BtlCameraOrbit",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlCameraOrbit",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "track",
+     "off": 256,
+     "ctype": "struct BtlCameraTrack",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlCameraTrack",
+     "esize": 8,
+     "size": 8
+    },
+    {
+     "name": "",
+     "off": 256,
+     "ctype": "struct BtlCamera::(anonymous at include/Battle/btlCamera.h:182:9)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlCamera::(anonymous at include/Battle/btlCamera.h:182:9)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "",
+     "off": 256,
+     "ctype": "struct BtlCamera::(anonymous at include/Battle/btlCamera.h:190:9)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlCamera::(anonymous at include/Battle/btlCamera.h:190:9)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "subStateWord",
+     "off": 272,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "",
+     "off": 272,
+     "ctype": "struct BtlCamera::(anonymous at include/Battle/btlCamera.h:200:9)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlCamera::(anonymous at include/Battle/btlCamera.h:200:9)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_114",
+     "off": 276,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "attackShortTarget",
+     "off": 280,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "attackCombTarget",
+     "off": 284,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "animUnit",
+     "off": 288,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "animId",
+     "off": 292,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData6",
+     "off": 294,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    }
+   ]
+  },
+  "BtlCameraCurve": {
+   "kind": "struct",
+   "size": 156,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_02",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "key",
+     "off": 4,
+     "ctype": "BtlCameraKeyFrame[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "BtlCameraKeyFrame",
+     "esize": 28,
+     "size": 112
+    },
+    {
+     "name": "head",
+     "off": 116,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "count",
+     "off": 118,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "tail",
+     "off": 120,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_7a",
+     "off": 122,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "time",
+     "off": 124,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "progress",
+     "off": 128,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "speed",
+     "off": 132,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_88",
+     "off": 136,
+     "ctype": "u8[12]",
+     "count": 12,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 12
+    },
+    {
+     "name": "easeT",
+     "off": 148,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "spline",
+     "off": 152,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlCameraFocus": {
+   "kind": "struct",
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "name": "position",
+     "off": 0,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "radius",
+     "off": 12,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlCameraKeyFrame": {
+   "kind": "struct",
+   "size": 28,
+   "align": 4,
+   "fields": [
+    {
+     "name": "pos",
+     "off": 0,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "rot",
+     "off": 12,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    }
+   ]
+  },
+  "BtlCameraOrbit": {
+   "kind": "struct",
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "name": "unk_00",
+     "off": 0,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "firstSide",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "secondSide",
+     "off": 8,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_0c",
+     "off": 12,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlCameraTrack": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "action",
+     "off": 0,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "mode",
+     "off": 4,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flag",
+     "off": 6,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "BtlLightSet": {
+   "kind": "struct",
+   "size": 48,
+   "align": 4,
+   "fields": [
+    {
+     "name": "ambient",
+     "off": 0,
+     "ctype": "struct RwRGBAReal",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBAReal",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "directional",
+     "off": 16,
+     "ctype": "struct RwRGBAReal",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBAReal",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "direction",
+     "off": 32,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    }
+   ]
+  },
+  "BtlOrder": {
+   "kind": "struct",
+   "size": 108,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "turnNo",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "prevActionPlaying",
+     "off": 8,
+     "ctype": "BtlAction *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "actions",
+     "off": 12,
+     "ctype": "BtlAction *[12]",
+     "count": 12,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 48
+    },
+    {
+     "name": "actions2",
+     "off": 60,
+     "ctype": "BtlAction *[12]",
+     "count": 12,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 48
+    }
+   ]
+  },
+  "BtlPacketList": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "tail",
+     "off": 0,
+     "ctype": "BtlPacket *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlPacket *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "head",
+     "off": 4,
+     "ctype": "BtlPacket *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlPacket *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlPreloadSlot": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "id",
+     "off": 0,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "slot",
+     "off": 4,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "delayFrames",
+     "off": 6,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "BtlResult": {
+   "kind": "struct",
+   "size": 68,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "rewards",
+     "off": 4,
+     "ctype": "BtlResultReward[3]",
+     "count": 3,
+     "kind": "record",
+     "elem": "BtlResultReward",
+     "esize": 8,
+     "size": 24
+    },
+    {
+     "name": "rewardCount",
+     "off": 28,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "baseExperience",
+     "off": 32,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "aliveIds",
+     "off": 36,
+     "ctype": "u16[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 8
+    },
+    {
+     "name": "aliveCount",
+     "off": 44,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unitCount",
+     "off": 48,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "maxLevel",
+     "off": 52,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "levelSum",
+     "off": 56,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "encountId",
+     "off": 60,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "killCount",
+     "off": 64,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlResultReward": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "personaId",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData",
+     "off": 2,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "count",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlSoundSlot": {
+   "kind": "struct",
+   "size": 6,
+   "align": 2,
+   "fields": [
+    {
+     "name": "soundId",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "param",
+     "off": 2,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "age",
+     "off": 4,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_05",
+     "off": 5,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "BtlSoundState": {
+   "kind": "struct",
+   "size": 100,
+   "align": 2,
+   "fields": [
+    {
+     "name": "bank",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "age",
+     "off": 2,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_03",
+     "off": 3,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "slot",
+     "off": 4,
+     "ctype": "BtlSoundSlot[16]",
+     "count": 16,
+     "kind": "record",
+     "elem": "BtlSoundSlot",
+     "esize": 6,
+     "size": 96
+    }
+   ]
+  },
+  "BtlStartInfo": {
+   "kind": "struct",
+   "size": 52,
+   "align": 4,
+   "fields": [
+    {
+     "name": "openingFlags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "reserved02",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "partyUnits",
+     "off": 4,
+     "ctype": "DatUnitPc *[4]",
+     "count": 4,
+     "kind": "ptr",
+     "elem": "DatUnitPc *",
+     "esize": 4,
+     "size": 16
+    },
+    {
+     "name": "enmUnits",
+     "off": 20,
+     "ctype": "DatUnitEc *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "DatUnitEc *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "fldMajorId",
+     "off": 24,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "fldMinorId",
+     "off": 26,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "extraUnits",
+     "off": 28,
+     "ctype": "BtlStartInfoExtraUnit[3]",
+     "count": 3,
+     "kind": "record",
+     "elem": "BtlStartInfoExtraUnit",
+     "esize": 8,
+     "size": 24
+    }
+   ]
+  },
+  "BtlStartInfoExtraUnit": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "genus",
+     "off": 0,
+     "ctype": "DatUnitGenusBase *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "DatUnitGenusBase *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "distance",
+     "off": 4,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlStateWork": {
+   "kind": "struct",
+   "size": 24,
+   "align": 4,
+   "fields": [
+    {
+     "name": "currState",
+     "off": 0,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stateToSet",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stateTimer",
+     "off": 8,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "winPacketFrame",
+     "off": 12,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "winWaitFrames",
+     "off": 14,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "winAnimFrame",
+     "off": 16,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_12",
+     "off": 18,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "winInputSeen",
+     "off": 20,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlTarget": {
+   "kind": "struct",
+   "size": 80,
+   "align": 4,
+   "fields": [
+    {
+     "name": "targetedActions",
+     "off": 0,
+     "ctype": "BtlAction *[12]",
+     "count": 12,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 48
+    },
+    {
+     "name": "procedureActive",
+     "off": 48,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_31",
+     "off": 49,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "targetedCount",
+     "off": 50,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "commandId",
+     "off": 52,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "specificId",
+     "off": 54,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "itemId",
+     "off": 56,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "originalSpecificId",
+     "off": 58,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "personaId",
+     "off": 60,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "summonIds",
+     "off": 62,
+     "ctype": "u16[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 6
+    },
+    {
+     "name": "oldCommandId",
+     "off": 68,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "oldSpecificId",
+     "off": 70,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rewardPersonaId",
+     "off": 72,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rewardPersonaChance",
+     "off": 74,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_4b",
+     "off": 75,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "procedureTask",
+     "off": 76,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlTargetNode": {
+   "kind": "struct",
+   "size": 304,
+   "align": 4,
+   "fields": [
+    {
+     "name": "corner",
+     "off": 0,
+     "ctype": "struct RwV2d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV2d",
+     "esize": 8,
+     "size": 8
+    },
+    {
+     "name": "pos",
+     "off": 8,
+     "ctype": "struct RwV2d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV2d",
+     "esize": 8,
+     "size": 8
+    },
+    {
+     "name": "nextCorner",
+     "off": 16,
+     "ctype": "struct BtlTargetNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "active",
+     "off": 20,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "clearance",
+     "off": 24,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "g",
+     "off": 28,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "f",
+     "off": 32,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "openNext",
+     "off": 36,
+     "ctype": "struct BtlTargetNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "closedNext",
+     "off": 40,
+     "ctype": "struct BtlTargetNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "parent",
+     "off": 44,
+     "ctype": "struct BtlTargetNode *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "neighbors",
+     "off": 48,
+     "ctype": "struct BtlTargetNode *[32]",
+     "count": 32,
+     "kind": "ptr",
+     "elem": "BtlTargetNode *",
+     "esize": 4,
+     "size": 128
+    },
+    {
+     "name": "distances",
+     "off": 176,
+     "ctype": "f32[32]",
+     "count": 32,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 128
+    }
+   ]
+  },
+  "BtlTargetObstacle": {
+   "kind": "struct",
+   "size": 1232,
+   "align": 4,
+   "fields": [
+    {
+     "name": "tileX",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "tileZ",
+     "off": 2,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "radius",
+     "off": 4,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "corners",
+     "off": 8,
+     "ctype": "BtlTargetNode[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "BtlTargetNode",
+     "esize": 304,
+     "size": 1216
+    },
+    {
+     "name": "prev",
+     "off": 1224,
+     "ctype": "struct BtlTargetObstacle *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetObstacle *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "next",
+     "off": 1228,
+     "ctype": "struct BtlTargetObstacle *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlTargetObstacle *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlTargetResult": {
+   "kind": "struct",
+   "size": 28,
+   "align": 4,
+   "fields": [
+    {
+     "name": "hpDelta",
+     "off": 0,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "spDelta",
+     "off": 4,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "statusFlags",
+     "off": 8,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "otherStatusFlags",
+     "off": 12,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "baseValue",
+     "off": 16,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "drainHp",
+     "off": 20,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "drainSp",
+     "off": 22,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "reactionAnimId",
+     "off": 24,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "damageType",
+     "off": 25,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "flags",
+     "off": 26,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "BtlTargetRoute": {
+   "kind": "struct",
+   "size": 1032,
+   "align": 4,
+   "fields": [
+    {
+     "name": "points",
+     "off": 0,
+     "ctype": "RwV2d[128]",
+     "count": 128,
+     "kind": "record",
+     "elem": "RwV2d",
+     "esize": 8,
+     "size": 1024
+    },
+    {
+     "name": "count",
+     "off": 1024,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "cursor",
+     "off": 1026,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "status",
+     "off": 1028,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "BtlTargetSelection": {
+   "kind": "struct",
+   "size": 64,
+   "align": 8,
+   "fields": [
+    {
+     "name": "entries",
+     "off": 0,
+     "ctype": "BtlAction *[12]",
+     "count": 12,
+     "kind": "ptr",
+     "elem": "BtlAction *",
+     "esize": 4,
+     "size": 48
+    },
+    {
+     "name": "targetUid",
+     "off": 48,
+     "ctype": "u64",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u64",
+     "esize": 8,
+     "size": 8
+    },
+    {
+     "name": "count",
+     "off": 56,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "selected",
+     "off": 58,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 60,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unkData1",
+     "off": 61,
+     "ctype": "u8[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 3
+    }
+   ]
+  },
+  "BtlTimerSlot": {
+   "kind": "struct",
+   "size": 4,
+   "align": 2,
+   "fields": [
+    {
+     "name": "elapsed",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "threshold",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "BtlUnit": {
+   "kind": "struct",
+   "size": 2616,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "pos",
+     "off": 4,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "posOffset",
+     "off": 16,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "rot",
+     "off": 28,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "scale",
+     "off": 44,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "cols",
+     "off": 48,
+     "ctype": "RwRGBA[5]",
+     "count": 5,
+     "kind": "record",
+     "elem": "RwRGBA",
+     "esize": 4,
+     "size": 20
+    },
+    {
+     "name": "fadeTarget",
+     "off": 68,
+     "ctype": "struct RwRGBA",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBA",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "fadeStart",
+     "off": 72,
+     "ctype": "struct RwRGBA",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBA",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "fadeFrames",
+     "off": 76,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "drawColor",
+     "off": 78,
+     "ctype": "struct RwRGBA",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBA",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pad52",
+     "off": 82,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "lightPos",
+     "off": 84,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "startLightColor",
+     "off": 96,
+     "ctype": "struct RwRGBAReal",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBAReal",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "unk_70",
+     "off": 112,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "lightColor",
+     "off": 112,
+     "ctype": "struct RwRGBAReal",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBAReal",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "sphereCenter",
+     "off": 128,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "height",
+     "off": 140,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "sphereRadius",
+     "off": 144,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "cellX",
+     "off": 148,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "cellZ",
+     "off": 150,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags2",
+     "off": 152,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "flags3",
+     "off": 156,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "packetCount",
+     "off": 160,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "genus",
+     "off": 162,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "charId",
+     "off": 164,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "id",
+     "off": 168,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_ac",
+     "off": 172,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "childValue",
+     "off": 172,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "lookAtMode",
+     "off": 176,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "lookAtTargetId",
+     "off": 180,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "lookAtTargetPos",
+     "off": 184,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "stateFlags",
+     "off": 196,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "movementFlags",
+     "off": 200,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData2",
+     "off": 202,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "movementStep",
+     "off": 204,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "targetRot",
+     "off": 208,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "moveTargetPos",
+     "off": 220,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "unk_e8",
+     "off": 232,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stoppingDistance",
+     "off": 232,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "route",
+     "off": 236,
+     "ctype": "struct BtlTargetRoute",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlTargetRoute",
+     "esize": 1032,
+     "size": 1032
+    },
+    {
+     "name": "turnDivisor",
+     "off": 1268,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_4f8",
+     "off": 1272,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "obstacle",
+     "off": 1276,
+     "ctype": "struct BtlTargetObstacle",
+     "count": 1,
+     "kind": "record",
+     "elem": "BtlTargetObstacle",
+     "esize": 1232,
+     "size": 1232
+    },
+    {
+     "name": "animFlags",
+     "off": 2508,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "currentAnimId",
+     "off": 2510,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "animMode",
+     "off": 2512,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "animSpeed",
+     "off": 2516,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "animCount",
+     "off": 2520,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_9da",
+     "off": 2522,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_9dc",
+     "off": 2524,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData6b",
+     "off": 2526,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "idleAnimId",
+     "off": 2528,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_9e2",
+     "off": 2530,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "idleAnimSpeed",
+     "off": 2532,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "idleAnimMode",
+     "off": 2536,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unkData6c",
+     "off": 2537,
+     "ctype": "u8[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 3
+    },
+    {
+     "name": "animations",
+     "off": 2540,
+     "ctype": "const BtlUnitAnimInfo *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnitAnimInfo *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "formationSlot",
+     "off": 2544,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_9f1",
+     "off": 2545,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "resTypeId",
+     "off": 2546,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "mdl",
+     "off": 2548,
+     "ctype": "Model *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Model *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "effectHandle",
+     "off": 2552,
+     "ctype": "struct BtlEffectHandle *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlEffectHandle *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "effectPool",
+     "off": 2556,
+     "ctype": "struct BtlEffectPool *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlEffectPool *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "personaUnit",
+     "off": 2560,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unkData8",
+     "off": 2564,
+     "ctype": "u8[40]",
+     "count": 40,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 40
+    },
+    {
+     "name": "",
+     "off": 2564,
+     "ctype": "struct BtlUnit::(anonymous at include/Battle/btlUnit.h:160:9)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit::(anonymous at include/Battle/btlUnit.h:160:9)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "datUnit",
+     "off": 2604,
+     "ctype": "DatUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "DatUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "prev",
+     "off": 2608,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "next",
+     "off": 2612,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlUnitGauge": {
+   "kind": "struct",
+   "size": 20,
+   "align": 4,
+   "fields": [
+    {
+     "name": "pending",
+     "off": 0,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "current",
+     "off": 4,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "from",
+     "off": 8,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "to",
+     "off": 12,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "frame",
+     "off": 16,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData2",
+     "off": 18,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    }
+   ]
+  },
+  "BtlUnitList": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "head",
+     "off": 0,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "tail",
+     "off": 4,
+     "ctype": "BtlUnit *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlUnit *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "BtlVoiceCharSlot": {
+   "kind": "struct",
+   "size": 4,
+   "align": 2,
+   "fields": [
+    {
+     "name": "genus",
+     "off": 0,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_01",
+     "off": 1,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "id",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "BtlVoicePlayback": {
+   "kind": "struct",
+   "size": 20,
+   "align": 4,
+   "fields": [
+    {
+     "name": "unk_00",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "bank",
+     "off": 4,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_06",
+     "off": 6,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "buffer",
+     "off": 8,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "idFlags",
+     "off": 12,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "idBank",
+     "off": 14,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "idBuffer",
+     "off": 16,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "CalendarWork": {
+   "kind": "struct",
+   "size": 1036,
+   "align": 4,
+   "fields": [
+    {
+     "name": "daysSinceApr5",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "time",
+     "off": 2,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "skipToTarget",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "daysSkipTarget",
+     "off": 8,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "timeSkipTarget",
+     "off": 10,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "dates",
+     "off": 11,
+     "ctype": "DatSocialLinkDate[256]",
+     "count": 256,
+     "kind": "record",
+     "elem": "DatSocialLinkDate",
+     "esize": 4,
+     "size": 1024
+    }
+   ]
+  },
+  "ComuSasoiCandidate": {
+   "kind": "struct",
+   "size": 56,
+   "align": 4,
+   "fields": [
+    {
+     "name": "comuId",
+     "off": 0,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "socialLink",
+     "off": 1,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "kind",
+     "off": 2,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_03",
+     "off": 3,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "promptCount",
+     "off": 4,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "step",
+     "off": 8,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_09",
+     "off": 9,
+     "ctype": "u8[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 3
+    },
+    {
+     "name": "state",
+     "off": 12,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "mode",
+     "off": 16,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "values",
+     "off": 20,
+     "ctype": "u16[5]",
+     "count": 5,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 10
+    },
+    {
+     "name": "prompts",
+     "off": 30,
+     "ctype": "ComuSasoiPrompt[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "ComuSasoiPrompt",
+     "esize": 6,
+     "size": 24
+    },
+    {
+     "name": "unk_36",
+     "off": 54,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    }
+   ]
+  },
+  "ComuSasoiPrompt": {
+   "kind": "struct",
+   "size": 6,
+   "align": 2,
+   "fields": [
+    {
+     "name": "messageId",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "eventId",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "arg",
+     "off": 4,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "flag",
+     "off": 5,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "DatEquipment": {
+   "kind": "struct",
+   "size": 20,
+   "align": 4,
+   "fields": [
+    {
+     "name": "id",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_02",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "type",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "rank",
+     "off": 8,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "effect",
+     "off": 9,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "attack",
+     "off": 10,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "accuracy",
+     "off": 12,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "defense",
+     "off": 14,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "evasion",
+     "off": 16,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_12",
+     "off": 18,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    }
+   ]
+  },
+  "DatGlobal": {
+   "kind": "struct",
+   "size": 18584,
+   "align": 4,
+   "fields": [
+    {
+     "name": "heroName",
+     "off": 0,
+     "ctype": "s8[36]",
+     "count": 36,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 36
+    },
+    {
+     "name": "heroUnit",
+     "off": 36,
+     "ctype": "struct DatUnit",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatUnit",
+     "esize": 60,
+     "size": 60
+    },
+    {
+     "name": "heroStatus",
+     "off": 96,
+     "ctype": "struct DatHeroStatus",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatHeroStatus",
+     "esize": 1324,
+     "size": 1324
+    },
+    {
+     "name": "heroEquip",
+     "off": 1420,
+     "ctype": "struct DatHeroEquipment",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatHeroEquipment",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "calendarWork",
+     "off": 1436,
+     "ctype": "struct CalendarWork",
+     "count": 1,
+     "kind": "record",
+     "elem": "CalendarWork",
+     "esize": 1036,
+     "size": 1036
+    },
+    {
+     "name": "heroPersona",
+     "off": 2472,
+     "ctype": "struct DatHeroPersona",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatHeroPersona",
+     "esize": 628,
+     "size": 628
+    },
+    {
+     "name": "compendium",
+     "off": 3100,
+     "ctype": "DatPersonaWork[256]",
+     "count": 256,
+     "kind": "record",
+     "elem": "DatPersonaWork",
+     "esize": 52,
+     "size": 13312
+    },
+    {
+     "name": "flags",
+     "off": 16412,
+     "ctype": "u32[176]",
+     "count": 176,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 704
+    },
+    {
+     "name": "auxData",
+     "off": 17116,
+     "ctype": "s32[128]",
+     "count": 128,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 512
+    },
+    {
+     "name": "heroMoney",
+     "off": 17628,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "partyIds",
+     "off": 17632,
+     "ctype": "s16[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 8
+    },
+    {
+     "name": "totalBtl",
+     "off": 17640,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "savedFldMajorId",
+     "off": 17644,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "savedFldMinorId",
+     "off": 17648,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "savedDungeonFloor",
+     "off": 17652,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "scenarioIndex",
+     "off": 17656,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "shopDelivery",
+     "off": 17660,
+     "ctype": "u8[28]",
+     "count": 28,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 28
+    },
+    {
+     "name": "requestSlots",
+     "off": 17688,
+     "ctype": "DatRequestSlot[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "DatRequestSlot",
+     "esize": 4,
+     "size": 16
+    },
+    {
+     "name": "unk_4528",
+     "off": 17704,
+     "ctype": "u8[8]",
+     "count": 8,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 8
+    },
+    {
+     "name": "pairCounterSeq",
+     "off": 17712,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pairCounters",
+     "off": 17716,
+     "ctype": "DatPairCounter[32]",
+     "count": 32,
+     "kind": "record",
+     "elem": "DatPairCounter",
+     "esize": 8,
+     "size": 256
+    },
+    {
+     "name": "shopStockHistory",
+     "off": 17972,
+     "ctype": "FclShopStockResult[18]",
+     "count": 18,
+     "kind": "record",
+     "elem": "FclShopStockResult",
+     "esize": 8,
+     "size": 144
+    },
+    {
+     "name": "charIdBits",
+     "off": 18116,
+     "ctype": "u32[11]",
+     "count": 11,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 44
+    },
+    {
+     "name": "personaSlotBits",
+     "off": 18160,
+     "ctype": "u32[106]",
+     "count": 106,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 424
+    }
+   ]
+  },
+  "DatHeroEquipment": {
+   "kind": "struct",
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "name": "equipmentsIdx",
+     "off": 0,
+     "ctype": "s16[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 8
+    },
+    {
+     "name": "equipments",
+     "off": 8,
+     "ctype": "DatEquipment *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "DatEquipment *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "itemCounts",
+     "off": 12,
+     "ctype": "u16 *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "u16 *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "DatHeroPersona": {
+   "kind": "struct",
+   "size": 628,
+   "align": 4,
+   "fields": [
+    {
+     "name": "equippedPersona",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "personas",
+     "off": 4,
+     "ctype": "DatPersonaWork[12]",
+     "count": 12,
+     "kind": "record",
+     "elem": "DatPersonaWork",
+     "esize": 52,
+     "size": 624
+    }
+   ]
+  },
+  "DatHeroStatus": {
+   "kind": "struct",
+   "size": 1324,
+   "align": 4,
+   "fields": [
+    {
+     "name": "socialStats",
+     "off": 0,
+     "ctype": "struct DatSocial",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatSocial",
+     "esize": 6,
+     "size": 6
+    },
+    {
+     "name": "exp",
+     "off": 8,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "physicalState",
+     "off": 12,
+     "ctype": "struct DatPhysical",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatPhysical",
+     "esize": 6,
+     "size": 6
+    },
+    {
+     "name": "unk_12",
+     "off": 18,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "socialLink",
+     "off": 20,
+     "ctype": "struct DatSocialLinkBlock",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatSocialLinkBlock",
+     "esize": 1288,
+     "size": 1288
+    },
+    {
+     "name": "unk_51c",
+     "off": 1308,
+     "ctype": "u8[16]",
+     "count": 16,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 16
+    }
+   ]
+  },
+  "DatLinkPicks": {
+   "kind": "struct",
+   "size": 36,
+   "align": 4,
+   "fields": [
+    {
+     "name": "links",
+     "off": 0,
+     "ctype": "s32[6]",
+     "count": 6,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 24
+    },
+    {
+     "name": "count",
+     "off": 24,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "secondLink",
+     "off": 28,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "daysSinceApr5",
+     "off": 32,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "DatPairCounter": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "key",
+     "off": 0,
+     "ctype": "union DatPairStoredKey",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatPairStoredKey",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "id",
+     "off": 4,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "remaining",
+     "off": 6,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "DatPairKey": {
+   "kind": "struct",
+   "size": 4,
+   "align": 2,
+   "fields": [
+    {
+     "name": "low",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "high",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "DatPairStoredKey": {
+   "kind": "union",
+   "size": 4,
+   "align": 4,
+   "fields": [
+    {
+     "name": "value",
+     "off": 0,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "parts",
+     "off": 0,
+     "ctype": "struct DatPairKey",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatPairKey",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "DatPc": {
+   "kind": "struct",
+   "size": 868,
+   "align": 4,
+   "fields": [
+    {
+     "name": "unk_00",
+     "off": 0,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unit",
+     "off": 4,
+     "ctype": "struct DatUnit",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatUnit",
+     "esize": 60,
+     "size": 60
+    },
+    {
+     "name": "socialStats",
+     "off": 64,
+     "ctype": "struct DatSocial",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatSocial",
+     "esize": 6,
+     "size": 6
+    },
+    {
+     "name": "unkData1",
+     "off": 70,
+     "ctype": "u8[6]",
+     "count": 6,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 6
+    },
+    {
+     "name": "physicalState",
+     "off": 76,
+     "ctype": "struct DatPhysical",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatPhysical",
+     "esize": 6,
+     "size": 6
+    },
+    {
+     "name": "unk_52",
+     "off": 82,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "equipmentsIdx",
+     "off": 84,
+     "ctype": "s16[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 8
+    },
+    {
+     "name": "equipments",
+     "off": 92,
+     "ctype": "DatEquipment[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "DatEquipment",
+     "esize": 20,
+     "size": 80
+    },
+    {
+     "name": "itemSlots",
+     "off": 172,
+     "ctype": "DatPcEquipPair[12]",
+     "count": 12,
+     "kind": "record",
+     "elem": "DatPcEquipPair",
+     "esize": 4,
+     "size": 48
+    },
+    {
+     "name": "persona",
+     "off": 220,
+     "ctype": "struct DatPersonaWork",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatPersonaWork",
+     "esize": 52,
+     "size": 52
+    },
+    {
+     "name": "slotFlags",
+     "off": 272,
+     "ctype": "u32[8]",
+     "count": 8,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 32
+    },
+    {
+     "name": "savedEquipments",
+     "off": 304,
+     "ctype": "DatEquipment[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "DatEquipment",
+     "esize": 20,
+     "size": 80
+    },
+    {
+     "name": "altEquipments",
+     "off": 384,
+     "ctype": "DatEquipment[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "DatEquipment",
+     "esize": 20,
+     "size": 80
+    },
+    {
+     "name": "unk_1d0",
+     "off": 464,
+     "ctype": "u8[320]",
+     "count": 320,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 320
+    },
+    {
+     "name": "equipPairs",
+     "off": 784,
+     "ctype": "DatPcEquipPair[20]",
+     "count": 20,
+     "kind": "record",
+     "elem": "DatPcEquipPair",
+     "esize": 4,
+     "size": 80
+    },
+    {
+     "name": "equipPresetLevel",
+     "off": 864,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "DatPcEquipPair": {
+   "kind": "struct",
+   "size": 4,
+   "align": 2,
+   "fields": [
+    {
+     "name": "id",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "value",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "DatPersonaWork": {
+   "kind": "struct",
+   "size": 52,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "id",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "level",
+     "off": 4,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_05",
+     "off": 5,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "exp",
+     "off": 8,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "skills",
+     "off": 12,
+     "ctype": "u16[8]",
+     "count": 8,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 16
+    },
+    {
+     "name": "naturalStats",
+     "off": 28,
+     "ctype": "u8[5]",
+     "count": 5,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 5
+    },
+    {
+     "name": "bonusStats",
+     "off": 33,
+     "ctype": "u8[5]",
+     "count": 5,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 5
+    },
+    {
+     "name": "stats3",
+     "off": 38,
+     "ctype": "u8[5]",
+     "count": 5,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 5
+    },
+    {
+     "name": "unk_2b",
+     "off": 43,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_2c",
+     "off": 44,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_30",
+     "off": 48,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "DatPhysical": {
+   "kind": "struct",
+   "size": 6,
+   "align": 2,
+   "fields": [
+    {
+     "name": "physicalCondition",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "fatigueCounter",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "oldFatigueCounter",
+     "off": 4,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "DatRequestSlot": {
+   "kind": "struct",
+   "size": 4,
+   "align": 2,
+   "fields": [
+    {
+     "name": "requestId",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "progress",
+     "off": 2,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "DatSocial": {
+   "kind": "struct",
+   "size": 6,
+   "align": 2,
+   "fields": [
+    {
+     "name": "academicPoint",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "charmPoint",
+     "off": 2,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "couragePoint",
+     "off": 4,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "DatSocialLinkBlock": {
+   "kind": "struct",
+   "size": 1288,
+   "align": 4,
+   "fields": [
+    {
+     "name": "activeSocialLink",
+     "off": 0,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "socialLinkStat",
+     "off": 2,
+     "ctype": "s8[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 30
+    },
+    {
+     "name": "socialLinkExp",
+     "off": 32,
+     "ctype": "u32[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 120
+    },
+    {
+     "name": "progress",
+     "off": 152,
+     "ctype": "s8[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 30
+    },
+    {
+     "name": "lastMetDay",
+     "off": 182,
+     "ctype": "s16[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 60
+    },
+    {
+     "name": "daysToReverse",
+     "off": 242,
+     "ctype": "s16[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 60
+    },
+    {
+     "name": "dates",
+     "off": 302,
+     "ctype": "s16[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 60
+    },
+    {
+     "name": "counters",
+     "off": 362,
+     "ctype": "u16[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 60
+    },
+    {
+     "name": "status",
+     "off": 422,
+     "ctype": "u16[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 60
+    },
+    {
+     "name": "unk_1e2",
+     "off": 482,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "event_1e4",
+     "off": 484,
+     "ctype": "struct ComuSasoiCandidate",
+     "count": 1,
+     "kind": "record",
+     "elem": "ComuSasoiCandidate",
+     "esize": 56,
+     "size": 56
+    },
+    {
+     "name": "eventFlag",
+     "off": 540,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_21d",
+     "off": 541,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "eventPersonaId",
+     "off": 542,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "eventDays",
+     "off": 544,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_222",
+     "off": 546,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "linkPicks",
+     "off": 548,
+     "ctype": "struct DatLinkPicks",
+     "count": 1,
+     "kind": "record",
+     "elem": "DatLinkPicks",
+     "esize": 36,
+     "size": 36
+    },
+    {
+     "name": "event_248",
+     "off": 584,
+     "ctype": "struct ComuSasoiCandidate",
+     "count": 1,
+     "kind": "record",
+     "elem": "ComuSasoiCandidate",
+     "esize": 56,
+     "size": 56
+    },
+    {
+     "name": "eventFlags",
+     "off": 640,
+     "ctype": "s32[128]",
+     "count": 128,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 512
+    },
+    {
+     "name": "eventProgress",
+     "off": 1152,
+     "ctype": "u8[64]",
+     "count": 64,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 64
+    },
+    {
+     "name": "meetMonth",
+     "off": 1216,
+     "ctype": "s8[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 30
+    },
+    {
+     "name": "meetDay",
+     "off": 1246,
+     "ctype": "s8[30]",
+     "count": 30,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 30
+    },
+    {
+     "name": "unk_4fc",
+     "off": 1276,
+     "ctype": "u8[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 3
+    },
+    {
+     "name": "extraCounters",
+     "off": 1279,
+     "ctype": "u8[8]",
+     "count": 8,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 8
+    },
+    {
+     "name": "unk_507",
+     "off": 1287,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "DatSocialLinkDate": {
+   "kind": "struct",
+   "size": 4,
+   "align": 1,
+   "fields": [
+    {
+     "name": "month",
+     "off": 0,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "day",
+     "off": 1,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "linkId",
+     "off": 2,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "reserved03",
+     "off": 3,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "DatUnit": {
+   "kind": "struct",
+   "size": 60,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "id",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "id2",
+     "off": 4,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "level",
+     "off": 6,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "hp",
+     "off": 8,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "sp",
+     "off": 10,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "bad",
+     "off": 12,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "aiTactic",
+     "off": 16,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_11",
+     "off": 17,
+     "ctype": "u8[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 3
+    },
+    {
+     "name": "buffFlags",
+     "off": 20,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "buffClearFlags",
+     "off": 24,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "buffLevels",
+     "off": 28,
+     "ctype": "u8[13]",
+     "count": 13,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 13
+    },
+    {
+     "name": "buffTurns",
+     "off": 41,
+     "ctype": "u8[15]",
+     "count": 15,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 15
+    },
+    {
+     "name": "passiveTrigger",
+     "off": 56,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_3a",
+     "off": 58,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    }
+   ]
+  },
+  "FclShopStockResult": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "count",
+     "off": 0,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "kind",
+     "off": 1,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "value",
+     "off": 2,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "result",
+     "off": 4,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "FldUnit": {
+   "kind": "struct",
+   "size": 448,
+   "align": 16,
+   "fields": [
+    {
+     "name": "matBeforeBtl",
+     "off": 0,
+     "ctype": "struct RwMatrixTag",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwMatrixTag",
+     "esize": 64,
+     "size": 64
+    },
+    {
+     "name": "unkData1",
+     "off": 64,
+     "ctype": "u8[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 4
+    },
+    {
+     "name": "unk_44",
+     "off": 68,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "genusBase",
+     "off": 72,
+     "ctype": "DatUnitGenusBase *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "DatUnitGenusBase *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "encount",
+     "off": 76,
+     "ctype": "BtlEncountTable *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "BtlEncountTable *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "mdl",
+     "off": 80,
+     "ctype": "Model *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Model *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "resrc",
+     "off": 84,
+     "ctype": "ResrcModelChar *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "ResrcModelChar *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "data",
+     "off": 88,
+     "ctype": "struct FldUnitData",
+     "count": 1,
+     "kind": "record",
+     "elem": "FldUnitData",
+     "esize": 272,
+     "size": 272
+    },
+    {
+     "name": "placement",
+     "off": 360,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "thinkTask",
+     "off": 364,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "moverTask",
+     "off": 368,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "iconTask",
+     "off": 372,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "materialAnimTask",
+     "off": 376,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_17c",
+     "off": 380,
+     "ctype": "struct KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "badstatTask",
+     "off": 384,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "aiLevel",
+     "off": 388,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_188",
+     "off": 392,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "enemyKind",
+     "off": 396,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "scaleIdx",
+     "off": 400,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "xGrid",
+     "off": 404,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "zGrid",
+     "off": 406,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "savedState",
+     "off": 408,
+     "ctype": "struct FldUnitSavedState",
+     "count": 1,
+     "kind": "record",
+     "elem": "FldUnitSavedState",
+     "esize": 5,
+     "size": 5
+    },
+    {
+     "name": "unk_19d",
+     "off": 413,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "wpnAnimId",
+     "off": 414,
+     "ctype": "u16[5]",
+     "count": 5,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 10
+    },
+    {
+     "name": "charId",
+     "off": 424,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "heldItemId",
+     "off": 426,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "heldItemAmount",
+     "off": 428,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unkData5",
+     "off": 430,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "scrCdvd",
+     "off": 432,
+     "ctype": "HCdvd *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "HCdvd *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "scrMemory",
+     "off": 436,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "scrSize",
+     "off": 440,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_1bc",
+     "off": 444,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "FldUnitData": {
+   "kind": "struct",
+   "size": 272,
+   "align": 4,
+   "fields": [
+    {
+     "name": "unk_00",
+     "off": 0,
+     "ctype": "u8[256]",
+     "count": 256,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 256
+    },
+    {
+     "name": "spawnPos",
+     "off": 256,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "facing",
+     "off": 268,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "FldUnitSavedState": {
+   "kind": "struct",
+   "size": 5,
+   "align": 1,
+   "fields": [
+    {
+     "name": "targetPc",
+     "off": 0,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "packedSpawnParams",
+     "off": 1,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "mode",
+     "off": 2,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "wasPcMode5",
+     "off": 3,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "paused",
+     "off": 4,
+     "ctype": "s8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "KwlnTask": {
+   "kind": "struct",
+   "size": 104,
+   "align": 4,
+   "fields": [
+    {
+     "name": "name",
+     "off": 0,
+     "ctype": "char[24]",
+     "count": 24,
+     "kind": "scalar",
+     "elem": "char",
+     "esize": 1,
+     "size": 24
+    },
+    {
+     "name": "nameHash",
+     "off": 24,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stateAndFlags",
+     "off": 28,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "priority",
+     "off": 32,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_24",
+     "off": 36,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "timer",
+     "off": 40,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "runningDelay",
+     "off": 44,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "destroyDelay",
+     "off": 48,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "update",
+     "off": 52,
+     "ctype": "KwlnTaskUpdateFunc",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "KwlnTaskUpdateFunc",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "destroy",
+     "off": 56,
+     "ctype": "KwlnTaskDestroyFunc",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "KwlnTaskDestroyFunc",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "workData",
+     "off": 60,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "next",
+     "off": 64,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "prev",
+     "off": 68,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_48",
+     "off": 72,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "parent",
+     "off": 76,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "child",
+     "off": 80,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "sibling",
+     "off": 84,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_58",
+     "off": 88,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_5c",
+     "off": 92,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_60",
+     "off": 96,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_64",
+     "off": 100,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "MdlAnim": {
+   "kind": "struct",
+   "size": 76,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "isAnimEnd",
+     "off": 2,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "id",
+     "off": 4,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "speed",
+     "off": 8,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "currTime",
+     "off": 12,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "oldId",
+     "off": 16,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "oldTime",
+     "off": 20,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "blendFrameCount",
+     "off": 24,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "blendFactor",
+     "off": 28,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "hierarchy",
+     "off": 32,
+     "ctype": "RpHAnimHierarchy *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RpHAnimHierarchy *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "oldInterp",
+     "off": 36,
+     "ctype": "RtAnimInterpolator *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RtAnimInterpolator *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "nextInterp",
+     "off": 40,
+     "ctype": "RtAnimInterpolator *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RtAnimInterpolator *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "table",
+     "off": 44,
+     "ctype": "MdlAnimEntryTable *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlAnimEntryTable *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "resources",
+     "off": 48,
+     "ctype": "MdlAnimResourceSet *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlAnimResourceSet *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "keyframeIdx",
+     "off": 52,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "keyframeVec",
+     "off": 56,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "unk_44",
+     "off": 68,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_48",
+     "off": 72,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "MdlAnimSlot": {
+   "kind": "struct",
+   "size": 156,
+   "align": 4,
+   "fields": [
+    {
+     "name": "anim",
+     "off": 0,
+     "ctype": "struct MdlAnim",
+     "count": 1,
+     "kind": "record",
+     "elem": "MdlAnim",
+     "esize": 76,
+     "size": 76
+    },
+    {
+     "name": "lookAt",
+     "off": 76,
+     "ctype": "struct MdlLookAt",
+     "count": 1,
+     "kind": "record",
+     "elem": "MdlLookAt",
+     "esize": 80,
+     "size": 80
+    }
+   ]
+  },
+  "MdlAttachedWpn": {
+   "kind": "struct",
+   "size": 12,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "wpnMdl",
+     "off": 4,
+     "ctype": "Model *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Model *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_08",
+     "off": 8,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "MdlCueOwner": {
+   "kind": "struct",
+   "size": 32,
+   "align": 4,
+   "fields": [
+    {
+     "name": "cue",
+     "off": 0,
+     "ctype": "MdlCue *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlCue *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "slot",
+     "off": 4,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 6,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "startType",
+     "off": 8,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "startId",
+     "off": 10,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "startDelay",
+     "off": 12,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "pad0e",
+     "off": 14,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "startData",
+     "off": 16,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "rampFrom",
+     "off": 20,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rampTo",
+     "off": 22,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rampTime",
+     "off": 24,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rampFlags",
+     "off": 26,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rampDelay",
+     "off": 28,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "rampActive",
+     "off": 30,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    }
+   ]
+  },
+  "MdlLookAt": {
+   "kind": "struct",
+   "size": 80,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "blendRotFactor",
+     "off": 4,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "maxPitchAngle",
+     "off": 8,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "maxYawAngle",
+     "off": 12,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "rot",
+     "off": 16,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "targetRot",
+     "off": 32,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "targetScale",
+     "off": 48,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "targetPos",
+     "off": 60,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "loopCallback",
+     "off": 72,
+     "ctype": "void (*)(s32)",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void (*)(s32)",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "loopCallbackArg",
+     "off": 76,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "MdlRuntimeData": {
+   "kind": "struct",
+   "size": 48,
+   "align": 4,
+   "fields": [
+    {
+     "name": "refCountedData",
+     "off": 0,
+     "ctype": "MdlRuntimeBlock *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlRuntimeBlock *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "motionData",
+     "off": 4,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "owner",
+     "off": 8,
+     "ctype": "struct MdlCueOwner",
+     "count": 1,
+     "kind": "record",
+     "elem": "MdlCueOwner",
+     "esize": 32,
+     "size": 32
+    },
+    {
+     "name": "mode",
+     "off": 40,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "tint",
+     "off": 42,
+     "ctype": "struct RwRGBA",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBA",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pad26",
+     "off": 46,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    }
+   ]
+  },
+  "MdlTrackAnim": {
+   "kind": "struct",
+   "size": 36,
+   "align": 4,
+   "fields": [
+    {
+     "name": "flags",
+     "off": 0,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "isAnimEnd",
+     "off": 2,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "pad03",
+     "off": 3,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "id",
+     "off": 4,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "pad06",
+     "off": 6,
+     "ctype": "u8[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 2
+    },
+    {
+     "name": "speed",
+     "off": 8,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "currTime",
+     "off": 12,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "timeCopy",
+     "off": 16,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pad14",
+     "off": 20,
+     "ctype": "u8[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 4
+    },
+    {
+     "name": "blendTrack",
+     "off": 24,
+     "ctype": "MdlBlendTrack *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlBlendTrack *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_1c",
+     "off": 28,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "unk_1e",
+     "off": 30,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "pad1f",
+     "off": 31,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "unk_20",
+     "off": 32,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "Model": {
+   "kind": "struct",
+   "size": 1072,
+   "align": 16,
+   "fields": [
+    {
+     "name": "mat",
+     "off": 0,
+     "ctype": "struct RwMatrixTag",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwMatrixTag",
+     "esize": 64,
+     "size": 64
+    },
+    {
+     "name": "identityMat",
+     "off": 64,
+     "ctype": "struct RwMatrixTag",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwMatrixTag",
+     "esize": 64,
+     "size": 64
+    },
+    {
+     "name": "scale",
+     "off": 128,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad8c",
+     "off": 140,
+     "ctype": "u8[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 4
+    },
+    {
+     "name": "attachMat",
+     "off": 144,
+     "ctype": "struct RwMatrixTag",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwMatrixTag",
+     "esize": 64,
+     "size": 64
+    },
+    {
+     "name": "color",
+     "off": 208,
+     "ctype": "struct RwRGBA",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwRGBA",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "type",
+     "off": 212,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "id",
+     "off": 214,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "flags",
+     "off": 216,
+     "ctype": "u16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "clump",
+     "off": 220,
+     "ctype": "RpClump *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RpClump *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "clumpState",
+     "off": 224,
+     "ctype": "struct KClumpFreeState *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KClumpFreeState *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "gsAlpha1Reg",
+     "off": 228,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "gsTest1Reg",
+     "off": 232,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "animSlots",
+     "off": 236,
+     "ctype": "MdlAnimSlot[4]",
+     "count": 4,
+     "kind": "record",
+     "elem": "MdlAnimSlot",
+     "esize": 156,
+     "size": 624
+    },
+    {
+     "name": "unk_35c",
+     "off": 860,
+     "ctype": "void *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "void *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "trackTable",
+     "off": 860,
+     "ctype": "MdlTrackTable *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlTrackTable *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_360",
+     "off": 864,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "trackAnim",
+     "off": 868,
+     "ctype": "struct MdlTrackAnim",
+     "count": 1,
+     "kind": "record",
+     "elem": "MdlTrackAnim",
+     "esize": 36,
+     "size": 36
+    },
+    {
+     "name": "unk_388",
+     "off": 904,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "pad389",
+     "off": 905,
+     "ctype": "u8[3]",
+     "count": 3,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 3
+    },
+    {
+     "name": "lookAtRotation",
+     "off": 908,
+     "ctype": "struct RtQuat",
+     "count": 1,
+     "kind": "record",
+     "elem": "RtQuat",
+     "esize": 16,
+     "size": 16
+    },
+    {
+     "name": "unk_39c",
+     "off": 924,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_3a0",
+     "off": 928,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_3a4",
+     "off": 932,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "shadowAlpha",
+     "off": 936,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "shadowAlphaTarget",
+     "off": 937,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "shadowAlphaStep",
+     "off": 938,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "pad3ab",
+     "off": 939,
+     "ctype": "u8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "lookAtParamA",
+     "off": 940,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "lookAtParamB",
+     "off": 944,
+     "ctype": "f32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "attachedWpns",
+     "off": 948,
+     "ctype": "MdlAttachedWpn[5]",
+     "count": 5,
+     "kind": "record",
+     "elem": "MdlAttachedWpn",
+     "esize": 12,
+     "size": 60
+    },
+    {
+     "name": "runtimeData",
+     "off": 1008,
+     "ctype": "struct MdlRuntimeData",
+     "count": 1,
+     "kind": "record",
+     "elem": "MdlRuntimeData",
+     "esize": 48,
+     "size": 48
+    },
+    {
+     "name": "next",
+     "off": 1056,
+     "ctype": "Model *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Model *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "prev",
+     "off": 1060,
+     "ctype": "Model *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "Model *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "stream",
+     "off": 1064,
+     "ctype": "MdlStream *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "MdlStream *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unkData4",
+     "off": 1068,
+     "ctype": "u8[4]",
+     "count": 4,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 4
+    }
+   ]
+  },
+  "MtScene": {
+   "kind": "struct",
+   "size": 176,
+   "align": 4,
+   "fields": [
+    {
+     "name": "fldMajorId",
+     "off": 0,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "fldMinorId",
+     "off": 4,
+     "ctype": "s32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "resManager",
+     "off": 8,
+     "ctype": "ResrcManager *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "ResrcManager *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "flags",
+     "off": 12,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "envCmrRequest",
+     "off": 16,
+     "ctype": "HCdvd *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "HCdvd *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_14",
+     "off": 20,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "altMinorId",
+     "off": 22,
+     "ctype": "s16",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "s16",
+     "esize": 2,
+     "size": 2
+    },
+    {
+     "name": "shouldSortChars",
+     "off": 24,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "shouldSortNpcs",
+     "off": 28,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "sceneMngTask",
+     "off": 32,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "fldFilterTask",
+     "off": 36,
+     "ctype": "KwlnTask *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "KwlnTask *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_28",
+     "off": 40,
+     "ctype": "u8[8]",
+     "count": 8,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 8
+    },
+    {
+     "name": "shakeOffset",
+     "off": 48,
+     "ctype": "f32[2]",
+     "count": 2,
+     "kind": "scalar",
+     "elem": "f32",
+     "esize": 4,
+     "size": 8
+    },
+    {
+     "name": "shakeReserved38",
+     "off": 56,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "shakeReserved3c",
+     "off": 60,
+     "ctype": "u32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "u32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "unk_40",
+     "off": 64,
+     "ctype": "u8[112]",
+     "count": 112,
+     "kind": "scalar",
+     "elem": "u8",
+     "esize": 1,
+     "size": 112
+    }
+   ]
+  },
+  "RpRandomGlobals": {
+   "kind": "struct",
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "name": "state",
+     "off": 0,
+     "ctype": "RwUInt32 *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RwUInt32 *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "jptr",
+     "off": 4,
+     "ctype": "RwUInt32 *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RwUInt32 *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "kptr",
+     "off": 8,
+     "ctype": "RwUInt32 *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RwUInt32 *",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "end",
+     "off": 12,
+     "ctype": "RwUInt32 *",
+     "count": 1,
+     "kind": "ptr",
+     "elem": "RwUInt32 *",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "RtQuat": {
+   "kind": "struct",
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "name": "imag",
+     "off": 0,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "real",
+     "off": 12,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "RwMatrix": {
+   "kind": "struct",
+   "size": 64,
+   "align": 16,
+   "fields": [
+    {
+     "name": "right",
+     "off": 0,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "flags",
+     "off": 12,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "up",
+     "off": 16,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad1",
+     "off": 28,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "at",
+     "off": 32,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad2",
+     "off": 44,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pos",
+     "off": 48,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad3",
+     "off": 60,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "RwMatrixTag": {
+   "kind": "struct",
+   "size": 64,
+   "align": 4,
+   "fields": [
+    {
+     "name": "right",
+     "off": 0,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "flags",
+     "off": 12,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "up",
+     "off": 16,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad1",
+     "off": 28,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "at",
+     "off": 32,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad2",
+     "off": 44,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "pos",
+     "off": 48,
+     "ctype": "struct RwV3d",
+     "count": 1,
+     "kind": "record",
+     "elem": "RwV3d",
+     "esize": 12,
+     "size": 12
+    },
+    {
+     "name": "pad3",
+     "off": 60,
+     "ctype": "RwUInt32",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt32",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "RwRGBA": {
+   "kind": "struct",
+   "size": 4,
+   "align": 1,
+   "fields": [
+    {
+     "name": "r",
+     "off": 0,
+     "ctype": "RwUInt8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "g",
+     "off": 1,
+     "ctype": "RwUInt8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "b",
+     "off": 2,
+     "ctype": "RwUInt8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt8",
+     "esize": 1,
+     "size": 1
+    },
+    {
+     "name": "a",
+     "off": 3,
+     "ctype": "RwUInt8",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwUInt8",
+     "esize": 1,
+     "size": 1
+    }
+   ]
+  },
+  "RwRGBAReal": {
+   "kind": "struct",
+   "size": 16,
+   "align": 4,
+   "fields": [
+    {
+     "name": "r",
+     "off": 0,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "g",
+     "off": 4,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "b",
+     "off": 8,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "a",
+     "off": 12,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "RwV2d": {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "x",
+     "off": 0,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "y",
+     "off": 4,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  },
+  "RwV3d": {
+   "kind": "struct",
+   "size": 12,
+   "align": 4,
+   "fields": [
+    {
+     "name": "x",
+     "off": 0,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "y",
+     "off": 4,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    },
+    {
+     "name": "z",
+     "off": 8,
+     "ctype": "RwReal",
+     "count": 1,
+     "kind": "scalar",
+     "elem": "RwReal",
+     "esize": 4,
+     "size": 4
+    }
+   ]
+  }
+ }
+}

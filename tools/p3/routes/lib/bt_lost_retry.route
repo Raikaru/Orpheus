@@ -1,0 +1,2 @@
+# A lost fight (the game's own Game Over, LOAD DATA, the lounge): start the operation again. `LOST=retry` (the default of the operation routes).
+goto ^attempt

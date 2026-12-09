@@ -1,0 +1,33 @@
+# Snuff Soul ("Slightly restores an ally's SP": +34 on the protagonist at PLv 5; two in the bag) from the field's COMMAND menu (Triangle -> Item, the list's first entry) on the protagonist while his SP
+# is under 40 (fsp1<40); at most two uses (the second only when the first left him under 40). Needs control in a field scene.
+goto soul if fsp1<40
+goto done
+label soul
+press triangle
+wait task=H_CampRootDraw timeout=300
+sleep 50
+press down
+sleep 20
+press cross
+wait task=H_CampNewItem timeout=300
+sleep 60
+press cross
+sleep 50
+press cross
+sleep 150
+goto again if fsp1<40
+goto close
+label again
+press cross
+sleep 50
+press cross
+sleep 150
+label close
+press circle
+sleep 60
+press circle
+wait task=H_CampRootDraw timeout=300
+sleep 60
+press circle
+wait control timeout=600
+label done

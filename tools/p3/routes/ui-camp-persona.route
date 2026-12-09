@@ -1,0 +1,84 @@
+# w5routes: the COMMAND menu's Persona page (fixture gf-24308-Save0-1-31): the list (up / down, L1 / R1), **Square = Dismiss ("Are you sure you want to dismiss this Persona?": a Yes / No window that opens on No:
+# answered No, then Yes on the next Persona: the Persona leaves the stock)**, a Persona's details and skill pages (Cross), L1 / R1 / the d-pad there, Triangle, and the assign question ("Equip this Persona?") answered No.
+# Task H_CampStatusPersonaDraw with CampPersonaDispCtlDraw.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=2
+wait task=H_CampStatusPersonaDraw timeout=900
+sleep 200
+log PERSONA list
+press down
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press up
+sleep 40
+press r1
+sleep 60
+press l1
+sleep 60
+press r1
+sleep 60
+press r1
+sleep 60
+press l1
+sleep 60
+press triangle
+sleep 60
+press right
+sleep 60
+press left
+sleep 60
+press square
+sleep 100
+log PERSONA dismiss-ask
+wait choice_ready timeout=400 else=nop1
+include lib/choice_to.route N=1
+press cross
+sleep 120
+label nop1
+press down
+sleep 40
+press square
+sleep 100
+log PERSONA dismiss-yes
+wait choice_ready timeout=400 else=nop2
+include lib/choice_to.route N=0
+press cross
+sleep 200
+talk idle=40 until msg_closed timeout=600 else=nop2
+label nop2
+press cross
+sleep 120
+log PERSONA details
+press r1
+sleep 80
+press l1
+sleep 80
+press down
+sleep 60
+press up
+sleep 60
+press right
+sleep 60
+press left
+sleep 60
+press triangle
+sleep 60
+press cross
+sleep 120
+talk idle=40 until choice_ready timeout=500 else=noassign
+include lib/choice_to.route N=1
+press cross
+sleep 200
+label noassign
+log PERSONA after
+spam circle every=50 until control timeout=2000
+log DONE closed
+exit 0

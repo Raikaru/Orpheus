@@ -1,0 +1,37 @@
+# Shinshoudo Antiques' FUSE weapons (fixture gf-24308-Save7-1-6: an authentic FES save, Wed 1/6 afternoon in the 1F lounge, PLv 99, 9,788,444 yen, 9 Personas, the Mall is open): lounge -> Town Map -> Paulownia Mall
+# (lib/to_mall.route) -> the antique shop (3409) -> FUSE weapons: "Select base weapon" (Nihil Sword), "Select a Persona to fuse" (Thanatos -> Mother Saber), the question, the fusion; TALK, LEAVE.
+include lib/load_slot1_any.route
+include lib/to_mall.route
+include lib/mall_door.route X=707 Z=-1211 PROC=antique_shop
+include lib/shop_open.route
+log WF menu
+press cross
+sleep 150
+log WF base-weapons
+press cross
+sleep 150
+log WF persona-list
+press cross
+talk idle=40 until choice_ready timeout=800
+log WF question
+include lib/choice_to.route N=0
+press cross
+sleep 300
+log WF after-yes
+wait msg_ready timeout=800
+press cross
+sleep 250
+log WF menu-again
+press right
+sleep 25
+press right
+sleep 25
+press right
+sleep 25
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+talk idle=60 until control timeout=3000
+log WF left

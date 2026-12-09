@@ -1,0 +1,3 @@
+# Calls of a generated translation that pass fewer arguments than the callee takes, accepted: `<caller addr> <callee addr> <reason>`.
+# tools/p3/check_translation_arity.py lists a short call only when the retail callee reads the missing arguments (tools/p3/data/retail_sigs.tsv); a call the callee
+# does not read them in needs no row. None are accepted today.

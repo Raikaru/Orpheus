@@ -1,0 +1,81 @@
+# lib/tartaros_grind.route: the voluntary Tartarus night as a levelling loop (the Entrance or a Thebel floor above 5F with control, Thebel 5F beaten, the wheel on Skill: lib/tartaros_first_fight.route moves it).
+# A visit: the Clock gate and the stairs up to 15F (the type-13 hit box 3400, `teleport hit 3400`; the guardian floors 10F and 14F are climbed through, not fought), then on each floor 15F-21F: heal from the field
+# menu (lib/field_heal_hi.route: Pixie's Dia on the protagonist under 110 HP, Yukari under 60, Junpei under 70: ids 1, 2, 5 of the party in the field), a fight with every living Shadow of the floor (the player's
+# advantage: `teleport enemy off=0,120 nudge=up post=3 press=cross`; Orpheus' Agi, lib/fight_skill.route), then the stairs. The floor's Access Point (`access`: gFldDungeonTeleport state 1) is the way out: `teleport ap`,
+# the Entrance heals the party. The visit ends there when the floor has one and the SP is under 45 or the protagonist under 80 HP, at once when he is under 50, a member is dead or his SP is under 12 (the stairs
+# go on while the floor has none), or when floor 21 is done (and on above it, looking for an Access Point). The next visit starts while the protagonist's level (`flv<N`) is below the target. A Game Over (the
+# lounge of the save) ends the fragment with exit 5. (A step has at most 12 condition words, `or` included: a long chain of floors is silently cut.) `flip=150000` ends a process that went round the same deadly visit for ever (the game is deterministic: a Game Over reloads the same save and the same fight follows); run the chunk again from the card it left (rrun.sh --save-out) with another `sleep N`.
+default FIGHT fight_skill                # the fight fragment: fight_skill (Orpheus' Agi every turn) or bt_policy (state-keyed: heals, the bead, the All-Out Attack; HEALHP / ALLYHP / CASTTO ... as parameters)
+default LV 10                             # the protagonist's target level (the visit loop ends when `flv<$LV` is false)
+default GUARD 150000                      # the runaway guard in flips
+goto next
+label visit
+include tartaros_gate.route
+label climb
+goto next if floor=17
+goto next if field=f032_002 control      # the game sent the party back to the Entrance (the procedure `report_find_escape`: Thebel 7F of the second visit of remote-rc1-t2-gc-lx.out): the visit is over, `next` goes round (and the guard ends a run that cannot get further); this loop used to teleport at the Entrance for ever (1.9 million flips, no exit)
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto climb
+label next
+goto giveup if flip=$GUARD
+goto entrance if field=f032_002 control
+goto gameover if field=f007_002 control
+goto heal if fpc1<110 or fpc2<60 or fpc5<70
+label healed
+goto leave if access fsp<45 or access fhero<80 or fhero<50 or fdead or fsp<12
+goto fight if enemy
+label noenemy
+goto leave if floor=21
+label up
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+sleep 100                               # the floor's Shadows show up (`enemy`) a hundred flips after the arrival
+goto next
+label heal
+include field_heal_hi.route
+goto healed
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=nofight
+include $FIGHT.route
+talk idle=60 until control or field=f007_002 control timeout=6000
+goto leave if floor=17 or floor=18 or floor=19 or floor=20 or floor=21      # one fight per visit: what a Game Over loses is one fight (the Entrance is saved after every visit)
+goto next
+label nofight
+spam circle every=20 until control timeout=900
+goto noenemy
+label leave
+goto ap if access
+label seek
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+sleep 100
+goto ap if access
+goto seek
+label ap
+teleport ap nudge=up post=3 press=cross
+talk until choice_ready or battle timeout=900 else=next        # a Shadow can reach him on the way
+goto apfight if battle
+press cross
+talk idle=60 until field=f032_002 control timeout=4000
+goto next
+label apfight
+include $FIGHT.route
+talk idle=60 until control or field=f007_002 control timeout=6000
+goto next
+label entrance
+include save_entrance.route
+goto visit if flv<$LV
+goto finish
+label gameover
+log game-over
+exit 5
+label giveup
+log giveup
+exit 6
+label finish
+log levelled

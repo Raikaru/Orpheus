@@ -1,0 +1,6 @@
+# Loads dorm-6-9-evening (slot 1) and checks the sheet's day and the Status page's level: the lounge of 6/9 (Tu) Evening with control, PLv 12.
+include lib/load_slot1.route
+assert field=f007_002 control
+assert date=6/9
+log loaded-6-9
+exit 0

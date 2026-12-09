@@ -1,0 +1,64 @@
+# The Kyoto school trip's inn (w4routes): fixture gf-24308-Save6-11-16 (Mon 11/16 Evening, 1F Lounge, PLv 99). lib/w4_days.route plays the day loop to the trip (11/17: the morning's events, the departure, the sightseeing scenes) and
+# leaves with `log W4 stop` where the story gives him control: the inn's 1F (f014_002, "dunge_kyoto": a field with NPCs, a bath door, no Shadows), Evening of 11/17. There every NPC and box of the 1F (lib/w4_talk_npc.route; the lines are
+# tools/p3/routes/genexplore.py output of the scene dump of P4PC_SCENE_LOG=1), the stairs (hit boxes 3400 / 3401, `mode 0`) up to the 2F (f014_003: rooms, vending machine, "our room") and the 3F (f014_004), and last the door of our room
+# (`gointo_ourroom`: the night's events). `log W4 npc-missing X Z` marks an NPC that was not there. Exit 0; 3 = the loop stopped somewhere else (`log W4 not-kyoto`) or a stairs box did not take him.
+default N 10
+include lib/load_slot1_any.route
+zero 0
+include lib/w4_days.route
+label done
+log W4 days-done
+exit 0
+label stop
+assert field=f014_002 control
+log W4 kyoto-1f
+hold up 20
+sleep 40
+# f014_002: 3 table rows, 10 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=1639 Y=3 Z=-172 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=1530 Y=3 Z=-37 D=90    # NPC 0c01
+include lib/w4_talk_npc.route X=1780 Y=6 Z=325 D=90    # NPC 0c02
+include lib/w4_talk_npc.route X=1754 Y=3 Z=443 D=90    # NPC 0c03
+include lib/w4_talk_npc.route X=1322 Y=3 Z=680 D=90    # NPC 0c04
+include lib/w4_talk_npc.route X=550 Y=3 Z=1363 D=90    # NPC 0c05
+include lib/w4_talk_npc.route X=1835 Y=3 Z=1108 D=90    # NPC 0c34
+include lib/w4_talk_npc.route X=1832 Y=3 Z=1204 D=90    # NPC 0c35
+include lib/w4_talk_npc.route X=497 Y=3 Z=845 D=90    # NPC 0c33
+include lib/w4_talk_npc.route X=693 Y=-5 Z=469 D=90    # NPC 0c32
+include lib/w4_talk_npc.route X=1597 Y=3 Z=1943 D=90    # box 3401 dunge_bath_haziki
+teleport hit 3400 nudge=up post=3
+wait field=f014_003 control timeout=900 else=nostairs
+hold up 12
+log W4 kyoto-2f
+sleep 40
+# f014_003: 8 table rows, 3 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-447 Y=3 Z=621 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=-1644 Y=3 Z=221 D=90    # NPC 0c02
+include lib/w4_talk_npc.route X=-1857 Y=3 Z=221 D=90    # NPC 0c03
+include lib/w4_talk_npc.route X=-897 Y=3 Z=149 D=90    # box 3407 vendor_2f
+teleport hit 3400 nudge=up post=3
+wait field=f014_004 control timeout=900 else=nostairs
+hold up 12
+log W4 kyoto-3f
+sleep 40
+# f014_004: 7 table rows, 4 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-448 Y=3 Z=613 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=-3977 Y=3 Z=-82 D=90    # NPC 0c05
+include lib/w4_talk_npc.route X=-3971 Y=3 Z=89 D=90    # NPC 0c06
+include lib/w4_talk_npc.route X=-1022 Y=3 Z=129 D=90    # NPC 0c32
+include lib/w4_talk_npc.route X=-3749 Y=3 Z=-199 D=90    # box 3401 dunge_zyosibeya_haziki
+include lib/w4_talk_npc.route X=-2503 Y=3 Z=-199 D=90    # box 3402 dunge_zyosibeya_haziki
+include lib/w4_talk_npc.route X=-1253 Y=3 Z=-201 D=90    # box 3403 dunge_zyosibeya_haziki
+include lib/w4_talk_npc.route X=209 Y=3 Z=747 D=90    # box 3404 dunge_zyosibeya_haziki
+include lib/w4_talk_npc.route X=208 Y=3 Z=1998 D=90    # box 3405 dunge_zyosibeya_haziki
+include lib/w4_talk_npc.route X=-896 Y=3 Z=150 D=90    # box 3406 vendor_3f
+teleport hit 3400 nudge=up post=3
+wait field=f014_003 control timeout=900 else=nostairs
+hold up 12
+log W4 kyoto-2f-again
+include lib/w4_talk_npc.route X=-3749 Y=3 Z=-204 D=90    # box 3402 gointo_ourroom
+log W4 kyoto-night
+exit 0
+label nostairs
+log W4 stairs-missing
+exit 3

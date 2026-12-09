@@ -1,0 +1,15 @@
+# The Arqa floors of the 6/8 operation (f052_001 .. f052_003, floors 401-403, time 8 "Dark Hour"; the protagonist is alone until the end): the up stairs are the hit box 3400 of each floor (auto;
+# `call_next_floor_01/02`, cmd120 402 / 403), `communication_01/02` (3401, flags 3683/3684: Mitsuru's cut-off call) are not needed. On floor 403 the box 3400 is `call_event_182_185`: events 182-184 (Junpei and
+# Akihiko find Fuuka Yamagishi: "Are you Fuuka Yamagishi?"), 184 part 3 in the Entrance (f032_009), then `CALL_BATTLE(417)` (AI_EVENT_1A1, the Emperor and Empress in the battle field f232_001; the party is the
+# protagonist, Junpei and Akihiko with Fuuka's analysis). Ends with the first command wheel of that battle, on Skill (lib/fight_boss.route expects it there).
+# No Shadow is met: the stairs are teleported to (a wandering Shadow on the way would be an ordinary fight: lib/fight.route).
+hold up 6
+teleport hit 3400 nudge=up post=2
+talk idle=60 until floor=402 control timeout=3000
+hold up 6
+teleport hit 3400 nudge=up post=2
+talk idle=60 until floor=403 control timeout=3000
+hold up 6
+teleport hit 3400 nudge=up post=2
+talk idle=60 until battle=command timeout=15000
+sleep 150                                                    # the wheel opens on the command the save remembers: Skill in dorm-6-6-evening-b (the Priestess fight of the fixed build ended on a Skill turn); Item in the old dorm-6-6-evening (the Revival Bead was the last command: it needed `press up` here)

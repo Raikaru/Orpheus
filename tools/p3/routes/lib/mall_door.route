@@ -1,0 +1,17 @@
+# A door of Paulownia Mall (a `mode 1` hit box, prompt 4: the hero must face the area point within 60 degrees; the d-pad direction that does depends on the box): teleport onto the box at ($X, 3, $Z) and press
+# Cross facing each of the four directions in turn until the box's script `$PROC` starts (`procedure start <PROC>`). Police box (area 1): `up`.
+teleport $X 3 $Z nudge=up post=2
+spam cross every=40 until proc=$PROC timeout=140 else=mall_door2
+goto mall_door_ok
+label mall_door2
+teleport $X 3 $Z nudge=left post=2
+spam cross every=40 until proc=$PROC timeout=140 else=mall_door3
+goto mall_door_ok
+label mall_door3
+teleport $X 3 $Z nudge=down post=2
+spam cross every=40 until proc=$PROC timeout=140 else=mall_door4
+goto mall_door_ok
+label mall_door4
+teleport $X 3 $Z nudge=right post=2
+spam cross every=40 until proc=$PROC timeout=300
+label mall_door_ok

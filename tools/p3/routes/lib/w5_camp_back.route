@@ -1,0 +1,3 @@
+# w5routes: back to the COMMAND menu's root list from any page below it: Circle every 40 flips until the list takes input again.
+spam circle every=40 until tw=H_CampRootDraw:0:6 tw=H_CampRootDraw:0x28:1 timeout=1200
+sleep 10

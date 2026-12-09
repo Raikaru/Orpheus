@@ -1,0 +1,74 @@
+# w5routes: the COMMAND menu in The Answer (fixture gf-18286-SaveG0-3-31: scenario mode, 3/31 Evening, the dorm lounge f004_010, PLv 82; `datGetScenarioMode() != 0`): the camp code has its own branches for the
+# scenario (the root list skips S.Link: entries 0 Skill, 1 Item, 2 Persona, 3 Equip, 4 Status, 6 System; the System list starts at row 4 Config, with Calendar / Quest / Fusion Spells / Dictionary greyed out; the
+# calendar's Aigis dates: `clndUpdateAigesCalendarTask`), every page opened, passed over with `lib/w5_mash.route`, Config toggled and left, Back to title: No.
+include lib/load_slot1_answer.route
+wait control timeout=3000
+sleep 120
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=0
+sleep 200
+log ANS skill
+include lib/w5_mash.route
+include lib/w5_camp_back.route
+include lib/w5_camp_root_to.route N=1
+sleep 200
+log ANS item
+include lib/w5_mash.route
+include lib/w5_camp_back.route
+include lib/w5_camp_root_to.route N=2
+sleep 200
+log ANS persona
+include lib/w5_mash.route
+include lib/w5_camp_back.route
+include lib/w5_camp_root_to.route N=3
+sleep 200
+log ANS equip
+include lib/w5_mash.route
+include lib/w5_camp_back.route
+include lib/w5_camp_root_to.route N=4
+sleep 200
+log ANS status
+include lib/w5_mash.route
+include lib/w5_camp_back.route
+include lib/w5_camp_root_to.route N=6
+wait task=H_CampSystemMenuDraw timeout=900
+wait tw=H_CampSystemMenuDraw:0:3 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 60
+log ANS system
+press up
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press up
+sleep 40
+include lib/w5_sys_to.route N=4
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+log ANS config
+press left
+sleep 14
+press right
+sleep 14
+press down
+sleep 20
+press left
+sleep 14
+press right
+sleep 14
+press up
+sleep 20
+press circle
+wait tw=H_CampSystemMenuDraw:0:3 timeout=900
+sleep 40
+include lib/w5_sys_to.route N=5
+sleep 60
+wait choice_ready timeout=600
+include lib/choice_to.route N=1
+press cross
+sleep 60
+wait tw=H_CampSystemMenuDraw:0:3 timeout=600
+spam circle every=50 until control timeout=2000
+log ANS closed
+exit 0

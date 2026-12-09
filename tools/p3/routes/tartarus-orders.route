@@ -1,0 +1,91 @@
+# Orders to the party in Tartarus (w4routes): fixture gf-23592-Save2-1-31 (1/31 Dark Hour at the Entrance, PLv 99, Mitsuru + Koromaru + Aigis; Fuuka navigates). The Entrance's warp pad and the Terminal Point list (as
+# lib/w4_terminal_visit.route: one `up`, Cross: Thebel 5F `f051_004`), the stairs (Cross held: the box needs it on that floor) until a floor has a Shadow (`enemy`: Thebel 6F `f021_000`), then **Square** on the field:
+# the event task starts `field_order_party` (`FIELD.BF`; `K_FldEvent_UpdateFldEventTask`: `justPressed & 0x80` with `K_FldEvent_AreOrdersAllowed() == 1`): Fuuka answers with the message "Which order will you give?" and a choice (a floor
+# with no Shadow gets "I don't sense any enemies on that floor, so I think you're safe for now" and no choice). The first entry sends the party out to spread over the floor ("Everyone, spread out and proceed individually!":
+# the members vanish from the screen and act on their own: the follower think code `Y_Misc_UpdateNpcThinkProcTask` / `Y_StParts_*`), a battle on the way is fought with Cross (lib/fight.route), and the route waits for the
+# first report of the members (`report_find_escape`: the Access Point found); the second Square (Fuuka's offer to go back, Yes) takes the party back to the Entrance. Exit 0 there; 8 = no answer to the second Square; 3 = a step did not come; 4 = no Shadow in 8 floors; 6 = no choice; 7 = no report in 24,000 flips.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+hold up 6
+sleep 30
+include lib/w3_npc.route X=685 Z=938 D=70
+goto warp
+label nonpc
+log W4 no-warp-pad
+exit 3
+label warp
+sleep 100
+wait task=y_StratumParts_proc timeout=300 else=stuck
+press up
+sleep 40
+press cross
+sleep 60
+wait control or battle timeout=6000 else=stuck
+hold up 6
+sleep 100
+zero 1
+label up
+goto enemy if enemy
+goto noenemy if ctr1>=8
+inc 1
+teleport hit 3400 nudge=up post=3 press=cross
+wait control or battle timeout=3000 else=stuck
+goto fb if battle
+goto nb
+label fb
+include lib/fight.route
+label nb
+hold up 6
+sleep 150
+log W4 climbed
+goto up
+label enemy
+log W4 enemy-on-floor
+press square
+wait proc=field_order_party timeout=100 else=stuck
+log W4 field-order-party
+wait choice_ready timeout=800 else=nochoice
+log W4 order-menu
+press cross
+sleep 120
+log W4 order-given
+zero 2
+label wait
+goto noreport if ctr2>=40
+inc 2
+wait proc=report_find_escape timeout=600 else=chk
+goto reported
+label chk
+goto wb if battle
+goto wait
+label wb
+include lib/fight.route
+hold up 6
+goto wait
+label reported
+log W4 report-find-escape
+sleep 200
+# the second Square, once the members have reported the Access Point, is Fuuka's offer to go back (`order_for_huka` / `dungeon_escape`: Koromaru's `*bark* *howl*` first; `talk` takes the first answer, Yes): the party
+# is taken to the Entrance (f032_002) with control
+press square
+wait msg_ready timeout=800 else=nogather
+log W4 second-order-line
+talk idle=60 until control timeout=1500 else=nogather
+log W4 back-at-entrance
+sleep 300
+exit 0
+label nogather
+log W4 no-second-order-answer
+exit 8
+label noenemy
+log W4 no-shadow
+exit 4
+label nochoice
+log W4 no-order-menu
+exit 6
+label noreport
+log W4 no-report
+exit 7
+label stuck
+log W4 stuck
+exit 3

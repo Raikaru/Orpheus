@@ -1,0 +1,7 @@
+# Boot, skip nothing, and idle on the title ("PRESS ANY BUTTON", mode 8) for 6,000 flips (the attract demo may start): a run with no input after the opening, for the differential-build hunt
+# (docs/p3/bug-classes.md class 22). Needs no fixture. Ends by itself.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+sleep 6000
+exit 0

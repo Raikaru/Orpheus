@@ -1,0 +1,15 @@
+# lib/w4_abyss_block.route X= Z= PROC= (w4routes): one block of the Answer's Abyss of Time from its entrance (f039_003 with control): the block's door by its centre (lib/w4_party_door.route: `procedure start <PROC>`, the party in
+# tow), the arrival, lib/w4_climb_to_ap.route (a fight, the stairs, the Access Point back to the entrance). A door that did not open leaves `log W4 door-missing PROC` and goes on. `goto ^stuck` when a step after the door did not come.
+include w4_party_door.route X=$X Z=$Z PROC=$PROC
+goto enter
+label nodoor
+log W4 door-missing $PROC
+goto end
+label enter
+talk idle=60 until control or battle timeout=6000 else=^stuck
+include w4_climb_to_ap.route ENTRANCE=f039_003
+log W4 block-done $PROC
+goto end
+label stuck
+goto ^stuck
+label end

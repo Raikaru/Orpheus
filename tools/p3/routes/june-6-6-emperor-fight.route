@@ -1,0 +1,20 @@
+# The Emperor and Empress with the party of dorm-6-6-evening (PLv 8: hero 130/90 with Orpheus, Junpei 134/72, Akihiko 171/102): LOST (docs/p3/M3-REPORT.md "June"). Game Over -> LOAD DATA slot 1 -> the
+# lounge of 6/6. Kept as the probe of the fight (the foes' HP are in the state log: `foes`/`L158 e258:...` of P4PC_INPUT_STATE_LOG=1).
+include lib/load_slot1.route
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+include lib/free_day.route
+include lib/school_to_lounge.route
+include lib/school_night.route
+include lib/arqa.route
+log emperor-start
+include lib/fight_boss.route
+log emperor-fight-over
+talk idle=60 until control timeout=12000
+log after-emperor
+exit 0

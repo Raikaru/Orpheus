@@ -1,0 +1,246 @@
+# w5routes: the COMMAND menu's System pages, every one (fixture gf-24308-Save0-1-31: 1/31 Dark Hour at the Tartarus Entrance, PLv 99, Elizabeth's request 55 taken, a party of Mitsuru, Yukari and Koromaru):
+# the System list (Calendar, Quest, Fusion Spells, Dictionary, Config, Back to title) by the work's selectedRow (+4, task H_CampSystemMenuDraw; +0 is the page's state: 3 the list, 8 Config, 13 the Dictionary,
+# 18 Fusion Spells, 23 Quest, 28 Calendar), the Calendar's months (L1 / R1) and days, the quest list, the Fusion Spells list (scrolls), the Dictionary's list (scrolls), Config: every option toggled both ways,
+# CONFIRM saved, and a second visit left with Circle; Back to title: "Return to title?" No. (6,000-odd flips; no page below the list has a task of its own: the states are `tw=`.)
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=6
+wait task=H_CampSystemMenuDraw timeout=900
+log SYS list
+# Calendar
+include lib/w5_sys_to.route N=0
+wait tw=H_CampSystemMenuDraw:0:28 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+log SYS calendar
+press right
+sleep 14
+press right
+sleep 14
+press down
+sleep 14
+press left
+sleep 14
+press up
+sleep 14
+press r1
+sleep 20
+press r1
+sleep 20
+press l1
+sleep 20
+press down
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press l1
+sleep 20
+press l1
+sleep 20
+press l1
+sleep 20
+press r1
+sleep 20
+include lib/w5_sys_back.route
+# Quest
+include lib/w5_sys_to.route N=1
+wait tw=H_CampSystemMenuDraw:0:23 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+log SYS quest
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press up
+sleep 20
+press up
+sleep 20
+press up
+sleep 20
+press up
+sleep 20
+include lib/w5_sys_back.route
+# Fusion Spells
+include lib/w5_sys_to.route N=2
+wait tw=H_CampSystemMenuDraw:0:18 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+log SYS fusion-spells
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+include lib/w5_sys_back.route
+# Dictionary (the Old Documents found in Tartarus)
+include lib/w5_sys_to.route N=3
+wait tw=H_CampSystemMenuDraw:0:13 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+log SYS dictionary
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press cross
+sleep 30
+press right
+sleep 30
+press left
+sleep 30
+include lib/w5_sys_back.route
+# Config: each of the seven options both ways
+include lib/w5_sys_to.route N=4
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:1 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:2 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:3 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:4 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:5 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:6 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_CampSystemMenuDraw:0x154:7 timeout=200
+sleep 10
+log SYS config-toggled
+press cross
+wait tw=H_CampSystemMenuDraw:0:3 timeout=900
+sleep 30
+log SYS config-confirmed
+include lib/w5_sys_to.route N=4
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+press down
+sleep 20
+press left
+sleep 14
+press up
+sleep 20
+press up
+sleep 20
+press right
+sleep 14
+press circle
+wait tw=H_CampSystemMenuDraw:0:3 timeout=900
+sleep 30
+log SYS config-cancelled
+# Back to title: the confirmation window, No
+include lib/w5_sys_to.route N=5
+sleep 60
+log SYS back-to-title-ask
+wait choice_ready timeout=600
+include lib/choice_to.route N=1
+press cross
+sleep 60
+wait tw=H_CampSystemMenuDraw:0:3 timeout=600
+include lib/w5_camp_back.route
+press circle
+wait control timeout=900
+log SYS closed
+exit 0

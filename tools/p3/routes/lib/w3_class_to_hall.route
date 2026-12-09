@@ -1,0 +1,6 @@
+# From Classroom 2-F (f006_003) with control to the 2F Hallway (f006_004) with control: door B (hit box 3401: the walk into it, then Cross), as lib/school_to_lounge.route does.
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+hold up 12

@@ -1,0 +1,85 @@
+# School exploration (w4routes): every NPC and box of the school's scenes on one school day, fixture gf-p3v-15536-Save5-9-11 (Fri 9/11 Evening, 1F Lounge, PLv 40): the day loop to 9/12 (Sat) After School in Classroom 2-F, then in each
+# scene the NPCs and the boxes with a script (lib/w4_talk_npc.route, the lines are tools/p3/routes/genexplore.py output of the scene dump of P4PC_SCENE_LOG=1: standing points beside the thing, the four facings, Cross, the pages
+# with `talk`; `log W4 npc-missing X Z` marks one that was not where the dump put it: they walk) and the stairs and doors between the scenes: Classroom 2-F, the 2F hallway, the roof (f006_005), the lobby (f006_001), the 1F hallway
+# (f006_007), the School Entranceway (f006_002). Left out on purpose: the Social Link NPCs of that day (Fuuka, Chihiro, Mitsuru: their rank-ups end the After School: the w3 routes), the exam board and the library
+# (school-afterschool.route), the Student Council Room (sl-council-fri.route). Exit 0 at the Entranceway; 3 = a free day; 4 = a door did not open.
+include lib/load_slot1_any.route
+include lib/w3_to_school.route
+assert date=9/12 time=5
+log W4 school-day
+hold up 12
+sleep 40
+# f006_003: 3 table rows, 4 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=555 Y=9 Z=-230 D=90    # NPC 0c0e
+include lib/w4_talk_npc.route X=-51 Y=7 Z=720 D=90    # NPC 0c0f
+# NPC 0c34 (350, 3, 720) is left out as well: beside door B (597, 581)
+# NPC 0c35 (372, 3, -719) is left out: its standing points lie in door A's box (610, -599) and the hero leaves the classroom
+include lib/w3_class_to_hall.route
+log W4 hall-2f
+sleep 40
+# f006_004: 12 table rows, 7 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=1589 Y=3 Z=-1456 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=-3201 Y=11 Z=172 D=90    # NPC 0c02
+include lib/w4_talk_npc.route X=-3049 Y=10 Z=56 D=90    # NPC 0c03
+include lib/w4_talk_npc.route X=-1470 Y=3 Z=268 D=90    # NPC 0c05
+include lib/w4_talk_npc.route X=1322 Y=3 Z=-1028 D=90    # NPC 0c37
+include lib/w4_talk_npc.route X=-1761 Y=3 Z=-300 D=90    # box 3405 toilet_mens_2f
+include lib/w4_talk_npc.route X=-2132 Y=3 Z=-308 D=90    # box 3406 toilet_womens
+include lib/w4_talk_npc.route X=2088 Y=3 Z=-1 D=90    # box 3407 fire_exit_2f
+include lib/w4_talk_npc.route X=171 Y=3 Z=-299 D=90    # box 3409 broadcasting_room
+include lib/w4_talk_npc.route X=-599 Y=3 Z=299 D=90    # box 340a classroom_1e
+include lib/w4_talk_npc.route X=-1762 Y=3 Z=298 D=90    # box 340b classroom_1e
+# homeroom_r (3400) is a door: it leads back into Classroom 2-F, from where door B brings him to the hallway again (a scene change with the NPCs' positions re-read)
+include lib/w4_talk_npc.route X=999 Y=11 Z=296 D=90    # box 3400 homeroom_r
+log W4 homeroom-door
+include lib/w3_class_to_hall.route
+log W4 hall-2f-again
+sleep 40
+teleport hit 3408 nudge=up post=3
+wait field=f006_005 control timeout=900 else=nodoor
+hold up 12
+log W4 roof
+sleep 40
+# f006_005: 2 table rows, 1 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=684 Y=3 Z=-331 D=90    # NPC 0c02
+include lib/w4_talk_npc.route X=853 Y=3 Z=-469 D=90    # box 3401 flower_bed
+include lib/w4_door.route X=1202 Z=-173 FIELD=f006_004
+log W4 roof-door-back
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+hold up 12
+log W4 lobby
+sleep 40
+# f006_001: 8 table rows, 1 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-318 Y=3 Z=-1244 D=90    # NPC 0c02
+include lib/w4_talk_npc.route X=775 Y=3 Z=-699 D=90    # box 3406 event_bulletin_board
+include lib/w4_talk_npc.route X=9 Y=3 Z=-1857 D=90    # box 3407 red_blue_object
+teleport -755 9 2 nudge=left post=2
+wait field=f006_007 control timeout=600
+hold up 12
+log W4 hall-1f
+sleep 40
+# f006_007: 9 table rows, 1 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=1357 Y=3 Z=305 D=90    # box 3401 teachers_room_r
+include lib/w4_talk_npc.route X=-157 Y=3 Z=317 D=90    # box 3402 teachers_room_l
+include lib/w4_talk_npc.route X=-994 Y=9 Z=298 D=90    # box 3403 health_room
+include lib/w4_talk_npc.route X=1529 Y=3 Z=-305 D=90    # box 3406 toilet_mens_1f_l
+include lib/w4_talk_npc.route X=1152 Y=3 Z=-315 D=90    # box 3407 toilet_womens
+include lib/w4_talk_npc.route X=-1665 Y=3 Z=1 D=90    # box 3408 fire_exit_1f_l
+teleport 2010 3 5 nudge=right post=2
+wait field=f006_001 control timeout=900 else=nodoor
+hold up 12
+include lib/w4_door.route X=12 Z=1510 FIELD=f006_002
+log W4 entranceway
+sleep 40
+# f006_002: 4 table rows, 2 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-867 Y=3 Z=-342 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=579 Y=3 Z=520 D=90    # NPC 0c01
+log W4 school-explored
+exit 0
+label freeday
+log W4 free-day
+exit 3
+label nodoor
+log W4 door-missing
+exit 4

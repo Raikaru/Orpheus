@@ -1,0 +1,24 @@
+# The Monorail's first fight alone with the OLD fixed-sleep fragments of lib/monorail.route (persona_from_attack, fight_agi_first, fight_policy), after a wait of $W flips at its first wheel: exit 0 = won, 7 = lost.
+# Used to ask whether Linux and win64 agree on a fight that is lost (docs/p3/M3-REPORT.md "July"): nothing in it reads the battle menus.
+include lib/load_slot1.route
+include lib/to_monorail.route
+include lib/priestess.route
+talk idle=60 until battle=command timeout=3000
+sleep $W
+goto fromattack if noflag=390
+goto fromattack if word=0x83a5a8:0
+goto fromattack if word=0x83a5a8:12
+include lib/persona_from_skill.route
+goto persona_done
+label fromattack
+include lib/persona_from_attack.route
+label persona_done
+include lib/fight_agi_first.route
+include lib/fight_policy.route
+talk idle=60 until control or field=f007_002 control timeout=8000
+goto lost if field=f007_002
+log fight-1-won
+exit 0
+label lost
+log LOST
+exit 7

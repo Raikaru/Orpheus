@@ -1,0 +1,7 @@
+# w5routes: the COMMAND menu's root list is up: move its cursor to entry $N (0 Skill, 1 Item, 2 Persona, 3 Equip, 4 Status, 5 S.Link, 6 System: the work's selectedEntry, +0x10) and press Cross.
+# The list remembers the entry it was left on (sCampSelectedEntry), so the cursor is read, not counted.
+wait tw=H_CampRootDraw:0:6 tw=H_CampRootDraw:0x28:1 timeout=900
+spam down every=24 hold=2 until tw=H_CampRootDraw:0x10:$N timeout=900
+wait tw=H_CampRootDraw:0x28:1 timeout=300
+sleep 6
+press cross

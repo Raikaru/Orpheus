@@ -1,0 +1,121 @@
+# w5routes: the title screen with a card (fixture `w5-ui3slots`, made by ui-save.route: slots 1, 2 and 16): PRESS ANY BUTTON, the first list (The Journey / The Answer: both entries), the second list's
+# cursor over LOAD GAME / NEW GAME / CONFIG / RETURN TO TITLE (wraps), **CONFIG: the title's own copy of the options screen (task H_ConfigMenuDraw, started by `opRoot00265bb0`; it shares the work of the camp's System
+# page: state 8 = the options, +0x154 the row): every option toggled both ways, CONFIRM**, RETURN TO TITLE (the first list again), The Answer's second list, CONFIG left with Circle, the idle wait on the menu
+# (450 flips without a button: the title leaves to its attract stage and comes back), then LOAD GAME of The Journey, slot 2.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+log TITLE first-list
+press down
+wait title=17 title_cursor=1 stable=3
+press up
+wait title=17 title_cursor=0 stable=3
+press cross
+wait title=9 title_ready title_cursor=0 stable=3
+log TITLE second-list
+press down
+wait title=9 title_cursor=1 stable=3
+press down
+wait title=9 title_cursor=2 stable=3
+press down
+wait title=9 title_cursor=3 stable=3
+press down
+wait title=9 title_cursor=0 stable=3
+press up
+wait title=9 title_cursor=3 stable=3
+press up
+wait title=9 title_cursor=2 stable=3
+press cross
+wait task=H_ConfigMenuDraw timeout=900
+wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
+sleep 20
+log TITLE config
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:1 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:2 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:3 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:4 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:5 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:6 timeout=200
+sleep 10
+press left
+sleep 14
+press right
+sleep 14
+press down
+wait tw=H_ConfigMenuDraw:0x154:7 timeout=200
+sleep 10
+log TITLE config-toggled
+press cross
+wait notask=H_ConfigMenuDraw timeout=900
+wait title=9 title_ready stable=3 timeout=900
+log TITLE config-confirmed
+wait title=9 title_cursor=2 stable=3
+press down
+wait title=9 title_cursor=3 stable=3
+press cross
+wait title=17 title_ready stable=3 timeout=900
+log TITLE back-to-first
+press down
+wait title=17 title_cursor=1 stable=3
+press cross
+wait title=9 title_ready stable=3 timeout=900
+log TITLE answer-second-list
+press down
+sleep 30
+press down
+sleep 30
+press cross
+wait task=H_ConfigMenuDraw timeout=900
+wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
+sleep 40
+press left
+sleep 14
+press down
+sleep 20
+press circle
+wait notask=H_ConfigMenuDraw timeout=900
+wait title=9 title_ready stable=3 timeout=900
+log TITLE config-left
+sleep 700
+log TITLE idle-done
+wait title=8 timeout=3000 else=notitle8
+log TITLE attract-back-at-8
+label notitle8
+exit 0

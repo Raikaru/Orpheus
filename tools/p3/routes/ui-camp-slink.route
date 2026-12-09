@@ -1,0 +1,81 @@
+# w5routes: the COMMAND menu's S.Link page (fixture gf-24308-Save0-1-31): the list of the Social Links (up / down, L1 / R1 = the page), a link's detail page (Cross), the cursor over the whole list. Task H_CampComuDraw.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=5
+wait task=H_CampComuDraw timeout=900
+sleep 200
+log SLINK list
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press up
+sleep 30
+press r1
+sleep 80
+press l1
+sleep 80
+press r1
+sleep 80
+press r1
+sleep 80
+press l1
+sleep 80
+press cross
+sleep 120
+log SLINK detail
+press down
+sleep 60
+press up
+sleep 60
+press right
+sleep 60
+press left
+sleep 60
+press r1
+sleep 80
+press l1
+sleep 80
+press circle
+sleep 100
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 120
+press circle
+sleep 100
+spam circle every=50 until control timeout=2000
+log DONE closed
+exit 0

@@ -1,0 +1,21 @@
+# an earlier batch (retail oracle phase 3, docs/p3/ORACLE.md "RNG-aligned battle comparison"): from tartarus-entrance-4-22 through the Clock gate to the random floor of Thebel 2F, then the fight of
+# field enemy $N (the retail run pokes the party onto enemy 0 of ITS floor): the formation and the opening at the first command wheel. The floor is a function of the RNG at the gate, so the port's
+# enemy list is not retail's: sweep N until the foes (the state log's `L158 e..` list) and the opening equal the retail fight's (tools/p3/oracle/btl_state.py brief).
+default N 0
+include ../../routes/lib/load_slot1.route
+assert field=f032_002 control
+# the Clock gate (3401 at (-3, 628, -663), prompt 6): the one frame on the spot with `up` held; "Are you ready?" Yes
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+log O3 floor with control
+teleport enemy $N nudge=up post=6
+wait battle=command timeout=1500 stable=2
+log O3 wheel
+sleep 100
+dump wheel
+sleep 5
+exit 0

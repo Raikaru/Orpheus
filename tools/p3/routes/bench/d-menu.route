@@ -1,0 +1,13 @@
+# bench (d): the camp (COMMAND) menu in the lounge, a menu-heavy screen. Triangle opens it; 300 flips to open and settle, then a 3000-flip window.
+include ../lib/load_slot1.route
+sleep 900
+shot a-lounge
+press triangle
+sleep 300
+shot d-menu
+log BENCH_START
+sleep 3000
+log BENCH_END
+sleep 600
+shot d-menu-end
+exit

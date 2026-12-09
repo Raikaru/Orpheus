@@ -1,0 +1,51 @@
+# An item used from the COMMAND menu after a card trade (fixture gf-p3v-15538-Save7-11-1: 11/1 Sunday afternoon, 925,477 yen, an Onyx x9 in the bag): the Mall (lib/to_mall.route), Shinshoudo Antiques (3409): TRADE for card, the
+# Sword of Page for an Onyx (the card goes to the shop's stock, "Persona: Luck +1, Strength +1": it is NOT in the bag, so no Persona card or skill card was used here: none was found in this save's Expendable list), LEAVE;
+# then the COMMAND menu: Item, the last entry of the Expendable list (`up` wraps to it: Super Diet Food), Cross, the target window ("Use it on whom?"), Cross.
+include lib/load_slot1_any.route
+include lib/to_mall.route
+include lib/mall_door.route X=707 Z=-1211 PROC=antique_shop
+include lib/shop_open.route
+press right
+sleep 30
+press cross
+sleep 150
+press cross
+talk idle=40 until choice_ready timeout=800
+include lib/choice_to.route N=0
+press cross
+sleep 250
+log CARD traded
+press circle
+sleep 150
+press right
+sleep 30
+press right
+sleep 30
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+talk idle=60 until control timeout=3000
+log CARD left-shop
+sleep 60
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 90
+press down
+sleep 30
+press cross
+sleep 150
+press up
+sleep 60
+log CARD item-last
+press cross
+sleep 150
+log CARD item-target
+press cross
+sleep 200
+log CARD used
+include lib/camp_root.route
+press circle
+wait control timeout=900
+log CARD closed

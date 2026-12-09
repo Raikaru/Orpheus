@@ -1,0 +1,33 @@
+# Social Link rank-up of the Empress link (w3routes): fixture gf-24308-Save8-1-10 (Sun 1/10 Evening, 1F Lounge, PLv 99): the Empress link (Mitsuru, link 8) is at rank 7 with the rank-up due. Two day loops (1/11 is a holiday), then
+# 1/14 (Thu) After School: Classroom 2-F, the 2F Hallway, the lobby, its side exit to the 1F Hallway (f006_007): Mitsuru is near the Faculty Office there (Tue / Thu / Sat), the NPC at ($X, $Z) (the hallway's two type-3 resources that
+# day are (1041, 243), a bystander whose talk ends in 200 flips, and (111, 270), Mitsuru: ROUTE_PARAMS "X=.. Z=.."): her event of 5,500 flips, rank 7 -> 8. Exit 4: the rank did not rise, 3: the walk or the day went another way.
+default X 111
+default Z 270
+include lib/load_slot1_any.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+include lib/w3_to_hall.route
+log W3 day
+assert date=1/14
+assert slrank=8:7
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+hold up 12
+teleport -755 9 2 nudge=left post=2
+wait field=f006_007 control timeout=600
+hold up 12
+log W3 hall-1f
+include lib/w3_npc.route X=$X Z=$Z
+talk idle=60 until control timeout=14000
+goto m8 if slrank=8:8
+log W3 mitsuru-no-rankup
+exit 4
+label m8
+log W3 mitsuru-rank-8
+exit 0
+label freeday
+log W3 free-day
+exit 3
+label nonpc
+log W3 no-npc
+exit 3

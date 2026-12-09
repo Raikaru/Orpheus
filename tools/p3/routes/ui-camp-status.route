@@ -1,0 +1,48 @@
+# w5routes: the COMMAND menu's Status page (fixture gf-24308-Save0-1-31, PLv 99 hero): the stats / Academics-Charm-Courage page, Left / Right to the Persona's page (and back), Square = the Social Link status, L1 / R1.
+# Tasks H_CampPcStatusRoot -> H_CampStatusDraw / H_PcStatusParts00 / H_CampStatusPersonaDraw.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=4
+wait task=H_CampPcStatusRoot timeout=900
+sleep 200
+log STATUS hero
+press right
+sleep 100
+log STATUS persona
+press r1
+sleep 80
+press l1
+sleep 80
+press down
+sleep 60
+press up
+sleep 60
+press square
+sleep 100
+press left
+sleep 100
+press right
+sleep 100
+press left
+sleep 100
+press left
+sleep 100
+press right
+sleep 100
+press r1
+sleep 80
+press l1
+sleep 80
+press square
+sleep 100
+press triangle
+sleep 100
+press right
+sleep 100
+press square
+sleep 100
+spam circle every=50 until control timeout=2000
+log DONE closed
+exit 0

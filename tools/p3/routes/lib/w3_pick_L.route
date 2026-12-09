@@ -1,0 +1,3 @@
+# Shuffle Time: the cursor `left` from the first card wraps to the last (sfl_card.c: selectedIndex = nodeCount - 1, sflCursor0025b3b0).
+press left
+sleep 14

@@ -1,0 +1,20 @@
+# dorm-6-6-evening-strong3 (the sheet of 6/6 Evening after the levelling nights: levelling-5-11-to-6-6.route NFIGHTS=60 GMAX=1 GLT=2, protagonist PLv 13, nexp 3,542; strong2 is the NFIGHTS=40 one: 3,101) -> the day loop to the first wheel of the Emperor and the Empress
+# (lib/to_emperor_from_lounge.route) -> the fight with lib/bt_emperor_lock.route after $W flips (default 0): every standing foe is knocked down each turn with the skill the game's own affinity table says it is weak to, so it spends its
+# turn getting up (docs/p3/M3-REPORT.md "Strength"), Orpheus' Cadenza heals the party; the game's own result screens and the scenes after it -> Classroom 2-F on 6/9 After School with control: `exit 0`; a lost fight is the game's Game Over
+# -> LOAD DATA -> the sheet (`exit 7`, `log LOST`). The name is the old one (the Entrance fixture `tartarus-entrance-6-6-l10`, PLv 10, which lost the fight on every attempt since docs/p3/bug-classes.md class 26).
+default W 0
+include lib/load_slot1.route
+zero 1                                       # counter 1: the casts of this fight (lib/bt_emperor*.route)
+include lib/to_emperor_from_lounge.route
+log emperor-start
+sleep $W
+include lib/bt_emperor_lock.route ALLOUT=relent
+log emperor-fight-over
+talk idle=60 until control timeout=12000
+goto won if field=f006_003 control
+log LOST                                   # the game's own Game Over -> LOAD DATA put him back in the lounge of 6/6
+exit 7
+label won
+assert date=6/9
+log after-emperor
+exit 0

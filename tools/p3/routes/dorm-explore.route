@@ -1,0 +1,84 @@
+# Dorm exploration (w4routes): every NPC and box of the dorm's floors on a free afternoon, fixture gf-p3v-15538-Save7-11-1 (an original Persona 3 save in the FES layout: Sun 11/1 afternoon, 1F Lounge, PLv 51): in each scene the NPCs and
+# the boxes with a script (lib/w4_talk_npc.route; the lines are tools/p3/routes/genexplore.py output of the scene dump of P4PC_SCENE_LOG=1: standing points beside the thing, the four facings, Cross, the pages with `talk`,
+# `log W4 npc-missing X Z` when it was not there) and the stairs between the floors (`teleport hit`: the stairs boxes are `mode 0`, they act when he stands in them): the 1F Lounge, the 2F hallway, the 3F, the 4F and the stairs to the roof (f007_007). Left out on purpose: the dorm door (3400 leaves the building), the sign-in sheet (save point), the bed.
+# Exit 0 in Shinjiro's room (f007_014: the memento); 3 = a stairs box or a door did not take him.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+hold up 12
+log W4 lounge
+sleep 40
+# f007_002: 8 table rows, 6 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=332 Y=3 Z=181 D=90    # NPC 0c04
+include lib/w4_talk_npc.route X=818 Y=3 Z=573 D=90    # NPC 0c10
+include lib/w4_talk_npc.route X=-752 Y=3 Z=-75 D=90    # NPC 0c1e
+include lib/w4_talk_npc.route X=-28 Y=3 Z=-1815 D=90    # NPC 0c1f
+include lib/w4_talk_npc.route X=507 Y=3 Z=-112 D=90    # NPC 0c06
+include lib/w4_talk_npc.route X=127 Y=3 Z=-535 D=90    # NPC 0c16
+include lib/w4_talk_npc.route X=704 Y=3 Z=-2414 D=90    # box 3402 back_door
+include lib/w4_talk_npc.route X=-940 Y=3 Z=-1499 D=90    # box 3403 toilet_womens_1f
+include lib/w4_talk_npc.route X=-936 Y=3 Z=-1002 D=90    # box 3404 toilet_mens_1f
+include lib/w4_talk_npc.route X=-140 Y=3 Z=-469 D=90    # box 3406 lounge_tv
+include lib/w4_talk_npc.route X=-958 Y=3 Z=901 D=90    # box 3407 counter_door
+teleport hit 3401 nudge=up post=3
+wait field=f007_003 control timeout=600
+hold up 12
+log W4 hall-2f
+sleep 40
+# f007_003: 9 table rows, 0 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=201 Y=3 Z=204 D=90    # box 3403 room_sanada
+include lib/w4_talk_npc.route X=-307 Y=3 Z=-200 D=90    # box 3404 room_junpei
+include lib/w4_talk_npc.route X=-311 Y=3 Z=-998 D=90    # box 3406 room_amada
+include lib/w4_talk_npc.route X=450 Y=3 Z=-1322 D=90    # box 3408 vendor_2f
+# (the protagonist's room, f007_001, is left out: the w3 routes play its desk, TV and bed, and its door back to the hallway, `outdoor_myroom` 3400 (area 4), did not answer in the probes)
+teleport hit 3402 nudge=up post=3
+wait field=f007_004 control timeout=600
+hold up 12
+log W4 hall-3f
+sleep 40
+# f007_004: 7 table rows, 0 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-313 Y=3 Z=599 D=90    # box 3402 room_yukari
+include lib/w4_talk_npc.route X=209 Y=3 Z=-997 D=90    # box 3403 room_mitsuru
+include lib/w4_talk_npc.route X=-307 Y=3 Z=-207 D=90    # box 3404 room_aigis
+include lib/w4_talk_npc.route X=-306 Y=3 Z=-996 D=90    # box 3405 room_huka
+include lib/w4_talk_npc.route X=879 Y=3 Z=-2149 D=90    # box 3406 vendor_3f
+teleport hit 3400 nudge=up post=3
+wait field=f007_005 control timeout=600
+hold up 12
+log W4 hall-4f
+sleep 40
+# f007_005: 5 table rows, 0 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-298 Y=3 Z=-1008 D=90    # box 3402 into_operation_room
+include lib/w4_talk_npc.route X=314 Y=3 Z=-1401 D=90    # box 3403 toilet_womens_4f
+include lib/w4_talk_npc.route X=312 Y=3 Z=-1899 D=90    # box 3404 toilet_mens_4f
+teleport hit 3401 nudge=up post=3
+wait field=f007_007 control timeout=600 else=nostairs
+hold up 12
+log W4 roof-stairs
+sleep 60
+# back down the stairs to the 2F hallway (7/7 -> 4F -> 3F -> 2F), then Shinjiro's room, the last scene of the route: room_aragaki (3405) is the only room that opens (f007_014: its memento, the box `aragakis_memento`, 3401); its door back (3400, area 0, dest 7/3/5)
+# did not answer Cross in the run of the probes (a prompt, but no scene change), so the route ends inside the room
+teleport hit 3400 nudge=up post=3
+wait field=f007_005 control timeout=600 else=nostairs
+hold up 12
+teleport hit 3400 nudge=up post=3
+wait field=f007_004 control timeout=600 else=nostairs
+hold up 12
+teleport hit 3401 nudge=up post=3
+wait field=f007_003 control timeout=600 else=nostairs
+hold up 12
+sleep 40
+include lib/w4_door.route X=218 Z=-607 FIELD=f007_014
+log W4 aragaki-room
+sleep 40
+include lib/w4_talk_npc.route X=205 Y=3 Z=-208 D=90    # box 3401 aragakis_memento
+log W4 dorm-explored
+exit 0
+label nostairs
+log W4 stairs-missing
+exit 3
+label nodoor
+log W4 door-missing
+exit 3
+label nonpc
+log W4 door-missing
+exit 3

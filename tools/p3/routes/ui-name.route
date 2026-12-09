@@ -1,0 +1,158 @@
+# w5routes: the name entry screen (task M_Name_KeyProc: `Y_TimeLimit_UpdateMNameKeyProcTask`, the grid of character cells, two 8-cell name rows) on a fresh card (no fixture): Cross inserts the cell under the grid cursor, the
+# d-pad moves it (right across the four 5-column blocks, down through the character pages), Circle deletes the character under the caret, L1 / R1 move the caret back / forward (the first row is cells 0-7, the second
+# 8-15), Start ends only when both rows hold a character ("Proceed?"): answered No (back to the grid: the names stay), the names changed (delete, insert), Start again, Yes: the dorm lobby.
+include lib/w5_to_name.route
+log NAME grid
+press cross
+sleep 16
+press right
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press down
+sleep 14
+press cross
+sleep 16
+press down
+sleep 14
+press cross
+sleep 16
+press down
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press right
+sleep 14
+press right
+sleep 14
+press right
+sleep 14
+press right
+sleep 14
+press right
+sleep 14
+press cross
+sleep 16
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press cross
+sleep 16
+press left
+sleep 14
+press cross
+sleep 16
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press up
+sleep 14
+press cross
+sleep 16
+log NAME row0-filled
+press circle
+sleep 16
+press circle
+sleep 16
+press l1
+sleep 16
+press l1
+sleep 16
+press r1
+sleep 16
+press circle
+sleep 16
+press cross
+sleep 16
+press cross
+sleep 16
+press cross
+sleep 16
+log NAME caret
+press r1
+sleep 14
+press r1
+sleep 14
+press r1
+sleep 14
+press r1
+sleep 14
+press r1
+sleep 14
+press r1
+sleep 14
+press r1
+sleep 14
+press r1
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press cross
+sleep 16
+press right
+sleep 14
+press l1
+sleep 14
+press l1
+sleep 14
+press circle
+sleep 16
+press r1
+sleep 14
+press cross
+sleep 16
+log NAME row1-filled
+press start
+talk until choice_ready timeout=1500 else=noproceed
+log NAME proceed-ask
+include lib/choice_to.route N=1
+press cross
+sleep 120
+label noproceed
+log NAME back-to-grid
+press l1
+sleep 14
+press circle
+sleep 16
+press cross
+sleep 16
+press start
+talk until choice_ready timeout=1500 else=nofinal
+include lib/choice_to.route N=0
+press cross
+label nofinal
+talk idle=60 until field=f007_002 timeout=9000
+log NAME lobby
+exit 0

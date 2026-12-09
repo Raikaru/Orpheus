@@ -1,0 +1,6 @@
+# dorm-6-6-evening-b -> the front door and back (the NPCs of the lounge) -> Mitsuru's "Go to Tartarus tonight" -> the Entrance with control -> its save point: Save slot 1 (fixture `tartarus-entrance-6-6`).
+include lib/load_slot1.route
+include lib/lounge_reenter.route
+include lib/tartaros_mitsuru.route
+include lib/save_entrance.route
+exit 0

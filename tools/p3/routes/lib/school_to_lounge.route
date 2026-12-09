@@ -1,0 +1,22 @@
+# From Classroom 2-F (f006_003) with control after school (After School free time) to the 1F Lounge (Evening) with control: door B, the stairs down, the lobby's centre exit, the
+# School Entranceway's gate (Town Map: the Dorm), the dorm door. (The pieces of entrance-4-20-to-lounge-4-21.route, without that day's scenes.)
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam up every=10 hold=1 until slot=5 timeout=300
+press cross
+wait field=f007_009 control timeout=3000
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 or field=f006_003 flag=3680 timeout=6000          # the dorm door (script gointo_home) loads the lounge; on 6/8 (flag 3680 is set by e175_1toKF) the Command Room event
+                                                         # (172_001) and the school at night follow instead: Classroom 2-F again, lib/school_night.route
+talk idle=60 until control timeout=14000                 # its arrival event; the control comes back there (Evening), on 4/30 at the Tartarus Entrance, on 6/8 in Classroom 2-F

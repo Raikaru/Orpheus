@@ -1,0 +1,3 @@
+# Back to the COMMAND menu's list from any page below it: Circle until the task `H_CampRootDraw` (the list; it exists again each time the list is back) is there (`spam` presses nothing while its condition holds).
+spam circle every=60 until task=H_CampRootDraw timeout=900
+sleep 60

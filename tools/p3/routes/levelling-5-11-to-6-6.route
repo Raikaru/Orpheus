@@ -1,0 +1,30 @@
+# Levelling nights: dorm-5-11-evening-b (the lounge on 5/11 Evening, after the 5/9 operation) -> every open evening up to 6/6 (day 62) a bounded Tartarus night (lib/tartaros_night.route: Mitsuru, the Entrance, $NFIGHTS
+# fights on Arqa 17F-21F, the Entrance saved after each visit, the next day by lib/to_evening.route) -> the lounge of 6/6 Evening, then its sign-in sheet: Save slot 1 (--save-out: the fixture `dorm-6-6-evening-strong`).
+# A day with no night (Mitsuru cannot be talked to, or her menu has no "Go to Tartarus tonight") goes by lib/sleep_day.route. `ROUTE_PARAMS="NFIGHTS=8 FIGHT=bt_policy HEALHP=70 ALLYHP=50"`.
+include lib/load_slot1.route
+include lib/sleep_day.route
+label loop
+goto done if day=62
+include lib/tartaros_night.route
+include lib/to_evening.route
+log day-done
+goto loop
+label skipped
+include lib/sleep_day.route
+goto loop
+label done
+assert field=f007_002 control
+assert date=6/6
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500        # "What will you do?" Save / Go back to your room / Do nothing
+press cross                                                # Save
+sleep 150
+press cross                                                # slot 1
+sleep 80
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+press cross                                                # "Save successful."
+wait control timeout=600
+exit 0

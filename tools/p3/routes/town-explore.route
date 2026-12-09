@@ -1,0 +1,77 @@
+# Town exploration (w4routes): every NPC and box of the town maps on a free afternoon, fixture gf-p3v-15538-Save7-11-1 (an original Persona 3 save in the FES layout: Sun 11/1 afternoon, 1F Lounge, PLv 51): the Town Map's places in turn,
+# Paulownia Mall (f008_001), Port Island Station (f010_001), the Iwatodai strip mall (f009_001), Iwatodai Station (f009_002) and its strip mall (f009_001), Naganaki Shrine (f012_001), each reached through the Town Map from the gate of the place before (lib/w4_gate.route) and each explored
+# with lib/w4_talk_npc.route (the lines are tools/p3/routes/genexplore.py output of the scene dump of P4PC_SCENE_LOG=1: standing points beside each NPC and each `mode 1` box, the four facings, Cross, the pages with `talk`, a shop's
+# menu left with Circle; `log W4 npc-missing X Z` where the NPC had walked away or the box did not answer). Left out because they end the afternoon (the cafe sends him home, the movie theatre, the arcade, the karaoke bar, the
+# shrine's fortune slip): town-leisure.route. Exit 0 at the shrine; 3 = the Town Map did not take him.
+include lib/load_slot1_any.route
+include lib/w4_to_place.route SLOT=1
+log W4 mall
+sleep 40
+# f008_001: 15 table rows, 7 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=731 Y=3 Z=1030 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=1063 Y=4 Z=-611 D=90    # NPC 0c0b
+include lib/w4_talk_npc.route X=1421 Y=3 Z=321 D=90    # NPC 0c0c
+include lib/w4_talk_npc.route X=-1296 Y=9 Z=-189 D=90    # NPC 0c0d
+include lib/w4_talk_npc.route X=-1146 Y=3 Z=766 D=90    # NPC 0c0e
+include lib/w4_talk_npc.route X=-786 Y=3 Z=-984 D=90    # NPC 0c08
+include lib/w4_talk_npc.route X=-724 Y=3 Z=1106 D=90    # NPC 0c0a
+include lib/w4_talk_npc.route X=-1452 Y=3 Z=-3 D=90    # box 3403 go_into_club
+include lib/w4_talk_npc.route X=-1032 Y=3 Z=-944 D=90    # box 3405 accessory_shop
+include lib/w4_talk_npc.route X=-590 Y=3 Z=-1181 D=90    # box 3406 police_box
+include lib/w4_talk_npc.route X=707 Y=3 Z=-1211 D=90    # box 3409 antique_shop
+include lib/w4_talk_npc.route X=952 Y=3 Z=-995 D=90    # box 340a drugstore
+include lib/w4_gate.route X=5 Z=1424 SLOT=2
+log W4 port-island-station
+sleep 40
+# f010_001: 6 table rows, 8 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-440 Y=3 Z=-452 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=-658 Y=3 Z=1585 D=90    # NPC 0c04
+include lib/w4_talk_npc.route X=720 Y=207 Z=-463 D=90    # NPC 0c0f
+include lib/w4_talk_npc.route X=125 Y=3 Z=85 D=90    # NPC 0c10
+include lib/w4_talk_npc.route X=2216 Y=3 Z=774 D=90    # NPC 0c0b
+include lib/w4_talk_npc.route X=857 Y=3 Z=-293 D=90    # NPC 0c0c
+include lib/w4_talk_npc.route X=-181 Y=411 Z=-786 D=90    # NPC 0c0d
+include lib/w4_talk_npc.route X=-1042 Y=3 Z=262 D=90    # NPC 0c0e
+include lib/w4_talk_npc.route X=1035 Y=3 Z=-349 D=90    # box 3404 station_vendor
+include lib/w4_talk_npc.route X=1228 Y=407 Z=-815 D=90    # box 3405 public_toilet
+include lib/w4_gate.route X=-782 Y=8 Z=2449 SLOT=3
+log W4 iwatodai-station
+sleep 40
+# f009_002: 4 table rows, 3 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=1091 Y=27 Z=-1787 D=90    # NPC 0c00
+include lib/w4_talk_npc.route X=-88 Y=146 Z=-1952 D=90    # NPC 0c01
+include lib/w4_talk_npc.route X=1523 Y=28 Z=-2059 D=90    # NPC 0c05
+include lib/w4_talk_npc.route X=1221 Y=23 Z=-1832 D=90    # box 3402 station_vendor
+include lib/w4_talk_npc.route X=-859 Y=23 Z=-826 D=90    # box 3403 telephone_box
+# the station's exit (hit box 3400, dest 9/1/1) leads to the strip mall
+teleport -1217 29 1003 nudge=left post=2
+wait field=f009_001 control timeout=900 else=nogate
+hold up 12
+log W4 strip-mall
+sleep 40
+# f009_001: 8 table rows, 6 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=1621 Y=3 Z=-138 D=90    # NPC 0c08
+include lib/w4_talk_npc.route X=-796 Y=3 Z=713 D=90    # NPC 0c0f
+include lib/w4_talk_npc.route X=1212 Y=3 Z=43 D=90    # NPC 0c12
+include lib/w4_talk_npc.route X=-2031 Y=3 Z=-76 D=90    # NPC 0c13
+include lib/w4_talk_npc.route X=-784 Y=359 Z=82 D=90    # NPC 0c14
+include lib/w4_gate.route X=1845 Z=571 SLOT=4
+log W4 shrine
+sleep 40
+# f012_001: 9 table rows, 2 NPCs (genexplore.py of the scene dump)
+include lib/w4_talk_npc.route X=-1449 Y=-57 Z=-1891 D=90    # NPC 0c33
+include lib/w4_talk_npc.route X=229 Y=3 Z=31 D=90    # NPC 0c07
+include lib/w4_talk_npc.route X=525 Y=8 Z=-2 D=90    # box 3402 money_offering
+include lib/w4_talk_npc.route X=-188 Y=3 Z=-605 D=90    # box 3403 bulletin_board
+include lib/w4_talk_npc.route X=832 Y=3 Z=-1419 D=150    # box 3405 info_holy_tree
+include lib/w4_talk_npc.route X=877 Y=3 Z=-801 D=150    # box 3406 god_of_harvests
+include lib/w4_talk_npc.route X=366 Y=3 Z=-1560 D=150    # box 3407 holy_tree
+include lib/w4_talk_npc.route X=-450 Y=10 Z=-799 D=150    # box 3408 water_tank
+log W4 town-explored
+exit 0
+label nonpc
+log W4 town-failed
+exit 3
+label nogate
+log W4 gate-failed
+exit 3

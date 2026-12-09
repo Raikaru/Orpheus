@@ -1,0 +1,56 @@
+# The Tatsumi East police station's shop (fixture gf-p3v-15538-Save7-11-1: an original Persona 3 save transplanted into FES, 11/1 (Su) afternoon, the 1F lounge, PLv 51, 925,477 yen; the Mall is open on a day off):
+# lounge -> front door -> the street's Town Map box -> Paulownia Mall (lib/to_mall.route) -> the police box (hit box 3406, script `police_box`, mode 1 area 1: the hero faces north = `up`) -> the Shop Menu:
+# BUY weapon (a weapon: price, equip), BUY armor, SELL (an item), TALK, LEAVE.
+include lib/load_slot1_any.route
+include lib/to_mall.route
+teleport -590 3 -1181 nudge=up post=2
+spam cross every=40 until proc=police_box timeout=1500
+include lib/shop_open.route
+log SHOP menu
+press cross
+sleep 150
+log SHOP buy-weapon
+include lib/shop_buy_equip.route
+wait msg_ready timeout=600
+press cross
+sleep 60
+log SHOP bought-weapon
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 150
+log SHOP buy-armor
+include lib/shop_buy_equip.route
+sleep 150
+log SHOP bought-armor
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 150
+log SHOP sell-list
+press cross
+talk idle=40 until choice_ready timeout=800
+log SHOP sell-price
+include lib/choice_to.route N=0
+press cross
+sleep 150
+log SHOP sold
+press circle
+sleep 120
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+log SHOP talked
+press right
+sleep 30
+press cross
+sleep 100
+include lib/shop_pages.route
+talk idle=60 until control timeout=3000
+log SHOP left

@@ -1,0 +1,24 @@
+# The Answer's Abyss of Time (w4routes): fixture gf-18286-SaveG0-3-31 (The Answer, 3/31 Evening, the dorm lounge f004_010, PLv 82). The lounge's door to the dungeon (`entrance_to_dungeon`, the `mode 0` box 3407: stand in it) leads to the
+# Abyss entrance (f039_003: Tartarus' code in scenario mode: the doors `entrance_to_dungeon1..7`, the warps, the colosseum, the boss room), and from there blocks 1, 2, 4 and 5's doors in turn (lib/w4_abyss_block.route: the door by its
+# centre with the party in tow, a fight, the stairs floor by floor until a floor has an Access Point, the Access Point back to the entrance). A door that did not answer is `log W4 door-missing entrance_to_dungeonN`. Exit 0 at the
+# entrance; exit 3: a step did not come (`log W4 stuck`). Blocks 1, 2, 4 and 5 open (the door of block 3, (-701, 831), did not answer in any facing: `log W4 door-missing`, and its attempt is part of what the later blocks find); at the door of block 6 (713, 839) a party member's talk
+# (`party_*`) kept control away for 2,500 flips (so block 7's door, (-942, -540), was not reached): they are left out.
+include lib/load_slot1_answer.route
+wait control timeout=3000
+hold up 12
+sleep 60
+teleport hit 3407 nudge=up post=3
+wait field=f039_003 control timeout=3000 else=stuck
+hold up 12
+sleep 60
+log W4 abyss-entrance
+include lib/w4_abyss_block.route X=-377 Z=-1028 PROC=entrance_to_dungeon1
+include lib/w4_abyss_block.route X=1090 Z=92 PROC=entrance_to_dungeon2
+include lib/w4_abyss_block.route X=-701 Z=831 PROC=entrance_to_dungeon3
+include lib/w4_abyss_block.route X=940 Z=-545 PROC=entrance_to_dungeon4
+include lib/w4_abyss_block.route X=-1084 Z=82 PROC=entrance_to_dungeon5
+log W4 abyss-done
+exit 0
+label stuck
+log W4 stuck
+exit 3

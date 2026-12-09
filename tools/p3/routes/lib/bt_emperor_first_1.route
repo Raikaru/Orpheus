@@ -1,0 +1,7 @@
+# The first turn of the Emperor and Empress: Tarunda (skill 206, 6 SP, "Decreases 1 foe's Attack") on the Emperor (258).
+include bt_skill.route SKILL=206
+include bt_aim.route TGT=258
+goto ^turn
+label fail
+include bt_backout.route
+goto ^turn

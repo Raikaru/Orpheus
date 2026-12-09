@@ -1,0 +1,94 @@
+# Two targets: Linux i386 (clang -m32) and 32-bit Windows (llvm-mingw i686-w64-mingw32, -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-win32.cmake).
+# Port-owned code is built without -malign-double; the mirror gets it on p3decomp (070).
+# _FILE_OFFSET_BITS must be set before any header (the -include below pulls in stdint.h) or CD offsets above 2 GiB truncate.
+include("${CMAKE_SOURCE_DIR}/cmake/reproducible.cmake")
+# The EE float rules (docs/porting.md "EE float mode"): one switch and one list of rewrites for every unit that carries them (070-mirror, 065-p4rw, 064-rwclean, 100-port, 150-port64).
+option(P4_EE_FLOAT "rewrite add/sub/div/sqrt in the decomp mirror to the EE's arithmetic" ON)
+set(P4_EE_FLOAT_OPS "div,sqrt,addhw" CACHE STRING "which rewrites tools/ee_float_cc.py applies to every unit that has the EE float rules (the mirror, the port natives, the P4 library and the clean layer): addhw = the host adder inline at every site on x86, AArch64 and ARM-with-VFP (the call elsewhere), add = the out-of-line p4pc_ee_add, addhwchk = addhw with every sum checked against the integer adder")
+if(P4_WIN32 OR P4_WIN64)
+  # Directory policy reaches every executable and DLL.
+  p4_pe_reproducible_link_flags(P4_PE_REPRO_LINK_FLAGS)
+  add_link_options(${P4_PE_REPRO_LINK_FLAGS})
+  enable_language(ASM)
+  # -mno-ms-bitfields: clang's MinGW targets default to the Microsoft bitfield layout (a bitfield of a different type starts a new storage unit);
+  # MWCC packs them as the SysV/GCC layout does, and the decomp's struct-size asserts (FclShopDateBits...) say so.
+  set(P4_TARGET_FLAGS -DP4_PC=1 -mfpmath=sse -msse2 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -mno-ms-bitfields)
+  if(P4_WIN64)
+    # x86-64 has SSE2 and its own float defaults; -DP4_GUEST_CHECK=1: a host pointer that is not guest memory faults where P4_H2G meets it (include/p4pc/guest.h)
+    set(P4_TARGET_FLAGS -DP4_PC=1 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -mno-ms-bitfields -DP4_GUEST_CHECK=1)
+  endif()
+  if(P4_WIN64)
+    # The 64-bit mirror and library steps (150-port64.cmake, 065-p4rw.cmake): the options and tools they share.
+    set(P4_PORT64_OPT "O2" CACHE STRING "optimisation level of the rewritten mirror: O0 (a quick compile check), O1, O2, O3")
+    set(P4_PORT64_JOBS "2" CACHE STRING "parallel rewrites/compiles of the mirror (the build keeps at most two compiles at once)")
+    set_property(GLOBAL APPEND PROPERTY JOB_POOLS port64=${P4_PORT64_JOBS})
+    # LLP64: `long` is 4 bytes as on the PS2; the layout assertions come from the i386 oracle. -mno-ms-bitfields as above, on both sides.
+    set(P4_X64_TARGET "--target=x86_64-w64-mingw32 -mno-ms-bitfields")
+    set(P4_X32_TARGET "--target=i686-w64-mingw32 -mno-ms-bitfields")
+    set(P4_PORT64_ENV "${CMAKE_COMMAND}" -E env "PYTHONUTF8=1" "P4_PORT64_TARGET=${P4_X64_TARGET}" "P4_PORT32_TARGET=${P4_X32_TARGET}")
+  endif()
+  set(P4_TARGET_LINK_FLAGS)
+  set(P4_PORT_DEFINES _FILE_OFFSET_BITS=64)
+  set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_win32.c")
+  # The exe image owns the PS2 RAM range (src/platform/os/win32_ps2ram.S): image base 0xF0000 with 64 KiB sections puts `.ps2ram`, forced to
+  # be the first section, at 0x00100000. No ASLR and no base relocations, so the loader maps the exe exactly there or not at all.
+  # 8 MiB of stack, as the Linux build has.
+  file(WRITE "${CMAKE_BINARY_DIR}/ps2ram_layout.txt" ".ps2ram\n")
+  set(P4_PS2RAM_LINK_FLAGS -Wl,--image-base=0xF0000 -Wl,--section-alignment=0x10000
+    -Wl,--disable-dynamicbase -Wl,--disable-reloc-section -Wl,--stack=8388608
+    "-Wl,--Xlink=/sectionlayout:${CMAKE_BINARY_DIR}/ps2ram_layout.txt")
+  set(P4_PS2RAM_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/win32_ps2ram.S")
+  if(P4_WIN64)
+    # 64-bit guest memory is one block the process allocates (p4_guest_init): no section at a fixed address, no fixed image base.
+    set(P4_PS2RAM_LINK_FLAGS -Wl,--stack=8388608)
+    set(P4_PS2RAM_SRC)
+  endif()
+  # pthread_mutex_* (src/movie/adx_dec.c): llvm-mingw's winpthreads linked statically, so there is no libwinpthread-1.dll to ship.
+  link_libraries(-Wl,-Bstatic winpthread -Wl,-Bdynamic)
+else()
+  # Linux i386 (clang -m32).
+  set(P4_TARGET_FLAGS --target=i386-linux-gnu -m32 -DP4_PC=1 -mfpmath=sse -msse2 -ffp-contract=off -D_FILE_OFFSET_BITS=64)
+  set(P4_TARGET_LINK_FLAGS --target=i386-linux-gnu -m32 -no-pie)
+  # 64-bit file and time APIs for port-owned targets only: the mirror never calls host stat.
+  set(P4_PORT_DEFINES _FILE_OFFSET_BITS=64 _TIME_BITS=64)
+  set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_posix.c")
+  set(P4_PS2RAM_LINK_FLAGS)
+  set(P4_PS2RAM_SRC)
+endif()
+option(P4PC_GLES "Default to the OpenGL ES 3.0 renderer path instead of desktop OpenGL 3.3 core" ON)
+if(P4PC_GLES)
+  list(APPEND P4_PORT_DEFINES P4PC_GL_API_ES_DEFAULT=1)
+endif()
+add_compile_options(${P4_TARGET_FLAGS})
+set(P4_OPT "O2" CACHE STRING "optimisation level of every unit: O0, O1, O2, O3")
+set(P4_DEBUG_INFO "g1" CACHE STRING "debug info of every unit: g (full), g1 (line tables), empty (none)")
+add_compile_options(-${P4_OPT} -fno-strict-aliasing -fwrapv -fno-omit-frame-pointer)
+if(P4_DEBUG_INFO)
+  add_compile_options(-${P4_DEBUG_INFO})
+endif()
+include_directories("${CMAKE_SOURCE_DIR}/include")
+# The forced include is C-only: the Windows build also assembles win32_ps2ram.S.
+add_compile_options("$<$<COMPILE_LANGUAGE:C>:SHELL:-include p4pc/compat.h>")
+add_compile_options(-fno-pic)
+add_link_options(${P4_TARGET_LINK_FLAGS})
+set(P4_AUTO_INIT_ARGS)
+# Deterministic memory (docs/p3/bug-classes.md classes 25 and 26; the default since 2026-12-07): every local of the mirror starts as zero, so a read of a stack variable that the
+# game never wrote sees the same value on every target (i386: -ftrivial-auto-var-init=zero on the decomp units, 070-mirror.cmake; x64: unit64.py --auto-init, and the p4rw / rwclean
+# units of the x64 build too). The heap side is P4PC_HEAP_ZERO (ee_heap.c, on unless =0). -DP3_AUTO_INIT=none builds the old, history-dependent mirror (an A/B build; stale stack
+# bytes then steer fights on win64 and win32: `gc`, `l10bt`); -DP3_AUTO_INIT=pattern is the diagnostic flavour. The older spelling -DP4_AUTO_INIT=zero|pattern still works and wins.
+set(P3_AUTO_INIT "zero" CACHE STRING "deterministic memory: zero (default), pattern or none: -ftrivial-auto-var-init of the mirror units (i386 and rewritten x64) and the x64 p4rw units")
+set(P4_AUTO_INIT "" CACHE STRING "legacy spelling of P3_AUTO_INIT (zero or pattern; empty = use P3_AUTO_INIT)")
+set(P3_AUTO_INIT_MODE "${P3_AUTO_INIT}")
+if(P4_AUTO_INIT)
+  set(P3_AUTO_INIT_MODE "${P4_AUTO_INIT}")
+endif()
+if(P3_AUTO_INIT_MODE STREQUAL "none" OR P3_AUTO_INIT_MODE STREQUAL "off" OR P3_AUTO_INIT_MODE STREQUAL "0")
+  set(P3_AUTO_INIT_MODE "")
+elseif(NOT P3_AUTO_INIT_MODE STREQUAL "" AND NOT P3_AUTO_INIT_MODE STREQUAL "zero" AND NOT P3_AUTO_INIT_MODE STREQUAL "pattern")
+  message(FATAL_ERROR "P3_AUTO_INIT / P4_AUTO_INIT must be zero, pattern or none (got '${P3_AUTO_INIT_MODE}')")
+endif()
+if(P3_AUTO_INIT_MODE)
+  set(P4_AUTO_INIT_ARGS --auto-init ${P3_AUTO_INIT_MODE})
+endif()
+message(STATUS "p3: auto-init of the mirror's locals: ${P3_AUTO_INIT_MODE}")
+set(P4_STACK_SCAN_ARGS)

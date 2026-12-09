@@ -1,0 +1,27 @@
+# The 6/8 operation from a levelled 6/6 sheet (dorm-6-6-evening-strong*: levelling-5-11-to-6-6.route --save-out): the day loop (lib/sleep_day.route -> lib/to_evening.route: 6/7 the bed, 6/8 the walk home, the Command Room,
+# the school at night, the three Arqa floors, Fuuka) to the first command wheel of the Emperor and the Empress, after $W flips the fight with $POLICY (lib/bt_emperor_aff.route by default), then the game's own result screens,
+# the scenes after it and Classroom 2-F on 6/9 After School: `exit 0` when the party wins, `exit 7` + `log LOST` when it loses (the Game Over loads the sheet: the lounge of 6/6). ROUTE_PARAMS="W=0 POLICY=bt_emperor_aff".
+default W 0
+default POLICY bt_emperor_aff
+include lib/load_slot1.route
+zero 1                                       # counter 1: the casts of this fight (lib/bt_emperor*.route)
+wait field=f007_002 control timeout=3000       # lib/sleep_day.route up to its to_evening (which ends the run at the wheel): the room door, "Go back", Sleep earlier
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+include lib/to_emperor.route
+log emperor-start
+sleep $W
+include lib/$POLICY.route
+log emperor-fight-over
+talk idle=60 until control timeout=12000
+goto won if field=f006_003 control
+log LOST
+exit 7
+label won
+assert date=6/9
+log after-emperor
+exit 0

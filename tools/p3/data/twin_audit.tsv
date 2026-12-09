@@ -1,0 +1,2290 @@
+# Twin-map rows that are not unique by shape, audited by callee identity and call-site context (tools/p3/twin_audit.py; addresses only).
+# p4addr	size	method	claimed_p3	verdict	audited_p3	evidence
+# audited_p3: the P3 function the evidence selects (confirmed/fixed), else blank. For `conflict` rows `callsite_p3` below is what the aligned call sites of anchored callers call.
+00100218	8	norm-exact-ambig-resolved	00100218	confirmed	00100218	E1=1 E2/E3=1
+00102b90	32	norm-exact-ambig-resolved	00323860	unconfirmed		class=104
+00102d10	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00102dc0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00102ea0	48	norm-exact-ambiguous	001c2690	unconfirmed		class=3
+00103010	48	norm-exact-ambiguous	001c2690	unconfirmed		class=3
+001030a0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00103150	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00103540	48	norm-exact-ambiguous	001c2690	unconfirmed		class=3
+00103570	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00103590	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00105330	16	norm-exact-ambig-resolved	0016c910	unconfirmed		class=4
+00105ed0	16	norm-exact-ambig-resolved	0016dd50	unconfirmed		class=13
+001060b0	16	norm-exact-ambiguous	0016c910	fixed	0016ef20	E=2
+001060c0	16	norm-exact-ambiguous	0016ef30	unconfirmed		class=3
+001060d0	16	norm-exact-ambiguous	0016c910	unconfirmed		class=4
+001060e0	16	norm-exact-ambiguous	0016ef30	unconfirmed		class=3
+001060f0	16	norm-exact-ambig-resolved	0016ef60	unconfirmed		class=13
+001062f0	16	norm-exact-ambiguous	0016f150	unconfirmed		class=2
+00106300	16	norm-exact-ambig-resolved	0016f160	unconfirmed		class=2
+00106310	16	norm-exact-ambiguous	0016f150	unconfirmed		class=2
+00106320	16	norm-exact-ambig-resolved	0016f180	unconfirmed		class=3
+001067f0	48	norm-exact-ambiguous	0011a810	unconfirmed		class=3
+00108ca0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+00108ed0	16	norm-exact-ambiguous	0016e920	unconfirmed		class=2
+001090e0	16	norm-exact-ambig-resolved	0017b170	unconfirmed		class=13
+0010d480	16	norm-exact-ambig-resolved	00177270	unconfirmed		class=109
+0010d7b0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0010f4c0	48	norm-exact-ambiguous	001028d0	unconfirmed		class=3
+0010f540	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001102c0	16	norm-exact-ambiguous	0016e920	unconfirmed		class=2
+001102e0	16	norm-exact-ambiguous	001717b0	unconfirmed		class=21
+00110460	16	norm-exact-ambig-resolved	0017d7b0	confirmed	0017d7b0	E1=0 E2/E3=1
+00110e70	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+00113500	32	norm-exact-ambig-resolved	00357710	confirmed	00357710	E1=0 E2/E3=1
+0011f580	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0011fd10	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001211a0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+00121af0	48	norm-exact-ambiguous	001993a0	unconfirmed		class=4
+00121db0	48	norm-exact-ambiguous	003b3740	confirmed	003b3740	E1=0 E2/E3=1
+00123e30	80	norm-exact-ambiguous	001681d0	unconfirmed		class=4
+00143b70	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00143b80	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00143b90	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00145250	16	norm-exact-ambig-resolved	003b5cf0	confirmed	003b5cf0	E1=4 E2/E3=1
+001452b0	80	norm-exact-ambig-resolved	003b5d50	confirmed	003b5d50	E1=0 E2/E3=2
+00145510	48	norm-exact-ambig-resolved	003b6000	unconfirmed		class=3
+00147620	32	norm-exact-ambig-resolved	003b55b0	unconfirmed		class=2
+00149680	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+0014a2f0	16	norm-exact-ambig-resolved	001a0410	confirmed	001a0410	E1=0 E2/E3=1
+0014eec0	16	norm-exact-ambiguous	0017d800	fixed	001b0910	E=1
+0014ef40	64	norm-exact-ambiguous	001b08d0	confirmed	001b08d0	E1=0 E2/E3=1
+0014ef80	64	norm-exact-ambiguous	001b08d0	fixed	001b09b0	E=2
+00153a00	48	norm-exact-ambiguous	001993a0	unconfirmed		class=4
+00155280	16	norm-exact-ambiguous	001717b0	unconfirmed		class=21
+00155290	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+00156630	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0015a690	16	norm-exact-ambiguous	001717b0	unconfirmed		class=21
+0015c5f0	64	norm-exact-ambiguous	001c03b0	confirmed	001c03b0	E1=0 E2/E3=1
+0015c630	16	norm-exact-ambiguous	0027f2e0	unconfirmed		class=5
+0015c6f0	64	norm-exact-ambiguous	001c03b0	confirmed	001c03b0	E1=0 E2/E3=1
+0015c730	32	norm-exact-ambig-resolved	001e7520	confirmed	001e7520	E1=0 E2/E3=1
+00161500	16	norm-exact-ambig-resolved	001d5130	unconfirmed		class=4
+00164f40	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+00174c00	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+00174c10	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+001761f0	48	norm-exact-ambiguous	001c2550	unconfirmed		class=7
+00176280	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00176850	48	norm-exact-ambiguous	001c2550	unconfirmed		class=7
+00176880	48	norm-exact-ambiguous	001c26c0	unconfirmed		class=6
+001768b0	48	norm-exact-ambiguous	001c26c0	unconfirmed		class=6
+00178070	96	norm-exact-ambiguous	001c37c0	unconfirmed		class=2
+001780d0	96	norm-exact-ambiguous	001c37c0	unconfirmed		class=2
+00178560	48	norm-exact-ambiguous	001c2550	unconfirmed		class=7
+001789d0	48	norm-exact-ambig-resolved	001c3dc0	confirmed	001c3dc0	E1=0 E2/E3=1
+0017d060	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001823c0	16	norm-exact-ambiguous	001985a0	unconfirmed		class=5
+00185600	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00185830	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0018c680	64	norm-exact-ambiguous	001b5df0	confirmed	001b5df0	E1=0 E2/E3=1
+00192ac0	32	norm-exact-ambig-resolved	0027cdf0	unconfirmed		class=104
+001935c0	48	norm-exact-ambig-resolved	0027d810	unconfirmed		class=2
+00194660	16	norm-exact-ambig-resolved	0027edf0	unconfirmed		class=109
+00194b50	16	norm-exact-ambig-resolved	0027f2e0	unconfirmed		class=5
+00195610	32	norm-exact-ambig-resolved	0027fd70	unconfirmed		class=46
+00195710	32	norm-exact-ambig-resolved	0027fe70	unconfirmed		class=46
+00196ce0	32	norm-exact-ambig-resolved	002813d0	unconfirmed		class=46
+001973d0	32	norm-exact-ambig-resolved	002819b0	unconfirmed		class=46
+00197d50	32	norm-exact-ambig-resolved	00282190	unconfirmed		class=46
+00197f30	32	norm-exact-ambig-resolved	00282290	unconfirmed		class=46
+00198020	48	norm-exact-ambig-resolved	00282380	unconfirmed		class=4
+001982d0	48	norm-exact-ambig-resolved	00282620	unconfirmed		class=4
+00199e50	32	norm-exact-ambig-resolved	00284170	unconfirmed		class=46
+00199ec0	32	norm-exact-ambig-resolved	002841e0	unconfirmed		class=46
+0019a010	32	norm-exact-ambig-resolved	00284330	unconfirmed		class=46
+0019a0a0	32	norm-exact-ambig-resolved	002843c0	unconfirmed		class=46
+0019a130	32	norm-exact-ambig-resolved	00284450	unconfirmed		class=46
+0019a2c0	32	norm-exact-ambig-resolved	002845e0	unconfirmed		class=46
+0019a660	32	norm-exact-ambig-resolved	00284980	unconfirmed		class=46
+0019a840	32	norm-exact-ambig-resolved	00284b50	unconfirmed		class=46
+0019a8d0	32	norm-exact-ambig-resolved	00284be0	unconfirmed		class=46
+0019a960	32	norm-exact-ambig-resolved	00284c70	unconfirmed		class=46
+0019a9e0	32	norm-exact-ambig-resolved	00284cf0	unconfirmed		class=46
+0019aa50	32	norm-exact-ambig-resolved	00284d60	unconfirmed		class=46
+0019aae0	32	norm-exact-ambig-resolved	00284df0	unconfirmed		class=46
+0019ac20	32	norm-exact-ambig-resolved	00284f30	unconfirmed		class=46
+0019b530	32	norm-exact-ambig-resolved	00285670	unconfirmed		class=46
+0019b620	32	norm-exact-ambig-resolved	00285730	unconfirmed		class=46
+0019b680	32	norm-exact-ambig-resolved	002857d0	unconfirmed		class=46
+0019b710	32	norm-exact-ambig-resolved	00285860	unconfirmed		class=46
+0019bbc0	32	norm-exact-ambig-resolved	00285d10	unconfirmed		class=46
+0019bc90	32	norm-exact-ambig-resolved	00285de0	unconfirmed		class=46
+0019bcb0	48	norm-exact-ambig-resolved	00285e00	unconfirmed		class=2
+0019bce0	32	norm-exact-ambig-resolved	00285e30	unconfirmed		class=46
+0019bd60	32	norm-exact-ambig-resolved	00285eb0	unconfirmed		class=46
+0019bd80	48	norm-exact-ambig-resolved	00285ed0	unconfirmed		class=2
+0019bdb0	32	norm-exact-ambig-resolved	00285f00	unconfirmed		class=46
+0019be30	32	norm-exact-ambiguous	0027fd70	unconfirmed		class=46
+0019be90	32	norm-exact-ambig-resolved	00286300	unconfirmed		class=46
+0019c010	32	norm-exact-ambig-resolved	00286480	unconfirmed		class=46
+0019df00	32	norm-exact-ambig-resolved	00288170	unconfirmed		class=4
+0019e130	32	norm-exact-ambig-resolved	00288340	unconfirmed		class=4
+0019e5d0	32	norm-exact-ambig-resolved	00288760	unconfirmed		class=4
+0019e7a0	32	norm-exact-ambig-resolved	00288930	unconfirmed		class=4
+0019e830	32	norm-exact-ambig-resolved	00288760	unconfirmed		class=4
+0019e9d0	32	norm-exact-ambig-resolved	00288930	unconfirmed		class=4
+0019fc60	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a0640	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a0650	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a0660	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a2d60	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a4390	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a47f0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a5990	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001a7710	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001abba0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001ac6f0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001acf40	16	norm-exact-ambig-resolved	00296880	unconfirmed		class=109
+001ad540	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001ade90	16	norm-exact-ambig-resolved	00297750	unconfirmed		class=109
+001af9d0	16	norm-exact-ambig-resolved	002990f0	unconfirmed		class=109
+001b07c0	16	norm-exact-ambig-resolved	00299d20	unconfirmed		class=109
+001b18c0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001b18d0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+001b19a0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001b1b20	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001b39f0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001b5da0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001b5e40	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001b5ec0	16	norm-exact-ambig-resolved	0029ddb0	unconfirmed		class=109
+001b6110	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001b6a00	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001b7090	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+001bd560	64	norm-exact-ambiguous	002a4470	confirmed	002a4470	E1=5 E2/E3=0
+001bd5a0	64	norm-exact-ambiguous	002a4470	unconfirmed		class=3
+001bd5e0	64	norm-exact-ambiguous	002a4470	unconfirmed		class=3
+001c04d0	16	norm-exact-ambig-resolved	002a6ed0	unconfirmed		class=109
+001c09a0	16	norm-exact-ambig-resolved	002a7380	unconfirmed		class=109
+001c0e40	16	norm-exact-ambig-resolved	002a7820	unconfirmed		class=109
+001c6b50	16	norm-exact-ambig-resolved	002adc70	unconfirmed		class=109
+001c6ba0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001c6bb0	48	norm-exact-ambiguous	002adcd0	unconfirmed		class=4
+001c6be0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001c6f30	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001c7500	16	norm-exact-ambig-resolved	002ae250	unconfirmed		class=109
+001c7770	16	norm-exact-ambig-resolved	002ae4c0	unconfirmed		class=109
+001c79e0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001ca580	16	norm-exact-ambig-resolved	002b1050	unconfirmed		class=109
+001cb380	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001cb440	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001cb960	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001cc5c0	16	norm-exact-ambig-resolved	002b2ea0	unconfirmed		class=109
+001cca50	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001ccda0	16	norm-exact-ambig-resolved	002b3680	unconfirmed		class=109
+001cd6a0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001cd7b0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001ce420	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+001cf140	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+001d2e00	32	norm-exact-ambig-resolved	002b8970	unconfirmed		class=46
+001d2fe0	32	norm-exact-ambig-resolved	002b8b50	unconfirmed		class=46
+001d6a60	16	norm-exact-ambig-resolved	002bb760	unconfirmed		class=109
+001d79e0	48	norm-exact-ambig-resolved	002bc7b0	unconfirmed		class=2
+001d9890	80	norm-exact-ambig-resolved	002c1440	unconfirmed		class=12
+001d98e0	96	norm-exact-ambig-resolved	002c1490	unconfirmed		class=13
+001d9940	96	norm-exact-ambig-resolved	002c14f0	unconfirmed		class=13
+001da1a0	16	norm-exact-ambig-resolved	002c1d80	unconfirmed		class=46
+001da330	80	norm-exact-ambig-resolved	002c1f10	unconfirmed		class=12
+001da380	96	norm-exact-ambig-resolved	002c1f60	unconfirmed		class=13
+001da3e0	80	norm-exact-ambig-resolved	002c1fc0	unconfirmed		class=12
+001da430	96	norm-exact-ambig-resolved	002c2010	unconfirmed		class=13
+001da490	80	norm-exact-ambig-resolved	002c2070	unconfirmed		class=12
+001da4e0	96	norm-exact-ambig-resolved	002c20c0	unconfirmed		class=13
+001da540	80	norm-exact-ambig-resolved	002c2120	confirmed	002c2120	E1=0 E2/E3=1
+001da590	96	norm-exact-ambig-resolved	002c2170	confirmed	002c2170	E1=0 E2/E3=1
+001da640	80	norm-exact-ambig-resolved	002c2220	unconfirmed		class=12
+001da690	96	norm-exact-ambig-resolved	002c2270	unconfirmed		class=13
+001da730	80	norm-exact-ambig-resolved	002c2310	unconfirmed		class=12
+001da780	96	norm-exact-ambig-resolved	002c2360	unconfirmed		class=13
+001da840	80	norm-exact-ambig-resolved	002c2420	unconfirmed		class=12
+001da890	96	norm-exact-ambig-resolved	002c2470	unconfirmed		class=13
+001daa00	80	norm-exact-ambig-resolved	002c25e0	unconfirmed		class=12
+001daa50	96	norm-exact-ambig-resolved	002c2630	unconfirmed		class=13
+001daab0	80	norm-exact-ambig-resolved	002c2690	unconfirmed		class=12
+001dab00	96	norm-exact-ambig-resolved	002c26e0	unconfirmed		class=13
+001dab60	80	norm-exact-ambig-resolved	002c2740	unconfirmed		class=12
+001dabb0	96	norm-exact-ambig-resolved	002c2790	unconfirmed		class=13
+001dac10	80	norm-exact-ambig-resolved	002c27f0	confirmed	002c27f0	E1=0 E2/E3=1
+001dac60	96	norm-exact-ambig-resolved	002c2840	confirmed	002c2840	E1=0 E2/E3=1
+001db040	96	norm-exact-ambig-resolved	002c2be0	confirmed	002c2be0	E1=0 E2/E3=1
+001db0a0	96	norm-exact-ambig-resolved	002c2c40	confirmed	002c2c40	E1=0 E2/E3=1
+001db620	96	norm-exact-ambig-resolved	002c3150	confirmed	002c3150	E1=0 E2/E3=1
+001db680	96	norm-exact-ambig-resolved	002c31b0	confirmed	002c31b0	E1=0 E2/E3=1
+001db940	80	norm-exact-ambiguous	002c1440	unconfirmed		class=12
+001db990	96	norm-exact-ambiguous	002c1490	unconfirmed		class=13
+001dba90	96	norm-exact-ambiguous	002c3150	unconfirmed		class=2
+001dbb90	16	norm-exact-ambiguous	0027f2e0	unconfirmed		class=5
+001dc5b0	16	norm-exact-ambig-resolved	002c3e10	unconfirmed		class=46
+001dc5c0	64	norm-exact-ambig-resolved	002c3e20	confirmed	002c3e20	E1=0 E2/E3=1
+001dc600	64	norm-exact-ambig-resolved	002c3e60	confirmed	002c3e60	E1=0 E2/E3=1
+001dc640	64	norm-exact-ambig-resolved	002c3ea0	unconfirmed		class=7
+001dc7a0	64	norm-exact-ambig-resolved	002c4000	unconfirmed		class=7
+001dc7e0	64	norm-exact-ambig-resolved	002c4040	unconfirmed		class=7
+001dc820	64	norm-exact-ambig-resolved	002c4080	unconfirmed		class=7
+001dc860	64	norm-exact-ambig-resolved	002c40c0	confirmed	002c40c0	E1=0 E2/E3=1
+001dc8a0	64	norm-exact-ambig-resolved	002c4100	unconfirmed		class=7
+001dc8e0	64	norm-exact-ambig-resolved	002c4140	unconfirmed		class=7
+001dc920	64	norm-exact-ambig-resolved	002c4180	unconfirmed		class=7
+001dc960	64	norm-exact-ambig-resolved	002c41c0	confirmed	002c41c0	E1=0 E2/E3=1
+001dcbd0	64	norm-exact-ambig-resolved	002c4420	unconfirmed		class=4
+001dcc10	64	norm-exact-ambig-resolved	002c4460	unconfirmed		class=4
+001dcc50	64	norm-exact-ambig-resolved	002c44a0	unconfirmed		class=4
+001dcc90	64	norm-exact-ambig-resolved	002c44e0	confirmed	002c44e0	E1=0 E2/E3=1
+001dccd0	64	norm-exact-ambig-resolved	002c4520	unconfirmed		class=4
+001dcd10	64	norm-exact-ambig-resolved	002c4560	unconfirmed		class=4
+001dcd50	64	norm-exact-ambig-resolved	002c45a0	unconfirmed		class=4
+001dcd90	64	norm-exact-ambig-resolved	002c45e0	confirmed	002c45e0	E1=0 E2/E3=1
+001dcdd0	64	norm-exact-ambig-resolved	002c4620	unconfirmed		class=4
+001dce10	64	norm-exact-ambig-resolved	002c4660	unconfirmed		class=4
+001dce50	64	norm-exact-ambig-resolved	002c46a0	unconfirmed		class=4
+001dce90	64	norm-exact-ambig-resolved	002c46e0	confirmed	002c46e0	E1=0 E2/E3=1
+001dced0	64	norm-exact-ambiguous	002c3e60	unconfirmed		class=7
+001dcfd0	64	norm-exact-ambiguous	002c3e20	fixed	002c4820	E=1
+001dd010	64	norm-exact-ambiguous	002c3e60	fixed	002c4860	E=1
+001dd050	64	norm-exact-ambiguous	002c3e20	unconfirmed		class=7
+001dd090	64	norm-exact-ambiguous	002c3e20	conflict		agree=0 disagree=1 class=7
+001df310	176	norm-exact-ambig-resolved	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001df3c0	176	norm-exact-ambig-resolved	002c7760	confirmed	002c7760	E1=0 E2/E3=2
+001df470	176	norm-exact-ambig-resolved	002c7810	confirmed	002c7810	E1=0 E2/E3=2
+001df520	176	norm-exact-ambig-resolved	002c78c0	confirmed	002c78c0	E1=0 E2/E3=2
+001df5d0	176	norm-exact-ambig-resolved	002c7970	confirmed	002c7970	E1=0 E2/E3=2
+001df680	176	norm-exact-ambig-resolved	002c7a20	confirmed	002c7a20	E1=0 E2/E3=2
+001df730	176	norm-exact-ambig-resolved	002c7ad0	confirmed	002c7ad0	E1=0 E2/E3=2
+001df7e0	176	norm-exact-ambig-resolved	002c7b80	confirmed	002c7b80	E1=0 E2/E3=2
+001df890	176	norm-exact-ambig-resolved	002c7c30	confirmed	002c7c30	E1=0 E2/E3=2
+001df940	176	norm-exact-ambig-resolved	002c7ce0	confirmed	002c7ce0	E1=0 E2/E3=2
+001df9f0	176	norm-exact-ambig-resolved	002c7d90	confirmed	002c7d90	E1=0 E2/E3=2
+001dfaa0	176	norm-exact-ambig-resolved	002c7e40	confirmed	002c7e40	E1=0 E2/E3=2
+001dfb50	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001dfc00	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001dfcb0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001dfd60	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001dfe10	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001dfec0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001dff70	80	norm-exact-ambig-resolved	002c8310	unconfirmed		class=11
+001dffc0	80	norm-exact-ambiguous	002c8310	unconfirmed		class=11
+001e0010	80	norm-exact-ambiguous	002c8310	unconfirmed		class=11
+001e0060	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0110	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e01c0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0270	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0320	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e03d0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0480	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0530	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e05e0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0690	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0740	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e07f0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e08a0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0950	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0a00	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0ab0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0b60	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0c10	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0cc0	80	norm-exact-ambiguous	002c8310	unconfirmed		class=11
+001e0d10	80	norm-exact-ambiguous	002c8310	unconfirmed		class=11
+001e0d60	80	norm-exact-ambiguous	002c8310	unconfirmed		class=11
+001e0db0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0e60	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e0f10	80	norm-exact-ambiguous	002c8310	unconfirmed		class=11
+001e0f60	80	norm-exact-ambig-resolved	002c9300	unconfirmed		class=11
+001e0fb0	176	norm-exact-ambig-resolved	002c9350	confirmed	002c9350	E1=0 E2/E3=2
+001e1060	176	norm-exact-ambig-resolved	002c9400	confirmed	002c9400	E1=0 E2/E3=2
+001e1110	176	norm-exact-ambig-resolved	002c94b0	confirmed	002c94b0	E1=0 E2/E3=2
+001e11c0	176	norm-exact-ambig-resolved	002c9560	confirmed	002c9560	E1=0 E2/E3=2
+001e1270	176	norm-exact-ambig-resolved	002c9610	confirmed	002c9610	E1=0 E2/E3=2
+001e1320	176	norm-exact-ambig-resolved	002c96c0	confirmed	002c96c0	E1=0 E2/E3=2
+001e13d0	176	norm-exact-ambig-resolved	002c9770	confirmed	002c9770	E1=0 E2/E3=2
+001e1480	176	norm-exact-ambig-resolved	002c9820	confirmed	002c9820	E1=0 E2/E3=2
+001e1530	240	norm-exact-ambig-resolved	002c98d0	confirmed	002c98d0	E1=0 E2/E3=2
+001e1620	240	norm-exact-ambig-resolved	002c99c0	confirmed	002c99c0	E1=0 E2/E3=2
+001e1710	240	norm-exact-ambig-resolved	002c9ab0	confirmed	002c9ab0	E1=0 E2/E3=2
+001e19f0	240	norm-exact-ambig-resolved	002c9da0	confirmed	002c9da0	E1=0 E2/E3=2
+001e1ae0	240	norm-exact-ambig-resolved	002c9e90	confirmed	002c9e90	E1=0 E2/E3=2
+001e1bd0	240	norm-exact-ambig-resolved	002c9f80	confirmed	002c9f80	E1=0 E2/E3=2
+001e1cc0	240	norm-exact-ambig-resolved	002ca070	confirmed	002ca070	E1=0 E2/E3=2
+001e1db0	240	norm-exact-ambig-resolved	002ca160	confirmed	002ca160	E1=0 E2/E3=2
+001e1ea0	240	norm-exact-ambig-resolved	002ca250	confirmed	002ca250	E1=0 E2/E3=2
+001e1f90	160	norm-exact-ambig-resolved	002ca340	unconfirmed		class=2
+001e2030	160	norm-exact-ambig-resolved	002ca3e0	unconfirmed		class=2
+001e20d0	272	norm-exact-ambig-resolved	002ca480	confirmed	002ca480	E1=0 E2/E3=2
+001e21e0	272	norm-exact-ambig-resolved	002ca590	confirmed	002ca590	E1=0 E2/E3=2
+001e22f0	272	norm-exact-ambig-resolved	002ca6a0	confirmed	002ca6a0	E1=0 E2/E3=2
+001e2c10	272	norm-exact-ambiguous	002ca480	confirmed	002ca480	E1=0 E2/E3=2
+001e2d20	272	norm-exact-ambiguous	002ca480	confirmed	002ca480	E1=0 E2/E3=2
+001e2e30	272	norm-exact-ambiguous	002ca480	confirmed	002ca480	E1=0 E2/E3=2
+001e2f40	272	norm-exact-ambig-resolved	002caf20	confirmed	002caf20	E1=0 E2/E3=2
+001e3050	272	norm-exact-ambiguous	002ca480	confirmed	002ca480	E1=0 E2/E3=2
+001e3160	272	norm-exact-ambiguous	002ca480	confirmed	002ca480	E1=0 E2/E3=2
+001e3270	176	norm-exact-ambig-resolved	002cb030	unconfirmed		class=2
+001e3320	176	norm-exact-ambiguous	002cb030	unconfirmed		class=2
+001e33d0	224	norm-exact-ambig-resolved	002cb190	unconfirmed		class=2
+001e34b0	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e3560	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e3610	176	norm-exact-ambiguous	002c76b0	confirmed	002c76b0	E1=0 E2/E3=2
+001e36c0	176	norm-exact-ambig-resolved	002cb480	confirmed	002cb480	E1=0 E2/E3=2
+001e3770	176	norm-exact-ambig-resolved	002cb530	confirmed	002cb530	E1=0 E2/E3=2
+001e3820	176	norm-exact-ambig-resolved	002cb5e0	confirmed	002cb5e0	E1=0 E2/E3=2
+001e38d0	176	norm-exact-ambig-resolved	002cb690	confirmed	002cb690	E1=0 E2/E3=2
+001e3980	176	norm-exact-ambig-resolved	002cb740	confirmed	002cb740	E1=0 E2/E3=2
+001e3a30	176	norm-exact-ambig-resolved	002cb7f0	confirmed	002cb7f0	E1=0 E2/E3=2
+001e3ae0	176	norm-exact-ambig-resolved	002cb8a0	confirmed	002cb8a0	E1=0 E2/E3=2
+001e3b90	176	norm-exact-ambig-resolved	002cb950	confirmed	002cb950	E1=0 E2/E3=2
+001e3c40	80	norm-exact-ambig-resolved	002cba00	confirmed	002cba00	E1=0 E2/E3=1
+001e3c90	80	norm-exact-ambig-resolved	002cba50	unconfirmed		class=11
+001e3ce0	80	norm-exact-ambig-resolved	002cbaa0	unconfirmed		class=11
+001e3d30	176	norm-exact-ambig-resolved	002cbaf0	confirmed	002cbaf0	E1=0 E2/E3=2
+001e42e0	240	norm-exact-ambig-resolved	002cc0a0	confirmed	002cc0a0	E1=0 E2/E3=2
+001e4430	240	norm-exact-ambiguous	002c98d0	confirmed	002c98d0	E1=0 E2/E3=2
+001e4600	176	norm-exact-ambig-resolved	002cc190	confirmed	002cc190	E1=0 E2/E3=2
+001e46b0	176	norm-exact-ambig-resolved	002cc190	confirmed	002cc190	E1=0 E2/E3=2
+001e4760	176	norm-exact-ambig-resolved	002cc190	confirmed	002cc190	E1=0 E2/E3=2
+001e4810	112	norm-exact-ambig-resolved	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=2
+001e4880	112	norm-exact-ambig-resolved	002cc450	confirmed	002cc450	E1=0 E2/E3=1
+001e48f0	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e4960	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e49d0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e4a80	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e4bb0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e4c60	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e4cd0	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e4d40	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e4df0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e4ea0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e4f50	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5000	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e50b0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5160	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5210	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e52c0	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e5330	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e53a0	112	norm-exact-ambiguous	002cc3e0	confirmed	002cc3e0	E1=0 E2/E3=1
+001e5410	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e54c0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5570	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5620	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e56d0	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5780	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5830	176	norm-exact-ambig-resolved	002cd2d0	confirmed	002cd2d0	E1=0 E2/E3=3
+001e58e0	176	norm-exact-ambig-resolved	002cd380	confirmed	002cd380	E1=0 E2/E3=3
+001e5a20	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5ad0	112	norm-exact-ambig-resolved	002cd620	confirmed	002cd620	E1=0 E2/E3=1
+001e5b40	176	norm-exact-ambiguous	002cc5a0	confirmed	002cc5a0	E1=0 E2/E3=3
+001e5bf0	176	norm-exact-ambig-resolved	002cd690	confirmed	002cd690	E1=0 E2/E3=3
+001e5d20	112	norm-exact-ambig-resolved	002cd620	confirmed	002cd620	E1=0 E2/E3=1
+001e60f0	112	norm-exact-ambig-resolved	002cdb70	confirmed	002cdb70	E1=0 E2/E3=1
+001e61d0	112	norm-exact-ambig-resolved	002cdc50	confirmed	002cdc50	E1=0 E2/E3=1
+001e6390	112	norm-exact-ambig-resolved	002cdda0	unconfirmed		class=3
+001e65f0	208	norm-exact-ambiguous	002cdf40	confirmed	002cdf40	E1=0 E2/E3=2
+001e6820	160	norm-exact-ambig-resolved	002ce210	unconfirmed		class=2
+001e6930	208	norm-exact-ambiguous	002cdf40	confirmed	002cdf40	E1=0 E2/E3=2
+001e6b90	208	norm-exact-ambig-resolved	002ce2b0	confirmed	002ce2b0	E1=0 E2/E3=2
+001e8bb0	176	norm-exact-ambig-resolved	002cf7e0	unconfirmed		class=2
+001eabc0	224	norm-exact-ambig-resolved	002d12e0	unconfirmed		class=2
+001eb2a0	64	norm-exact-ambig-resolved	002d1490	unconfirmed		class=3
+001eb370	16	norm-exact-ambig-resolved	002d1560	unconfirmed		class=5
+001f0610	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f37b0	32	norm-exact-ambig-resolved	002d7ef0	unconfirmed		class=6
+001f3850	32	norm-exact-ambig-resolved	002d7f90	unconfirmed		class=6
+001f38e0	32	norm-exact-ambig-resolved	002d8020	unconfirmed		class=6
+001f3930	32	norm-exact-ambig-resolved	002d8070	unconfirmed		class=6
+001f39b0	32	norm-exact-ambig-resolved	002d80f0	unconfirmed		class=6
+001f3b00	32	norm-exact-ambig-resolved	002d8310	unconfirmed		class=6
+001f3fd0	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f4250	16	norm-exact-ambig-resolved	002d8db0	unconfirmed		class=2
+001f4260	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f4270	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f4280	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f4290	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f6090	48	norm-exact-ambig-resolved	002db860	unconfirmed		class=7
+001f6190	32	norm-exact-ambig-resolved	002db960	unconfirmed		class=104
+001f73c0	16	norm-exact-ambig-resolved	002dcd20	unconfirmed		class=109
+001f9710	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f9720	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f9730	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f9740	16	norm-exact-ambiguous	002d8db0	unconfirmed		class=2
+001f9be0	16	norm-exact-ambig-resolved	002e2f20	unconfirmed		class=109
+001f9cd0	16	norm-exact-ambig-resolved	002e2f20	unconfirmed		class=109
+001f9ce0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+001fc270	16	norm-exact-ambig-resolved	002ff310	confirmed	002ff310	E1=1 E2/E3=0
+001fc5e0	80	norm-exact-ambig-resolved	00352f20	confirmed	00352f20	E1=0 E2/E3=1
+001fce80	48	norm-exact-ambig-resolved	00353990	confirmed	00353990	E1=0 E2/E3=1
+001fd780	16	norm-exact-ambig-resolved	00354290	unconfirmed		class=109
+001fe060	48	norm-exact-ambig-resolved	00354b50	confirmed	00354b50	E1=0 E2/E3=1
+001febd0	48	norm-exact-ambig-resolved	003556a0	confirmed	003556a0	E1=0 E2/E3=1
+001ff440	80	norm-exact-ambig-resolved	00355ee0	confirmed	00355ee0	E1=0 E2/E3=1
+002001e0	80	norm-exact-ambig-resolved	00356c20	confirmed	00356c20	E1=0 E2/E3=1
+00200720	80	norm-exact-ambig-resolved	00357170	confirmed	00357170	E1=0 E2/E3=1
+00200a50	16	norm-exact-ambig-resolved	00357540	unconfirmed		class=109
+00200c50	32	norm-exact-ambig-resolved	00357710	conflict		agree=0 disagree=1 class=104
+00200ce0	16	norm-exact-ambiguous	0036f480	conflict		agree=0 disagree=1 class=3
+00201db0	48	norm-exact-ambiguous	00282620	unconfirmed		class=4
+00202460	32	norm-exact-ambiguous	0027fd70	unconfirmed		class=46
+00202570	32	norm-exact-ambig-resolved	002bd210	unconfirmed		class=46
+00202620	32	norm-exact-ambig-resolved	002bd2c0	unconfirmed		class=46
+00202720	32	norm-exact-ambig-resolved	002bd460	unconfirmed		class=46
+00203880	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00209f90	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0020a5c0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0020ad70	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0020b5a0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00216e50	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0021b1e0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0021be60	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+0021be70	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00228a60	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0022b040	112	norm-exact-ambiguous	002eb250	confirmed	002eb250	E1=0 E2/E3=2
+0022bac0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+002319c0	48	norm-exact-ambig-resolved	002ff760	confirmed	002ff760	E1=0 E2/E3=1
+0023dfe0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+00244100	16	norm-exact-ambig-resolved	0030c510	unconfirmed		class=109
+002447c0	176	norm-exact-ambig-resolved	0030cb90	confirmed	0030cb90	E1=0 E2/E3=1
+002449c0	272	norm-exact-ambig-resolved	0030cdb0	confirmed	0030cdb0	E1=0 E2/E3=1
+00244ad0	64	norm-exact-ambig-resolved	0030cec0	confirmed	0030cec0	E1=0 E2/E3=1
+00244b10	256	norm-exact-ambig-resolved	0030cf00	confirmed	0030cf00	E1=0 E2/E3=1
+00244c10	224	norm-exact-ambig-resolved	0030d1c0	confirmed	0030d1c0	E1=0 E2/E3=1
+00246550	48	norm-exact-ambig-resolved	003112e0	confirmed	003112e0	E1=0 E2/E3=1
+00246580	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+00246590	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00246620	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+002466d0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+002466e0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+002466f0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00246970	16	norm-exact-ambiguous	0016dd50	unconfirmed		class=13
+0025c310	48	norm-exact-ambiguous	001028d0	unconfirmed		class=3
+0025c420	48	norm-exact-ambig-resolved	001c58d0	unconfirmed		class=3
+0025d520	16	norm-exact-ambiguous	0027f2e0	unconfirmed		class=5
+00260440	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00266b70	48	norm-exact-ambiguous	001028d0	unconfirmed		class=3
+00269c20	80	norm-exact-ambig-resolved	003b9550	confirmed	003b9550	E1=1 E2/E3=2
+0026bd50	80	norm-exact-ambiguous	003b9550	confirmed	003b9550	E1=0 E2/E3=1
+0026dc30	32	norm-exact-ambig-resolved	003bcd80	confirmed	003bcd80	E1=0 E2/E3=1
+0026e350	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+0026e560	48	norm-exact-ambiguous	001993a0	unconfirmed		class=4
+0026e6d0	48	norm-exact-ambiguous	001993a0	unconfirmed		class=4
+00270750	48	norm-exact-ambiguous	001993a0	unconfirmed		class=4
+00271380	48	norm-exact-ambig-resolved	003af770	unconfirmed		class=3
+00271b70	96	norm-exact-ambig-resolved	003affd0	fixed	003b0170	E=3
+00273110	48	norm-exact-ambig-resolved	003b1300	confirmed	003b1300	E1=0 E2/E3=1
+00274640	16	norm-exact-ambiguous	00208b20	unconfirmed		class=11
+002746a0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+002746b0	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+002746c0	32	norm-exact-ambig-resolved	003b2a10	confirmed	003b2a10	E1=1 E2/E3=0
+00275bd0	48	norm-exact-ambig-resolved	003b3740	confirmed	003b3740	E1=0 E2/E3=3
+0027a490	32	norm-exact-ambiguous	0010a0e0	conflict		agree=0 disagree=1 class=104
+0027a4b0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0027bf10	32	norm-exact-ambiguous	001120a0	unconfirmed		class=3
+002853b0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+00286350	48	norm-exact-ambiguous	001028d0	unconfirmed		class=3
+0028b260	16	norm-exact-ambig-resolved	0036f480	confirmed	0036f480	E1=0 E2/E3=1
+0028f530	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+002981f0	48	norm-exact-ambiguous	003d2710	unconfirmed		class=6
+00298340	48	norm-exact-ambiguous	001c26c0	unconfirmed		class=6
+00298d70	64	norm-exact-ambiguous	001c3c40	conflict		agree=0 disagree=1 class=3
+00298f90	48	norm-exact-ambig-resolved	0035b000	unconfirmed		class=3
+00299020	64	norm-exact-ambiguous	0035b090	confirmed	0035b090	E1=0 E2/E3=1
+00299060	64	norm-exact-ambiguous	0035b090	confirmed	0035b090	E1=0 E2/E3=1
+00299140	48	norm-exact-ambig-resolved	0035b000	unconfirmed		class=3
+00299290	64	norm-exact-ambiguous	0035b1b0	unconfirmed		class=2
+002992d0	64	norm-exact-ambiguous	0035b1b0	unconfirmed		class=2
+002993c0	64	norm-exact-ambig-resolved	001c3c40	unconfirmed		class=3
+00299740	48	norm-exact-ambiguous	001c2550	conflict		agree=0 disagree=1 class=7
+00299c60	80	norm-exact-ambiguous	001c2fa0	unconfirmed		class=8
+00299cb0	80	norm-exact-ambig-resolved	001c2fa0	unconfirmed		class=8
+00299d00	96	norm-exact-ambig-resolved	001c2ff0	unconfirmed		class=2
+00299d60	80	norm-exact-ambiguous	001c2fa0	unconfirmed		class=8
+00299db0	80	norm-exact-ambiguous	001c2fa0	unconfirmed		class=8
+00299e00	96	norm-exact-ambiguous	001c2ff0	unconfirmed		class=2
+0029a020	48	norm-exact-ambiguous	001c2550	unconfirmed		class=7
+0029d010	16	norm-exact-ambig-resolved	0035f120	unconfirmed		class=6
+0029d040	16	norm-exact-ambig-resolved	0035f150	unconfirmed		class=18
+0029d2e0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+0029e960	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+0029e970	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+0029e980	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0029e990	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0029e9a0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+002aaa00	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+002ac3b0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+002ac740	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+002b2950	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+002b2960	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+002b6ea0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+002bbcc0	48	norm-exact-ambig-resolved	003c7b90	unconfirmed		class=2
+002bbcf0	48	norm-exact-ambiguous	002adcd0	unconfirmed		class=4
+002bbf70	16	norm-exact-ambig-resolved	003c7d50	confirmed	003c7d50	E1=11 E2/E3=1
+002bd3e0	48	norm-exact-ambig-resolved	003c8f40	confirmed	003c8f40	E1=0 E2/E3=2
+002e1cd0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+002e1ce0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+002e1cf0	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+002e29a0	48	norm-exact-ambiguous	001b0920	unconfirmed		class=2
+002e7190	48	norm-exact-ambiguous	002699a0	confirmed	002699a0	E1=0 E2/E3=1
+002e7870	48	norm-exact-ambiguous	001b0920	unconfirmed		class=2
+002e7a60	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00313690	32	norm-exact-ambiguous	0016dba0	unconfirmed		class=2
+00331950	48	norm-exact-ambiguous	001c2580	unconfirmed		class=2
+0034b8c0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0034b950	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0034bb10	16	norm-exact-ambiguous	0016dd50	unconfirmed		class=13
+0034c260	16	norm-exact-ambiguous	0016f180	unconfirmed		class=3
+00353fe0	48	norm-exact-ambiguous	002bf850	unconfirmed		class=2
+00354010	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0036d940	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+0036dda0	32	norm-exact-ambiguous	0010a0e0	conflict		agree=0 disagree=1 class=104
+0036ddc0	32	norm-exact-ambiguous	0010a0e0	conflict		agree=0 disagree=1 class=104
+0036de20	32	norm-exact-ambiguous	0010a0e0	conflict		agree=0 disagree=1 class=104
+0036de40	32	norm-exact-ambiguous	0010a0e0	conflict		agree=0 disagree=1 class=104
+0038dd60	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0038dd70	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0038dd80	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0038f590	48	norm-exact-ambig-resolved	00279ac0	confirmed	00279ac0	E1=0 E2/E3=1
+0038f600	32	norm-exact-ambiguous	0021b920	unconfirmed		class=7
+0038fb10	16	norm-exact-ambig-resolved	0045edc0	confirmed	0045edc0	E1=0 E2/E3=1
+00390210	32	norm-exact-ambiguous	0048dd50	unconfirmed		class=3
+00395bd0	1568	norm-exact-ambig-resolved	00464e80	confirmed	00464e80	E1=0 E2/E3=44
+00397470	16	norm-exact-ambig-resolved	00466720	confirmed	00466720	E1=4 E2/E3=1
+00399280	48	norm-exact-ambig-resolved	00468530	confirmed	00468530	E1=0 E2/E3=1
+003993b0	48	norm-exact-ambig-resolved	00468660	confirmed	00468660	E1=0 E2/E3=1
+00399b10	112	norm-exact-ambig-resolved	00468dc0	confirmed	00468dc0	E1=0 E2/E3=2
+00399b80	112	norm-exact-ambig-resolved	00468e30	confirmed	00468e30	E1=0 E2/E3=2
+0039a7e0	16	norm-exact-ambig-resolved	00469a90	confirmed	00469a90	E1=4 E2/E3=0
+0039aa30	16	norm-exact-ambiguous	00469a90	unconfirmed		class=10
+0039aa40	16	norm-exact-ambiguous	00469a90	fixed	00469cf0	E=1
+0039ab10	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=2 class=8 callsite_p3=00469dc0(1)
+0039ac40	32	norm-exact-ambig-resolved	0048dd50	unconfirmed		class=3
+003a0260	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a02a0	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a02e0	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a0320	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a0360	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a1470	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a14b0	64	norm-exact-ambiguous	00472130	confirmed	00472130	E1=0 E2/E3=2
+003a2760	16	norm-exact-ambig-resolved	00474630	confirmed	00474630	E1=1 E2/E3=1
+003a6df0	448	norm-exact-ambig-resolved	00478cc0	confirmed	00478cc0	E1=0 E2/E3=7
+003a8180	448	norm-exact-ambig-resolved	0047a050	confirmed	0047a050	E1=0 E2/E3=7
+003b7480	144	norm-exact-ambig-resolved	00489350	confirmed	00489350	E1=2 E2/E3=1
+003b7a80	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003b82b0	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003b8500	16	norm-exact-ambig-resolved	0048a3d0	confirmed	0048a3d0	E1=2 E2/E3=0
+003b8520	144	norm-exact-ambig-resolved	0048a3f0	confirmed	0048a3f0	E1=2 E2/E3=1
+003b88c0	16	norm-exact-ambig-resolved	0048a790	confirmed	0048a790	E1=1 E2/E3=0
+003b8d20	16	norm-exact-ambiguous	00469a90	fixed	0048abf0	E=1
+003b8d30	16	norm-exact-ambiguous	00469a90	unconfirmed		class=10
+003bbe80	32	norm-exact-ambig-resolved	0048dd50	unconfirmed		class=3
+003bcf10	80	norm-exact-ambig-resolved	0048ede0	confirmed	0048ede0	E1=6 E2/E3=1
+003bcf60	64	norm-exact-ambig-resolved	0048ee30	confirmed	0048ee30	E1=6 E2/E3=1
+003bcfb0	80	norm-exact-ambig-resolved	0048ee80	confirmed	0048ee80	E1=7 E2/E3=1
+003bd000	64	norm-exact-ambig-resolved	0048eed0	confirmed	0048eed0	E1=7 E2/E3=1
+003bd040	16	norm-exact-ambig-resolved	0048ef10	confirmed	0048ef10	E1=16 E2/E3=0
+003bd050	16	norm-exact-ambig-resolved	0048ef20	confirmed	0048ef20	E1=10 E2/E3=0
+003bd070	32	norm-exact-ambiguous	0048ef40	confirmed	0048ef40	E1=5 E2/E3=0
+003bd0b0	32	norm-exact-ambiguous	0048ef40	fixed	0048ef80	E=3
+003bd470	128	norm-exact-ambig-resolved	0048f340	confirmed	0048f340	E1=0 E2/E3=2
+003bd590	128	norm-exact-ambig-resolved	0048f460	confirmed	0048f460	E1=0 E2/E3=2
+003be7c0	32	norm-exact-ambig-resolved	0048dd50	unconfirmed		class=3
+003be800	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=1 class=8
+003be810	16	norm-exact-ambig-resolved	00474630	confirmed	00474630	E1=0 E2/E3=1
+003be820	128	norm-exact-ambiguous	0048f340	conflict		agree=2 disagree=2 class=3
+003bf1c0	16	norm-exact-ambig-resolved	00490d80	unconfirmed		class=2
+003bf1f0	16	norm-exact-ambig-resolved	00490d80	unconfirmed		class=2
+003bf200	64	norm-exact-ambig-resolved	00490d00	confirmed	00490d00	E1=0 E2/E3=1
+003bf240	64	norm-exact-ambig-resolved	00490d40	confirmed	00490d40	E1=0 E2/E3=1
+003bf320	16	norm-exact-ambig-resolved	00490d80	unconfirmed		class=2
+003bf330	48	norm-exact-ambig-resolved	00490d90	confirmed	00490d90	E1=0 E2/E3=1
+003c0880	64	norm-exact-ambiguous	00492020	confirmed	00492020	E1=1 E2/E3=1
+003c08c0	64	norm-exact-ambiguous	00492020	fixed	00492060	E=2
+003c1ab0	48	norm-exact-ambiguous	00492c30	confirmed	00492c30	E1=9 E2/E3=2
+003c1ae0	48	norm-exact-ambiguous	00492c30	fixed	00492c60	E=3
+003c1b10	48	norm-exact-ambig-resolved	00492c90	confirmed	00492c90	E1=3 E2/E3=2
+003c1b40	32	norm-exact-ambig-resolved	00492cc0	confirmed	00492cc0	E1=2 E2/E3=2
+003c1b60	32	norm-exact-ambig-resolved	00492ce0	confirmed	00492ce0	E1=2 E2/E3=2
+003c1b80	16	norm-exact-ambig-resolved	00492d00	confirmed	00492d00	E1=2 E2/E3=2
+003c1d20	32	norm-exact-ambiguous	0048dd50	unconfirmed		class=3
+003c2b70	48	norm-exact-ambig-resolved	00493c50	confirmed	00493c50	E1=7 E2/E3=2
+003c2ba0	48	norm-exact-ambig-resolved	00493c80	confirmed	00493c80	E1=6 E2/E3=2
+003c3890	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=1 class=8
+003c38a0	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003c3920	48	norm-exact-ambig-resolved	00494520	confirmed	00494520	E1=3 E2/E3=2
+003c3950	48	norm-exact-ambig-resolved	00494550	confirmed	00494550	E1=1 E2/E3=2
+003c3cc0	96	norm-exact-ambig-resolved	00494760	confirmed	00494760	E1=1 E2/E3=7
+003c3e90	144	norm-exact-ambig-resolved	00494930	confirmed	00494930	E1=0 E2/E3=8
+003c3f20	128	norm-exact-ambig-resolved	004949c0	confirmed	004949c0	E1=0 E2/E3=2
+003c40d0	112	norm-exact-ambig-resolved	00494b70	confirmed	00494b70	E1=0 E2/E3=9
+003c4310	48	norm-exact-ambig-resolved	00494db0	confirmed	00494db0	E1=5 E2/E3=2
+003c4340	48	norm-exact-ambig-resolved	00494de0	confirmed	00494de0	E1=4 E2/E3=2
+003c4370	32	norm-exact-ambig-resolved	00494e10	confirmed	00494e10	E1=1 E2/E3=2
+003c8cc0	32	norm-exact-ambig-resolved	0048dd50	unconfirmed		class=3
+003c8d00	48	norm-exact-ambig-resolved	00499250	confirmed	00499250	E1=8 E2/E3=2
+003c8d30	48	norm-exact-ambig-resolved	00499280	confirmed	00499280	E1=6 E2/E3=2
+003c8d60	32	norm-exact-ambig-resolved	004992b0	confirmed	004992b0	E1=1 E2/E3=2
+003c8d80	32	norm-exact-ambig-resolved	004992d0	confirmed	004992d0	E1=1 E2/E3=2
+003ca3d0	48	norm-exact-ambig-resolved	0049a920	confirmed	0049a920	E1=1 E2/E3=2
+003ca400	48	norm-exact-ambig-resolved	0049a950	confirmed	0049a950	E1=1 E2/E3=2
+003cad80	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003caee0	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003cb670	48	norm-exact-ambig-resolved	0049bbc0	confirmed	0049bbc0	E1=0 E2/E3=1
+003cb6a0	48	norm-exact-ambig-resolved	0049bbf0	confirmed	0049bbf0	E1=0 E2/E3=1
+003cb6d0	48	norm-exact-ambig-resolved	0049bc20	confirmed	0049bc20	E1=0 E2/E3=1
+003cb780	16	norm-exact-ambig-resolved	0049bcd0	confirmed	0049bcd0	E1=0 E2/E3=1
+003cb790	48	norm-exact-ambig-resolved	0049bce0	confirmed	0049bce0	E1=0 E2/E3=1
+003cb7c0	16	norm-exact-ambig-resolved	0049bd10	confirmed	0049bd10	E1=0 E2/E3=1
+003cb7d0	16	norm-exact-ambig-resolved	0049bd20	confirmed	0049bd20	E1=0 E2/E3=1
+003cb7e0	48	norm-exact-ambig-resolved	0049bd30	confirmed	0049bd30	E1=0 E2/E3=1
+003cb810	16	norm-exact-ambig-resolved	0049bd60	confirmed	0049bd60	E1=0 E2/E3=1
+003cbce0	16	norm-exact-ambig-resolved	0049c230	confirmed	0049c230	E1=3 E2/E3=1
+003cc240	16	norm-exact-ambig-resolved	0049c790	confirmed	0049c790	E1=1 E2/E3=0
+003cfa70	16	norm-exact-ambig-resolved	0049ff00	confirmed	0049ff00	E1=4 E2/E3=0
+003d22f0	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=1 class=8
+003d2710	16	norm-exact-ambiguous	00469a90	unconfirmed		class=10
+003d3a80	16	norm-exact-ambig-resolved	004a3f10	confirmed	004a3f10	E1=3 E2/E3=0
+003d4d70	16	norm-exact-ambig-resolved	004a5200	confirmed	004a5200	E1=2 E2/E3=1
+003d4e00	16	norm-exact-ambig-resolved	004a5290	confirmed	004a5290	E1=2 E2/E3=1
+003d4e90	16	norm-exact-ambig-resolved	004a5320	confirmed	004a5320	E1=2 E2/E3=1
+003d5830	16	norm-exact-ambig-resolved	004b6eb0	confirmed	004b6eb0	E1=4 E2/E3=1
+003d60d0	16	norm-exact-ambig-resolved	004b7750	confirmed	004b7750	E1=1 E2/E3=0
+003d6f90	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+003d6fa0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+003d8060	16	norm-exact-ambig-resolved	004b96e0	confirmed	004b96e0	E1=1 E2/E3=0
+003ddc10	16	norm-exact-ambig-resolved	004c0060	confirmed	004c0060	E1=1 E2/E3=1
+003ddde0	16	norm-exact-ambig-resolved	004c0230	confirmed	004c0230	E1=0 E2/E3=1
+003dea10	16	norm-exact-ambiguous	00474630	unconfirmed		class=8
+003df240	48	norm-exact-ambiguous	00490d90	fixed	004c17f0	E=61
+003df270	48	norm-exact-ambiguous	00490d90	fixed	004c1820	E=6
+003df2a0	96	norm-exact-ambig-resolved	004c1850	confirmed	004c1850	E1=3 E2/E3=4
+003df300	96	norm-exact-ambig-resolved	004c18b0	confirmed	004c18b0	E1=14 E2/E3=4
+003df360	96	norm-exact-ambig-resolved	004c1910	confirmed	004c1910	E1=39 E2/E3=4
+003df460	32	norm-exact-ambig-resolved	0048dd50	unconfirmed		class=3
+003df4b0	32	norm-exact-ambig-resolved	0048dd50	unconfirmed		class=3
+003df860	16	norm-exact-ambig-resolved	004c2120	confirmed	004c2120	E1=2 E2/E3=0
+003df890	16	norm-exact-ambig-resolved	004c21d0	confirmed	004c21d0	E1=7 E2/E3=0
+003e0250	112	norm-exact-ambig-resolved	004c2b90	confirmed	004c2b90	E1=0 E2/E3=9
+003e0670	16	norm-exact-ambig-resolved	004c2fb0	confirmed	004c2fb0	E1=4 E2/E3=1
+003e1020	16	norm-exact-ambig-resolved	004c3960	confirmed	004c3960	E1=2 E2/E3=1
+003e1220	16	norm-exact-ambig-resolved	004c3b60	confirmed	004c3b60	E1=19 E2/E3=1
+003e1ae0	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=1 class=8
+003e1af0	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=1 class=8
+003e1b00	16	norm-exact-ambiguous	00474630	conflict		agree=0 disagree=1 class=8
+003e25f0	96	norm-exact-ambig-resolved	004c4f30	confirmed	004c4f30	E1=0 E2/E3=6
+003e3800	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003e3810	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003e3820	16	norm-exact-ambiguous	0048a790	unconfirmed		class=2
+003e43a0	32	norm-exact-ambig-resolved	004c6ce0	confirmed	004c6ce0	E1=0 E2/E3=2
+003e4510	16	norm-exact-ambig-resolved	004c6e50	confirmed	004c6e50	E1=2 E2/E3=0
+003e4760	96	norm-exact-ambig-resolved	004c70a0	confirmed	004c70a0	E1=0 E2/E3=6
+003e4ac0	16	norm-exact-ambig-resolved	004c7400	confirmed	004c7400	E1=1 E2/E3=0
+003e5220	48	norm-exact-ambig-resolved	004c7b60	confirmed	004c7b60	E1=1 E2/E3=2
+003e5510	16	norm-exact-ambig-resolved	004c7cf0	confirmed	004c7cf0	E1=0 E2/E3=1
+003e5520	48	norm-exact-ambig-resolved	004c7d00	confirmed	004c7d00	E1=2 E2/E3=2
+003e6210	48	norm-exact-ambig-resolved	004c81a0	confirmed	004c81a0	E1=2 E2/E3=2
+003e6a60	48	norm-exact-ambig-resolved	004c8650	confirmed	004c8650	E1=0 E2/E3=1
+003e8010	112	norm-exact-ambig-resolved	004c9c00	confirmed	004c9c00	E1=0 E2/E3=7
+003e8080	144	norm-exact-ambig-resolved	004c9c70	confirmed	004c9c70	E1=0 E2/E3=7
+003e8410	48	norm-exact-ambig-resolved	004ca000	confirmed	004ca000	E1=4 E2/E3=2
+003e8440	96	norm-exact-ambig-resolved	004ca030	confirmed	004ca030	E1=4 E2/E3=7
+003e8910	16	norm-exact-ambig-resolved	004ca500	confirmed	004ca500	E1=1 E2/E3=1
+003e8960	16	norm-exact-ambig-resolved	004ca550	confirmed	004ca550	E1=3 E2/E3=2
+003e8e60	112	norm-exact-ambig-resolved	004caa50	confirmed	004caa50	E1=0 E2/E3=9
+003e9c10	160	norm-exact-ambig-resolved	004cb750	confirmed	004cb750	E1=3 E2/E3=5
+003e9cb0	160	norm-exact-ambig-resolved	004cb7f0	confirmed	004cb7f0	E1=5 E2/E3=5
+003e9d50	160	norm-exact-ambig-resolved	004cb890	confirmed	004cb890	E1=0 E2/E3=5
+003e9eb0	48	norm-exact-ambiguous	00492c30	conflict		agree=1 disagree=3 class=10 callsite_p3=004cb9f0(2)
+003ec3a0	48	norm-exact-ambig-resolved	004cdf00	confirmed	004cdf00	E1=1 E2/E3=2
+003ef890	48	norm-exact-ambig-resolved	004d13b0	confirmed	004d13b0	E1=2 E2/E3=2
+003f67e0	16	norm-exact-ambiguous	004d8300	unconfirmed		class=2
+003f67f0	16	norm-exact-ambiguous	004d8300	unconfirmed		class=2
+003fe1f0	16	norm-exact-ambiguous	00469a90	unconfirmed		class=10
+00401450	16	norm-exact-ambig-resolved	004e2f00	confirmed	004e2f00	E1=2 E2/E3=0
+00401b80	16	norm-exact-ambig-resolved	004e3630	confirmed	004e3630	E1=3 E2/E3=1
+0040d160	16	norm-exact-ambig-resolved	004eec10	confirmed	004eec10	E1=2 E2/E3=0
+0040df40	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0040f1b0	16	norm-exact-ambig-resolved	004f0c60	unconfirmed		class=109
+00410360	16	norm-exact-ambig-resolved	004f1e10	confirmed	004f1e10	E1=0 E2/E3=1
+00410f00	48	norm-exact-ambig-resolved	004f28a0	confirmed	004f28a0	E1=0 E2/E3=1
+00410f30	16	norm-exact-ambig-resolved	004f28d0	unconfirmed		class=10
+00410f40	16	norm-exact-ambig-resolved	004f28e0	confirmed	004f28e0	E1=1 E2/E3=0
+004114c0	16	norm-exact-ambig-resolved	004f2e60	confirmed	004f2e60	E1=2 E2/E3=1
+00415920	16	norm-exact-ambiguous	001007f0	fixed	004f72c0	E=2
+00415930	16	norm-exact-ambiguous	00469a90	fixed	004f72d0	E=1
+00415940	16	norm-exact-ambiguous	001007f0	fixed	004f72e0	E=2
+00415950	16	norm-exact-ambiguous	00469a90	fixed	004f72f0	E=1
+004165a0	1568	norm-exact-ambig-resolved	004f7f40	confirmed	004f7f40	E1=0 E2/E3=44
+004176a0	16	norm-exact-ambig-resolved	004f9040	confirmed	004f9040	E1=6 E2/E3=0
+0041bec8	56	norm-exact-ambig-resolved	004fd868	confirmed	004fd868	E1=12 E2/E3=4
+0041bf00	8	norm-exact-ambig-resolved	004fd8a0	confirmed	004fd8a0	E1=1 E2/E3=1
+0041dff8	56	norm-exact-ambig-resolved	004ff998	confirmed	004ff998	E1=11 E2/E3=4
+0041e030	8	norm-exact-ambig-resolved	004ff9d0	confirmed	004ff9d0	E1=9 E2/E3=1
+0041f130	8	norm-exact-ambiguous	00503910	conflict		agree=0 disagree=1 class=7 callsite_p3=00500ad0(1)
+0041f5b0	16	norm-exact-ambiguous	00500f50	unconfirmed		class=2
+0041f5c0	16	norm-exact-ambiguous	00500f50	unconfirmed		class=2
+0041f788	40	norm-exact-ambig-resolved	00501128	confirmed	00501128	E1=0 E2/E3=1
+0041f7b0	40	norm-exact-ambig-resolved	00501150	confirmed	00501150	E1=0 E2/E3=1
+00420b50	16	norm-exact-ambig-resolved	005024f0	confirmed	005024f0	E1=1 E2/E3=0
+00420d60	120	norm-exact-ambig-resolved	00502700	confirmed	00502700	E1=2 E2/E3=10
+00420dd8	120	norm-exact-ambig-resolved	00502778	confirmed	00502778	E1=2 E2/E3=10
+004210f0	120	norm-exact-ambig-resolved	00502a90	confirmed	00502a90	E1=0 E2/E3=10
+004214c0	16	norm-exact-ambiguous	00502e40	confirmed	00502e40	E1=3 E2/E3=0
+004214d0	16	norm-exact-ambiguous	00502e40	fixed	00502e50	E=1
+004214f0	16	norm-exact-ambiguous	00502e70	confirmed	00502e70	E1=2 E2/E3=0
+00421500	16	norm-exact-ambiguous	00502e70	fixed	00502e80	E=1
+00421990	16	norm-exact-ambig-resolved	0050cc58	unconfirmed		class=3
+00421b60	16	norm-exact-ambiguous	0050cc68	unconfirmed		class=5
+00421c60	16	norm-exact-ambig-resolved	005035e0	confirmed	005035e0	E1=1 E2/E3=1
+00421ea0	40	norm-exact-ambig-resolved	00503820	unconfirmed		class=3
+00421ec8	8	norm-exact-ambiguous	00503848	unconfirmed		class=4
+00421ed0	8	norm-exact-ambiguous	00503848	unconfirmed		class=4
+00421ed8	8	norm-exact-ambiguous	00503848	unconfirmed		class=4
+00421f90	8	norm-exact-ambiguous	00503910	confirmed	00503910	E1=1 E2/E3=0
+00421fb0	8	norm-exact-ambiguous	00503910	unconfirmed		class=7
+00421fe0	40	norm-exact-ambiguous	00503820	unconfirmed		class=3
+00422008	40	norm-exact-ambiguous	00503820	unconfirmed		class=3
+004222c0	104	norm-exact-ambig-resolved	00503c40	confirmed	00503c40	E1=4 E2/E3=1
+00422328	104	norm-exact-ambig-resolved	00503ca8	confirmed	00503ca8	E1=4 E2/E3=1
+00422390	104	norm-exact-ambig-resolved	00503d10	confirmed	00503d10	E1=4 E2/E3=1
+004223f8	104	norm-exact-ambig-resolved	00503d78	confirmed	00503d78	E1=3 E2/E3=1
+00422460	32	norm-exact-ambig-resolved	00503de0	unconfirmed		class=4
+00422480	32	norm-exact-ambig-resolved	00503e00	unconfirmed		class=4
+004224a0	32	norm-exact-ambig-resolved	00503e20	unconfirmed		class=4
+004224c0	32	norm-exact-ambiguous	00503de0	unconfirmed		class=4
+00424338	40	norm-exact-ambiguous	00505cb8	unconfirmed		class=2
+00424360	40	norm-exact-ambig-resolved	00505ce0	confirmed	00505ce0	E1=0 E2/E3=1
+00424630	16	norm-exact-ambig-resolved	00505fb0	confirmed	00505fb0	E1=0 E2/E3=1
+00424a80	24	norm-exact-ambiguous	00506400	confirmed	00506400	E1=0 E2/E3=4
+00424a98	24	norm-exact-ambiguous	00506400	fixed	00506418	E=4
+004269f8	144	norm-exact-ambig-resolved	00508378	confirmed	00508378	E1=2 E2/E3=4
+00429e08	32	norm-exact-ambig-resolved	0050b788	confirmed	0050b788	E1=4 E2/E3=1
+0042a268	144	norm-exact-ambig-resolved	0050bbe8	confirmed	0050bbe8	E1=5 E2/E3=4
+0042a920	32	norm-exact-ambig-resolved	0050c2a0	unconfirmed		class=7
+0042b2d8	16	norm-exact-ambig-resolved	0050cc58	unconfirmed		class=3
+0042b2e8	16	norm-exact-ambig-resolved	0050cc68	unconfirmed		class=5
+0042bae8	16	norm-exact-ambiguous	00537780	unconfirmed		class=18
+0042bcc8	16	norm-exact-ambig-resolved	0050d648	confirmed	0050d648	E1=2 E2/E3=0
+0042bd30	16	norm-exact-ambig-resolved	0050d6b0	confirmed	0050d6b0	E1=3 E2/E3=0
+0042bd88	16	norm-exact-ambig-resolved	0050d708	confirmed	0050d708	E1=1 E2/E3=0
+0042bef0	16	norm-exact-ambig-resolved	0050d870	confirmed	0050d870	E1=1 E2/E3=0
+0042c018	8	norm-exact-ambiguous	00100218	conflict		agree=0 disagree=4 class=3 callsite_p3=0050d998(3)
+0042c150	16	norm-exact-ambig-resolved	0050dad0	confirmed	0050dad0	E1=3 E2/E3=0
+0042c1a8	16	norm-exact-ambig-resolved	0050db28	confirmed	0050db28	E1=1 E2/E3=0
+0042c300	16	norm-exact-ambiguous	0050dc80	confirmed	0050dc80	E1=1 E2/E3=1
+0042c310	16	norm-exact-ambiguous	0050dc80	fixed	0050dc90	E=7
+0042c320	16	norm-exact-ambiguous	0050dc80	fixed	0050dca0	E=5
+0042cdd0	80	norm-exact-ambig-resolved	0050e750	confirmed	0050e750	E1=1 E2/E3=2
+0042cf80	80	norm-exact-ambig-resolved	0050e900	confirmed	0050e900	E1=1 E2/E3=2
+0042d0b0	80	norm-exact-ambig-resolved	0050ea30	confirmed	0050ea30	E1=0 E2/E3=2
+0042d218	80	norm-exact-ambig-resolved	0050eb98	confirmed	0050eb98	E1=0 E2/E3=2
+0042d2d8	80	norm-exact-ambig-resolved	0050ec58	confirmed	0050ec58	E1=0 E2/E3=2
+00431ae8	56	norm-exact-ambig-resolved	00513528	confirmed	00513528	E1=0 E2/E3=2
+00431b20	56	norm-exact-ambig-resolved	00513560	confirmed	00513560	E1=0 E2/E3=2
+00432f10	64	norm-exact-ambig-resolved	00514950	confirmed	00514950	E1=0 E2/E3=2
+00432f50	64	norm-exact-ambig-resolved	00514990	confirmed	00514990	E1=0 E2/E3=2
+00432f90	64	norm-exact-ambig-resolved	005149d0	confirmed	005149d0	E1=0 E2/E3=2
+00432fd0	64	norm-exact-ambig-resolved	00514a10	confirmed	00514a10	E1=0 E2/E3=2
+00433010	64	norm-exact-ambig-resolved	00514a50	confirmed	00514a50	E1=0 E2/E3=2
+00433050	64	norm-exact-ambig-resolved	00514a90	confirmed	00514a90	E1=0 E2/E3=2
+00433090	64	norm-exact-ambig-resolved	00514ad0	confirmed	00514ad0	E1=0 E2/E3=2
+004330d0	64	norm-exact-ambig-resolved	00514b10	confirmed	00514b10	E1=0 E2/E3=2
+00433110	64	norm-exact-ambig-resolved	00514b50	confirmed	00514b50	E1=0 E2/E3=2
+00433150	64	norm-exact-ambig-resolved	00514b90	confirmed	00514b90	E1=0 E2/E3=2
+00433190	64	norm-exact-ambig-resolved	00514bd0	confirmed	00514bd0	E1=0 E2/E3=2
+004331d0	64	norm-exact-ambig-resolved	00514c10	confirmed	00514c10	E1=0 E2/E3=2
+00433210	64	norm-exact-ambig-resolved	00514c50	confirmed	00514c50	E1=0 E2/E3=2
+00433290	64	norm-exact-ambig-resolved	00514cd0	confirmed	00514cd0	E1=0 E2/E3=2
+004332d0	64	norm-exact-ambig-resolved	00514d10	confirmed	00514d10	E1=0 E2/E3=2
+00438740	32	norm-exact-ambig-resolved	0051a180	confirmed	0051a180	E1=1 E2/E3=1
+00438760	32	norm-exact-ambig-resolved	0051a1a0	confirmed	0051a1a0	E1=1 E2/E3=1
+00438780	32	norm-exact-ambig-resolved	0051a1c0	confirmed	0051a1c0	E1=1 E2/E3=1
+004389d8	64	norm-exact-ambig-resolved	0051a418	confirmed	0051a418	E1=4 E2/E3=3
+00438a18	64	norm-exact-ambig-resolved	0051a458	confirmed	0051a458	E1=2 E2/E3=3
+00438fa0	32	norm-exact-ambig-resolved	0051a9e0	confirmed	0051a9e0	E1=11 E2/E3=1
+00438fc0	72	norm-exact-ambig-resolved	0051aa00	confirmed	0051aa00	E1=2 E2/E3=3
+00439008	72	norm-exact-ambig-resolved	0051aa48	confirmed	0051aa48	E1=2 E2/E3=4
+0043b188	176	norm-exact-ambig-resolved	0051cbc8	confirmed	0051cbc8	E1=0 E2/E3=8
+0043b238	176	norm-exact-ambig-resolved	0051cc78	confirmed	0051cc78	E1=0 E2/E3=8
+0043b2e8	176	norm-exact-ambig-resolved	0051cd28	confirmed	0051cd28	E1=0 E2/E3=9
+0043c008	8	norm-exact-ambig-resolved	0051da48	confirmed	0051da48	E1=1 E2/E3=0
+0043c098	8	norm-exact-ambig-resolved	0051da48	unconfirmed		class=61
+0043c0a0	32	norm-exact-ambig-resolved	0051dae0	unconfirmed		class=14
+0043c308	168	norm-exact-ambig-resolved	0051dd48	confirmed	0051dd48	E1=0 E2/E3=8
+0043c470	168	norm-exact-ambig-resolved	0051deb0	confirmed	0051deb0	E1=0 E2/E3=8
+0043c710	40	norm-exact-ambig-resolved	0051e150	confirmed	0051e150	E1=0 E2/E3=1
+0043eae8	16	norm-exact-ambig-resolved	00520528	confirmed	00520528	E1=0 E2/E3=1
+0043eaf8	40	norm-exact-ambig-resolved	00520538	confirmed	00520538	E1=0 E2/E3=2
+0043ece8	32	norm-exact-ambiguous	00520728	confirmed	00520728	E1=0 E2/E3=1
+0043ed08	32	norm-exact-ambig-resolved	00520748	confirmed	00520748	E1=0 E2/E3=2
+004414f8	96	norm-exact-ambig-resolved	00522f38	confirmed	00522f38	E1=1 E2/E3=1
+00441558	40	norm-exact-ambig-resolved	00522f98	confirmed	00522f98	E1=0 E2/E3=2
+004420f8	8	norm-exact-ambig-resolved	00523b38	unconfirmed		class=61
+00444210	48	norm-exact-ambig-resolved	00525c50	confirmed	00525c50	E1=1 E2/E3=2
+00444458	48	norm-exact-ambig-resolved	00525e98	confirmed	00525e98	E1=2 E2/E3=2
+004460c0	48	norm-exact-ambiguous	00525c50	conflict		agree=1 disagree=1 class=2
+004460f0	24	norm-exact-ambig-resolved	00527b30	confirmed	00527b30	E1=0 E2/E3=1
+00446f80	96	norm-exact-ambig-resolved	00528970	confirmed	00528970	E1=1 E2/E3=1
+0044b8d8	24	norm-exact-ambig-resolved	0052e9a0	confirmed	0052e9a0	E1=2 E2/E3=1
+0044b8f0	24	norm-exact-ambig-resolved	0052e9b8	confirmed	0052e9b8	E1=4 E2/E3=1
+0044b908	24	norm-exact-ambig-resolved	0052e9d0	confirmed	0052e9d0	E1=2 E2/E3=1
+0044b920	24	norm-exact-ambig-resolved	0052e9e8	confirmed	0052e9e8	E1=5 E2/E3=1
+0044b938	24	norm-exact-ambig-resolved	0052ea00	confirmed	0052ea00	E1=4 E2/E3=1
+0044b950	24	norm-exact-ambiguous	00527b30	fixed	0052ea18	E=7
+0044b968	24	norm-exact-ambig-resolved	0052ea30	confirmed	0052ea30	E1=2 E2/E3=1
+0044b980	24	norm-exact-ambig-resolved	0052ea48	confirmed	0052ea48	E1=2 E2/E3=1
+0044b998	24	norm-exact-ambig-resolved	0052ea60	confirmed	0052ea60	E1=3 E2/E3=1
+0044bf10	1736	norm-exact-ambig-resolved	0052efd8	confirmed	0052efd8	E1=1 E2/E3=0
+0044c708	1736	norm-exact-ambig-resolved	0052f7d0	confirmed	0052f7d0	E1=1 E2/E3=0
+0044cde8	1736	norm-exact-ambiguous	0052efd8	confirmed	0052efd8	E1=0 E2/E3=6
+0044d4d0	1736	norm-exact-ambig-resolved	00530598	confirmed	00530598	E1=1 E2/E3=0
+0044e0a8	88	norm-exact-ambig-resolved	00531170	confirmed	00531170	E1=100 E2/E3=4
+0044e168	88	norm-exact-ambig-resolved	00531230	confirmed	00531230	E1=154 E2/E3=3
+0044ea90	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0044ec50	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+004526e0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+004535b0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+00455510	16	norm-exact-ambig-resolved	00101800	unconfirmed		class=109
+00457120	16	norm-exact-ambiguous	0017d800	fixed	00198590	E=31
+00457130	16	norm-exact-ambiguous	001985a0	unconfirmed		class=5
+00457140	32	norm-exact-ambiguous	001985b0	unconfirmed		class=2
+00457160	16	norm-exact-ambiguous	001985a0	unconfirmed		class=5
+00457170	32	norm-exact-ambiguous	001985b0	unconfirmed		class=2
+00457190	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+004571a0	16	norm-exact-ambiguous	0017d800	fixed	00198560	E=1
+004571b0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+004571c0	16	norm-exact-ambiguous	0017d800	fixed	00198580	E=2
+00458c40	64	norm-exact-ambiguous	001b5df0	confirmed	001b5df0	E1=0 E2/E3=1
+00458c80	48	norm-exact-ambiguous	001a7170	confirmed	001a7170	E1=0 E2/E3=1
+00458cb0	48	norm-exact-ambiguous	001a7170	fixed	001b5e60	E=2
+00458f00	64	norm-exact-ambiguous	001b5df0	confirmed	001b5df0	E1=0 E2/E3=1
+00458f40	48	norm-exact-ambiguous	001a7170	confirmed	001a7170	E1=0 E2/E3=1
+00458f70	48	norm-exact-ambiguous	001a7170	fixed	001b5e60	E=2
+00459760	48	norm-exact-ambig-resolved	00108e50	unconfirmed		class=2
+0045aa90	48	norm-exact-ambiguous	001c2550	conflict		agree=0 disagree=1 class=7 callsite_p3=0010a0e0(1)
+0045af60	48	norm-exact-ambiguous	001c2550	conflict		agree=0 disagree=1 class=7 callsite_p3=0010a4e0(1)
+0045b400	48	norm-exact-ambiguous	00108e50	unconfirmed		class=2
+004633c0	48	norm-exact-ambig-resolved	001a7170	confirmed	001a7170	E1=0 E2/E3=1
+0046a1e0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+0046a2c0	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+0046d280	48	norm-exact-ambiguous	002699a0	confirmed	002699a0	E1=0 E2/E3=1
+0046d6a0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+0046d730	16	norm-exact-ambiguous	001007f0	fixed	0019d3f0	E=2
+0046d740	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00474a50	64	norm-exact-ambig-resolved	00314020	unconfirmed		class=2
+00474a90	64	norm-exact-ambiguous	00314020	unconfirmed		class=2
+00474ad0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00474ae0	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+004774e0	48	norm-exact-ambig-resolved	003164c0	confirmed	003164c0	E1=0 E2/E3=1
+00479910	48	norm-exact-ambiguous	001a88e0	confirmed	001a88e0	E1=0 E2/E3=1
+0047a180	32	norm-exact-ambig-resolved	00318a30	confirmed	00318a30	E1=2 E2/E3=1
+0047a1a0	32	norm-exact-ambig-resolved	00318a50	confirmed	00318a50	E1=0 E2/E3=1
+0047a1c0	32	norm-exact-ambig-resolved	00318a70	confirmed	00318a70	E1=2 E2/E3=1
+0047d310	16	norm-exact-ambiguous	001a8910	unconfirmed		class=12
+0047d8a0	96	norm-exact-ambig-resolved	0031dd40	confirmed	0031dd40	E1=0 E2/E3=1
+0047dd40	48	norm-exact-ambig-resolved	0031e1b0	confirmed	0031e1b0	E1=0 E2/E3=1
+0047dda0	48	norm-exact-ambig-resolved	0031e210	unconfirmed		class=8
+0047ddd0	48	norm-exact-ambig-resolved	0031e240	confirmed	0031e240	E1=0 E2/E3=1
+0047e440	16	norm-exact-ambiguous	00109170	unconfirmed		class=46
+0047f830	16	norm-exact-ambig-resolved	00320060	unconfirmed		class=21
+0047f840	16	norm-exact-ambig-resolved	00320070	unconfirmed		class=109
+00481360	48	norm-exact-ambiguous	002adcd0	unconfirmed		class=4
+00481430	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+00481440	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+00481450	16	norm-exact-ambiguous	0017d800	unconfirmed		class=18
+004818a0	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+00481ee0	80	norm-exact-ambig-resolved	00322660	confirmed	00322660	E1=5 E2/E3=1
+00483660	80	norm-exact-ambig-resolved	00323880	confirmed	00323880	E1=1 E2/E3=2
+004836b0	80	norm-exact-ambig-resolved	003238d0	confirmed	003238d0	E1=1 E2/E3=2
+00484350	80	norm-exact-ambig-resolved	00324470	confirmed	00324470	E1=4 E2/E3=2
+004843a0	80	norm-exact-ambig-resolved	003244c0	confirmed	003244c0	E1=0 E2/E3=2
+00484510	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00484520	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00484530	16	norm-exact-ambig-resolved	00324650	unconfirmed		class=46
+00484540	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00484550	16	norm-exact-ambiguous	001007f0	unconfirmed		class=109
+00484560	16	norm-exact-ambiguous	0027f2e0	unconfirmed		class=5
+00485ae0	64	norm-exact-ambig-resolved	0034d050	unconfirmed		class=2
+00489ee0	48	norm-exact-ambig-resolved	00329430	confirmed	00329430	E1=0 E2/E3=1
+00489f10	48	norm-exact-ambig-resolved	00329460	confirmed	00329460	E1=0 E2/E3=1
+00489f40	16	norm-exact-ambig-resolved	00329490	confirmed	00329490	E1=2 E2/E3=0
+0048c440	160	norm-exact-ambig-resolved	0032b990	unconfirmed		class=3
+0048ebc0	144	norm-exact-ambig-resolved	0032e110	unconfirmed		class=5
+0048f560	144	norm-exact-ambig-resolved	0032eab0	unconfirmed		class=5
+00492a80	160	norm-exact-ambig-resolved	00331fd0	unconfirmed		class=3
+00492d00	16	norm-exact-ambiguous	00332200	confirmed	00332200	E1=4 E2/E3=0
+00493da0	48	norm-exact-ambig-resolved	00333020	confirmed	00333020	E1=0 E2/E3=1
+00493dd0	48	norm-exact-ambig-resolved	00333050	confirmed	00333050	E1=0 E2/E3=1
+00498ce0	16	norm-exact-ambiguous	00337dd0	unconfirmed		class=20
+00498cf0	16	norm-exact-ambig-resolved	00337de0	unconfirmed		class=20
+00498d00	16	norm-exact-ambig-resolved	00337df0	unconfirmed		class=21
+00498d10	16	norm-exact-ambig-resolved	00337e00	unconfirmed		class=10
+00498d20	128	norm-exact-ambig-resolved	00337e10	confirmed	00337e10	E1=0 E2/E3=11
+00498ec0	80	norm-exact-ambig-resolved	00337f80	confirmed	00337f80	E1=0 E2/E3=2
+004992a0	464	norm-exact-ambig-resolved	00338360	confirmed	00338360	E1=0 E2/E3=2
+00499c50	128	norm-exact-ambig-resolved	00338ce0	confirmed	00338ce0	E1=0 E2/E3=11
+00499df0	80	norm-exact-ambig-resolved	00338e50	confirmed	00338e50	E1=0 E2/E3=2
+0049a1a0	464	norm-exact-ambig-resolved	00339200	confirmed	00339200	E1=0 E2/E3=2
+0049a7a0	16	norm-exact-ambig-resolved	00339760	unconfirmed		class=20
+0049a7b0	16	norm-exact-ambig-resolved	00339770	unconfirmed		class=20
+0049a7c0	16	norm-exact-ambig-resolved	00339780	unconfirmed		class=21
+0049a7d0	32	norm-exact-ambig-resolved	00339790	unconfirmed		class=3
+0049a7f0	32	norm-exact-ambig-resolved	003397b0	unconfirmed		class=3
+0049a810	240	norm-exact-ambig-resolved	003397d0	confirmed	003397d0	E1=0 E2/E3=3
+0049a9e0	80	norm-exact-ambig-resolved	00339950	confirmed	00339950	E1=0 E2/E3=2
+0049b2b0	448	norm-exact-ambig-resolved	0033a220	confirmed	0033a220	E1=0 E2/E3=2
+0049b640	80	norm-exact-ambig-resolved	0033a560	confirmed	0033a560	E1=0 E2/E3=2
+0049bff0	448	norm-exact-ambig-resolved	0033af10	confirmed	0033af10	E1=0 E2/E3=2
+0049c1b0	240	norm-exact-ambig-resolved	0033b0d0	confirmed	0033b0d0	E1=0 E2/E3=3
+0049c380	80	norm-exact-ambig-resolved	0033b250	confirmed	0033b250	E1=0 E2/E3=2
+0049cd10	448	norm-exact-ambig-resolved	0033bbe0	confirmed	0033bbe0	E1=0 E2/E3=2
+0049ced0	240	norm-exact-ambig-resolved	0033bda0	confirmed	0033bda0	E1=0 E2/E3=3
+0049d310	80	norm-exact-ambig-resolved	0033c150	confirmed	0033c150	E1=0 E2/E3=2
+0049db20	448	norm-exact-ambig-resolved	0033c960	confirmed	0033c960	E1=0 E2/E3=2
+0049dce0	240	norm-exact-ambig-resolved	0033cb20	confirmed	0033cb20	E1=0 E2/E3=3
+0049e100	80	norm-exact-ambig-resolved	0033ceb0	confirmed	0033ceb0	E1=0 E2/E3=2
+0049e920	448	norm-exact-ambig-resolved	0033d6d0	confirmed	0033d6d0	E1=0 E2/E3=2
+0049eae0	240	norm-exact-ambig-resolved	0033d890	confirmed	0033d890	E1=0 E2/E3=3
+0049ef00	80	norm-exact-ambig-resolved	0033dc20	confirmed	0033dc20	E1=0 E2/E3=2
+0049f820	448	norm-exact-ambig-resolved	0033e540	confirmed	0033e540	E1=0 E2/E3=2
+0049f9e0	240	norm-exact-ambig-resolved	0033e700	confirmed	0033e700	E1=0 E2/E3=3
+0049fba0	80	norm-exact-ambig-resolved	0033e890	confirmed	0033e890	E1=0 E2/E3=2
+004a05f0	448	norm-exact-ambig-resolved	0033f2e0	confirmed	0033f2e0	E1=0 E2/E3=2
+004a0bb0	80	norm-exact-ambig-resolved	0033f810	confirmed	0033f810	E1=0 E2/E3=2
+004a14a0	448	norm-exact-ambig-resolved	00340100	confirmed	00340100	E1=0 E2/E3=2
+004a1aa0	80	norm-exact-ambig-resolved	00342280	confirmed	00342280	E1=0 E2/E3=2
+004a1af0	96	norm-exact-ambig-resolved	003422d0	unconfirmed		class=2
+004a1b50	80	norm-exact-ambig-resolved	00342330	unconfirmed		class=2
+004a1ba0	144	norm-exact-ambig-resolved	00342380	unconfirmed		class=2
+004a1c30	16	norm-exact-ambig-resolved	00342410	unconfirmed		class=20
+004a1c40	16	norm-exact-ambig-resolved	00342420	unconfirmed		class=20
+004a1c50	16	norm-exact-ambig-resolved	00342430	unconfirmed		class=21
+004a1c60	32	norm-exact-ambig-resolved	00342440	unconfirmed		class=3
+004a1c80	32	norm-exact-ambig-resolved	00342460	unconfirmed		class=3
+004a1d70	832	norm-exact-ambig-resolved	00342550	confirmed	00342550	E1=0 E2/E3=5
+004a22c0	80	norm-exact-ambig-resolved	00342a40	confirmed	00342a40	E1=0 E2/E3=1
+004a35f0	80	norm-exact-ambig-resolved	00343d10	confirmed	00343d10	E1=0 E2/E3=1
+004a4450	832	norm-exact-ambig-resolved	00344b70	confirmed	00344b70	E1=0 E2/E3=5
+004a49c0	80	norm-exact-ambig-resolved	00345080	confirmed	00345080	E1=0 E2/E3=1
+004a59b0	80	norm-exact-ambig-resolved	00345fa0	confirmed	00345fa0	E1=0 E2/E3=2
+004a5a00	96	norm-exact-ambig-resolved	00345ff0	unconfirmed		class=2
+004a5a60	80	norm-exact-ambig-resolved	00346050	unconfirmed		class=2
+004a5ab0	144	norm-exact-ambig-resolved	003460a0	unconfirmed		class=2
+004a5b40	16	norm-exact-ambig-resolved	00346130	unconfirmed		class=20
+004a5b50	16	norm-exact-ambig-resolved	00346140	unconfirmed		class=20
+004a5b60	16	norm-exact-ambig-resolved	00346150	unconfirmed		class=21
+004a5b70	32	norm-exact-ambig-resolved	00346160	unconfirmed		class=3
+004a5b90	32	norm-exact-ambig-resolved	00346180	unconfirmed		class=3
+004a6bc0	16	norm-exact-ambig-resolved	00347130	unconfirmed		class=20
+004a6bd0	16	norm-exact-ambig-resolved	00347140	unconfirmed		class=20
+004a6be0	16	norm-exact-ambig-resolved	00347150	unconfirmed		class=21
+004a6bf0	16	norm-exact-ambig-resolved	00347160	unconfirmed		class=10
+004a6e40	16	norm-exact-ambig-resolved	00347380	unconfirmed		class=12
+004a7790	16	norm-exact-ambig-resolved	00347ce0	unconfirmed		class=20
+004a7bf0	16	norm-exact-ambig-resolved	00348100	unconfirmed		class=12
+004a7da0	64	norm-exact-ambig-resolved	003482b0	confirmed	003482b0	E1=0 E2/E3=1
+004a7de0	16	norm-exact-ambig-resolved	003482f0	unconfirmed		class=109
+004a7df0	64	norm-exact-ambig-resolved	00348300	confirmed	00348300	E1=0 E2/E3=1
+004a9ba0	48	norm-exact-ambiguous	002699a0	confirmed	002699a0	E1=0 E2/E3=1
+004a9bd0	512	norm-exact-ambig-resolved	00349fd0	confirmed	00349fd0	E1=0 E2/E3=5
+004a9fa0	48	norm-exact-ambig-resolved	0034a340	confirmed	0034a340	E1=0 E2/E3=1
+004aa660	48	norm-exact-ambig-resolved	0034a990	confirmed	0034a990	E1=0 E2/E3=1
+004aa690	512	norm-exact-ambig-resolved	0034a9c0	confirmed	0034a9c0	E1=0 E2/E3=5
+004ab140	128	norm-exact-ambig-resolved	0034b320	confirmed	0034b320	E1=0 E2/E3=1
+004ab250	16	norm-exact-ambig-resolved	0034b510	unconfirmed		class=12
+004ab260	96	norm-exact-ambig-resolved	0034b520	unconfirmed		class=5
+004ab2c0	64	norm-exact-ambig-resolved	0034b580	unconfirmed		class=2
+004ab3f0	16	norm-exact-ambig-resolved	0034b680	unconfirmed		class=20
+004ab400	16	norm-exact-ambig-resolved	0034b690	unconfirmed		class=21
+004ab410	16	norm-exact-ambig-resolved	0034b6a0	unconfirmed		class=10
+004ab680	128	norm-exact-ambiguous	0034b320	confirmed	0034b320	E1=0 E2/E3=1
+004ab790	16	norm-exact-ambig-resolved	0034ba20	unconfirmed		class=12
+004ab7a0	96	norm-exact-ambig-resolved	0034ba30	unconfirmed		class=5
+004ab800	64	norm-exact-ambig-resolved	0034ba90	unconfirmed		class=2
+004ab930	16	norm-exact-ambig-resolved	0034bb90	unconfirmed		class=20
+004ab940	16	norm-exact-ambig-resolved	0034bba0	unconfirmed		class=21
+004ab950	16	norm-exact-ambig-resolved	0034bbb0	unconfirmed		class=10
+004abd60	32	norm-exact-ambig-resolved	0034bef0	confirmed	0034bef0	E1=1 E2/E3=0
+004abe60	32	norm-exact-ambig-resolved	0034bef0	unconfirmed		class=104
+004ac600	16	norm-exact-ambig-resolved	0034c630	unconfirmed		class=20
+004ac610	16	norm-exact-ambig-resolved	0034c640	unconfirmed		class=20
+004ac630	16	norm-exact-ambig-resolved	0034c660	unconfirmed		class=10
+004adfa0	64	norm-exact-ambig-resolved	0034d050	confirmed	0034d050	E1=0 E2/E3=2
+004adfe0	16	norm-exact-ambig-resolved	0034d090	unconfirmed		class=20
+004adff0	16	norm-exact-ambig-resolved	0034d0a0	unconfirmed		class=20
+004ae000	16	norm-exact-ambig-resolved	0034d0b0	unconfirmed		class=21
+004ae010	16	norm-exact-ambig-resolved	0034d0c0	unconfirmed		class=10
+004af5e0	48	norm-exact-ambig-resolved	0034e420	confirmed	0034e420	E1=0 E2/E3=1
+004af610	48	norm-exact-ambig-resolved	0034e450	confirmed	0034e450	E1=0 E2/E3=1
+004af640	16	norm-exact-ambig-resolved	0034e480	unconfirmed		class=21
+004b0f70	48	norm-exact-ambig-resolved	0034fb40	unconfirmed		class=5
+004b0fa0	48	norm-exact-ambig-resolved	0034fb70	unconfirmed		class=4
+004b1090	48	norm-exact-ambig-resolved	0034fc30	confirmed	0034fc30	E1=0 E2/E3=1
+004b10c0	48	norm-exact-ambig-resolved	0034fc60	confirmed	0034fc60	E1=0 E2/E3=1
+004b10f0	16	norm-exact-ambig-resolved	0034fc90	unconfirmed		class=21
+004b1130	32	norm-exact-ambiguous	0010a0e0	fixed	0034fcd0	E=1
+004b1150	32	norm-exact-ambiguous	0010a0e0	fixed	0034fcf0	E=2
+004b1170	32	norm-exact-ambiguous	0010a0e0	fixed	0034fd10	E=1
+004b1190	32	norm-exact-ambiguous	0010a0e0	unconfirmed		class=104
+004b11b0	32	norm-exact-ambiguous	0010a0e0	fixed	0034fd50	E=1
+004b13d0	32	norm-exact-ambig-resolved	0034ff70	confirmed	0034ff70	E1=1 E2/E3=0
+004b1520	32	norm-exact-ambig-resolved	00350080	unconfirmed		class=104
+004b1540	32	norm-exact-ambig-resolved	00350080	unconfirmed		class=104
+004b1560	32	norm-exact-ambig-resolved	00350080	unconfirmed		class=104
+004b15d0	48	norm-exact-ambig-resolved	003500e0	confirmed	003500e0	E1=1 E2/E3=2
+004b3250	16	norm-exact-ambiguous	0017d7f0	unconfirmed		class=4
+004b3420	80	norm-exact-ambig-resolved	00351e20	confirmed	00351e20	E1=0 E2/E3=2
+004b4170	80	norm-exact-ambig-resolved	00351e20	confirmed	00351e20	E1=0 E2/E3=2
+004b50d0	16	norm-exact-ambig-resolved	00352c10	unconfirmed		class=20
+004b50e0	16	norm-exact-ambig-resolved	00352c20	unconfirmed		class=21
+004b5750	16	norm-exact-ambiguous	00337dd0	unconfirmed		class=20
+004b5760	16	norm-exact-ambiguous	00337de0	unconfirmed		class=20
+004b5770	16	norm-exact-ambiguous	00337df0	unconfirmed		class=21
+004b5780	16	norm-exact-ambiguous	00337e00	unconfirmed		class=10
+004b5f70	16	norm-exact-ambig-resolved	001ee220	unconfirmed		class=109
+004bd628	24	norm-exact-ambig-resolved	005319c8	conflict		agree=0 disagree=1 class=119
+004bd640	24	norm-exact-ambig-resolved	005319c8	conflict		agree=0 disagree=1 class=119
+004bd658	24	norm-exact-ambig-resolved	005319c8	confirmed	005319c8	E1=7 E2/E3=0
+004bd670	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=8 class=119 callsite_p3=005319e0(7)
+004bd688	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004bd6a0	24	norm-exact-ambig-resolved	00531a10	confirmed	00531a10	E1=38 E2/E3=1
+004bd720	40	norm-exact-ambig-resolved	00531a90	confirmed	00531a90	E1=1 E2/E3=1
+004bd750	8	norm-exact-ambig-resolved	00531ac0	unconfirmed		class=77
+004bd758	8	norm-exact-ambig-resolved	00531ac8	confirmed	00531ac8	E1=4 E2/E3=0
+004bde10	40	norm-exact-ambig-resolved	00532180	confirmed	00532180	E1=1 E2/E3=0
+004bdec0	56	norm-exact-ambig-resolved	00532230	confirmed	00532230	E1=0 E2/E3=1
+004bdef8	24	norm-exact-ambig-resolved	00532268	confirmed	00532268	E1=0 E2/E3=1
+004bdf10	24	norm-exact-ambig-resolved	00532280	confirmed	00532280	E1=0 E2/E3=1
+004bdf28	24	norm-exact-ambig-resolved	00532298	confirmed	00532298	E1=0 E2/E3=1
+004bdf40	24	norm-exact-ambig-resolved	005322b0	confirmed	005322b0	E1=0 E2/E3=1
+004bdf58	24	norm-exact-ambig-resolved	005322c8	confirmed	005322c8	E1=0 E2/E3=1
+004bdf70	24	norm-exact-ambig-resolved	005322e0	confirmed	005322e0	E1=0 E2/E3=1
+004bdf88	24	norm-exact-ambig-resolved	005322f8	confirmed	005322f8	E1=0 E2/E3=1
+004be038	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=1 class=78
+004be0b0	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=1 class=78
+004be0c8	8	norm-exact-ambiguous	005382c0	unconfirmed		class=77
+004be150	40	norm-exact-ambig-resolved	005324c0	confirmed	005324c0	E1=1 E2/E3=1
+004be210	56	norm-exact-ambig-resolved	00532580	unconfirmed		class=3
+004be268	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=1 class=78
+004be280	24	norm-exact-ambig-resolved	005325f0	confirmed	005325f0	E1=0 E2/E3=1
+004be298	32	norm-exact-ambiguous	0053b2a0	conflict		agree=0 disagree=1 class=5
+004be2b8	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=1 class=78
+004be2d0	24	norm-exact-ambig-resolved	00532640	confirmed	00532640	E1=0 E2/E3=1
+004be2e8	24	norm-exact-ambiguous	00532268	unconfirmed		class=78
+004be300	24	norm-exact-ambig-resolved	00532670	confirmed	00532670	E1=0 E2/E3=1
+004be3d0	8	norm-exact-ambig-resolved	00532740	unconfirmed		class=61
+004be3d8	24	norm-exact-ambiguous	00532268	unconfirmed		class=78
+004be3f0	8	norm-exact-ambiguous	005382c0	unconfirmed		class=77
+004be480	40	norm-exact-ambig-resolved	005327f0	confirmed	005327f0	E1=1 E2/E3=1
+004bf200	8	norm-exact-ambig-resolved	00582828	unconfirmed		class=77
+004c06f0	40	norm-exact-ambig-resolved	00534a60	confirmed	00534a60	E1=0 E2/E3=1
+004c0e00	8	norm-exact-ambig-resolved	00535170	confirmed	00535170	E1=8 E2/E3=0
+004c0ee0	40	norm-exact-ambig-resolved	00535250	confirmed	00535250	E1=1 E2/E3=1
+004c0f88	56	norm-exact-ambig-resolved	005352f8	confirmed	005352f8	E1=1 E2/E3=1
+004c0fe8	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=2 class=78 callsite_p3=00535358(1)
+004c1010	8	norm-exact-ambiguous	00545580	conflict		agree=0 disagree=1 class=47 callsite_p3=00535370(1)
+004c1028	8	norm-exact-ambig-resolved	005a0038	conflict		agree=0 disagree=1 class=77 callsite_p3=00535330(1)
+004c1030	8	norm-exact-ambig-resolved	005353a0	confirmed	005353a0	E1=1 E2/E3=0
+004c1568	8	norm-exact-ambiguous	00542008	unconfirmed		class=19
+004c1710	8	norm-exact-ambig-resolved	00535a80	confirmed	00535a80	E1=1 E2/E3=0
+004c19d0	96	norm-exact-ambiguous	0053cee0	conflict		agree=0 disagree=4 class=3
+004c1a30	8	norm-exact-ambiguous	00537f38	unconfirmed		class=77
+004c1a40	8	norm-exact-ambig-resolved	00535db0	unconfirmed		class=77
+004c1a68	48	norm-exact-ambig-resolved	00535dd8	unconfirmed		class=4
+004c1ab8	48	norm-exact-ambig-resolved	00535e28	confirmed	00535e28	E1=1 E2/E3=0
+004c1c50	48	norm-exact-ambig-resolved	00535fc0	confirmed	00535fc0	E1=0 E2/E3=1
+004c1d10	48	norm-exact-ambig-resolved	00536080	confirmed	00536080	E1=1 E2/E3=1
+004c20d0	104	norm-exact-ambig-resolved	00536440	confirmed	00536440	E1=1 E2/E3=2
+004c2360	408	norm-exact-ambig-resolved	005366d0	confirmed	005366d0	E1=1 E2/E3=0
+004c24f8	384	norm-exact-ambig-resolved	00536868	confirmed	00536868	E1=1 E2/E3=0
+004c2c20	408	norm-exact-ambig-resolved	00536f90	confirmed	00536f90	E1=0 E2/E3=1
+004c2db8	384	norm-exact-ambig-resolved	00537128	confirmed	00537128	E1=0 E2/E3=1
+004c3120	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004c3140	56	norm-exact-ambiguous	005374b0	unconfirmed		class=5
+004c3178	32	norm-exact-ambiguous	005374e8	confirmed	005374e8	E1=1 E2/E3=3
+004c3198	32	norm-exact-ambiguous	00537508	confirmed	00537508	E1=0 E2/E3=3
+004c31b8	440	norm-exact-ambiguous	00537528	confirmed	00537528	E1=2 E2/E3=0
+004c3400	16	norm-exact-ambig-resolved	00537770	confirmed	00537770	E1=0 E2/E3=1
+004c3410	16	norm-exact-ambig-resolved	00537780	confirmed	00537780	E1=2 E2/E3=0
+004c3bb8	8	norm-exact-ambig-resolved	00537f28	confirmed	00537f28	E1=1 E2/E3=0
+004c3bc8	8	norm-exact-ambig-resolved	00537f38	confirmed	00537f38	E1=1 E2/E3=0
+004c3c68	8	norm-exact-ambig-resolved	00537fd8	confirmed	00537fd8	E1=1 E2/E3=0
+004c3c78	8	norm-exact-ambig-resolved	00537fe8	confirmed	00537fe8	E1=2 E2/E3=0
+004c3c88	8	norm-exact-ambig-resolved	00537ff8	unconfirmed		class=77
+004c3c98	8	norm-exact-ambig-resolved	00538008	confirmed	00538008	E1=1 E2/E3=0
+004c3cb8	8	norm-exact-ambig-resolved	00538028	confirmed	00538028	E1=1 E2/E3=0
+004c3cc0	8	norm-exact-ambig-resolved	00538030	confirmed	00538030	E1=1 E2/E3=0
+004c3f50	8	norm-exact-ambig-resolved	005382c0	confirmed	005382c0	E1=2 E2/E3=0
+004c4098	8	norm-exact-ambig-resolved	00538408	unconfirmed		class=77
+004c4a08	376	norm-exact-ambig-resolved	00538d78	confirmed	00538d78	E1=1 E2/E3=0
+004c4ed8	376	norm-exact-ambig-resolved	00539248	confirmed	00539248	E1=1 E2/E3=0
+004c5388	104	norm-exact-ambig-resolved	005396f8	confirmed	005396f8	E1=1 E2/E3=2
+004c54a8	24	norm-exact-ambig-resolved	00539818	confirmed	00539818	E1=24 E2/E3=0
+004c54c0	24	norm-exact-ambig-resolved	00539830	confirmed	00539830	E1=27 E2/E3=0
+004c54d8	8	norm-exact-ambiguous	00539848	confirmed	00539848	E1=2 E2/E3=0
+004c54e0	8	norm-exact-ambiguous	00539848	fixed	00539850	E=2
+004c6a00	56	norm-exact-ambiguous	0053ad70	confirmed	0053ad70	E1=1 E2/E3=4
+004c6a38	56	norm-exact-ambiguous	0053ad70	fixed	0053ada8	E=5
+004c6eb0	48	norm-exact-ambig-resolved	0053b220	confirmed	0053b220	E1=0 E2/E3=1
+004c6f08	40	norm-exact-ambig-resolved	0053b278	confirmed	0053b278	E1=0 E2/E3=1
+004c6f30	32	norm-exact-ambig-resolved	0053b2a0	confirmed	0053b2a0	E1=0 E2/E3=2
+004c6f50	88	norm-exact-ambig-resolved	0053b2c0	confirmed	0053b2c0	E1=0 E2/E3=1
+004c7068	48	norm-exact-ambig-resolved	0053b3d8	confirmed	0053b3d8	E1=0 E2/E3=1
+004c70f8	56	norm-exact-ambig-resolved	0053b468	confirmed	0053b468	E1=0 E2/E3=1
+004c7188	48	norm-exact-ambig-resolved	0053b4f8	confirmed	0053b4f8	E1=0 E2/E3=1
+004c7228	8	norm-exact-ambiguous	00539848	fixed	0053b598	E=5
+004c7230	8	norm-exact-ambiguous	00539848	fixed	0053b5a0	E=5
+004c7388	104	norm-exact-ambig-resolved	0053b6f8	confirmed	0053b6f8	E1=0 E2/E3=2
+004c73f0	32	norm-exact-ambiguous	0059ba90	conflict		agree=0 disagree=2 class=2 callsite_p3=0053b760(1)
+004c7410	104	norm-exact-ambiguous	0053b6f8	conflict		agree=2 disagree=1 class=10
+004c74f8	104	norm-exact-ambig-resolved	0053b868	confirmed	0053b868	E1=0 E2/E3=3
+004c7560	40	norm-exact-ambig-resolved	0053b8d0	confirmed	0053b8d0	E1=1 E2/E3=1
+004c7588	136	norm-exact-ambig-resolved	0053b8f8	confirmed	0053b8f8	E1=0 E2/E3=2
+004c7690	104	norm-exact-ambig-resolved	0053ba00	confirmed	0053ba00	E1=0 E2/E3=3
+004c76f8	40	norm-exact-ambig-resolved	0053ba68	confirmed	0053ba68	E1=0 E2/E3=1
+004c7720	104	norm-exact-ambig-resolved	0053ba90	confirmed	0053ba90	E1=0 E2/E3=3
+004c7788	40	norm-exact-ambig-resolved	0053baf8	confirmed	0053baf8	E1=0 E2/E3=1
+004c77b0	104	norm-exact-ambig-resolved	0053bb20	confirmed	0053bb20	E1=0 E2/E3=3
+004c7818	40	norm-exact-ambig-resolved	0053bb88	confirmed	0053bb88	E1=0 E2/E3=1
+004c7840	136	norm-exact-ambig-resolved	0053bbb0	confirmed	0053bbb0	E1=0 E2/E3=1
+004c7918	136	norm-exact-ambig-resolved	0053bc88	confirmed	0053bc88	E1=0 E2/E3=1
+004c79e0	136	norm-exact-ambig-resolved	0053bd50	confirmed	0053bd50	E1=0 E2/E3=1
+004c7ab8	136	norm-exact-ambig-resolved	0053be28	confirmed	0053be28	E1=0 E2/E3=1
+004c7e68	40	norm-exact-ambig-resolved	0053c1d8	confirmed	0053c1d8	E1=0 E2/E3=1
+004c7ef8	56	norm-exact-ambig-resolved	0053c268	confirmed	0053c268	E1=0 E2/E3=2
+004c7f30	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=0053c2a0(2)
+004c7f48	56	norm-exact-ambig-resolved	0053c268	confirmed	0053c268	E1=0 E2/E3=2
+004c83b0	56	norm-exact-ambig-resolved	0053c720	confirmed	0053c720	E1=0 E2/E3=2
+004c85a0	72	norm-exact-ambig-resolved	0053c910	confirmed	0053c910	E1=1 E2/E3=1
+004c8708	104	norm-exact-ambig-resolved	0053ca78	confirmed	0053ca78	E1=0 E2/E3=1
+004c8908	72	norm-exact-ambig-resolved	0053cc78	confirmed	0053cc78	E1=0 E2/E3=1
+004c8a60	48	norm-exact-ambig-resolved	0053cdd0	confirmed	0053cdd0	E1=2 E2/E3=1
+004c8b48	40	norm-exact-ambig-resolved	0053ceb8	confirmed	0053ceb8	E1=1 E2/E3=0
+004c8b70	96	norm-exact-ambig-resolved	0053cee0	confirmed	0053cee0	E1=0 E2/E3=3
+004c8cd0	88	norm-exact-ambig-resolved	0053d040	confirmed	0053d040	E1=0 E2/E3=1
+004c8db8	88	norm-exact-ambig-resolved	0053d128	confirmed	0053d128	E1=0 E2/E3=2
+004c8e10	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=0053d180(1)
+004c8e28	88	norm-exact-ambiguous	0053b2c0	conflict		agree=0 disagree=3 class=12
+004c9010	88	norm-exact-ambig-resolved	0053d380	confirmed	0053d380	E1=0 E2/E3=2
+004c90a8	56	norm-exact-ambiguous	0053b468	conflict		agree=0 disagree=3 class=51
+004c91d0	56	norm-exact-ambig-resolved	0053d540	confirmed	0053d540	E1=0 E2/E3=1
+004c9398	40	norm-exact-ambig-resolved	0053d708	confirmed	0053d708	E1=1 E2/E3=0
+004c93c0	96	norm-exact-ambig-resolved	0053d730	confirmed	0053d730	E1=0 E2/E3=5
+004c9420	88	norm-exact-ambig-resolved	0053d790	confirmed	0053d790	E1=0 E2/E3=1
+004c9590	56	norm-exact-ambig-resolved	0053d900	confirmed	0053d900	E1=0 E2/E3=3
+004c95c8	48	norm-exact-ambig-resolved	0053d938	confirmed	0053d938	E1=0 E2/E3=1
+004c95f8	56	norm-exact-ambig-resolved	0053d968	confirmed	0053d968	E1=0 E2/E3=1
+004c9670	56	norm-exact-ambig-resolved	0053d9e0	confirmed	0053d9e0	E1=0 E2/E3=1
+004c9720	72	norm-exact-ambig-resolved	0053da90	confirmed	0053da90	E1=0 E2/E3=1
+004c97b8	56	norm-exact-ambig-resolved	0053db28	confirmed	0053db28	E1=0 E2/E3=3
+004c97f0	48	norm-exact-ambig-resolved	0053db60	confirmed	0053db60	E1=0 E2/E3=1
+004c9820	56	norm-exact-ambig-resolved	0053db90	confirmed	0053db90	E1=0 E2/E3=1
+004c99a0	136	norm-exact-ambig-resolved	0053dd10	confirmed	0053dd10	E1=5 E2/E3=0
+004c9b80	56	norm-exact-ambig-resolved	0053def0	confirmed	0053def0	E1=3 E2/E3=0
+004c9bd0	16	norm-exact-ambiguous	00537770	conflict		agree=0 disagree=1 class=15
+004c9be0	64	norm-exact-ambig-resolved	0053df50	confirmed	0053df50	E1=0 E2/E3=1
+004c9c58	56	norm-exact-ambig-resolved	0053dfc8	confirmed	0053dfc8	E1=0 E2/E3=1
+004c9cc8	56	norm-exact-ambig-resolved	0053e038	confirmed	0053e038	E1=0 E2/E3=2
+004c9d00	24	norm-exact-ambiguous	00527b30	fixed	0053e070	E=2
+004c9d18	24	norm-exact-ambiguous	00527b30	fixed	0053e088	E=2
+004c9d30	24	norm-exact-ambiguous	00527b30	fixed	0053e0a0	E=2
+004c9d48	40	norm-exact-ambig-resolved	0053e0b8	confirmed	0053e0b8	E1=3 E2/E3=3
+004c9e20	40	norm-exact-ambig-resolved	0053e190	confirmed	0053e190	E1=0 E2/E3=2
+004c9e48	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=0053e1b8(1)
+004ca648	16	norm-exact-ambiguous	0049ff00	conflict		agree=0 disagree=1 class=23
+004ca658	16	norm-exact-ambiguous	00537770	unconfirmed		class=15
+004ca668	24	norm-exact-ambiguous	0053e9d8	confirmed	0053e9d8	E1=0 E2/E3=1
+004ca680	24	norm-exact-ambiguous	0053e9d8	confirmed	0053e9d8	E1=0 E2/E3=1
+004ca6c0	32	norm-exact-ambig-resolved	0053ea30	confirmed	0053ea30	E1=0 E2/E3=1
+004ca6e0	32	norm-exact-ambig-resolved	0053ea50	confirmed	0053ea50	E1=0 E2/E3=1
+004ca700	32	norm-exact-ambig-resolved	0053ea70	confirmed	0053ea70	E1=0 E2/E3=1
+004cab90	64	norm-exact-ambig-resolved	0053ef00	confirmed	0053ef00	E1=0 E2/E3=2
+004cabd0	32	norm-exact-ambig-resolved	0053ef40	confirmed	0053ef40	E1=0 E2/E3=2
+004cabf0	96	norm-exact-ambig-resolved	0053ef60	confirmed	0053ef60	E1=0 E2/E3=3
+004cacc0	80	norm-exact-ambig-resolved	0053f030	confirmed	0053f030	E1=0 E2/E3=3
+004cadd8	48	norm-exact-ambig-resolved	0053f148	confirmed	0053f148	E1=0 E2/E3=2
+004caeb8	64	norm-exact-ambiguous	0053df50	conflict		agree=0 disagree=3 class=28
+004caef8	48	norm-exact-ambiguous	0054ab78	confirmed	0054ab78	E1=0 E2/E3=1
+004caf28	64	norm-exact-ambig-resolved	0053f298	confirmed	0053f298	E1=0 E2/E3=2
+004caf68	32	norm-exact-ambig-resolved	0053f2d8	confirmed	0053f2d8	E1=0 E2/E3=1
+004caf88	96	norm-exact-ambig-resolved	0053f2f8	confirmed	0053f2f8	E1=0 E2/E3=2
+004cb098	80	norm-exact-ambig-resolved	0053f030	confirmed	0053f030	E1=0 E2/E3=2
+004cb198	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004cb1a0	56	norm-exact-ambig-resolved	0053f510	confirmed	0053f510	E1=0 E2/E3=2
+004cb1d8	56	norm-exact-ambig-resolved	0053f548	confirmed	0053f548	E1=0 E2/E3=1
+004cb210	48	norm-exact-ambig-resolved	0053f580	confirmed	0053f580	E1=0 E2/E3=3
+004cb280	40	norm-exact-ambig-resolved	0053f5f0	confirmed	0053f5f0	E1=0 E2/E3=2
+004cb2a8	24	norm-exact-ambig-resolved	0053f618	confirmed	0053f618	E1=0 E2/E3=1
+004cb2c0	16	norm-exact-ambig-resolved	0053f630	confirmed	0053f630	E1=2 E2/E3=1
+004cb450	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb468	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb480	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb498	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb4b0	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb4c8	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb4e0	24	norm-exact-ambig-resolved	0053f618	conflict		agree=0 disagree=1 class=119
+004cb4f8	24	norm-exact-ambig-resolved	0053f618	unconfirmed		class=119
+004cb728	40	norm-exact-ambiguous	0053fa98	confirmed	0053fa98	E1=0 E2/E3=4
+004cb750	40	norm-exact-ambiguous	0053fa98	fixed	0053fac0	E=4
+004cbc88	80	norm-exact-ambig-resolved	0053fff8	confirmed	0053fff8	E1=3 E2/E3=1
+004cbcd8	80	norm-exact-ambig-resolved	00540048	confirmed	00540048	E1=4 E2/E3=0
+004cbd28	24	norm-exact-ambig-resolved	00540098	confirmed	00540098	E1=6 E2/E3=0
+004cbf68	136	norm-exact-ambig-resolved	005402d8	confirmed	005402d8	E1=0 E2/E3=8
+004cbff0	136	norm-exact-ambig-resolved	00540360	confirmed	00540360	E1=0 E2/E3=8
+004cc1e0	16	norm-exact-ambig-resolved	00540550	confirmed	00540550	E1=3 E2/E3=1
+004cc200	24	norm-exact-ambig-resolved	00540570	confirmed	00540570	E1=0 E2/E3=1
+004cc9d0	24	norm-exact-ambig-resolved	00540d40	confirmed	00540d40	E1=4 E2/E3=0
+004cc9e8	24	norm-exact-ambig-resolved	00540d40	conflict		agree=0 disagree=5 class=119 callsite_p3=00540d58(4)
+004cca00	16	norm-exact-ambiguous	00537780	conflict		agree=0 disagree=1 class=18
+004ccb38	24	norm-exact-ambig-resolved	00540ea8	confirmed	00540ea8	E1=0 E2/E3=1
+004ccb50	24	norm-exact-ambig-resolved	00540ec0	confirmed	00540ec0	E1=1 E2/E3=1
+004cccd0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004ccd90	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cce10	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cce28	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd170	48	norm-exact-ambiguous	005414e0	unconfirmed		class=3
+004cd1a0	48	norm-exact-ambiguous	005414e0	fixed	00541510	E=1
+004cd2b8	16	norm-exact-ambiguous	00537780	conflict		agree=0 disagree=1 class=18
+004cd2f8	128	norm-exact-ambig-resolved	00541668	confirmed	00541668	E1=0 E2/E3=2
+004cd3f0	128	norm-exact-ambig-resolved	00541760	confirmed	00541760	E1=32 E2/E3=2
+004cd470	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd578	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd590	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd5a8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd5c0	24	norm-exact-ambig-resolved	00541960	conflict		agree=0 disagree=1 class=78
+004cd5d8	24	norm-exact-ambiguous	00541948	unconfirmed		class=78
+004cd5f0	24	norm-exact-ambiguous	00541948	unconfirmed		class=78
+004cd608	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd620	24	norm-exact-ambig-resolved	005419c0	unconfirmed		class=119
+004cd638	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004cd650	24	norm-exact-ambiguous	00527b30	fixed	005419c0	E=1
+004cd668	24	norm-exact-ambig-resolved	005419d8	confirmed	005419d8	E1=1 E2/E3=1
+004cd680	8	norm-exact-ambig-resolved	005419f0	confirmed	005419f0	E1=1 E2/E3=0
+004cd688	24	norm-exact-ambig-resolved	005419f8	confirmed	005419f8	E1=0 E2/E3=1
+004cd6d8	24	norm-exact-ambig-resolved	00541a78	conflict		agree=0 disagree=1 class=119
+004cd6f0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd708	24	norm-exact-ambig-resolved	00541a78	confirmed	00541a78	E1=2 E2/E3=1
+004cd720	24	norm-exact-ambig-resolved	00541a90	confirmed	00541a90	E1=5 E2/E3=1
+004cd738	24	norm-exact-ambig-resolved	00541aa8	confirmed	00541aa8	E1=1 E2/E3=1
+004cd750	24	norm-exact-ambig-resolved	00541ac0	confirmed	00541ac0	E1=4 E2/E3=1
+004cd768	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00541ad8(1)
+004cd7b8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd7d0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd7e8	24	norm-exact-ambig-resolved	00541b58	confirmed	00541b58	E1=0 E2/E3=1
+004cd800	24	norm-exact-ambig-resolved	00541b70	confirmed	00541b70	E1=0 E2/E3=1
+004cd818	24	norm-exact-ambig-resolved	00541b88	confirmed	00541b88	E1=1 E2/E3=1
+004cd830	24	norm-exact-ambig-resolved	00541ba0	confirmed	00541ba0	E1=0 E2/E3=1
+004cd848	24	norm-exact-ambig-resolved	00541bb8	confirmed	00541bb8	E1=2 E2/E3=1
+004cd860	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004cd878	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004cd890	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004cd8a8	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004cd8c0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004cd8d8	24	norm-exact-ambig-resolved	00541c88	unconfirmed		class=119
+004cd8f0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00541c60(1)
+004cd918	24	norm-exact-ambig-resolved	00541c88	confirmed	00541c88	E1=0 E2/E3=1
+004cd930	24	norm-exact-ambig-resolved	00541ca0	confirmed	00541ca0	E1=0 E2/E3=1
+004cd958	32	norm-exact-ambig-resolved	00541cc8	conflict		agree=0 disagree=1 class=14
+004cd978	24	norm-exact-ambig-resolved	00541ce8	confirmed	00541ce8	E1=1 E2/E3=0
+004cd990	24	norm-exact-ambig-resolved	00541d00	confirmed	00541d00	E1=1 E2/E3=3
+004cd9a8	24	norm-exact-ambig-resolved	00541d18	confirmed	00541d18	E1=0 E2/E3=1
+004cd9c0	24	norm-exact-ambig-resolved	00541d30	confirmed	00541d30	E1=0 E2/E3=1
+004cdc98	8	norm-exact-ambig-resolved	00542008	confirmed	00542008	E1=4 E2/E3=0
+004ceb90	96	norm-exact-ambig-resolved	00542f00	confirmed	00542f00	E1=0 E2/E3=4
+004cebf0	8	norm-exact-ambig-resolved	00542f60	confirmed	00542f60	E1=3 E2/E3=0
+004cebf8	8	norm-exact-ambig-resolved	00542f68	confirmed	00542f68	E1=2 E2/E3=0
+004cec00	24	norm-exact-ambig-resolved	00542f70	confirmed	00542f70	E1=1 E2/E3=0
+004cec18	8	norm-exact-ambig-resolved	00542f88	confirmed	00542f88	E1=2 E2/E3=0
+004cec20	8	norm-exact-ambig-resolved	00542f90	unconfirmed		class=77
+004cec38	24	norm-exact-ambig-resolved	00542fa8	confirmed	00542fa8	E1=0 E2/E3=1
+004cec50	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004cec68	24	norm-exact-ambig-resolved	00542fa8	unconfirmed		class=78
+004cecb0	24	norm-exact-ambig-resolved	00543020	confirmed	00543020	E1=1 E2/E3=0
+004ced38	16	norm-exact-ambig-resolved	005430a8	confirmed	005430a8	E1=1 E2/E3=0
+004ced50	8	norm-exact-ambig-resolved	005430c0	unconfirmed		class=77
+004ced60	8	norm-exact-ambig-resolved	005430d0	unconfirmed		class=77
+004ced70	8	norm-exact-ambig-resolved	005430e0	unconfirmed		class=77
+004ced78	24	norm-exact-ambig-resolved	005430e8	unconfirmed		class=78
+004ced90	24	norm-exact-ambig-resolved	00543100	confirmed	00543100	E1=3 E2/E3=0
+004ceda8	24	norm-exact-ambig-resolved	00543118	confirmed	00543118	E1=3 E2/E3=1
+004cedc0	24	norm-exact-ambig-resolved	00543130	confirmed	00543130	E1=2 E2/E3=1
+004cedd8	24	norm-exact-ambig-resolved	00543148	confirmed	00543148	E1=2 E2/E3=0
+004cedf0	24	norm-exact-ambig-resolved	00543160	unconfirmed		class=78
+004cee08	24	norm-exact-ambig-resolved	00543178	confirmed	00543178	E1=4 E2/E3=1
+004cee20	24	norm-exact-ambig-resolved	00543190	unconfirmed		class=78
+004cee38	24	norm-exact-ambig-resolved	005431a8	unconfirmed		class=78
+004cee50	24	norm-exact-ambig-resolved	005431c0	unconfirmed		class=78
+004cee68	24	norm-exact-ambig-resolved	005431d8	confirmed	005431d8	E1=2 E2/E3=0
+004ceeb0	24	norm-exact-ambig-resolved	00543220	confirmed	00543220	E1=2 E2/E3=0
+004ceec8	24	norm-exact-ambig-resolved	00543238	confirmed	00543238	E1=1 E2/E3=0
+004ceee0	24	norm-exact-ambig-resolved	00543250	unconfirmed		class=78
+004cf018	24	norm-exact-ambig-resolved	00543388	confirmed	00543388	E1=1 E2/E3=0
+004cf038	24	norm-exact-ambig-resolved	005433a8	confirmed	005433a8	E1=1 E2/E3=1
+004cf050	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=2 class=78 callsite_p3=005433c0(1)
+004cf068	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004cf088	56	norm-exact-ambiguous	005374b0	unconfirmed		class=5
+004cf0c0	32	norm-exact-ambiguous	005374e8	fixed	00543430	E=1
+004cf0e0	32	norm-exact-ambiguous	00537508	fixed	00543450	E=1
+004cf100	440	norm-exact-ambiguous	00537528	fixed	00543470	E=1
+004cf350	16	norm-exact-ambiguous	0049ff00	unconfirmed		class=23
+004cf7d0	16	norm-exact-ambig-resolved	00543b40	confirmed	00543b40	E1=1 E2/E3=0
+004cf7e0	16	norm-exact-ambig-resolved	00543b50	confirmed	00543b50	E1=1 E2/E3=0
+004cf958	16	norm-exact-ambig-resolved	00543cc8	confirmed	00543cc8	E1=1 E2/E3=0
+004cf9c0	16	norm-exact-ambig-resolved	00543d30	confirmed	00543d30	E1=2 E2/E3=0
+004d10d0	8	norm-exact-ambiguous	00542008	unconfirmed		class=19
+004d1210	8	norm-exact-ambig-resolved	00545580	unconfirmed		class=47
+004d12b0	8	norm-exact-ambig-resolved	00545620	unconfirmed		class=47
+004d12b8	8	norm-exact-ambig-resolved	00545628	unconfirmed		class=47
+004d12c0	8	norm-exact-ambig-resolved	00545630	unconfirmed		class=47
+004d12c8	8	norm-exact-ambig-resolved	00545638	unconfirmed		class=47
+004d1590	8	norm-exact-ambig-resolved	00545900	unconfirmed		class=77
+004d1598	8	norm-exact-ambiguous	00538028	unconfirmed		class=77
+004d15a0	8	norm-exact-ambig-resolved	00545910	unconfirmed		class=47
+004d15a8	8	norm-exact-ambiguous	00538028	unconfirmed		class=77
+004d15d0	8	norm-exact-ambig-resolved	00545940	unconfirmed		class=47
+004d1880	24	norm-exact-ambig-resolved	00545bf0	confirmed	00545bf0	E1=5 E2/E3=0
+004d1898	24	norm-exact-ambig-resolved	00545c08	confirmed	00545c08	E1=9 E2/E3=0
+004d18b0	24	norm-exact-ambig-resolved	00545c20	confirmed	00545c20	E1=2 E2/E3=1
+004d18c8	8	norm-exact-ambiguous	00539848	fixed	00545c38	E=26
+004d18d0	8	norm-exact-ambiguous	00539848	fixed	00545c40	E=26
+004d18d8	16	norm-exact-ambig-resolved	00545c48	confirmed	00545c48	E1=0 E2/E3=1
+004d1950	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004d1c58	72	norm-exact-ambig-resolved	00545fc8	confirmed	00545fc8	E1=2 E2/E3=1
+004d1ce8	48	norm-exact-ambig-resolved	00546058	confirmed	00546058	E1=2 E2/E3=1
+004d1d70	112	norm-exact-ambig-resolved	005460e0	confirmed	005460e0	E1=5 E2/E3=1
+004d1e58	112	norm-exact-ambig-resolved	005461c8	confirmed	005461c8	E1=3 E2/E3=1
+004d1f00	48	norm-exact-ambig-resolved	00546270	confirmed	00546270	E1=6 E2/E3=1
+004d1f70	48	norm-exact-ambig-resolved	005462e0	confirmed	005462e0	E1=5 E2/E3=1
+004d1ff8	56	norm-exact-ambig-resolved	00546368	confirmed	00546368	E1=12 E2/E3=0
+004d2030	8	norm-exact-ambig-resolved	005463a0	confirmed	005463a0	E1=1 E2/E3=0
+004d2038	72	norm-exact-ambig-resolved	005463a8	confirmed	005463a8	E1=12 E2/E3=1
+004d20a0	56	norm-exact-ambig-resolved	00546410	confirmed	00546410	E1=5 E2/E3=0
+004d2128	56	norm-exact-ambig-resolved	00546498	confirmed	00546498	E1=5 E2/E3=1
+004d21a0	72	norm-exact-ambig-resolved	00546510	confirmed	00546510	E1=1 E2/E3=1
+004d2230	48	norm-exact-ambig-resolved	005465a0	confirmed	005465a0	E1=6 E2/E3=1
+004d22c8	48	norm-exact-ambig-resolved	00546638	confirmed	00546638	E1=5 E2/E3=1
+004d2348	80	norm-exact-ambig-resolved	005466b8	confirmed	005466b8	E1=3 E2/E3=0
+004d2398	16	norm-exact-ambig-resolved	00546708	confirmed	00546708	E1=1 E2/E3=0
+004d23a8	64	norm-exact-ambig-resolved	00546718	confirmed	00546718	E1=10 E2/E3=0
+004d2400	24	norm-exact-ambig-resolved	00546770	confirmed	00546770	E1=1 E2/E3=0
+004d2a20	40	norm-exact-ambig-resolved	00546d90	confirmed	00546d90	E1=2 E2/E3=1
+004d2ac8	40	norm-exact-ambig-resolved	00546e38	confirmed	00546e38	E1=2 E2/E3=0
+004d2af0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00546e60(1)
+004d2b08	72	norm-exact-ambiguous	0053c910	conflict		agree=0 disagree=3 class=19
+004d2b50	48	norm-exact-ambig-resolved	00546ec0	confirmed	00546ec0	E1=0 E2/E3=1
+004d2b80	88	norm-exact-ambig-resolved	00546ef0	confirmed	00546ef0	E1=0 E2/E3=2
+004d2bf0	56	norm-exact-ambig-resolved	00546f60	confirmed	00546f60	E1=0 E2/E3=2
+004d2c28	8	norm-exact-ambig-resolved	00546f98	confirmed	00546f98	E1=1 E2/E3=0
+004d2c30	88	norm-exact-ambig-resolved	00546fa0	confirmed	00546fa0	E1=5 E2/E3=0
+004d2c98	72	norm-exact-ambig-resolved	00547008	confirmed	00547008	E1=1 E2/E3=0
+004d2cf0	8	norm-exact-ambig-resolved	00547060	unconfirmed		class=55
+004d2cf8	56	norm-exact-ambig-resolved	00547068	confirmed	00547068	E1=3 E2/E3=0
+004d2d30	8	norm-exact-ambig-resolved	005470a0	confirmed	005470a0	E1=1 E2/E3=0
+004d2d38	56	norm-exact-ambig-resolved	005470a8	confirmed	005470a8	E1=1 E2/E3=0
+004d2d70	8	norm-exact-ambig-resolved	005470e0	confirmed	005470e0	E1=1 E2/E3=0
+004d2d78	56	norm-exact-ambig-resolved	005470e8	confirmed	005470e8	E1=0 E2/E3=2
+004d2db0	24	norm-exact-ambig-resolved	00547120	confirmed	00547120	E1=1 E2/E3=0
+004d2dc8	64	norm-exact-ambig-resolved	00547138	confirmed	00547138	E1=1 E2/E3=0
+004d2e10	56	norm-exact-ambig-resolved	00547180	confirmed	00547180	E1=0 E2/E3=2
+004d2e90	72	norm-exact-ambig-resolved	00547200	confirmed	00547200	E1=0 E2/E3=1
+004d2f30	72	norm-exact-ambig-resolved	005472a0	confirmed	005472a0	E1=0 E2/E3=2
+004d2f78	48	norm-exact-ambig-resolved	005472e8	confirmed	005472e8	E1=1 E2/E3=0
+004d2fa8	64	norm-exact-ambig-resolved	00547318	confirmed	00547318	E1=1 E2/E3=1
+004d3068	64	norm-exact-ambig-resolved	005473d8	confirmed	005473d8	E1=0 E2/E3=2
+004d30b8	64	norm-exact-ambig-resolved	00547428	confirmed	00547428	E1=0 E2/E3=2
+004d3118	48	norm-exact-ambig-resolved	00547598	conflict		agree=0 disagree=2 class=35
+004d3148	16	norm-exact-ambiguous	00537770	conflict		agree=0 disagree=1 class=15
+004d3190	16	norm-exact-ambig-resolved	00547500	confirmed	00547500	E1=0 E2/E3=1
+004d31a0	56	norm-exact-ambig-resolved	00547510	confirmed	00547510	E1=0 E2/E3=2
+004d31e8	56	norm-exact-ambig-resolved	00547558	confirmed	00547558	E1=3 E2/E3=0
+004d3220	8	norm-exact-ambig-resolved	00547590	confirmed	00547590	E1=1 E2/E3=0
+004d3228	48	norm-exact-ambig-resolved	00547598	confirmed	00547598	E1=1 E2/E3=1
+004d32e0	24	norm-exact-ambig-resolved	00547650	confirmed	00547650	E1=0 E2/E3=1
+004d3528	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d3540	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d3558	24	norm-exact-ambig-resolved	00547120	conflict		agree=0 disagree=1 class=119
+004d3570	24	norm-exact-ambig-resolved	00547120	unconfirmed		class=119
+004d3588	80	norm-exact-ambig-resolved	00547948	confirmed	00547948	E1=0 E2/E3=1
+004d35d8	80	norm-exact-ambig-resolved	00547948	confirmed	00547948	E1=0 E2/E3=2
+004d3678	16	norm-exact-ambiguous	00537770	conflict		agree=0 disagree=1 class=15
+004d3688	16	norm-exact-ambig-resolved	00547500	conflict		agree=0 disagree=1 class=18
+004d3698	16	norm-exact-ambig-resolved	00547500	conflict		agree=0 disagree=1 class=18
+004d36a8	16	norm-exact-ambiguous	00537770	conflict		agree=0 disagree=1 class=15
+004d36b8	48	norm-exact-ambig-resolved	00547598	conflict		agree=0 disagree=2 class=35
+004d36e8	24	norm-exact-ambig-resolved	00547120	conflict		agree=0 disagree=1 class=119
+004d3738	24	norm-exact-ambig-resolved	00547120	conflict		agree=0 disagree=1 class=119
+004d3850	88	norm-exact-ambig-resolved	00547bc0	confirmed	00547bc0	E1=3 E2/E3=2
+004d3bc0	72	norm-exact-ambig-resolved	00547f30	confirmed	00547f30	E1=2 E2/E3=3
+004d3c60	40	norm-exact-ambiguous	00547fd0	confirmed	00547fd0	E1=1 E2/E3=1
+004d3c88	40	norm-exact-ambiguous	00547fd0	fixed	00547ff8	E=1
+004d3cb0	40	norm-exact-ambiguous	00547fd0	fixed	00548020	E=2
+004d3cd8	48	norm-exact-ambig-resolved	00548048	confirmed	00548048	E1=1 E2/E3=3
+004d3ee0	40	norm-exact-ambig-resolved	00548250	confirmed	00548250	E1=1 E2/E3=2
+004d3f08	96	norm-exact-ambig-resolved	00548278	confirmed	00548278	E1=0 E2/E3=4
+004d3f68	40	norm-exact-ambig-resolved	005482d8	confirmed	005482d8	E1=0 E2/E3=2
+004d3f90	24	norm-exact-ambig-resolved	00548300	confirmed	00548300	E1=0 E2/E3=1
+004d4170	64	norm-exact-ambig-resolved	005484e0	confirmed	005484e0	E1=3 E2/E3=3
+004d4238	48	norm-exact-ambig-resolved	005485a8	confirmed	005485a8	E1=0 E2/E3=3
+004d4308	48	norm-exact-ambig-resolved	00548678	confirmed	00548678	E1=10 E2/E3=3
+004d43f8	56	norm-exact-ambig-resolved	00548768	confirmed	00548768	E1=7 E2/E3=2
+004d4430	48	norm-exact-ambig-resolved	005487a0	confirmed	005487a0	E1=1 E2/E3=1
+004d4460	48	norm-exact-ambig-resolved	005487d0	confirmed	005487d0	E1=0 E2/E3=3
+004d44c8	80	norm-exact-ambig-resolved	00548838	confirmed	00548838	E1=0 E2/E3=3
+004d45e0	80	norm-exact-ambig-resolved	00548950	confirmed	00548950	E1=0 E2/E3=3
+004d4760	24	norm-exact-ambig-resolved	00548ad0	unconfirmed		class=8
+004d4778	80	norm-exact-ambig-resolved	00548ae8	confirmed	00548ae8	E1=2 E2/E3=2
+004d4ac0	56	norm-exact-ambig-resolved	00548e30	confirmed	00548e30	E1=0 E2/E3=3
+004d4b48	56	norm-exact-ambig-resolved	00548eb8	confirmed	00548eb8	E1=3 E2/E3=2
+004d4b80	80	norm-exact-ambig-resolved	00548ef0	confirmed	00548ef0	E1=0 E2/E3=2
+004d4bd0	56	norm-exact-ambig-resolved	00548f40	confirmed	00548f40	E1=3 E2/E3=2
+004d4c08	80	norm-exact-ambig-resolved	00548f78	confirmed	00548f78	E1=1 E2/E3=2
+004d4c58	56	norm-exact-ambig-resolved	00548fc8	confirmed	00548fc8	E1=2 E2/E3=2
+004d4c90	80	norm-exact-ambig-resolved	00549000	confirmed	00549000	E1=1 E2/E3=2
+004d4ce0	56	norm-exact-ambig-resolved	00549050	confirmed	00549050	E1=0 E2/E3=2
+004d4d18	80	norm-exact-ambig-resolved	00549088	confirmed	00549088	E1=0 E2/E3=1
+004d4d68	56	norm-exact-ambig-resolved	005490d8	confirmed	005490d8	E1=0 E2/E3=2
+004d4da0	80	norm-exact-ambig-resolved	00549110	confirmed	00549110	E1=0 E2/E3=1
+004d4df0	80	norm-exact-ambig-resolved	00549160	confirmed	00549160	E1=3 E2/E3=2
+004d4f58	72	norm-exact-ambig-resolved	005492c8	confirmed	005492c8	E1=0 E2/E3=3
+004d4fe0	64	norm-exact-ambig-resolved	00549350	confirmed	00549350	E1=0 E2/E3=3
+004d50a8	56	norm-exact-ambig-resolved	00549418	confirmed	00549418	E1=0 E2/E3=2
+004d50e0	48	norm-exact-ambig-resolved	00549450	confirmed	00549450	E1=1 E2/E3=1
+004d5110	64	norm-exact-ambig-resolved	00549480	confirmed	00549480	E1=2 E2/E3=3
+004d51c0	56	norm-exact-ambig-resolved	00549530	confirmed	00549530	E1=2 E2/E3=2
+004d51f8	48	norm-exact-ambig-resolved	00549568	confirmed	00549568	E1=0 E2/E3=1
+004d5228	56	norm-exact-ambig-resolved	00549598	confirmed	00549598	E1=0 E2/E3=2
+004d5260	32	norm-exact-ambig-resolved	005495d0	confirmed	005495d0	E1=0 E2/E3=1
+004d5280	72	norm-exact-ambig-resolved	005495f0	confirmed	005495f0	E1=0 E2/E3=2
+004d52c8	32	norm-exact-ambig-resolved	00549638	confirmed	00549638	E1=0 E2/E3=1
+004d52e8	56	norm-exact-ambig-resolved	00549658	confirmed	00549658	E1=0 E2/E3=2
+004d5320	24	norm-exact-ambig-resolved	00549690	confirmed	00549690	E1=1 E2/E3=0
+004d5338	56	norm-exact-ambig-resolved	005496a8	confirmed	005496a8	E1=0 E2/E3=3
+004d53b8	64	norm-exact-ambiguous	0053df50	conflict		agree=0 disagree=2 class=28
+004d53f8	56	norm-exact-ambiguous	0053b468	conflict		agree=0 disagree=2 class=51
+004d5440	48	norm-exact-ambig-resolved	005497b0	confirmed	005497b0	E1=1 E2/E3=2
+004d5488	64	norm-exact-ambig-resolved	005497f8	confirmed	005497f8	E1=1 E2/E3=3
+004d5610	48	norm-exact-ambig-resolved	00549980	confirmed	00549980	E1=0 E2/E3=3
+004d56c0	64	norm-exact-ambig-resolved	00549a30	confirmed	00549a30	E1=0 E2/E3=2
+004d5760	56	norm-exact-ambig-resolved	00549ad0	confirmed	00549ad0	E1=0 E2/E3=3
+004d57f8	72	norm-exact-ambig-resolved	00549b68	confirmed	00549b68	E1=0 E2/E3=3
+004d59d0	56	norm-exact-ambig-resolved	00549d40	confirmed	00549d40	E1=0 E2/E3=3
+004d5a78	64	norm-exact-ambig-resolved	00549de8	confirmed	00549de8	E1=1 E2/E3=2
+004d5ac0	56	norm-exact-ambig-resolved	00549e30	confirmed	00549e30	E1=0 E2/E3=3
+004d5b30	40	norm-exact-ambig-resolved	00549ea0	confirmed	00549ea0	E1=2 E2/E3=2
+004d5c48	40	norm-exact-ambig-resolved	00549ea0	confirmed	00549ea0	E1=0 E2/E3=2
+004d5c70	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119 callsite_p3=00549ec8(1)
+004d5c88	56	norm-exact-ambig-resolved	00549ff8	confirmed	00549ff8	E1=1 E2/E3=3
+004d5cf0	48	norm-exact-ambig-resolved	0054a060	confirmed	0054a060	E1=0 E2/E3=3
+004d5d60	56	norm-exact-ambig-resolved	0054a0d0	confirmed	0054a0d0	E1=0 E2/E3=2
+004d5d98	48	norm-exact-ambig-resolved	0054a108	confirmed	0054a108	E1=0 E2/E3=2
+004d5dc8	64	norm-exact-ambig-resolved	0054a138	confirmed	0054a138	E1=0 E2/E3=3
+004d5f10	56	norm-exact-ambig-resolved	0054a280	confirmed	0054a280	E1=0 E2/E3=2
+004d5f48	48	norm-exact-ambig-resolved	0054a2b8	confirmed	0054a2b8	E1=0 E2/E3=1
+004d5f78	64	norm-exact-ambig-resolved	0054a2e8	confirmed	0054a2e8	E1=0 E2/E3=2
+004d5fb8	48	norm-exact-ambig-resolved	0054a328	confirmed	0054a328	E1=0 E2/E3=2
+004d5fe8	56	norm-exact-ambig-resolved	0054a358	confirmed	0054a358	E1=0 E2/E3=2
+004d6020	48	norm-exact-ambig-resolved	0054a390	confirmed	0054a390	E1=0 E2/E3=1
+004d6050	64	norm-exact-ambig-resolved	0054a3c0	confirmed	0054a3c0	E1=2 E2/E3=3
+004d61c0	56	norm-exact-ambig-resolved	0054a530	confirmed	0054a530	E1=0 E2/E3=3
+004d6228	48	norm-exact-ambig-resolved	0054a598	confirmed	0054a598	E1=0 E2/E3=2
+004d6258	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=0054a5c8(1)
+004d62a8	24	norm-exact-ambig-resolved	0054a618	confirmed	0054a618	E1=0 E2/E3=1
+004d62c0	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004d62c8	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004d62d0	56	norm-exact-ambig-resolved	0054a640	confirmed	0054a640	E1=0 E2/E3=2
+004d6308	8	norm-exact-ambig-resolved	0054a678	confirmed	0054a678	E1=1 E2/E3=0
+004d6310	48	norm-exact-ambiguous	0053b220	fixed	0054a680	E=3
+004d6340	24	norm-exact-ambiguous	00532268	conflict		agree=0 disagree=2 class=78 callsite_p3=0054a6b0(1)
+004d6358	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004d6360	8	norm-exact-ambig-resolved	0054a6d0	unconfirmed		class=61
+004d6388	24	norm-exact-ambig-resolved	0054a6f8	confirmed	0054a6f8	E1=0 E2/E3=1
+004d63a0	72	norm-exact-ambig-resolved	0054a710	confirmed	0054a710	E1=1 E2/E3=3
+004d64d0	56	norm-exact-ambig-resolved	0054a840	confirmed	0054a840	E1=0 E2/E3=2
+004d6510	64	norm-exact-ambig-resolved	0054a880	confirmed	0054a880	E1=0 E2/E3=2
+004d6558	72	norm-exact-ambig-resolved	0054a8c8	confirmed	0054a8c8	E1=0 E2/E3=2
+004d65a0	24	norm-exact-ambig-resolved	0054a910	confirmed	0054a910	E1=0 E2/E3=1
+004d65b8	64	norm-exact-ambig-resolved	0054a928	confirmed	0054a928	E1=8 E2/E3=3
+004d6630	56	norm-exact-ambig-resolved	0054a9a0	confirmed	0054a9a0	E1=0 E2/E3=2
+004d6670	80	norm-exact-ambig-resolved	0054a9e0	confirmed	0054a9e0	E1=0 E2/E3=2
+004d66c0	24	norm-exact-ambig-resolved	0054aa30	confirmed	0054aa30	E1=1 E2/E3=0
+004d66d8	56	norm-exact-ambig-resolved	0054aa48	confirmed	0054aa48	E1=0 E2/E3=2
+004d6710	56	norm-exact-ambig-resolved	0054aa80	confirmed	0054aa80	E1=0 E2/E3=2
+004d6748	56	norm-exact-ambig-resolved	0054aab8	confirmed	0054aab8	E1=0 E2/E3=2
+004d6780	56	norm-exact-ambig-resolved	0054aaf0	confirmed	0054aaf0	E1=0 E2/E3=2
+004d67b8	80	norm-exact-ambig-resolved	0054ab28	confirmed	0054ab28	E1=0 E2/E3=2
+004d6808	48	norm-exact-ambig-resolved	0054ab78	confirmed	0054ab78	E1=0 E2/E3=1
+004d6910	88	norm-exact-ambig-resolved	0054ac80	confirmed	0054ac80	E1=0 E2/E3=3
+004d6bc8	64	norm-exact-ambig-resolved	0054af38	confirmed	0054af38	E1=1 E2/E3=2
+004d6c08	48	norm-exact-ambig-resolved	0054af78	confirmed	0054af78	E1=0 E2/E3=2
+004d6c38	48	norm-exact-ambig-resolved	0054afa8	confirmed	0054afa8	E1=0 E2/E3=2
+004d6c68	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119 callsite_p3=0054afd8(1)
+004d6c80	56	norm-exact-ambiguous	0053b468	conflict		agree=0 disagree=2 class=51
+004d6cb8	8	norm-exact-ambig-resolved	0054b028	unconfirmed		class=77
+004d6cc0	64	norm-exact-ambig-resolved	0054b030	confirmed	0054b030	E1=0 E2/E3=2
+004d6d00	24	norm-exact-ambig-resolved	0054b070	confirmed	0054b070	E1=1 E2/E3=0
+004d6d18	80	norm-exact-ambig-resolved	0054b088	confirmed	0054b088	E1=0 E2/E3=3
+004d6e60	96	norm-exact-ambig-resolved	0054b1d0	confirmed	0054b1d0	E1=0 E2/E3=3
+004d6f78	64	norm-exact-ambig-resolved	0054b2e8	confirmed	0054b2e8	E1=1 E2/E3=2
+004d6fb8	32	norm-exact-ambig-resolved	0054b328	confirmed	0054b328	E1=0 E2/E3=2
+004d6fd8	64	norm-exact-ambig-resolved	0054b348	confirmed	0054b348	E1=0 E2/E3=2
+004d7030	80	norm-exact-ambig-resolved	0054b3a0	confirmed	0054b3a0	E1=0 E2/E3=3
+004d7160	80	norm-exact-ambig-resolved	0054b4d0	confirmed	0054b4d0	E1=0 E2/E3=3
+004d8208	8	norm-exact-ambig-resolved	0054c578	unconfirmed		class=55
+004d8668	48	norm-exact-ambig-resolved	0054c9d8	confirmed	0054c9d8	E1=0 E2/E3=2
+004d8760	56	norm-exact-ambiguous	0053b468	conflict		agree=0 disagree=3 class=51
+004d8a10	8	norm-exact-ambig-resolved	0054cd80	confirmed	0054cd80	E1=5 E2/E3=0
+004d8a18	48	norm-exact-ambig-resolved	0054cd88	confirmed	0054cd88	E1=1 E2/E3=0
+004d8a78	48	norm-exact-ambig-resolved	0054cde8	confirmed	0054cde8	E1=1 E2/E3=0
+004d8b08	8	norm-exact-ambig-resolved	0054ce78	confirmed	0054ce78	E1=1 E2/E3=0
+004d8cf0	32	norm-exact-ambig-resolved	0054d060	confirmed	0054d060	E1=0 E2/E3=2
+004d8d10	32	norm-exact-ambig-resolved	0054d080	confirmed	0054d080	E1=0 E2/E3=2
+004d8d30	24	norm-exact-ambig-resolved	0054d0a0	confirmed	0054d0a0	E1=1 E2/E3=1
+004d8d48	24	norm-exact-ambig-resolved	0054d0b8	confirmed	0054d0b8	E1=0 E2/E3=1
+004d8d60	24	norm-exact-ambig-resolved	0054d0d0	confirmed	0054d0d0	E1=0 E2/E3=1
+004d8d78	24	norm-exact-ambig-resolved	0054d0e8	confirmed	0054d0e8	E1=0 E2/E3=1
+004d8d90	24	norm-exact-ambig-resolved	0054d100	confirmed	0054d100	E1=0 E2/E3=1
+004d8da8	24	norm-exact-ambig-resolved	0054d118	confirmed	0054d118	E1=0 E2/E3=1
+004d8dc0	24	norm-exact-ambig-resolved	0054d130	confirmed	0054d130	E1=0 E2/E3=1
+004d8dd8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d8df0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d8e08	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8e20	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8e38	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8e50	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8e68	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8e80	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d8e98	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8eb0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8ec8	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8ee0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8ef8	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8f10	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8f28	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8f40	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8f58	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8f70	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8f88	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8fa0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d8fb8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d8fd0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d9008	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d9020	24	norm-exact-ambig-resolved	0054d390	confirmed	0054d390	E1=2 E2/E3=1
+004d9038	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d9050	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d9068	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d9080	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d9098	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d90b0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d90c8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004d90e0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004d90f8	40	norm-exact-ambig-resolved	0054d468	confirmed	0054d468	E1=0 E2/E3=1
+004d9120	40	norm-exact-ambig-resolved	0054d490	confirmed	0054d490	E1=0 E2/E3=1
+004d9148	56	norm-exact-ambiguous	0054d4b8	confirmed	0054d4b8	E1=0 E2/E3=1
+004d9180	56	norm-exact-ambiguous	0054d4b8	confirmed	0054d4b8	E1=0 E2/E3=1
+004d91b8	56	norm-exact-ambiguous	0054d4b8	confirmed	0054d4b8	E1=0 E2/E3=1
+004d91f0	40	norm-exact-ambiguous	0054d468	confirmed	0054d468	E1=0 E2/E3=1
+004d9218	40	norm-exact-ambiguous	0054d468	confirmed	0054d468	E1=0 E2/E3=1
+004d9240	40	norm-exact-ambiguous	0054d468	confirmed	0054d468	E1=0 E2/E3=1
+004d9288	32	norm-exact-ambiguous	0054d060	conflict		agree=1 disagree=1 class=2
+004d9878	8	norm-exact-ambig-resolved	0054dbe8	confirmed	0054dbe8	E1=2 E2/E3=0
+004d9a88	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004d9aa8	56	norm-exact-ambiguous	005374b0	unconfirmed		class=5
+004d9ae0	32	norm-exact-ambiguous	005374e8	fixed	0054de50	E=4
+004d9b00	32	norm-exact-ambiguous	00537508	conflict		agree=0 disagree=3 class=10
+004d9b20	440	norm-exact-ambiguous	00537528	fixed	0054de90	E=1
+004da468	24	norm-exact-ambig-resolved	0054e7d8	confirmed	0054e7d8	E1=1 E2/E3=0
+004db398	40	norm-exact-ambig-resolved	0054f708	confirmed	0054f708	E1=2 E2/E3=1
+004db430	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004db448	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004dd608	8	norm-exact-ambiguous	0051da48	fixed	00551978	E=8
+004dd610	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004ddcb0	8	norm-exact-ambig-resolved	00552020	unconfirmed		class=47
+004de0f0	8	norm-exact-ambig-resolved	00552460	unconfirmed		class=77
+004de0f8	8	norm-exact-ambig-resolved	00552468	unconfirmed		class=77
+004de100	8	norm-exact-ambig-resolved	00552470	unconfirmed		class=47
+004de108	8	norm-exact-ambig-resolved	00552478	unconfirmed		class=77
+004de110	16	norm-exact-ambig-resolved	00552480	confirmed	00552480	E1=1 E2/E3=0
+004de130	8	norm-exact-ambig-resolved	005524a0	unconfirmed		class=47
+004de138	8	norm-exact-ambig-resolved	005524a8	unconfirmed		class=77
+004de140	8	norm-exact-ambig-resolved	005524b0	unconfirmed		class=47
+004de148	8	norm-exact-ambig-resolved	005524b8	unconfirmed		class=77
+004de160	8	norm-exact-ambig-resolved	005524d0	unconfirmed		class=61
+004de168	24	norm-exact-ambig-resolved	005524d8	unconfirmed		class=78
+004de180	24	norm-exact-ambig-resolved	005524f0	unconfirmed		class=78
+004de198	24	norm-exact-ambig-resolved	00552508	confirmed	00552508	E1=1 E2/E3=0
+004de1b0	24	norm-exact-ambig-resolved	00552520	confirmed	00552520	E1=1 E2/E3=0
+004de1c8	24	norm-exact-ambiguous	005524d8	unconfirmed		class=78
+004de1e0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de1e8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de1f0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de1f8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de200	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de208	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de210	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004de218	24	norm-exact-ambig-resolved	00552588	confirmed	00552588	E1=0 E2/E3=1
+004de230	24	norm-exact-ambig-resolved	005525a0	confirmed	005525a0	E1=0 E2/E3=1
+004de248	24	norm-exact-ambig-resolved	005525b8	confirmed	005525b8	E1=0 E2/E3=1
+004de260	24	norm-exact-ambig-resolved	005525d0	confirmed	005525d0	E1=0 E2/E3=1
+004de278	24	norm-exact-ambig-resolved	005525e8	confirmed	005525e8	E1=0 E2/E3=1
+004de290	24	norm-exact-ambiguous	005524d8	unconfirmed		class=78
+004de2a8	8	norm-exact-ambiguous	00552020	unconfirmed		class=47
+004de2c0	24	norm-exact-ambig-resolved	00531a10	conflict		agree=1 disagree=23 class=119 callsite_p3=00552630(23)
+004de2d8	16	norm-exact-ambiguous	00537770	unconfirmed		class=15
+004de2e8	40	norm-exact-ambig-resolved	00552658	confirmed	00552658	E1=1 E2/E3=1
+004de310	8	norm-exact-ambig-resolved	00552680	confirmed	00552680	E1=1 E2/E3=0
+004dee18	48	norm-exact-ambig-resolved	00553188	confirmed	00553188	E1=1 E2/E3=0
+004df068	48	norm-exact-ambiguous	0054a328	unconfirmed		class=4
+004df098	48	norm-exact-ambiguous	0054a328	unconfirmed		class=4
+004df0f8	48	norm-exact-ambig-resolved	00553468	unconfirmed		class=3
+004df1f0	48	norm-exact-ambig-resolved	00553560	unconfirmed		class=2
+004df220	64	norm-exact-ambig-resolved	00553590	confirmed	00553590	E1=0 E2/E3=1
+004df2e8	48	norm-exact-ambig-resolved	00553560	unconfirmed		class=2
+004df318	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004df3c0	88	norm-exact-ambig-resolved	00553730	unconfirmed		class=3
+004df418	88	norm-exact-ambig-resolved	00553788	unconfirmed		class=3
+004df470	88	norm-exact-ambig-resolved	005537e0	unconfirmed		class=3
+004dfc98	64	norm-exact-ambig-resolved	00554008	confirmed	00554008	E1=0 E2/E3=1
+004dfd78	80	norm-exact-ambig-resolved	005540e8	confirmed	005540e8	E1=1 E2/E3=1
+004e0380	24	norm-exact-ambig-resolved	005546f0	confirmed	005546f0	E1=15 E2/E3=0
+004e0398	24	norm-exact-ambig-resolved	00554708	confirmed	00554708	E1=16 E2/E3=0
+004e0458	88	norm-exact-ambig-resolved	005547c8	confirmed	005547c8	E1=1 E2/E3=3
+004e0590	8	norm-exact-ambig-resolved	00554900	confirmed	00554900	E1=4 E2/E3=0
+004e05d0	8	norm-exact-ambig-resolved	00554940	confirmed	00554940	E1=1 E2/E3=0
+004e05e0	8	norm-exact-ambig-resolved	00554950	unconfirmed		class=77
+004e1200	48	norm-exact-ambig-resolved	00555570	confirmed	00555570	E1=1 E2/E3=3
+004e1c20	16	norm-exact-ambig-resolved	00555f90	confirmed	00555f90	E1=1 E2/E3=1
+004e2e28	40	norm-exact-ambig-resolved	00557198	confirmed	00557198	E1=2 E2/E3=4
+004e2fe0	8	norm-exact-ambig-resolved	00557350	unconfirmed		class=61
+004e39b0	8	norm-exact-ambig-resolved	00557d20	unconfirmed		class=19
+004e3bf0	32	norm-exact-ambig-resolved	00557f60	confirmed	00557f60	E1=0 E2/E3=2
+004e3d98	16	norm-exact-ambiguous	00537770	conflict		agree=0 disagree=1 class=15
+004e3db8	16	norm-exact-ambig-resolved	005584f0	conflict		agree=0 disagree=1 class=18
+004e4180	16	norm-exact-ambig-resolved	005584f0	confirmed	005584f0	E1=2 E2/E3=1
+004e4290	16	norm-exact-ambig-resolved	005584f0	unconfirmed		class=18
+004e4308	56	norm-exact-ambiguous	00558678	confirmed	00558678	E1=0 E2/E3=1
+004e4340	56	norm-exact-ambiguous	00558678	confirmed	00558678	E1=0 E2/E3=1
+004e4378	56	norm-exact-ambiguous	00558678	confirmed	00558678	E1=0 E2/E3=1
+004e43b0	56	norm-exact-ambiguous	00558678	confirmed	00558678	E1=0 E2/E3=1
+004e4688	16	norm-exact-ambiguous	00537780	conflict		agree=0 disagree=1 class=18
+004e46f0	16	norm-exact-ambiguous	00537780	conflict		agree=0 disagree=1 class=18
+004e4700	56	norm-exact-ambig-resolved	00558a70	confirmed	00558a70	E1=3 E2/E3=0
+004e4738	56	norm-exact-ambig-resolved	00558aa8	confirmed	00558aa8	E1=3 E2/E3=0
+004e48b0	120	norm-exact-ambig-resolved	00558c20	confirmed	00558c20	E1=3 E2/E3=2
+004e49e8	120	norm-exact-ambig-resolved	00558d58	confirmed	00558d58	E1=1 E2/E3=2
+004e4dc8	8	norm-exact-ambig-resolved	00559138	confirmed	00559138	E1=1 E2/E3=0
+004e4ef8	24	norm-exact-ambiguous	00541d00	unconfirmed		class=8
+004e52d8	24	norm-exact-ambig-resolved	00559648	unconfirmed		class=8
+004e59a8	96	norm-exact-ambig-resolved	00559d18	confirmed	00559d18	E1=2 E2/E3=4
+004e5a38	48	norm-exact-ambig-resolved	00559da8	confirmed	00559da8	E1=4 E2/E3=0
+004e5c50	24	norm-exact-ambiguous	0055eaf0	conflict		agree=0 disagree=2 class=2
+004e63f0	80	norm-exact-ambig-resolved	0055a760	confirmed	0055a760	E1=0 E2/E3=2
+004e6440	16	norm-exact-ambig-resolved	0055a7b0	confirmed	0055a7b0	E1=1 E2/E3=0
+004e6450	16	norm-exact-ambiguous	00537780	fixed	0055a7c0	E=1
+004e6480	16	norm-exact-ambiguous	00537780	fixed	0055a7f0	E=1
+004e6558	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+004e6560	24	norm-exact-ambig-resolved	0055c3c8	unconfirmed		class=119
+004e6720	88	norm-exact-ambig-resolved	0055aa90	confirmed	0055aa90	E1=0 E2/E3=2
+004e6778	152	norm-exact-ambig-resolved	0055aae8	confirmed	0055aae8	E1=0 E2/E3=3
+004e6cc0	200	norm-exact-ambig-resolved	0055b030	confirmed	0055b030	E1=1 E2/E3=4
+004e6d88	40	norm-exact-ambig-resolved	0055b0f8	confirmed	0055b0f8	E1=4 E2/E3=2
+004e7368	16	norm-exact-ambiguous	0049ff00	conflict		agree=0 disagree=1 class=23
+004e7378	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004e7390	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004e73a8	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004e73c0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004e73d8	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004e7458	48	norm-exact-ambig-resolved	0055b7c8	confirmed	0055b7c8	E1=7 E2/E3=0
+004e76e0	24	norm-exact-ambiguous	0055eaf0	conflict		agree=0 disagree=2 class=2
+004e8008	80	norm-exact-ambig-resolved	0055c378	confirmed	0055c378	E1=0 E2/E3=2
+004e8058	24	norm-exact-ambig-resolved	0055c3c8	confirmed	0055c3c8	E1=2 E2/E3=1
+004e83d0	88	norm-exact-ambig-resolved	0055c740	confirmed	0055c740	E1=1 E2/E3=0
+004e8428	152	norm-exact-ambig-resolved	0055c798	confirmed	0055c798	E1=0 E2/E3=2
+004e8aa8	200	norm-exact-ambig-resolved	0055ce18	confirmed	0055ce18	E1=1 E2/E3=4
+004e8b70	40	norm-exact-ambig-resolved	0055cee0	confirmed	0055cee0	E1=2 E2/E3=2
+004e8e18	16	norm-exact-ambiguous	0049ff00	conflict		agree=0 disagree=1 class=23
+004e8e90	16	norm-exact-ambiguous	0049ff00	conflict		agree=0 disagree=1 class=23
+004e8ea0	16	norm-exact-ambig-resolved	0055d230	conflict		agree=0 disagree=1 class=18
+004e8eb0	16	norm-exact-ambig-resolved	0055d220	confirmed	0055d220	E1=1 E2/E3=0
+004e8ec0	16	norm-exact-ambig-resolved	0055d230	confirmed	0055d230	E1=0 E2/E3=1
+004e9088	8	norm-exact-ambig-resolved	0055d3f8	confirmed	0055d3f8	E1=1 E2/E3=0
+004e9420	48	norm-exact-ambig-resolved	0055d790	confirmed	0055d790	E1=2 E2/E3=1
+004e9450	48	norm-exact-ambig-resolved	0055d7c0	confirmed	0055d7c0	E1=2 E2/E3=1
+004e9740	48	norm-exact-ambig-resolved	0055d7c0	conflict		agree=1 disagree=1 class=3 callsite_p3=0055dab0(1)
+004e97e8	48	norm-exact-ambig-resolved	0055db58	confirmed	0055db58	E1=1 E2/E3=1
+004e9818	32	norm-exact-ambig-resolved	0055db88	confirmed	0055db88	E1=2 E2/E3=0
+004e9838	24	norm-exact-ambig-resolved	0055dba8	confirmed	0055dba8	E1=2 E2/E3=0
+004e9850	40	norm-exact-ambig-resolved	0055dbc0	confirmed	0055dbc0	E1=3 E2/E3=4
+004e9908	8	norm-exact-ambiguous	00539848	fixed	0055dc78	E=1
+004e9910	8	norm-exact-ambiguous	00539848	fixed	0055dc80	E=1
+004e9e20	24	norm-exact-ambig-resolved	0055e190	confirmed	0055e190	E1=3 E2/E3=0
+004e9e38	24	norm-exact-ambig-resolved	0055e190	conflict		agree=0 disagree=5 class=119 callsite_p3=0055e1a8(4)
+004e9e68	48	norm-exact-ambig-resolved	0055e1d8	confirmed	0055e1d8	E1=10 E2/E3=0
+004e9e98	24	norm-exact-ambig-resolved	0055e208	confirmed	0055e208	E1=2 E2/E3=1
+004e9fa8	8	norm-exact-ambig-resolved	0055e318	unconfirmed		class=55
+004ea008	24	norm-exact-ambiguous	0055eaf0	conflict		agree=0 disagree=2 class=2
+004ea710	24	norm-exact-ambig-resolved	0055ea80	confirmed	0055ea80	E1=1 E2/E3=0
+004ea728	24	norm-exact-ambig-resolved	0055ea98	confirmed	0055ea98	E1=1 E2/E3=0
+004ea740	64	norm-exact-ambig-resolved	0055eab0	confirmed	0055eab0	E1=1 E2/E3=2
+004ea780	24	norm-exact-ambig-resolved	0055eaf0	confirmed	0055eaf0	E1=0 E2/E3=2
+004ea7c8	48	norm-exact-ambig-resolved	0055eb38	confirmed	0055eb38	E1=1 E2/E3=3
+004ea838	48	norm-exact-ambig-resolved	0055eba8	confirmed	0055eba8	E1=1 E2/E3=2
+004ea868	24	norm-exact-ambig-resolved	0055ebd8	confirmed	0055ebd8	E1=0 E2/E3=3
+004ea880	72	norm-exact-ambig-resolved	0055ebf0	confirmed	0055ebf0	E1=1 E2/E3=3
+004ea9c8	48	norm-exact-ambig-resolved	0055ed38	confirmed	0055ed38	E1=1 E2/E3=3
+004eaa18	48	norm-exact-ambig-resolved	0055ed88	confirmed	0055ed88	E1=0 E2/E3=3
+004eac58	96	norm-exact-ambig-resolved	0055efc8	confirmed	0055efc8	E1=0 E2/E3=3
+004eae58	80	norm-exact-ambig-resolved	0055f1c8	confirmed	0055f1c8	E1=2 E2/E3=3
+004eaf58	64	norm-exact-ambig-resolved	0055f2c8	confirmed	0055f2c8	E1=0 E2/E3=3
+004eb158	40	norm-exact-ambig-resolved	0055f4c8	confirmed	0055f4c8	E1=1 E2/E3=1
+004eb298	24	norm-exact-ambig-resolved	0055f608	confirmed	0055f608	E1=0 E2/E3=1
+004eb2d0	24	norm-exact-ambig-resolved	0055f640	confirmed	0055f640	E1=0 E2/E3=1
+004eb2e8	24	norm-exact-ambig-resolved	0055f658	confirmed	0055f658	E1=0 E2/E3=1
+004eb300	24	norm-exact-ambig-resolved	0055f670	confirmed	0055f670	E1=0 E2/E3=1
+004ec870	72	norm-exact-ambig-resolved	00560be0	confirmed	00560be0	E1=0 E2/E3=3
+004eca78	72	norm-exact-ambig-resolved	00560de8	confirmed	00560de8	E1=0 E2/E3=3
+004ecac0	72	norm-exact-ambig-resolved	00560e30	confirmed	00560e30	E1=0 E2/E3=3
+004ece70	72	norm-exact-ambig-resolved	005611e0	confirmed	005611e0	E1=0 E2/E3=3
+004ed070	72	norm-exact-ambiguous	00561518	confirmed	00561518	E1=0 E2/E3=3
+004ed1a8	72	norm-exact-ambig-resolved	00561518	confirmed	00561518	E1=0 E2/E3=3
+004ed1f0	72	norm-exact-ambiguous	00560be0	confirmed	00560be0	E1=0 E2/E3=3
+004ed238	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004ed240	72	norm-exact-ambig-resolved	005615b0	confirmed	005615b0	E1=0 E2/E3=3
+004ed288	72	norm-exact-ambig-resolved	005615f8	confirmed	005615f8	E1=0 E2/E3=3
+004ed2d0	72	norm-exact-ambiguous	00561518	confirmed	00561518	E1=0 E2/E3=3
+004ed398	16	norm-exact-ambiguous	005035e0	conflict		agree=0 disagree=1 class=2
+004ed3a8	16	norm-exact-ambiguous	005035e0	conflict		agree=0 disagree=1 class=2
+004ed3b8	24	norm-exact-ambig-resolved	00561728	confirmed	00561728	E1=1 E2/E3=0
+004ed3d0	24	norm-exact-ambig-resolved	00561740	confirmed	00561740	E1=1 E2/E3=0
+004ed450	24	norm-exact-ambig-resolved	005617c0	confirmed	005617c0	E1=2 E2/E3=0
+004ed468	24	norm-exact-ambig-resolved	005617d8	confirmed	005617d8	E1=2 E2/E3=0
+004ed480	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=5 class=119 callsite_p3=005617f0(4)
+004ed498	32	norm-exact-ambiguous	0053b2a0	unconfirmed		class=5
+004ed4b8	72	norm-exact-ambig-resolved	00561828	confirmed	00561828	E1=13 E2/E3=2
+004ed500	48	norm-exact-ambig-resolved	00561870	confirmed	00561870	E1=1 E2/E3=4
+004ed580	48	norm-exact-ambig-resolved	005618f0	confirmed	005618f0	E1=2 E2/E3=4
+004ed600	72	norm-exact-ambig-resolved	00561970	confirmed	00561970	E1=9 E2/E3=3
+004ed710	48	norm-exact-ambig-resolved	00561a80	confirmed	00561a80	E1=0 E2/E3=3
+004ed7c8	56	norm-exact-ambig-resolved	00561b38	confirmed	00561b38	E1=0 E2/E3=3
+004ed858	80	norm-exact-ambig-resolved	00561bc8	confirmed	00561bc8	E1=0 E2/E3=3
+004ed908	48	norm-exact-ambig-resolved	00561c78	confirmed	00561c78	E1=0 E2/E3=3
+004ed9e8	96	norm-exact-ambig-resolved	00561d58	confirmed	00561d58	E1=0 E2/E3=3
+004edb28	80	norm-exact-ambig-resolved	00561e98	confirmed	00561e98	E1=0 E2/E3=3
+004edc18	80	norm-exact-ambig-resolved	00561f88	confirmed	00561f88	E1=0 E2/E3=3
+004edd68	104	norm-exact-ambig-resolved	005620d8	confirmed	005620d8	E1=0 E2/E3=2
+004edea0	8	norm-exact-ambiguous	00537f38	unconfirmed		class=77
+004edea8	8	norm-exact-ambig-resolved	00562218	confirmed	00562218	E1=1 E2/E3=0
+004edeb0	32	norm-exact-ambig-resolved	00562220	unconfirmed		class=5
+004eded0	72	norm-exact-ambig-resolved	00562240	confirmed	00562240	E1=13 E2/E3=2
+004edf18	48	norm-exact-ambig-resolved	00562288	confirmed	00562288	E1=1 E2/E3=4
+004edf98	48	norm-exact-ambig-resolved	00562308	confirmed	00562308	E1=2 E2/E3=4
+004ee018	88	norm-exact-ambig-resolved	00562388	confirmed	00562388	E1=10 E2/E3=3
+004ee140	48	norm-exact-ambig-resolved	005624b0	confirmed	005624b0	E1=0 E2/E3=3
+004ee1f8	8	norm-exact-ambig-resolved	00562568	unconfirmed		class=77
+004ee200	16	norm-exact-ambig-resolved	00562570	unconfirmed		class=15
+004ee210	48	norm-exact-ambig-resolved	00562580	confirmed	00562580	E1=0 E2/E3=3
+004ee310	96	norm-exact-ambig-resolved	00562680	confirmed	00562680	E1=0 E2/E3=3
+004ee510	80	norm-exact-ambig-resolved	00562880	confirmed	00562880	E1=0 E2/E3=3
+004ee6e0	80	norm-exact-ambig-resolved	00562a50	confirmed	00562a50	E1=0 E2/E3=3
+004ee910	104	norm-exact-ambig-resolved	00562c80	confirmed	00562c80	E1=0 E2/E3=3
+004eea70	8	norm-exact-ambig-resolved	00562de0	confirmed	00562de0	E1=2 E2/E3=0
+004eea78	8	norm-exact-ambig-resolved	00562de8	confirmed	00562de8	E1=1 E2/E3=0
+004eea80	8	norm-exact-ambig-resolved	00562df0	confirmed	00562df0	E1=1 E2/E3=0
+004eeab8	32	norm-exact-ambig-resolved	00562e28	confirmed	00562e28	E1=0 E2/E3=1
+004eead8	72	norm-exact-ambig-resolved	00562e48	confirmed	00562e48	E1=17 E2/E3=2
+004eeb20	48	norm-exact-ambig-resolved	00562e90	confirmed	00562e90	E1=1 E2/E3=4
+004eeba0	48	norm-exact-ambig-resolved	00562f10	confirmed	00562f10	E1=2 E2/E3=4
+004eec20	88	norm-exact-ambig-resolved	00562f90	confirmed	00562f90	E1=0 E2/E3=3
+004eed60	48	norm-exact-ambig-resolved	005630d0	confirmed	005630d0	E1=0 E2/E3=3
+004eee18	56	norm-exact-ambig-resolved	00563188	confirmed	00563188	E1=0 E2/E3=3
+004eeea8	80	norm-exact-ambig-resolved	00563218	confirmed	00563218	E1=0 E2/E3=3
+004eef58	48	norm-exact-ambig-resolved	005632c8	confirmed	005632c8	E1=0 E2/E3=3
+004ef060	72	norm-exact-ambig-resolved	005633d0	confirmed	005633d0	E1=0 E2/E3=3
+004ef160	96	norm-exact-ambig-resolved	005634d0	confirmed	005634d0	E1=0 E2/E3=3
+004ef310	80	norm-exact-ambig-resolved	00563680	confirmed	00563680	E1=0 E2/E3=3
+004ef488	80	norm-exact-ambig-resolved	005637f8	confirmed	005637f8	E1=0 E2/E3=3
+004ef5f8	104	norm-exact-ambig-resolved	00563968	confirmed	00563968	E1=0 E2/E3=3
+004ef728	72	norm-exact-ambig-resolved	00563a98	confirmed	00563a98	E1=0 E2/E3=3
+004ef800	56	norm-exact-ambig-resolved	00563b70	confirmed	00563b70	E1=0 E2/E3=3
+004effb0	64	norm-exact-ambig-resolved	00564320	confirmed	00564320	E1=1 E2/E3=4
+004f01a0	24	norm-exact-ambig-resolved	00564510	confirmed	00564510	E1=1 E2/E3=1
+004f0608	24	norm-exact-ambig-resolved	00564978	confirmed	00564978	E1=7 E2/E3=1
+004f0620	24	norm-exact-ambig-resolved	00564990	confirmed	00564990	E1=8 E2/E3=1
+004f0638	24	norm-exact-ambig-resolved	005649a8	confirmed	005649a8	E1=5 E2/E3=1
+004f0650	24	norm-exact-ambig-resolved	005649c0	confirmed	005649c0	E1=0 E2/E3=1
+004f0668	24	norm-exact-ambig-resolved	005649d8	confirmed	005649d8	E1=0 E2/E3=1
+004f0680	24	norm-exact-ambig-resolved	005649f0	confirmed	005649f0	E1=0 E2/E3=1
+004f06b0	24	norm-exact-ambig-resolved	00564a20	confirmed	00564a20	E1=5 E2/E3=1
+004f06c8	24	norm-exact-ambig-resolved	00564a38	confirmed	00564a38	E1=0 E2/E3=1
+004f06e0	24	norm-exact-ambig-resolved	00564a50	confirmed	00564a50	E1=0 E2/E3=1
+004f06f8	24	norm-exact-ambig-resolved	00564a68	confirmed	00564a68	E1=0 E2/E3=1
+004f0a48	24	norm-exact-ambig-resolved	00564db8	confirmed	00564db8	E1=0 E2/E3=1
+004f0a60	104	norm-exact-ambig-resolved	00564dd0	confirmed	00564dd0	E1=5 E2/E3=3
+004f0b88	64	norm-exact-ambig-resolved	00564ef8	confirmed	00564ef8	E1=10 E2/E3=3
+004f0c78	112	norm-exact-ambig-resolved	00564fe8	confirmed	00564fe8	E1=4 E2/E3=3
+004f0ec0	24	norm-exact-ambiguous	00565230	confirmed	00565230	E1=2 E2/E3=3
+004f0ed8	24	norm-exact-ambiguous	00565230	fixed	00565248	E=5
+004f1050	24	norm-exact-ambig-resolved	005653c0	confirmed	005653c0	E1=3 E2/E3=1
+004f1068	24	norm-exact-ambig-resolved	005653d8	confirmed	005653d8	E1=3 E2/E3=1
+004f1080	24	norm-exact-ambig-resolved	005653f0	confirmed	005653f0	E1=2 E2/E3=1
+004f1098	24	norm-exact-ambig-resolved	00565408	confirmed	00565408	E1=2 E2/E3=1
+004f10b0	24	norm-exact-ambig-resolved	00565420	confirmed	00565420	E1=1 E2/E3=1
+004f10c8	24	norm-exact-ambig-resolved	00565438	confirmed	00565438	E1=3 E2/E3=1
+004f10e0	24	norm-exact-ambig-resolved	00565450	confirmed	00565450	E1=3 E2/E3=1
+004f1308	24	norm-exact-ambig-resolved	00565678	confirmed	00565678	E1=0 E2/E3=1
+004f1320	24	norm-exact-ambiguous	00565230	fixed	00565690	E=4
+004f1338	24	norm-exact-ambiguous	00565230	fixed	005656a8	E=4
+004f1350	48	norm-exact-ambig-resolved	005656c0	confirmed	005656c0	E1=0 E2/E3=2
+004f1380	48	norm-exact-ambig-resolved	005656c0	conflict		agree=0 disagree=3 class=3
+004f13b0	16	norm-exact-ambig-resolved	005658a8	conflict		agree=0 disagree=1 class=23
+004f1418	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004f1430	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004f1448	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004f14b0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004f14c8	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+004f1518	32	norm-exact-ambig-resolved	00565888	confirmed	00565888	E1=0 E2/E3=1
+004f1538	16	norm-exact-ambig-resolved	005658a8	unconfirmed		class=23
+004f2370	40	norm-exact-ambig-resolved	005666e0	confirmed	005666e0	E1=0 E2/E3=1
+004f23e0	40	norm-exact-ambig-resolved	00566750	confirmed	00566750	E1=0 E2/E3=1
+004f2438	40	norm-exact-ambig-resolved	005667a8	confirmed	005667a8	E1=0 E2/E3=1
+004f34a0	16	norm-exact-ambig-resolved	00567810	confirmed	00567810	E1=1 E2/E3=0
+004f54a0	16	norm-exact-ambig-resolved	00569810	confirmed	00569810	E1=30 E2/E3=1
+004f54b0	16	norm-exact-ambig-resolved	00569820	confirmed	00569820	E1=0 E2/E3=1
+004f54c0	24	norm-exact-ambig-resolved	00569830	confirmed	00569830	E1=0 E2/E3=1
+004f61c0	8	norm-exact-ambig-resolved	0056a530	unconfirmed		class=61
+004f61c8	8	norm-exact-ambig-resolved	0056a538	unconfirmed		class=55
+004f6808	24	norm-exact-ambig-resolved	0056ab78	confirmed	0056ab78	E1=2 E2/E3=1
+004f6870	24	norm-exact-ambiguous	00527b30	fixed	0056abe0	E=1
+004f6888	24	norm-exact-ambiguous	00527b30	fixed	0056abf8	E=1
+004f68a0	24	norm-exact-ambiguous	00527b30	fixed	0056ac10	E=1
+004f69b8	16	norm-exact-ambig-resolved	0056ad28	confirmed	0056ad28	E1=1 E2/E3=1
+004f69c8	16	norm-exact-ambig-resolved	0056ad38	confirmed	0056ad38	E1=1 E2/E3=0
+004f7d88	144	norm-exact-ambig-resolved	0056c0f8	confirmed	0056c0f8	E1=2 E2/E3=3
+004f8478	144	norm-exact-ambig-resolved	0056c7e8	confirmed	0056c7e8	E1=1 E2/E3=3
+004f8508	16	norm-exact-ambiguous	0049ff00	fixed	0056c878	E=1
+004f8548	16	norm-exact-ambiguous	0049ff00	unconfirmed		class=23
+004f8558	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f8570	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+004f8578	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f8590	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f85a8	24	norm-exact-ambig-resolved	0056ca60	conflict		agree=0 disagree=1 class=119
+004f8600	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f8618	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f8630	24	norm-exact-ambig-resolved	0056ca60	conflict		agree=0 disagree=1 class=119
+004f8698	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f86b0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f86f0	24	norm-exact-ambig-resolved	0056ca60	confirmed	0056ca60	E1=0 E2/E3=1
+004f8708	8	norm-exact-ambig-resolved	0056ca78	unconfirmed		class=61
+004f8710	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f8728	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+004f8a80	8	norm-exact-ambig-resolved	0056ca78	unconfirmed		class=61
+004f8aa0	56	norm-exact-ambiguous	005374b0	unconfirmed		class=5
+004f8ad8	32	norm-exact-ambiguous	005374e8	fixed	0056ce48	E=1
+004f8af8	32	norm-exact-ambiguous	00537508	fixed	0056ce68	E=4
+004f8b18	440	norm-exact-ambiguous	00537528	fixed	0056ce88	E=3
+004f9130	32	norm-exact-ambig-resolved	0056d4a0	confirmed	0056d4a0	E1=1 E2/E3=1
+004f9350	24	norm-exact-ambig-resolved	0056d6c0	confirmed	0056d6c0	E1=0 E2/E3=1
+004f9368	16	norm-exact-ambig-resolved	0056d6d8	confirmed	0056d6d8	E1=1 E2/E3=0
+004f93d0	64	norm-exact-ambig-resolved	0056d740	confirmed	0056d740	E1=1 E2/E3=3
+004f9528	104	norm-exact-ambig-resolved	0056d898	confirmed	0056d898	E1=0 E2/E3=1
+004f9590	104	norm-exact-ambig-resolved	0056d900	confirmed	0056d900	E1=1 E2/E3=1
+004f99e0	24	norm-exact-ambig-resolved	0056dd50	confirmed	0056dd50	E1=0 E2/E3=1
+004f99f8	24	norm-exact-ambig-resolved	0056dd68	confirmed	0056dd68	E1=0 E2/E3=1
+004f9a58	24	norm-exact-ambig-resolved	0056ddc8	confirmed	0056ddc8	E1=0 E2/E3=1
+004f9a70	24	norm-exact-ambiguous	00527b30	fixed	0056dde0	E=1
+004f9ae0	8	norm-exact-ambig-resolved	0056de50	confirmed	0056de50	E1=1 E2/E3=0
+004f9ae8	16	norm-exact-ambiguous	00537770	unconfirmed		class=15
+004f9af8	16	norm-exact-ambiguous	00537780	unconfirmed		class=18
+004f9b08	16	norm-exact-ambiguous	00537770	unconfirmed		class=15
+004f9b18	16	norm-exact-ambiguous	00537780	unconfirmed		class=18
+004f9b50	16	norm-exact-ambig-resolved	0056dec0	confirmed	0056dec0	E1=3 E2/E3=0
+004fb190	16	norm-exact-ambig-resolved	0056f500	confirmed	0056f500	E1=1 E2/E3=0
+004fb1a0	48	norm-exact-ambiguous	0056f510	unconfirmed		class=4
+004fb1d0	48	norm-exact-ambiguous	0056f510	unconfirmed		class=4
+004fb200	40	norm-exact-ambiguous	00547fd0	fixed	0056f570	E=1
+004fb228	40	norm-exact-ambiguous	00547fd0	fixed	0056f598	E=1
+004fb250	48	norm-exact-ambig-resolved	0056f5c0	confirmed	0056f5c0	E1=1 E2/E3=0
+004fb280	40	norm-exact-ambiguous	00547fd0	unconfirmed		class=21
+004fb2a8	40	norm-exact-ambiguous	00547fd0	unconfirmed		class=21
+004fb2d0	40	norm-exact-ambiguous	00547fd0	fixed	0056f640	E=1
+004fb2f8	40	norm-exact-ambiguous	00547fd0	unconfirmed		class=21
+004fb320	40	norm-exact-ambiguous	00547fd0	unconfirmed		class=21
+004fb348	40	norm-exact-ambiguous	00547fd0	unconfirmed		class=21
+004fb370	40	norm-exact-ambiguous	00547fd0	unconfirmed		class=21
+004fb398	40	norm-exact-ambiguous	00547fd0	fixed	0056f708	E=1
+004fb3c0	40	norm-exact-ambiguous	00547fd0	fixed	0056f730	E=1
+004fb3e8	40	norm-exact-ambiguous	00547fd0	fixed	0056f758	E=1
+004fb410	48	norm-exact-ambig-resolved	0056f780	confirmed	0056f780	E1=1 E2/E3=0
+004fb440	40	norm-exact-ambiguous	00547fd0	fixed	0056f7b0	E=1
+004fb468	40	norm-exact-ambiguous	00547fd0	fixed	0056f7d8	E=1
+004fb490	40	norm-exact-ambiguous	00547fd0	fixed	0056f800	E=1
+004fb4b8	40	norm-exact-ambiguous	00547fd0	fixed	0056f828	E=1
+004fb4e0	32	norm-exact-ambiguous	0053b2a0	conflict		agree=0 disagree=1 class=5
+004fb500	24	norm-exact-ambiguous	00578d80	unconfirmed		class=5
+004fb658	56	norm-exact-ambig-resolved	0056f9c8	confirmed	0056f9c8	E1=2 E2/E3=0
+004fb748	8	norm-exact-ambig-resolved	005793e0	unconfirmed		class=55
+004fbed0	8	norm-exact-ambig-resolved	00570240	confirmed	00570240	E1=1 E2/E3=0
+004fc048	8	norm-exact-ambig-resolved	005703b8	confirmed	005703b8	E1=1 E2/E3=0
+00500ae0	16	norm-exact-ambig-resolved	00574e50	unconfirmed		class=23
+00500dc8	8	norm-exact-ambig-resolved	00575138	unconfirmed		class=55
+00500dd0	56	norm-exact-ambig-resolved	00575140	confirmed	00575140	E1=0 E2/E3=2
+00500f68	8	norm-exact-ambig-resolved	00575138	unconfirmed		class=55
+005010a0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=16 class=119 callsite_p3=00575410(15)
+005010b8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+005010d0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+005010e8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00501100	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+00501118	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+00501130	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+00501148	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+005015d8	8	norm-exact-ambiguous	00539848	fixed	00575948	E=1
+005015e0	8	norm-exact-ambiguous	00539848	fixed	00575950	E=1
+005036b8	16	norm-exact-ambiguous	0049ff00	conflict		agree=0 disagree=1 class=23
+00503848	24	norm-exact-ambig-resolved	00577bb8	confirmed	00577bb8	E1=1 E2/E3=0
+00503860	16	norm-exact-ambig-resolved	00577bd0	confirmed	00577bd0	E1=1 E2/E3=0
+005038c0	56	norm-exact-ambig-resolved	00577c30	confirmed	00577c30	E1=2 E2/E3=0
+00503990	16	norm-exact-ambig-resolved	00577d00	confirmed	00577d00	E1=2 E2/E3=0
+00503a68	56	norm-exact-ambig-resolved	00577dd8	confirmed	00577dd8	E1=3 E2/E3=2
+005049f0	32	norm-exact-ambig-resolved	00578d60	confirmed	00578d60	E1=1 E2/E3=1
+00504a10	24	norm-exact-ambig-resolved	00578d80	confirmed	00578d80	E1=1 E2/E3=0
+00504b68	56	norm-exact-ambig-resolved	00578ed8	confirmed	00578ed8	E1=2 E2/E3=0
+00504d00	8	norm-exact-ambig-resolved	005793e0	unconfirmed		class=55
+00504d08	8	norm-exact-ambig-resolved	00579078	confirmed	00579078	E1=2 E2/E3=0
+00505070	8	norm-exact-ambig-resolved	005793e0	confirmed	005793e0	E1=1 E2/E3=0
+00506b20	88	norm-exact-ambig-resolved	0057ae90	confirmed	0057ae90	E1=1 E2/E3=0
+00506b78	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00506b80	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00506b88	16	norm-exact-ambig-resolved	0057aef8	confirmed	0057aef8	E1=0 E2/E3=1
+00506d80	8	norm-exact-ambig-resolved	0057b0f0	confirmed	0057b0f0	E1=1 E2/E3=0
+00506f40	8	norm-exact-ambig-resolved	0057b2b0	confirmed	0057b2b0	E1=1 E2/E3=0
+005072c0	8	norm-exact-ambiguous	00539848	fixed	0057b630	E=2
+005072c8	8	norm-exact-ambiguous	00539848	fixed	0057b638	E=2
+005072d0	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+005074a8	24	norm-exact-ambig-resolved	0057b818	confirmed	0057b818	E1=1 E2/E3=1
+005074f0	24	norm-exact-ambiguous	00527b30	fixed	0057b860	E=1
+00507508	24	norm-exact-ambig-resolved	0057b878	confirmed	0057b878	E1=1 E2/E3=0
+00507768	24	norm-exact-ambig-resolved	0057bad8	confirmed	0057bad8	E1=0 E2/E3=1
+00507948	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00507968	56	norm-exact-ambig-resolved	0057bcd8	unconfirmed		class=5
+005079a0	32	norm-exact-ambig-resolved	0057bd10	confirmed	0057bd10	E1=1 E2/E3=0
+005079c0	32	norm-exact-ambig-resolved	0057bd30	confirmed	0057bd30	E1=1 E2/E3=0
+005079e0	440	norm-exact-ambig-resolved	0057bd50	confirmed	0057bd50	E1=1 E2/E3=1
+00507db0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+005097e8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=3 class=119 callsite_p3=0057db58(3)
+00509910	16	norm-exact-ambiguous	00537770	unconfirmed		class=15
+00509e60	8	norm-exact-ambig-resolved	0057e1d0	confirmed	0057e1d0	E1=1 E2/E3=0
+0050a668	64	norm-exact-ambig-resolved	0057e9d8	confirmed	0057e9d8	E1=1 E2/E3=0
+0050a6a8	104	norm-exact-ambig-resolved	0057ea18	confirmed	0057ea18	E1=1 E2/E3=1
+0050a990	64	norm-exact-ambig-resolved	0057ed00	confirmed	0057ed00	E1=1 E2/E3=0
+0050a9d0	104	norm-exact-ambig-resolved	0057ed40	confirmed	0057ed40	E1=1 E2/E3=1
+0050ab98	112	norm-exact-ambig-resolved	0057ef08	confirmed	0057ef08	E1=1 E2/E3=3
+0050ad38	24	norm-exact-ambig-resolved	0057f0a8	confirmed	0057f0a8	E1=0 E2/E3=1
+0050ad50	48	norm-exact-ambig-resolved	0057f0c0	confirmed	0057f0c0	E1=1 E2/E3=0
+0050af58	48	norm-exact-ambig-resolved	0057f2c8	confirmed	0057f2c8	E1=1 E2/E3=1
+0050af88	48	norm-exact-ambig-resolved	0057f2f8	confirmed	0057f2f8	E1=1 E2/E3=1
+0050b290	112	norm-exact-ambig-resolved	0057f600	confirmed	0057f600	E1=0 E2/E3=3
+0050b3c0	16	norm-exact-ambig-resolved	0057f740	unconfirmed		class=23
+0050b3d0	16	norm-exact-ambig-resolved	0057f740	confirmed	0057f740	E1=27 E2/E3=0
+0050b3e0	24	norm-exact-ambig-resolved	0057f750	confirmed	0057f750	E1=0 E2/E3=1
+0050b9e8	32	norm-exact-ambig-resolved	0057fd58	confirmed	0057fd58	E1=1 E2/E3=1
+0050bca0	16	norm-exact-ambiguous	00537780	unconfirmed		class=18
+0050bee8	24	norm-exact-ambig-resolved	00580258	confirmed	00580258	E1=0 E2/E3=1
+0050c008	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00580378(2)
+0050c128	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+0050c218	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=3 class=119 callsite_p3=00580588(3)
+0050c360	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+0050c6b8	32	norm-exact-ambig-resolved	00580a28	confirmed	00580a28	E1=1 E2/E3=2
+0050c7a0	80	norm-exact-ambig-resolved	00580b10	confirmed	00580b10	E1=0 E2/E3=1
+0050c8b0	24	norm-exact-ambig-resolved	00580c20	confirmed	00580c20	E1=0 E2/E3=1
+0050c8c8	24	norm-exact-ambig-resolved	00580c38	confirmed	00580c38	E1=0 E2/E3=1
+0050c8e0	24	norm-exact-ambig-resolved	00580c50	confirmed	00580c50	E1=1 E2/E3=1
+0050c8f8	24	norm-exact-ambig-resolved	00580c68	confirmed	00580c68	E1=1 E2/E3=1
+0050c910	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+0050c928	24	norm-exact-ambiguous	00527b30	fixed	00580c98	E=2
+0050ca80	16	norm-exact-ambig-resolved	00580df0	confirmed	00580df0	E1=2 E2/E3=1
+0050ca90	16	norm-exact-ambig-resolved	00580e00	confirmed	00580e00	E1=0 E2/E3=1
+0050cb28	64	norm-exact-ambig-resolved	00580e98	confirmed	00580e98	E1=1 E2/E3=3
+0050cc08	64	norm-exact-ambig-resolved	00580f78	confirmed	00580f78	E1=1 E2/E3=2
+0050cce0	16	norm-exact-ambig-resolved	00580e00	conflict		agree=0 disagree=1 class=15
+0050ccf0	16	norm-exact-ambig-resolved	00580df0	conflict		agree=0 disagree=1 class=18
+0050cd80	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+0050cd98	24	norm-exact-ambig-resolved	00581108	confirmed	00581108	E1=1 E2/E3=1
+0050cdb0	24	norm-exact-ambiguous	00527b30	fixed	00581120	E=1
+0050cdd8	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+0050d110	56	norm-exact-ambig-resolved	00581480	unconfirmed		class=2
+0050d228	56	norm-exact-ambig-resolved	00581598	unconfirmed		class=2
+0050d370	8	norm-exact-ambig-resolved	005816e0	confirmed	005816e0	E1=2 E2/E3=0
+0050d3c0	24	norm-exact-ambig-resolved	00581760	unconfirmed		class=78
+0050d3d8	24	norm-exact-ambiguous	00581748	unconfirmed		class=78
+0050d3f0	24	norm-exact-ambiguous	00581748	unconfirmed		class=78
+0050d440	8	norm-exact-ambig-resolved	005817b0	unconfirmed		class=77
+0050d448	8	norm-exact-ambig-resolved	005817b8	unconfirmed		class=77
+0050d450	8	norm-exact-ambig-resolved	005817c0	unconfirmed		class=77
+0050e3a8	24	norm-exact-ambiguous	00580258	conflict		agree=0 disagree=1 class=78
+0050e450	24	norm-exact-ambig-resolved	005827c0	confirmed	005827c0	E1=0 E2/E3=1
+0050e468	24	norm-exact-ambig-resolved	005827d8	confirmed	005827d8	E1=1 E2/E3=1
+0050e488	24	norm-exact-ambig-resolved	005827f8	confirmed	005827f8	E1=1 E2/E3=1
+0050e4a0	24	norm-exact-ambig-resolved	00582810	confirmed	00582810	E1=0 E2/E3=1
+0050e4b8	8	norm-exact-ambig-resolved	00582828	confirmed	00582828	E1=6 E2/E3=0
+0050e4c8	24	norm-exact-ambig-resolved	00582838	confirmed	00582838	E1=0 E2/E3=1
+0050ea28	24	norm-exact-ambig-resolved	00582d98	confirmed	00582d98	E1=0 E2/E3=1
+0050ea40	24	norm-exact-ambig-resolved	00582db0	unconfirmed		class=78
+0050ea58	176	norm-exact-ambig-resolved	00582dc8	confirmed	00582dc8	E1=0 E2/E3=5
+0050eb08	176	norm-exact-ambig-resolved	00582e78	confirmed	00582e78	E1=0 E2/E3=5
+0050ed60	24	norm-exact-ambig-resolved	005830d0	confirmed	005830d0	E1=0 E2/E3=1
+0050edf8	24	norm-exact-ambig-resolved	005830d0	confirmed	005830d0	E1=0 E2/E3=1
+0050ee10	24	norm-exact-ambig-resolved	00583180	unconfirmed		class=119
+0050f538	24	norm-exact-ambig-resolved	005838a8	confirmed	005838a8	E1=0 E2/E3=1
+0050f550	24	norm-exact-ambig-resolved	005838a8	unconfirmed		class=78
+0050f8e8	24	norm-exact-ambig-resolved	00583c58	unconfirmed		class=78
+0050f900	24	norm-exact-ambig-resolved	00583c70	unconfirmed		class=78
+0050f918	24	norm-exact-ambig-resolved	00583c88	unconfirmed		class=78
+0050f930	24	norm-exact-ambig-resolved	00583ca0	unconfirmed		class=78
+0050f948	24	norm-exact-ambig-resolved	00583180	conflict		agree=0 disagree=1 class=119
+0050f960	24	norm-exact-ambig-resolved	00583180	conflict		agree=0 disagree=1 class=119
+0050fb48	24	norm-exact-ambig-resolved	00583180	unconfirmed		class=119
+0050fc48	24	norm-exact-ambig-resolved	00583fb8	unconfirmed		class=78
+0050fc60	24	norm-exact-ambig-resolved	00583fd0	unconfirmed		class=78
+0050fc78	24	norm-exact-ambig-resolved	00583fe8	unconfirmed		class=78
+0050fc90	24	norm-exact-ambig-resolved	00584000	unconfirmed		class=78
+0050fca8	24	norm-exact-ambig-resolved	00584018	unconfirmed		class=78
+00510078	24	norm-exact-ambig-resolved	005843e8	confirmed	005843e8	E1=1 E2/E3=1
+005103c0	24	norm-exact-ambig-resolved	00584730	confirmed	00584730	E1=0 E2/E3=1
+005103d8	24	norm-exact-ambig-resolved	00584748	confirmed	00584748	E1=1 E2/E3=1
+005103f0	24	norm-exact-ambig-resolved	00584760	confirmed	00584760	E1=1 E2/E3=1
+00510408	24	norm-exact-ambig-resolved	00584778	confirmed	00584778	E1=0 E2/E3=1
+00510420	24	norm-exact-ambig-resolved	00584790	confirmed	00584790	E1=0 E2/E3=1
+00510568	80	norm-exact-ambig-resolved	005848d8	confirmed	005848d8	E1=0 E2/E3=2
+005105b8	40	norm-exact-ambiguous	00584928	confirmed	00584928	E1=0 E2/E3=1
+005105e0	40	norm-exact-ambiguous	00584928	confirmed	00584928	E1=0 E2/E3=1
+00510608	40	norm-exact-ambig-resolved	00584978	confirmed	00584978	E1=0 E2/E3=1
+00510698	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+00510e30	16	norm-exact-ambig-resolved	005851a0	confirmed	005851a0	E1=2 E2/E3=0
+00510e40	16	norm-exact-ambig-resolved	005851b0	confirmed	005851b0	E1=16 E2/E3=0
+00510e50	16	norm-exact-ambig-resolved	005851c0	confirmed	005851c0	E1=0 E2/E3=1
+00510ee0	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00585250(1)
+005110f8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00511110	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00511148	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00511180	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+005111b8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+005111f0	24	norm-exact-ambig-resolved	00585560	confirmed	00585560	E1=0 E2/E3=1
+00511208	24	norm-exact-ambig-resolved	00585578	confirmed	00585578	E1=2 E2/E3=1
+005112b8	24	norm-exact-ambig-resolved	00585628	confirmed	00585628	E1=3 E2/E3=1
+005112d0	24	norm-exact-ambig-resolved	00585640	confirmed	00585640	E1=0 E2/E3=1
+005112e8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00585658(1)
+00511838	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00511900	32	norm-exact-ambig-resolved	00585c70	confirmed	00585c70	E1=0 E2/E3=1
+005119c8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00511bc8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119 callsite_p3=00585f38(1)
+00511d40	32	norm-exact-ambig-resolved	005860b0	confirmed	005860b0	E1=0 E2/E3=1
+00511d60	24	norm-exact-ambig-resolved	005860d0	confirmed	005860d0	E1=0 E2/E3=1
+00511dd0	8	norm-exact-ambig-resolved	00586140	confirmed	00586140	E1=3 E2/E3=0
+00511dd8	8	norm-exact-ambig-resolved	00586148	unconfirmed		class=77
+00511e88	8	norm-exact-ambig-resolved	005861f8	unconfirmed		class=77
+00511f78	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00511f80	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00511f88	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00511f90	8	norm-exact-ambiguous	0051da48	fixed	00586300	E=1
+00511fc0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00512068	32	norm-exact-ambig-resolved	005863d8	confirmed	005863d8	E1=0 E2/E3=1
+005120b0	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+005120b8	40	norm-exact-ambig-resolved	00586428	confirmed	00586428	E1=0 E2/E3=1
+005120e0	24	norm-exact-ambig-resolved	00586490	conflict		agree=0 disagree=1 class=119
+00512120	24	norm-exact-ambig-resolved	00586490	confirmed	00586490	E1=3 E2/E3=1
+00512150	24	norm-exact-ambig-resolved	00586490	conflict		agree=0 disagree=1 class=119
+00512238	24	norm-exact-ambig-resolved	005865a8	confirmed	005865a8	E1=1 E2/E3=1
+00512250	40	norm-exact-ambig-resolved	005865c0	confirmed	005865c0	E1=2 E2/E3=2
+00512278	40	norm-exact-ambig-resolved	005865e8	confirmed	005865e8	E1=0 E2/E3=2
+005122a0	24	norm-exact-ambig-resolved	00586610	confirmed	00586610	E1=2 E2/E3=1
+00512528	40	norm-exact-ambig-resolved	00586898	confirmed	00586898	E1=0 E2/E3=1
+005125e0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+00512698	8	norm-exact-ambig-resolved	00586a08	unconfirmed		class=55
+00513790	16	norm-exact-ambig-resolved	00587b00	confirmed	00587b00	E1=1 E2/E3=0
+00513a20	32	norm-exact-ambig-resolved	00587d90	confirmed	00587d90	E1=1 E2/E3=1
+00513a50	8	norm-exact-ambig-resolved	00587dc0	unconfirmed		class=61
+00513cb8	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00513cd8	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00513cf8	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00513d18	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00514048	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00514050	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005140c8	112	norm-exact-ambig-resolved	00588438	confirmed	00588438	E1=1 E2/E3=1
+00514138	112	norm-exact-ambig-resolved	005884a8	confirmed	005884a8	E1=1 E2/E3=1
+005141e8	8	norm-exact-ambig-resolved	00588558	confirmed	00588558	E1=1 E2/E3=0
+005141f0	8	norm-exact-ambig-resolved	00588560	unconfirmed		class=61
+00514328	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00514348	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00514368	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00514388	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+005143a8	8	norm-exact-ambig-resolved	00588718	unconfirmed		class=61
+005143b0	24	norm-exact-ambig-resolved	00588720	confirmed	00588720	E1=1 E2/E3=1
+005143c8	8	norm-exact-ambig-resolved	00588738	confirmed	00588738	E1=1 E2/E3=0
+00514c90	24	norm-exact-ambig-resolved	00589000	confirmed	00589000	E1=1 E2/E3=1
+00514ca8	24	norm-exact-ambig-resolved	00589018	confirmed	00589018	E1=5 E2/E3=1
+00514d68	24	norm-exact-ambig-resolved	005890d8	confirmed	005890d8	E1=1 E2/E3=1
+00514d80	24	norm-exact-ambig-resolved	005890f0	confirmed	005890f0	E1=3 E2/E3=1
+00515070	88	norm-exact-ambig-resolved	005893e0	confirmed	005893e0	E1=2 E2/E3=0
+00515858	8	norm-exact-ambig-resolved	00589bc8	unconfirmed		class=61
+005159c0	40	norm-exact-ambig-resolved	00589d30	confirmed	00589d30	E1=3 E2/E3=1
+005159e8	40	norm-exact-ambig-resolved	00589d58	confirmed	00589d58	E1=0 E2/E3=1
+00515b58	56	norm-exact-ambig-resolved	00589ec8	confirmed	00589ec8	E1=1 E2/E3=1
+00515b90	56	norm-exact-ambig-resolved	00589f00	confirmed	00589f00	E1=1 E2/E3=1
+00516228	8	norm-exact-ambig-resolved	0058a598	confirmed	0058a598	E1=1 E2/E3=0
+00516db8	24	norm-exact-ambig-resolved	0058b128	confirmed	0058b128	E1=0 E2/E3=1
+005178a0	16	norm-exact-ambig-resolved	0058bc10	confirmed	0058bc10	E1=0 E2/E3=1
+00517aa0	24	norm-exact-ambig-resolved	0058be10	confirmed	0058be10	E1=1 E2/E3=0
+00517ab8	24	norm-exact-ambig-resolved	0058be28	confirmed	0058be28	E1=1 E2/E3=0
+00517c18	16	norm-exact-ambig-resolved	0058bf88	confirmed	0058bf88	E1=2 E2/E3=0
+00517d18	24	norm-exact-ambig-resolved	0058c088	confirmed	0058c088	E1=1 E2/E3=1
+00517d30	24	norm-exact-ambig-resolved	0058c0a0	confirmed	0058c0a0	E1=1 E2/E3=1
+00517d48	32	norm-exact-ambig-resolved	0058c0b8	confirmed	0058c0b8	E1=1 E2/E3=2
+00517d68	24	norm-exact-ambig-resolved	0058c0d8	confirmed	0058c0d8	E1=1 E2/E3=1
+00517d80	8	norm-exact-ambiguous	00539848	fixed	0058c0f0	E=1
+00517d88	8	norm-exact-ambiguous	00539848	fixed	0058c0f8	E=1
+00517d90	24	norm-exact-ambig-resolved	0058c100	confirmed	0058c100	E1=20 E2/E3=1
+00517da8	24	norm-exact-ambig-resolved	0058c118	confirmed	0058c118	E1=20 E2/E3=1
+00517dc0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517dc8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517df8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517e00	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517e08	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517e10	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517e18	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517e20	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00517e70	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00517e90	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00517eb0	8	norm-exact-ambig-resolved	0058c220	unconfirmed		class=61
+00518008	8	norm-exact-ambig-resolved	0058c378	confirmed	0058c378	E1=1 E2/E3=0
+00518010	32	norm-exact-ambig-resolved	0058c380	confirmed	0058c380	E1=0 E2/E3=1
+00518030	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+00519000	8	norm-exact-ambig-resolved	0058d370	unconfirmed		class=7
+00519990	8	norm-exact-ambig-resolved	0058dd00	confirmed	0058dd00	E1=1 E2/E3=0
+00519c20	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+00519c88	24	norm-exact-ambig-resolved	0058dff8	confirmed	0058dff8	E1=1 E2/E3=1
+00519ca0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00519ca8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00519cb0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00519cb8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00519cc0	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00519ce0	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00519d00	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00519d20	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00519de8	8	norm-exact-ambig-resolved	0058e158	confirmed	0058e158	E1=1 E2/E3=0
+0051a6c8	8	norm-exact-ambig-resolved	0058ea38	confirmed	0058ea38	E1=1 E2/E3=0
+0051a6d0	32	norm-exact-ambig-resolved	0058ea40	confirmed	0058ea40	E1=0 E2/E3=1
+0051a6f0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+0051ed58	24	norm-exact-ambig-resolved	005930c8	confirmed	005930c8	E1=2 E2/E3=1
+0051ed70	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+0051ed78	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+0051ed80	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+0051ed88	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+0051ed90	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+0051edb0	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+0051fcc8	104	norm-exact-ambig-resolved	00594038	confirmed	00594038	E1=2 E2/E3=10
+0051fd30	104	norm-exact-ambig-resolved	005940a0	confirmed	005940a0	E1=6 E2/E3=10
+005207f8	16	norm-exact-ambig-resolved	00594b68	confirmed	00594b68	E1=0 E2/E3=1
+00520ca0	40	norm-exact-ambig-resolved	00595010	confirmed	00595010	E1=0 E2/E3=1
+00520cc8	40	norm-exact-ambig-resolved	00595038	confirmed	00595038	E1=0 E2/E3=1
+00521830	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=2 class=119 callsite_p3=00595ba0(1)
+00521848	8	norm-exact-ambiguous	00539848	unconfirmed		class=55
+00521ab8	40	norm-exact-ambig-resolved	00595e28	confirmed	00595e28	E1=0 E2/E3=1
+00521fd0	8	norm-exact-ambig-resolved	00596340	unconfirmed		class=77
+005230b8	16	norm-exact-ambig-resolved	00597428	confirmed	00597428	E1=2 E2/E3=0
+005230c8	16	norm-exact-ambig-resolved	00597438	confirmed	00597438	E1=5 E2/E3=0
+00523b10	24	norm-exact-ambig-resolved	00597e80	confirmed	00597e80	E1=1 E2/E3=0
+00524d38	24	norm-exact-ambig-resolved	005990a8	confirmed	005990a8	E1=0 E2/E3=1
+00525498	8	norm-exact-ambig-resolved	00599808	confirmed	00599808	E1=1 E2/E3=0
+00525c40	120	norm-exact-ambig-resolved	00599fb0	confirmed	00599fb0	E1=1 E2/E3=3
+00525d68	120	norm-exact-ambig-resolved	0059a0d8	confirmed	0059a0d8	E1=0 E2/E3=2
+00525de0	24	norm-exact-ambig-resolved	0059a150	confirmed	0059a150	E1=1 E2/E3=1
+00525e18	120	norm-exact-ambig-resolved	0059a188	confirmed	0059a188	E1=0 E2/E3=3
+00525fd0	32	norm-exact-ambig-resolved	0059a340	confirmed	0059a340	E1=0 E2/E3=1
+005261f0	24	norm-exact-ambig-resolved	0059a560	confirmed	0059a560	E1=3 E2/E3=1
+00527120	32	norm-exact-ambig-resolved	0059b490	confirmed	0059b490	E1=2 E2/E3=0
+00527720	32	norm-exact-ambiguous	0059ba90	confirmed	0059ba90	E1=8 E2/E3=1
+00527740	32	norm-exact-ambiguous	0059ba90	fixed	0059bab0	E=2
+00527aa0	8	norm-exact-ambig-resolved	0059be10	confirmed	0059be10	E1=1 E2/E3=0
+00527b18	8	norm-exact-ambig-resolved	0059be88	confirmed	0059be88	E1=1 E2/E3=0
+00527b20	8	norm-exact-ambig-resolved	0059be90	confirmed	0059be90	E1=1 E2/E3=0
+005280f8	24	norm-exact-ambig-resolved	0059c468	confirmed	0059c468	E1=0 E2/E3=2
+00528680	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528688	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005286d8	128	norm-exact-ambig-resolved	0059ca48	confirmed	0059ca48	E1=1 E2/E3=1
+00528758	8	norm-exact-ambig-resolved	0059cac8	confirmed	0059cac8	E1=1 E2/E3=0
+00528760	128	norm-exact-ambig-resolved	0059cad0	confirmed	0059cad0	E1=1 E2/E3=1
+005287e0	8	norm-exact-ambig-resolved	0059cb50	confirmed	0059cb50	E1=1 E2/E3=0
+005287e8	8	norm-exact-ambig-resolved	0059cb58	confirmed	0059cb58	E1=1 E2/E3=0
+005288d8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005288e0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005288e8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005288f0	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005288f8	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528900	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00528920	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00528940	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00528960	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00528980	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528988	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528990	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+005289f0	128	norm-exact-ambig-resolved	0059cd60	confirmed	0059cd60	E1=1 E2/E3=2
+00528ab8	128	norm-exact-ambig-resolved	0059ce28	confirmed	0059ce28	E1=1 E2/E3=1
+00528b38	8	norm-exact-ambig-resolved	0059cea8	confirmed	0059cea8	E1=1 E2/E3=0
+00528b40	8	norm-exact-ambiguous	0051da48	fixed	0059ceb0	E=1
+00528b48	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528b50	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528b58	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528b60	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528b68	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528b70	8	norm-exact-ambiguous	0051da48	unconfirmed		class=61
+00528b78	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00528b98	32	norm-exact-ambiguous	0059cc70	confirmed	0059cc70	E1=0 E2/E3=1
+00528c28	8	norm-exact-ambig-resolved	0059cf98	unconfirmed		class=61
+00528c30	16	norm-exact-ambig-resolved	0059cfa0	confirmed	0059cfa0	E1=1 E2/E3=0
+00528e20	16	norm-exact-ambig-resolved	0059d190	confirmed	0059d190	E1=1 E2/E3=0
+0052a438	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119 callsite_p3=0059e7a8(1)
+0052a490	8	norm-exact-ambig-resolved	0059e800	confirmed	0059e800	E1=1 E2/E3=0
+0052a498	88	norm-exact-ambig-resolved	0059e808	confirmed	0059e808	E1=1 E2/E3=5
+0052a580	40	norm-exact-ambig-resolved	0059e8f0	confirmed	0059e8f0	E1=1 E2/E3=3
+0052a660	8	norm-exact-ambig-resolved	0059e9d0	confirmed	0059e9d0	E1=1 E2/E3=0
+0052a898	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=7 class=119 callsite_p3=0059ec08(7)
+0052ab98	32	norm-exact-ambig-resolved	0059ef08	confirmed	0059ef08	E1=0 E2/E3=1
+0052abb8	32	norm-exact-ambig-resolved	0059ef28	confirmed	0059ef28	E1=0 E2/E3=1
+0052abd8	32	norm-exact-ambig-resolved	0059ef48	confirmed	0059ef48	E1=0 E2/E3=1
+0052ad10	8	norm-exact-ambig-resolved	0059f080	confirmed	0059f080	E1=1 E2/E3=0
+0052ad18	8	norm-exact-ambig-resolved	0059f088	unconfirmed		class=47
+0052ad50	8	norm-exact-ambig-resolved	0059f0c0	unconfirmed		class=47
+0052b670	16	norm-exact-ambig-resolved	0059f9e0	confirmed	0059f9e0	E1=1 E2/E3=0
+0052b720	24	norm-exact-ambig-resolved	0059fa90	confirmed	0059fa90	E1=1 E2/E3=3
+0052b9e0	16	norm-exact-ambiguous	00537770	fixed	0059fd50	E=1
+0052b9f0	16	norm-exact-ambiguous	00537780	fixed	0059fd60	E=1
+0052ba00	16	norm-exact-ambiguous	00537770	fixed	0059fd70	E=1
+0052ba10	16	norm-exact-ambiguous	00537780	fixed	0059fd80	E=1
+0052ba40	8	norm-exact-ambig-resolved	0059fdb0	confirmed	0059fdb0	E1=1 E2/E3=0
+0052ba48	8	norm-exact-ambig-resolved	0059fdb8	confirmed	0059fdb8	E1=1 E2/E3=0
+0052bae0	8	norm-exact-ambig-resolved	0059fe50	confirmed	0059fe50	E1=1 E2/E3=0
+0052bae8	8	norm-exact-ambig-resolved	0059fe58	unconfirmed		class=77
+0052bbb8	8	norm-exact-ambig-resolved	0059ff28	unconfirmed		class=47
+0052bbc0	8	norm-exact-ambig-resolved	0059ff30	unconfirmed		class=77
+0052bbc8	8	norm-exact-ambig-resolved	0059ff38	unconfirmed		class=47
+0052bbd0	8	norm-exact-ambig-resolved	0059ff40	unconfirmed		class=77
+0052bbd8	24	norm-exact-ambig-resolved	0059ff48	confirmed	0059ff48	E1=0 E2/E3=1
+0052bbf0	24	norm-exact-ambig-resolved	0059ff60	unconfirmed		class=78
+0052bc28	24	norm-exact-ambig-resolved	0059ff98	confirmed	0059ff98	E1=1 E2/E3=1
+0052bc40	24	norm-exact-ambig-resolved	0059ffb0	confirmed	0059ffb0	E1=1 E2/E3=1
+0052bc98	24	norm-exact-ambiguous	0059ff98	unconfirmed		class=78
+0052bcc0	8	norm-exact-ambig-resolved	005a0030	unconfirmed		class=47
+0052bcc8	8	norm-exact-ambig-resolved	005a0038	unconfirmed		class=77
+0052bcd0	8	norm-exact-ambig-resolved	005a0040	unconfirmed		class=47
+0052bcd8	8	norm-exact-ambig-resolved	005a0048	confirmed	005a0048	E1=1 E2/E3=0
+0052be98	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119
+0052beb0	24	norm-exact-ambiguous	00527b30	unconfirmed		class=119
+0052bec8	24	norm-exact-ambig-resolved	005a0238	confirmed	005a0238	E1=1 E2/E3=1
+0052bee0	24	norm-exact-ambig-resolved	005a0250	confirmed	005a0250	E1=1 E2/E3=1
+0052bef8	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119 callsite_p3=005a0268(1)
+0052bf50	8	norm-exact-ambig-resolved	005a02c0	confirmed	005a02c0	E1=1 E2/E3=0
+0052bf58	88	norm-exact-ambig-resolved	005a02c8	confirmed	005a02c8	E1=1 E2/E3=4
+0052c018	40	norm-exact-ambig-resolved	005a0388	confirmed	005a0388	E1=1 E2/E3=3
+0052c318	24	norm-exact-ambiguous	00527b30	conflict		agree=0 disagree=1 class=119 callsite_p3=005a0688(1)
+0052c870	16	norm-exact-ambig-resolved	005a0be0	confirmed	005a0be0	E1=0 E2/E3=1
+0052c880	16	norm-exact-ambig-resolved	005a0bf0	confirmed	005a0bf0	E1=1 E2/E3=0
+0052cde8	16	norm-exact-ambig-resolved	005a1158	confirmed	005a1158	E1=1 E2/E3=0
+0052d408	24	norm-exact-ambig-resolved	005a1778	confirmed	005a1778	E1=1 E2/E3=1
+0052d7f8	24	norm-exact-ambig-resolved	005a1b68	unconfirmed		class=119
+0052d980	32	norm-exact-ambig-resolved	005a1cf0	unconfirmed		class=2

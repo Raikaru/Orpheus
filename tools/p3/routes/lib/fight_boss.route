@@ -1,0 +1,39 @@
+# lib/fight_policy.route for the High Priestess, with the one Revival Bead of the bag: the first turn a party member is dead (`anydead`) the hero uses the Item command (Skill is entry 1 of the
+# wheel, Item entry 2: `down`; the list is Snuff Soul, Revival Bead: `down`) on the first target the game offers, goes back to Skill (`up`) and continues with the plain policy.
+label skill
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout1 if battle=allout
+goto panic if herobad
+goto revive if anydead
+press cross
+sleep 30
+press cross
+sleep 30
+press cross
+sleep 90
+goto skill
+label allout1
+press cross
+sleep 100
+goto skill
+label panic
+include fight_policy.route
+goto done
+label revive
+press down
+sleep 14
+press cross
+sleep 40
+press down
+sleep 12
+press cross
+sleep 40
+press cross
+sleep 120
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+press up
+sleep 20
+include fight_policy.route
+label done

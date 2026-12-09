@@ -1,0 +1,36 @@
+# tartarus-entrance-6-6-strong (the Entrance of the night of 6/6 after a long levelling night: levelling-night-6-6.route --save-out) -> the night ends (lib/entrance_to_dorm.route) -> 6/7 the bed -> 6/8 the school at night, the Arqa
+# floors, Fuuka (lib/to_emperor.route) -> the Emperor and the Empress with $POLICY after $W flips at the first wheel (default lib/bt_emperor_aff.route: the foes' affinities are read from the game) -> Classroom 2-F on 6/9 After School
+# with control, `exit 0`; a lost fight is the game's Game Over -> LOAD DATA -> the Entrance save (`exit 7`, `log LOST`; $TRIES attempts, `inc 0`, each waits 50 flips longer). ROUTE_PARAMS="W=0 POLICY=bt_emperor_aff TRIES=1".
+default W 0
+default POLICY bt_emperor_aff
+default TRIES 1
+include lib/load_slot1.route
+zero 0
+label attempt
+zero 1                                       # counter 1: the Emperor casts of this fight (lib/bt_emperor*.route)
+assert field=f032_002 control
+include lib/entrance_to_dorm.route
+include lib/to_emperor.route
+log emperor-start
+sleep $W
+goto v0 if !ctr0>=1
+sleep 50
+goto v0 if !ctr0>=2
+sleep 50
+label v0
+include lib/$POLICY.route
+log emperor-fight-over
+talk idle=60 until control or field=f032_002 control timeout=12000
+goto lost if field=f032_002 control
+assert field=f006_003 control
+assert date=6/9
+log after-emperor
+exit 0
+label lost
+log LOST
+inc 0
+goto giveup if ctr0>=$TRIES
+goto attempt
+label giveup
+log GIVEUP
+exit 7

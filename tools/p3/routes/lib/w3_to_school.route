@@ -1,0 +1,11 @@
+# From the lounge with control on an Evening (a loaded fixture): the room door, the bed (Go back / Sleep earlier: `talk`), the day passes (the morning, the classes) to After School in Classroom 2-F with control
+# (a school day: lib/to_evening.route's `school` state). On a day off the control comes back in the room instead (`goto ^freeday`).
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+goto ^freeday if field=f007_001 control
+wait field=f006_003 control timeout=600

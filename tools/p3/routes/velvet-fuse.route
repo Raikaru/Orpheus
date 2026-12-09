@@ -1,0 +1,43 @@
+# The Velvet Room's fusions (fixture rd-u38az6-1102-Save0-11-2: an authentic FES save, 11/2 Dark Hour at the Tartarus Entrance, PLv 47, a full stock of 12 Personas: Orpheus 13, Principality 19, Narcissus 29, Take-Mikazuchi 26 ...):
+# Igor's menu (Fuse Personas), the spread menu, a normal (2 card) fusion Orpheus + Narcissus -> Unicorn, a Triangle (3 card) fusion Principality + Take-Mikazuchi + Lamia -> Loa, back out of the spread menu.
+# The first fusion of this route crashed the port twice (docs/p3/bug-classes.md class 10: FUN_003c60f0's exit callback, psModelCreateTask's RwMatrixRotate): it is the regression route of both rows.
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+log SPREAD normal
+press cross
+sleep 100
+press cross
+sleep 100
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 60
+include lib/vr_fuse_commit.route
+log FUSED 2-way
+press right
+sleep 30
+press cross
+sleep 100
+press cross
+sleep 100
+press down
+sleep 20
+press cross
+sleep 100
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 60
+include lib/vr_fuse_commit.route
+log FUSED 3-way
+exit 0

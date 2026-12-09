@@ -1,0 +1,12 @@
+# The COMMAND menu's "BACK TO TITLE" in a town scene (w4routes): fixture gf-p3v-15538-Save7-11-1 (Sun 11/1 afternoon, 1F Lounge, PLv 51). lib/w4_system_title.route: the field's shutdown through the field root's `shouldShutdown`
+# (`K_Field_RequestShutdown`: no dungeon task), the title screen with "PRESS ANY BUTTON" (`title=8`). Exit 0 at the title; 3 = it did not come.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+hold up 12
+sleep 40
+include lib/w4_system_title.route
+log W4 title
+exit 0
+label notitle
+log W4 no-title
+exit 3

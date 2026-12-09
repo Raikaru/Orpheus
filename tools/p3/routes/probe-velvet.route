@@ -1,0 +1,22 @@
+# Probe (nothing saved): the Velvet Room from the Tartarus Entrance (hit box 3402 `into_velvet_room`, (-909,3,652), prompt 4, mode 1, area 2): shots of Igor's menu and the fusion screens.
+include lib/load_slot1.route
+wait field=f032_002 control timeout=3000
+teleport -909 3 652 nudge=left post=3 press=cross
+sleep 60
+wait prompt timeout=40 stable=1 else=nop
+label nop
+spam cross every=40 until proc=into_velvet_room timeout=300 else=nop2
+label nop2
+sleep 200
+shot v1
+talk idle=40 until choice_ready timeout=1500 else=nc
+label nc
+sleep 100
+shot v2
+press cross
+sleep 120
+shot v3
+press cross
+sleep 150
+shot v4
+exit 0

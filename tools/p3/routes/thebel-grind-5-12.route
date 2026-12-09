@@ -1,0 +1,20 @@
+# Probe: dorm-5-11-evening -> 5/12 Evening in the lounge (lib/sleep_day.route) -> Mitsuru: "Go to Tartarus tonight" (lib/tartaros_mitsuru.route) -> Thebel (lib/tartaros_gate, _first_fight, _floors: the first fight moves
+# the wheel from Item, where the save left it, to Skill) -> the Entrance again -> "return to the dorm" (lib/entrance_to_dorm.route).
+include lib/load_slot1.route
+include lib/sleep_day.route
+include lib/tartaros_mitsuru.route
+goto go if field=f032_002
+log no-mitsuru
+exit 3
+label go
+log at-entrance
+shot entrance
+include lib/tartaros_gate.route
+include lib/tartaros_first_fight.route
+include lib/tartaros_floors.route
+log back-at-entrance
+include lib/status_shot.route
+include lib/entrance_to_dorm.route
+log back-home
+shot home
+exit 0

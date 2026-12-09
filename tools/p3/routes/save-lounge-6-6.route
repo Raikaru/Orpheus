@@ -1,0 +1,28 @@
+# From dorm-5-11-evening (the lounge on 5/11 (M) Evening, after the 5/9 operation) the day loop (lib/sleep_day.route, which ends with lib/to_evening.route: lounge, Classroom 2-F after school,
+# the room on a day off) to 6/6 (Sa, day 62), the last evening in the lounge before the full moon of 6/8 (6/7 is a day off: no lounge evening), and its sign-in sheet: Save slot 1
+# (overwrite Yes). Fixture `dorm-6-6-evening`.
+include lib/load_slot1.route
+label loop
+goto done if day=62
+include lib/sleep_day.route
+goto loop
+label done
+assert field=f007_002 control
+assert date=6/6
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500        # "What will you do?" Save / Go back to your room / Do nothing
+press cross                                                # Save
+sleep 150
+shot sv-slots
+press cross                                                # slot 1
+sleep 80
+shot sv-overwrite
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+shot sv-saved
+press cross                                                # "Save successful."
+wait control timeout=600
+shot sv-end
+exit 0

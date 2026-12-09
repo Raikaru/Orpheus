@@ -1,0 +1,14 @@
+# lib/w4_talk_npc.route X= Z= [Y=] [D=] (w4routes): talk to the NPC at ($X, $Y, $Z) (lib/w3_npc.route: standing points beside it and the four facings until a prompt shows, then Cross), play its pages with `talk` until the
+# control returns (the first answer of every choice), and go on whether or not an NPC was there (`log W4 npc-missing X Z` when no standing point gave a prompt). The probe of each NPC of a scene by its position (P4PC_SCENE_LOG=1 lists them).
+default D 90
+default Y 3
+include w3_npc.route X=$X Y=$Y Z=$Z D=$D
+talk idle=60 until control timeout=3000 else=cancel
+goto end
+label cancel
+log W4 talk-cancel $X $Z
+spam circle every=30 until control timeout=2500
+goto end
+label nonpc
+log W4 npc-missing $X $Z
+label end

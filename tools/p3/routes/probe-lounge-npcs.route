@@ -1,0 +1,12 @@
+# Probe (nothing saved): three days of lib/sleep_day.route from dorm-5-11-evening-b: the lounge's NPC lists (P4PC_SCENE_LOG=1: `[scene RES t=3 ...]`) of 5/12, 5/13, 5/14 Evening.
+include lib/load_slot1.route
+include lib/sleep_day.route
+log day1
+sleep 100
+include lib/sleep_day.route
+log day2
+sleep 100
+include lib/sleep_day.route
+log day3
+sleep 100
+exit 0

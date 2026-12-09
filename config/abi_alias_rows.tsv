@@ -1,0 +1,25 @@
+# Linker aliases whose row is their target's but that no name table reaches (tools/p3/p4rw_abi.py copies the row of the target to the alias; tools/p3/check_alias_rows.py
+# fails the build for an alias with another row or none): `alias<TAB>target`. The aliases are those of the tables step (tools/gen_port.py tables: a Ghidra `LAB_` label, an
+# m2c `func_<addr>` name of a compiled function the symbol lists name differently, an API name the P4 RenderWare library defines, the library's own m2c names).
+LAB_0035aa10	PrimInterpCompose
+RpMaterialCreate	p4rw_RpMaterialCreate
+RwFrameRegisterPlugin	p4rw_RwFrameRegisterPlugin
+RwFreeListForAllUsed	p4rw_RwFreeListForAllUsed
+func_00556608	cvFsExecServer
+func_005622b8	SJRBF_Init
+func_00562ec0	SJUNI_Init
+p4rw_RemoveIntcHandler	FUN_00502e60_RemoveIntcHandler
+p4rw__rpCreatePlatformAtomicPipelines	func_004a5330
+p4rw__rpCreatePlatformMaterialPipelines	func_004a5210
+p4rw__rpCreatePlatformWorldSectorPipelines	func_004a52a0
+p4rw__rpDestroyPlatformAtomicPipelines	func_004a5320
+p4rw__rpDestroyPlatformMaterialPipelines	func_004a5200
+p4rw__rpDestroyPlatformWorldSectorPipelines	func_004a5290
+p4rw_func_003e8930	p4rw_RwEngineRegisterPlugin
+p4rw_func_003e8960	p4rw_RwEngineGetPluginOffset
+p4rw_func_003e8970	p4rw_RwEngineGetVideoModeInfo
+p4rw_func_003e89c0	p4rw_RwEngineGetCurrentVideoMode
+p4rw_func_003f6800	func_004d8320
+p4rw_func_0044b968	func_0052ea30
+ADXAMP_SetSfreq	func_00535da8
+FUN_00535da8	func_00535da8

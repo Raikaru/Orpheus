@@ -1,0 +1,42 @@
+# DEBUG-ASSISTED: the fixture after the 6/8 operation. The PLv 8 party cannot beat the Emperor and Empress (june-6-6-emperor-fight.route: lost), so this route gives both foes 1 hit point with the
+# debug step `foehp 1` (src/platform/pad/input_script.c, like `teleport`) when the first wheel is up and lets the party win in the game's own way: the result screens (EXP, level ups), the
+# scenes after the battle (the Entrance f032_002, the school gate on 6/9 morning), Classroom 2-F on 6/9 (Tu) After School with control, then lib/to_evening.route (the walk home) to the lounge
+# of 6/9 Evening and its sign-in sheet: Save slot 1 (overwrite Yes). Fixture `dorm-6-9-evening-dbg` (hero 155/107; NOT a played fight: the party's levels are those of dorm-6-6-evening).
+include lib/load_slot1.route
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+include lib/free_day.route
+include lib/school_to_lounge.route
+include lib/school_night.route
+include lib/arqa.route
+log emperor-start
+foehp 1
+include lib/bt_policy.route              # state-keyed: it reads the wheel's cursor. The fixture dorm-6-6-evening opens the wheel on Item and lib/arqa.route no longer presses `up` to Skill, so lib/fight_boss.route's Cross opened the item list and the fight hung there (step 94 of remote-rc1-t2-sl69d-lx.out)
+log emperor-fight-over
+talk idle=60 until control timeout=20000
+include lib/to_evening.route
+assert field=f007_002 control
+assert date=6/9
+log sheet-date
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500        # "What will you do?" Save / Go back to your room / Do nothing
+press cross                                                # Save
+sleep 150
+shot sv-slots
+press cross                                                # slot 1
+sleep 80
+shot sv-overwrite
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+shot sv-saved
+press cross                                                # "Save successful."
+wait control timeout=600
+shot sv-end
+exit 0

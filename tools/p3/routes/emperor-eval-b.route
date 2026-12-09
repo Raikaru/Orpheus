@@ -1,0 +1,32 @@
+# EVAL copy of june-6-8-fight-bt.route (one fixed policy, no variants, one attempt): tartarus-entrance-6-6-l10 (the Entrance of the night of 6/6, protagonist PLv 10) -> the night ends, 6/7 the bed, 6/8 the school at night, the Arqa floors, Fuuka (lib/to_emperor.route) -> the Emperor and Empress with
+# the state-keyed policy lib/bt_emperor.route (lib/bt_emperor_variants.route: a different choice per attempt) -> Classroom 2-F on 6/9 After School with control. A lost fight is the game's own Game Over -> LOAD DATA ->
+# the Entrance save again (`goto lost`): the attempt counter (`inc 0`) picks the next variant, `$TRIES` attempts at most (exit 8). $W: flips waited at the first wheel (the sweep of docs/p3/M3-REPORT.md "July").
+# ROUTE_PARAMS="LOST=exit" ends the run with exit 7 at the first lost fight (the first attempt's outcome only).
+default W 80
+default TRIES 1
+default LOST retry
+include lib/load_slot1.route
+label attempt
+log attempt
+zero 1
+assert field=f032_002 control
+include lib/entrance_to_dorm.route
+include lib/to_emperor.route
+log emperor-start
+sleep $W
+include lib/bt_emperor_b.route
+label afterfight
+log emperor-fight-over
+talk idle=60 until control or field=f032_002 control timeout=12000
+goto lost if field=f032_002 control
+assert field=f006_003 control
+assert date=6/9
+log after-emperor
+exit 0
+label lost
+inc 0
+goto giveup if ctr0>=$TRIES
+include lib/bt_lost_$LOST.route
+label giveup
+log GIVEUP
+exit 8

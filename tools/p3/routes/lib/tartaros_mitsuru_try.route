@@ -1,0 +1,30 @@
+# lib/tartaros_mitsuru.route with every wait bounded: the way to the Entrance by Mitsuru's menu ("Go to Tartarus tonight", the second entry), or `goto ^none` (a label of the includer) when she is not in the lounge
+# (neither on the sofa of 5/12 nor in the armchair of 4/22 and 6/6), when her menu does not come up, or when the night is closed (the exams: the page that answers is not the clock). The lounge has control again at
+# the label `none`'s jump. Added by an earlier batch for the levelling nights (lib/tartaros_night.route): the day loop must not fail on a day she is away.
+teleport 506 3 -30 nudge=up post=0
+wait prompt timeout=40 stable=1 else=armchair
+press cross
+spam cross every=40 until choice_ready timeout=300 else=armchair
+goto menu
+label armchair
+talk idle=60 until control timeout=1500 else=out
+teleport 400 3 415 nudge=left post=3 press=cross
+spam cross every=40 until choice_ready timeout=300 else=out
+label menu
+sleep 40
+press down
+sleep 20
+press cross
+talk idle=60 until field=f032_002 control timeout=3000 else=out
+goto fin
+label out
+# the menu is up again (or still): `up` wraps to its last entry, "Done"; then the farewell page
+wait choice_ready timeout=900 else=out3
+sleep 20
+press up
+sleep 30
+press cross
+label out3
+talk idle=60 until control timeout=2000
+goto ^none
+label fin

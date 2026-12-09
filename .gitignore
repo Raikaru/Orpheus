@@ -1,0 +1,33 @@
+/build/
+/dist/
+/logs/
+/out/
+/disc/
+/.ccache/
+__pycache__/
+
+# Game data, saves, captures and keys never belong in this repository.
+*.iso
+*.cvm
+SLUS_217.82
+SLUS_216.21
+*.ps2
+*.max
+*.cbs
+*.psv
+*.psu
+*.mcd
+*.mc2
+*.p2s
+scph*.bin
+*.NVM
+*.MEC
+*.p12
+*.jks
+*.keystore
+*.ram
+.env
+tools/p3/remote/izrwc-*.tar
+
+# retail oracle: local configuration of the machine (paths of the ISO, BIOS, p4hook)
+/tools/p3/oracle/oracle.json

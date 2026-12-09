@@ -1,0 +1,6 @@
+# Probe (nothing saved): the Tartarus Entrance's scene dump (P4PC_SCENE_LOG=1: hit boxes, NPCs, the procedure names).
+include lib/load_slot1.route
+wait field=f032_002 control timeout=3000
+hold up 12
+sleep 60
+exit 0

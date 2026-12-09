@@ -1,0 +1,23 @@
+# Parts of unity units: `#include`d .c files (and the .inc fragment of two units) that the mirror pastes into their unit and deletes (tools/p3_mirror.py flatten_unity).
+src/Camp/_h_camp_comu.c
+src/Camp/_h_camp_fr_status.c
+src/Camp/_h_camp_persona.c
+src/Camp/_h_camp_status.c
+src/Camp/_h_camp_system.c
+src/Event/Fcl/fclBankManager.c
+src/Event/Fcl/fclCombine.c
+src/Event/Fcl/fclCombineList.c
+src/Event/Fcl/fclCombineMisc.c
+src/Event/Fcl/fclDrawSprite.c
+src/Event/Fcl/fclMisc.c
+src/Event/Fcl/fclShop.c
+src/Event/Fcl/fclShopBGManager.c
+src/Event/Fcl/fclShopMisc.c
+src/Event/mt_evtCutin.c
+src/Graphics/Effect/eff_after_geometry.inc
+src/Kosaka/Field/k_enemy.c
+src/Main/Battle/Data/datPersona.c
+src/Main/g_data_2.c
+src/_frFont.c
+src/_frFontEx.c
+src/h_cutin.c

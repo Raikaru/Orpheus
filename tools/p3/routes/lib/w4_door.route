@@ -1,0 +1,20 @@
+# lib/w4_door.route X= Z= FIELD= [Y=] (w4routes): a door that changes the scene (a `mode 1` hit box with a destination and no script: the roof door, a room's door, a bath) by its centre: the hero is teleported onto it and
+# presses Cross facing each of the four directions in turn until the field $FIELD (f006_004) is the scene with control; the next scene's first controller update is a `hold up 12` (the scene dump of P4PC_SCENE_LOG=1 needs it).
+# `goto ^nodoor` (the includer's label) when no facing opened it.
+default Y 3
+teleport $X $Y $Z nudge=up post=2
+spam cross every=40 until field=$FIELD control timeout=200 else=d2
+goto ok
+label d2
+teleport $X $Y $Z nudge=left post=2
+spam cross every=40 until field=$FIELD control timeout=200 else=d3
+goto ok
+label d3
+teleport $X $Y $Z nudge=down post=2
+spam cross every=40 until field=$FIELD control timeout=200 else=d4
+goto ok
+label d4
+teleport $X $Y $Z nudge=right post=2
+spam cross every=40 until field=$FIELD control timeout=300 else=^nodoor
+label ok
+hold up 12

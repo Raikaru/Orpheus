@@ -1,0 +1,99 @@
+# The Emperor (enemy id 258) and the Empress (257) of 6/8, the hero's state-keyed policy (docs/p3/M3-REPORT.md "July"; guides: Megami Tensei Wiki "Arcana Emperor" / "Arcana Empress", GameFAQs "BOSS -- EMPRESS & EMPEROR":
+# the Emperor starts weak to the four elements and null to Slash/Strike/Pierce, the Empress the reverse, Paradigm Shift swaps them; the Empress' Magaru is what wipes the party). From a hero turn, by what the party
+# and the foes say at that moment (the bag of tartarus-entrance-6-6-l10: Medicine 4001, Snuff Soul 4004, Revival Bead 4009; Orpheus Lv 7: Agi 1, Bash 112, Tarunda 206):
+#   1. ailment: Attack      2. a dead ally and a bead: the bead      3. SP under 8 and a Snuff Soul: the soul      4. hero under $HEALHP HP, Junpei / Akihiko under $ALLYHP: Medicine on him (while the bag has one)
+#   5. the Empress alive and the hero over 20 HP (Bash costs 11 HP): Bash at her (Strike: the Empress is weak to it)      6. otherwise the Emperor alone: the cast sequence of the old search (an earlier batch: a knock-down is the All-Out Attack prompt),
+#      A A B B A B B T B A (Agi 1, Bash 112, Tarunda 206) then Agi, by the counter 1 (`inc 1`: the Emperor casts so far); a mixed sequence because Paradigm Shift swaps what he is weak to (Agi only never wins), Bash when the hero has no SP
+# $FIRST = 1 (bt_emperor_first_1.route; 0 = no special first turn): the first turn is Tarunda on the Emperor ("Decreases 1 foe's Attack": Swift Strike and Fatal End are his big hits; the old policy's winning opening). Ends when the battle is over.
+default HEALHP 70
+default ALLYHP 45
+default FIRST 1
+include bt_emperor_first_$FIRST.route
+label turn
+talk idle=60 nomenu until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=turn
+goto atk if herobad
+goto revive if anydead have=4009
+goto soul if herosp<8 have=4004
+goto med if herohp<$HEALHP have=4001
+goto medj if bpc5<$ALLYHP have=4001
+goto meda if bpc7<$ALLYHP have=4001
+goto cast
+label revive
+include bt_revive.route
+label soul
+include bt_soul.route
+label med
+include bt_med.route WHO=1
+label medj
+include bt_med.route WHO=5
+label meda
+include bt_med.route WHO=7
+label cast
+goto bash if efoe257 !herohp<20
+goto agi
+label bash
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=257
+goto turn
+label agi
+inc 1
+goto seq if !herosp<4
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label seq
+goto q9 if ctr1>=10
+goto q8 if ctr1>=9
+goto q7 if ctr1>=8
+goto q6 if ctr1>=7
+goto q5 if ctr1>=6
+goto q4 if ctr1>=5
+goto q3 if ctr1>=4
+goto q2 if ctr1>=3
+goto q1 if ctr1>=2
+goto qa
+label q1
+goto qa
+label q2
+goto qb
+label q3
+goto qb
+label q4
+goto qa
+label q5
+goto qb
+label q6
+goto qb
+label q7
+goto qt
+label q8
+goto qb
+label q9
+goto qa
+label qa
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=258
+goto turn
+label qb
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label qt
+include bt_skill.route SKILL=206
+include bt_aim.route TGT=258
+goto turn
+label atk
+include bt_attack.route
+include bt_first.route
+goto turn
+label allout
+press cross
+sleep 100
+goto turn
+label fail
+include bt_backout.route
+goto turn
+label done

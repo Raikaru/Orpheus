@@ -1,0 +1,19 @@
+# Probe: tartarus-entrance-6-6 -> Thebel 10F (f051_002) by the stairs -> the guardian's box 3401 (`tartaros_battle_01`, flag 3536: 3 Dancing Hands) -> the fight with Bash -> the level and the experience.
+include lib/load_slot1.route
+include lib/tartaros_gate.route
+label climb
+goto at10 if floor=10
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto climb
+label at10
+sleep 100
+log at-10F
+teleport hit 3401 nudge=up post=3
+talk idle=60 until battle timeout=600
+log guardian-fight
+include lib/fight_bash.route
+talk idle=60 until control or field=f007_002 control timeout=8000
+log guardian-over
+exit 0

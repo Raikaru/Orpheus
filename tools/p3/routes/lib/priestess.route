@@ -1,0 +1,15 @@
+# The 5/9 operation, from the Monorail Bridge (f031_001, Dark Hour, control) to the Priestess: the box 3401 (auto, script eve_147) starts the cut-in and sends the team into the 10th/11th Carriage
+# (f031_002); its forward door is the hit box 3400 (`dunge_fmove_6to5`, prompt 4, mode 1: walk into it with `up` and press Cross); the 8th/9th Carriage (f031_003) has the zone 3402 (`eve_149`, auto,
+# flag 3634): Yukari, Mitsuru "Watch out! Behind you!!" and the Priestess fight (two crowned Shadows, the hero and Yukari only: Junpei is not there, `jyunpeiinai`). A lost fight is the Game Over of
+# the game: Igor, the memory card, LOAD DATA; `talk` takes slot 1 (the save of 5/8 Evening) and the lounge is back.
+wait field=f031_001 control timeout=600
+hold up 6
+teleport hit 3401 nudge=up post=3
+talk idle=60 until field=f031_002 control timeout=6000
+hold up 6
+teleport hit 3400 off=-100,0 nudge=up post=0                 # the door of the 10th/11th Carriage
+hold up until prompt timeout=100
+press cross
+talk idle=60 until field=f031_003 control timeout=6000
+hold up 6
+teleport hit 3402 nudge=up post=3                            # eve_149: the Priestess

@@ -1,0 +1,3 @@
+# The hero's turn, part 2 without a choice: Cross on the unit the cursor starts on.
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail

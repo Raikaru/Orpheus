@@ -1,0 +1,6 @@
+# The hero's turn, part 1 with the Attack command (the weapon): from a ready command wheel to the target cursor.
+wait wheel_ready stable=3 timeout=1500 else=^fail
+nav down until wheel=0 timeout=900 else=^fail
+press cross
+wait battle=target timeout=400 else=^fail
+wait ui_ready stable=3 timeout=300 else=^fail

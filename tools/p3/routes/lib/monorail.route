@@ -1,0 +1,105 @@
+# The 5/9 operation as one retry loop: from the 1F Lounge on 5/8 (F) Evening with control (the fixture `dorm-5-8-evening` loaded) to the end of the Monorail: the High Priestess down, the game's own
+# scenes after her and control in the protagonist's room on 5/10 (Su) Daytime (lib/to_evening.route takes it from there). Between the fights the party is healed from the field's COMMAND menu
+# (lib/field_heal.route: Pixie's Dia; lib/field_soul.route: Snuff Soul for the hero's SP), which is what turns the fifth fight of the unhealed run (the Priestess, lost) into a win. Every lost fight is the game's own Game Over
+# (Igor, the memory card, LOAD DATA: `talk` takes slot 1 = the 5/8 save), which leaves control in the lounge on 5/8: `goto lost if field=f007_002` starts over. The game is deterministic (the
+# same attempts, the same flips, on the Linux and the Windows build: docs/p3/M3-REPORT.md), so the loop finishes at the same attempt every time.
+# The hero fights with Orpheus' Agi (lib/fight_policy.route: Agi, Attack when he is in an ailment; lib/fight_boss.route for the High Priestess; the save has Pixie equipped, so each attempt switches the Persona at its first command).
+# The first command wheel of an attempt opens on the command the game remembers: gGlobalWork.auxData[0x33] (datGetAuxData(0x33), word 0x0083a5a8, used when flag 390 / 0x186 is set; bcm_main.c: 0 none yet = Attack,
+# 12 and 11 the ids stored for the entries of type 0 and 2, a skill's id otherwise). It is part of the save: a Game Over's LOAD DATA gives the save's value back (0 measured at all of the first five attempts of the loop, also
+# after a lost High Priestess), so the wheel opens on Attack and persona_from_attack (Persona = down x4) is the right fragment; persona_from_skill (down x3) from Attack lands on Tactics and its Cross then loops in the
+# Tactics list for ever ("start command operation" on every press, the party untouched, 2 more tasks than a fight without a wheel: battle_command_calc / battle_command_draw): the "hang after a lost High Priestess" of
+# docs/p3/bug-classes.md was this. The route looks at the word instead of at the attempt number.
+default LOST retry
+default BOSS fight_boss
+label attempt
+log attempt
+include to_monorail.route
+include priestess.route
+talk idle=60 until battle=command timeout=3000
+goto fromattack if noflag=390
+goto fromattack if word=0x83a5a8:0
+goto fromattack if word=0x83a5a8:12
+include persona_from_skill.route
+goto persona_done
+label fromattack
+include persona_from_attack.route
+label persona_done
+include fight_agi_first.route
+label fight1
+log fight-1-start
+include fight_policy.route
+talk idle=60 until control timeout=8000                        # won: control in the carriage; lost: Game Over -> LOAD DATA -> the lounge
+goto lost if field=f007_002
+log fight-1-won
+include field_heal.route
+hold up 6
+label walk1
+talk idle=90 hold=up until field=f031_004 control or field=f007_002 control or battle=command timeout=30000
+goto lost if field=f007_002
+goto fightA if battle=command
+log carriage-6-7
+include field_heal.route
+hold up 6
+label walk2
+talk idle=90 hold=up until field=f031_005 control or field=f007_002 control or battle=command timeout=40000     # eve_151: Junpei joins, two fights (the second has the operation's Time Limit)
+goto lost if field=f007_002
+goto fightB if battle=command
+log carriage-4-5
+include field_heal.route
+hold up 6
+label walk3
+talk idle=90 hold=up until field=f031_006 control or field=f007_002 control or battle=command timeout=60000
+goto lost if field=f007_002
+goto fightC if battle=command
+log carriage-2-3
+include field_heal.route
+hold up 6
+label walk4
+talk idle=60 hold=up until battle=command or field=f007_002 control timeout=20000                       # the last carriage's first fight (3 robed Shadows)
+goto lost if field=f007_002
+goto fightD if battle=command
+label fightD
+log fight-4-start
+include fight_policy.route
+talk idle=60 until control timeout=20000                       # won: control; lost: Game Over -> the lounge
+goto lost if field=f007_002
+log fight-4-won
+include field_heal.route
+include field_soul.route
+include field_heal.route
+log before-boss
+hold up 6
+label walk5
+talk idle=90 hold=up until battle=command or field=f007_002 control timeout=20000      # walking on: one more ordinary fight (f231_001: a Shadow reaches him while he stands in the menu) or the High Priestess (f231_002)
+goto lost if field=f007_002
+goto boss if field=f231_002
+log fight-5-start
+include fight_policy.route
+talk idle=60 until control timeout=20000
+goto lost if field=f007_002
+log fight-5-won
+include field_heal.route
+hold up 6
+goto walk5
+label boss
+log priestess-start
+default W 200
+sleep $W                                                      # the first command 200 flips after the fight starts: the fight follows the wait (docs/p3/M3-REPORT.md "June, again"): on 958d32e 1-60 flips lose and 90 wins; with the saved-field fix (5806a34) 0-150 lose, 170, 200, 250 and 400 win at the first attempt
+include $BOSS.route                                            # BOSS=bt_policy: the state-keyed policy at the Priestess only (docs/p3/M3-REPORT.md "July": the sweep that compares boss policies on the same fights 1-5)
+talk idle=60 until control or field=f007_002 control timeout=20000                       # won: control in the carriage (f031_007); lost: Game Over -> the lounge
+goto lost if field=f007_002
+log operation-won
+goto monorail_end
+label fightA
+include fight_policy.route
+goto walk1
+label fightB
+include fight_policy.route
+goto walk2
+label fightC
+include fight_policy.route
+goto walk3
+goto monorail_end
+label lost
+include bt_lost_$LOST.route
+label monorail_end

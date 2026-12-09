@@ -1,0 +1,10 @@
+# In a shop's item list (a "Buy which item?" message stays open, no page waits), the cursor on a weapon / armor: Cross, the price page "That'll be N yen. Alright?" (a page, then the choice: Yes), a page, the second choice
+# (the weapon: "Would you like to equip ...?"; the armor of another character: a question of the same shape; Yes). A weapon then says "You have equipped the item." (one page: the caller presses it), an armor goes straight back to
+# the list. (`talk` would press Cross on the list once more and buy the entry again, so the end is counted, not waited for.)
+press cross
+talk idle=40 until choice_ready timeout=800
+include choice_to.route N=0
+press cross
+talk idle=40 until choice_ready timeout=800
+include choice_to.route N=0
+press cross

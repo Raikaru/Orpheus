@@ -1,0 +1,21 @@
+# Social Link rank-up on a Saturday (w3routes): fixture gf-p3v-15536-Save5-9-11 (an original Persona 3 save in the FES layout: Fri 9/11 Evening, 1F Lounge, PLv 40; Priestess (Fuuka, link 7) rank 2 with the rank-up due).
+# The day loop to 9/12 (Sat), the 2F Hallway after the half day, Fuuka beside the women's toilet (Mon / Fri / Sat): rank 2 -> 3. Exit 4: the rank did not rise, 3: the walk or the day went another way.
+include lib/load_slot1_any.route
+include lib/w3_to_hall.route
+log W3 day
+assert date=9/12
+assert slrank=7:2
+include lib/w3_npc.route X=-2571 Z=-269
+talk idle=60 until control timeout=14000
+goto f3 if slrank=7:3
+log W3 fuuka-no-rankup
+exit 4
+label f3
+log W3 fuuka-rank-3
+exit 0
+label freeday
+log W3 free-day
+exit 3
+label nonpc
+log W3 no-npc
+exit 3

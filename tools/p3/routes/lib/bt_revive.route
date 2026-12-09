@@ -1,0 +1,8 @@
+# Revive the first dead ally with the Revival Bead (item 4009): the Item list, the bead, the target (only the dead are offered). `goto ^cast` when a wait times out (no bead in the list, a menu that did not open):
+# the menus are backed out of and the turn goes on without it.
+include bt_item.route ITEM=4009
+include bt_first.route
+goto ^turn
+label fail
+include bt_backout.route
+goto ^cast

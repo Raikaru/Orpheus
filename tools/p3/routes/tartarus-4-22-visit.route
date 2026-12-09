@@ -1,0 +1,22 @@
+# From tartarus-entrance-4-22 (the Entrance, 4/22 night, party of three) through one visit of Thebel 2F: the Clock gate, a Shadow that catches the hero (ambush: opening flags 2),
+# a Shadow he hits first with his weapon swing (advantage), and back to the Entrance by the floor's Access Point.
+include lib/load_slot1.route
+assert field=f032_002 control
+# the Clock gate (3401 at (-3, 628, -663), prompt 6, area point 3): the one frame on the spot with `up` held; "Are you ready?" Yes
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+shot thebel-2f
+# 1: onto the nearest Shadow: it touches him first
+teleport enemy nudge=up post=6
+include lib/fight.route
+shot after-fight-1
+# 2: 120 units short of the next one with `up` (= -z on this floor) held and Cross pressed with it: the swing hits
+teleport enemy off=0,120 nudge=up post=3 press=cross
+include lib/fight.route
+shot after-fight-2
+# (not done: the way back. This floor has no lit Access Point: the scene dump shows only hit box 3400 (x 3467..3656, z 5733..6191), which did not answer Cross; a floor gets a
+# teleport device with the chance `teleportChance` of the field, 100 % only on the tutorial floor. The next step is the Camp / stairs, or an Access Point of another floor.)

@@ -1,0 +1,6 @@
+# The 5/9 operation alone (no pictures): dorm-5-8-evening loaded (lib/load_slot1.route), lib/monorail.route (the fights with field healing, the High Priestess), control in the protagonist's room on 5/10 (Su) Daytime (about 36,900 flips),
+# then exit. A logic-only route: no `shot` step, so it needs no screenshots (rrun.sh sends it to a no-GPU host). Used for the TURBO=2 / llvmpipe neutrality check (docs/p3/REMOTE.md).
+include lib/load_slot1.route
+include lib/monorail.route
+assert field=f007_001 control
+exit 0

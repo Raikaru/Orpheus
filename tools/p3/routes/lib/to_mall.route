@@ -1,0 +1,16 @@
+# From the lounge (control, a free daytime: afternoon of a day off / summer) to Paulownia Mall (f008_001) with control: the front door (hit box 3400 `dormitory_entrance`), the street's box `get_out_here`
+# (3402 at (1007,15,-317), prompt 3: Cross while standing in it) opens the Town Map (cursor starts on the Dorm, entry 5), Paulownia Mall = entry 1 (`down` wraps to 0, then 1).
+wait field=f007_002 control timeout=3000
+teleport -2 3 889 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f007_009 control timeout=3000
+teleport 1007 15 -317 nudge=right post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 60
+press down
+wait cursor=0
+press down
+wait cursor=1
+press cross
+wait field=f008_001 control timeout=3000

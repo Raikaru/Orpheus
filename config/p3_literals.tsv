@@ -1,0 +1,1074 @@
+# Retail-address literals reviewed by tools/p3/check_literals.py: file, value (hex), class, evidence.
+# class p3: the Persona 3 address; the evidence says why (own:<fn> the Persona 3 function the code implements forms it; twin:<p4 addr> the identical-twin
+#   function pair with a unique claim maps the Persona 4 address it replaced to it; content:/string:<p4 addr> the bytes at both addresses are equal; fn: a Persona 3
+#   function start; asm:<fn> read off that function's asm; symbol:<name> the decomp's name; gp: the global pointer; manual: reviewed by hand, with the reason).
+# class const: not an address.  class port-owned: a key or storage of the port.
+# Regenerate the evidence of the p3 rows with tools/p3/audit_literals.py (it reads the retail executables, which are not in the repository).
+# file	value	class	evidence
+include/p4pc/eefloat.h	007fffff	const	float mantissa mask
+include/p4pc/eefloat.h	00800000	const	float implicit bit
+include/p4pc/game_profile.h	00100000	const	image base (the same in both executables)
+include/p4pc/game_profile.h	007cde80	p3	manual:start of the retail image's BSS (ELF section map, M1 report)
+include/p4pc/game_profile.h	007d2cf0	p3	gp:the Persona 3 global pointer (crt0 sets it from the ELF)
+include/p4pc/gmem.h	007d2cf0	p3	twin:007690f0
+include/p4pc/hostpath.h	0010ffff	const	largest Unicode scalar value
+include/p4pc/rtanim_half.h	007ff000	const	float exponent mask
+include/p4pc/rtanim_half.h	00800000	const	float implicit bit
+overrides/00100220.c	00100220	p3	fn:00100220
+overrides/0045f930.c	007ce72c	p3	own:0045f930
+overrides/004606b0.c	007ce72c	p3	own:004606b0
+overrides/00460ec0.c	007ce72c	p3	own:00460ec0
+overrides/00464280.c	00960178	p3	own:00464280
+overrides/004643b0.c	00960178	p3	own:004643b0
+overrides/00465b40.c	007ce730	p3	own:00465b40
+overrides/00465bf0.c	007ce730	p3	own:00465bf0
+overrides/00465eb0.c	007ce730	p3	own:00465eb0
+overrides/00465eb0.c	007ce734	p3	own:00465eb0
+overrides/00465eb0.c	00960178	p3	own:00465eb0
+overrides/00465eb0.c	00960188	p3	own:00465eb0
+overrides/00466260.c	007ce734	p3	own:00466260
+overrides/00466260.c	00960178	p3	own:00466260
+overrides/00466260.c	00960188	p3	own:00466260
+overrides/00466480.c	007ce734	p3	own:00466480
+overrides/00466480.c	00960188	p3	own:00466480
+overrides/00467860.c	007ce738	p3	own:00467860
+overrides/00467860.c	0095c400	p3	own:00467860
+overrides/00467860.c	00960188	p3	own:00467860
+overrides/00467fd0.c	007ce738	p3	own:00467fd0
+overrides/00467fd0.c	0095c400	p3	own:00467fd0
+overrides/00467fd0.c	00960188	p3	own:00467fd0
+overrides/00468350.c	007ce738	p3	own:00468350
+overrides/00468ea0.c	007ce738	p3	own:00468ea0
+overrides/00468ea0.c	0095c400	p3	own:00468ea0
+overrides/00468ea0.c	00960188	p3	own:00468ea0
+overrides/00469b50.c	007ce738	p3	own:00469b50
+overrides/00469bc0.c	006b4eb0	p3	own:00469bc0
+overrides/00469bc0.c	007ce738	p3	own:00469bc0
+overrides/00469e30.c	007ce744	p3	own:00469e30
+overrides/0046a040.c	007ce748	p3	own:0046a040
+overrides/0046a040.c	00960178	p3	own:0046a040
+overrides/0046a230.c	007ce748	p3	own:0046a230
+overrides/0046a470.c	007ce748	p3	own:0046a470
+overrides/0046a470.c	00960178	p3	own:0046a470
+overrides/0046a470.c	0096017c	p3	own:0046a470
+overrides/0046a9e0.c	0096017c	p3	own:0046a9e0
+overrides/0046aa80.c	00960180	p3	own:0046aa80
+overrides/0046b060.c	007ce760	p3	own:0046b060
+overrides/0046b060.c	007ce764	p3	own:0046b060
+overrides/0046b060.c	007ce768	p3	own:0046b060
+overrides/0046b060.c	0095c460	p3	own:0046b060
+overrides/0046b060.c	0095c46c	p3	own:0046b060
+overrides/0046b060.c	00960070	p3	own:0046b060
+overrides/0046b060.c	00960078	p3	own:0046b060
+overrides/0046b510.c	0095de14	p3	own:0046b510
+overrides/0046b510.c	0095de1c	p3	own:0046b510
+overrides/0046ea80.c	006b4ee4	p3	own:0046ea80
+overrides/0046ea80.c	007ce738	p3	own:0046ea80
+overrides/0046eb10.c	0095de18	p3	own:0046eb10
+overrides/00473600.c	007bc900	p3	own:00473600
+overrides/00473600.c	00960178	p3	own:00473600
+overrides/00473b10.c	007bc900	p3	own:00473b10
+overrides/00473b10.c	00960178	p3	own:00473b10
+overrides/00473fb0.c	00100000	const	bit 20 of a flags word
+overrides/00474210.c	0077b1d0	p3	own:00474210
+overrides/00474260.c	0077abc0	p3	own:00474260
+overrides/00474260.c	007cdbb8	p3	own:00474260
+overrides/00474260.c	007cdbc0	p3	own:00474260
+overrides/00474260.c	00960094	p3	own:00474260
+overrides/00474260.c	00960178	p3	own:00474260
+overrides/00474640.c	007ce770	p3	own:00474640
+overrides/00474820.c	007ce770	p3	own:00474820
+overrides/004748c0.c	007cea40	p3	own:004748c0
+overrides/004748c0.c	007ceabc	p3	own:004748c0
+overrides/00474a80.c	0077b140	p3	own:00474a80
+overrides/004753d0.c	007bc904	p3	own:004753d0
+overrides/004753d0.c	007bc908	p3	own:004753d0
+overrides/004753d0.c	007bc90c	p3	own:004753d0
+overrides/004753d0.c	007bc910	p3	own:004753d0
+overrides/004753d0.c	007bc914	p3	own:004753d0
+overrides/004753d0.c	007bc918	p3	own:004753d0
+overrides/004753d0.c	007bc91c	p3	own:004753d0
+overrides/004753d0.c	007bc920	p3	own:004753d0
+overrides/00475540.c	00960178	p3	own:00475540
+overrides/00475d60.c	007ce774	p3	own:00475d60
+overrides/00475d60.c	00960070	p3	own:00475d60
+overrides/00477050.c	007ce770	p3	own:00477050
+overrides/00478cc0.c	007ce890	p3	own:00478cc0
+overrides/00478cc0.c	007ceaa4	p3	own:00478cc0
+overrides/00478cc0.c	007ceaf4	p3	own:00478cc0
+overrides/00478cc0.c	00960070	p3	own:00478cc0
+overrides/0047bb40.c	00960178	p3	own:0047bb40
+overrides/004861b0.c	001e8000	p3	own:004861b0
+overrides/004861b0.c	007ce770	p3	own:004861b0
+overrides/00488d40.c	00960178	p3	own:00488d40
+overrides/00489160.c	00960178	p3	own:00489160
+overrides/00489160.c	0096017c	p3	own:00489160
+overrides/0048a9a0.c	0095de28	p3	own:0048a9a0
+overrides/0048a9a0.c	00960178	p3	own:0048a9a0
+overrides/0048a9a0.c	00960188	p3	own:0048a9a0
+overrides/0048cfa0.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/0048cfa0.c	0095de40	p3	own:0048cfa0
+overrides/0048cfa0.c	0096017c	p3	own:0048cfa0
+overrides/0048d0e0.c	00960140	p3	own:0048d0e0
+overrides/0048d0e0.c	00960178	p3	own:0048d0e0
+overrides/0048d0e0.c	0096017c	p3	own:0048d0e0
+overrides/0048d270.c	0077dcc0	p3	own:0048d270
+overrides/0048d480.c	007ce77c	p3	own:0048d480
+overrides/0048d480.c	007ce780	p3	own:0048d480
+overrides/0048d480.c	007ce784	p3	own:0048d480
+overrides/0048d480.c	007ce788	p3	own:0048d480
+overrides/0048d480.c	007ce78c	p3	own:0048d480
+overrides/0048d480.c	007ce790	p3	own:0048d480
+overrides/0048d480.c	007ce794	p3	own:0048d480
+overrides/0048d480.c	007ce798	p3	own:0048d480
+overrides/0048dab0.c	00960178	p3	own:0048dab0
+overrides/0048dab0.c	0096017c	p3	own:0048dab0
+overrides/0048dd70.c	0096017c	p3	own:0048dd70
+overrides/0048e020.c	00960178	p3	own:0048e020
+overrides/0048e4f0.c	00960164	p3	own:0048e4f0
+overrides/0048e610.c	0096017c	p3	own:0048e610
+overrides/0048e890.c	0096013c	p3	own:0048e890
+overrides/0048e890.c	00960164	p3	own:0048e890
+overrides/0048e890.c	00960178	p3	own:0048e890
+overrides/0048e890.c	0096017c	p3	own:0048e890
+overrides/0048eab0.c	0096017c	p3	own:0048eab0
+overrides/0048eb50.c	00960178	p3	own:0048eb50
+overrides/0048f580.c	0077ddb0	p3	own:0048f580
+overrides/0048f580.c	007ce7f8	p3	own:0048f580
+overrides/0048f580.c	007ce7fc	p3	own:0048f580
+overrides/00490980.c	00960178	p3	own:00490980
+overrides/00490980.c	0096017c	p3	own:00490980
+overrides/00491cc0.c	0077dd00	p3	own:00491cc0
+overrides/004920a0.c	0077dd00	p3	own:004920a0
+overrides/004920a0.c	007ce810	p3	own:004920a0
+overrides/004920a0.c	007ce814	p3	own:004920a0
+overrides/004920a0.c	007ce820	p3	own:004920a0
+overrides/004920a0.c	00960070	p3	own:004920a0
+overrides/004920a0.c	0096017c	p3	own:004920a0
+overrides/004920a0.c	0096018c	p3	own:004920a0
+overrides/00492f80.c	00960178	p3	own:00492f80
+overrides/00492f80.c	00960180	p3	own:00492f80
+overrides/00493710.c	0077dd20	p3	own:00493710
+overrides/00493710.c	00960178	p3	own:00493710
+overrides/00493710.c	0096017c	p3	own:00493710
+overrides/00493b60.c	0077dd20	p3	own:00493b60
+overrides/00493b60.c	0096017c	p3	own:00493b60
+overrides/00494580.c	0077dd40	p3	own:00494580
+overrides/00494cc0.c	0077dd60	p3	own:00494cc0
+overrides/00494cc0.c	007ce840	p3	own:00494cc0
+overrides/00494cc0.c	00960070	p3	own:00494cc0
+overrides/00494cc0.c	0096018c	p3	own:00494cc0
+overrides/00494e30.c	0077dd60	p3	own:00494e30
+overrides/00494e30.c	0077dd78	p3	own:00494e30
+overrides/00494e30.c	0077dd7c	p3	own:00494e30
+overrides/00494e30.c	0077dd80	p3	manual:the Persona 3 function 00494e30 forms D_0077DD80 at 00494f54 (lui %hi) after D_0077DD78/D_0077DD7C
+overrides/00494e30.c	007ce838	p3	own:00494e30
+overrides/00494e30.c	007ce83c	p3	own:00494e30
+overrides/00494e30.c	007ce840	p3	own:00494e30
+overrides/00494e30.c	00960070	p3	own:00494e30
+overrides/00494e30.c	00960188	p3	own:00494e30
+overrides/00494e30.c	0096018c	p3	own:00494e30
+overrides/00495260.c	0096017c	p3	own:00495260
+overrides/00495340.c	00960178	p3	own:00495340
+overrides/00495340.c	00960180	p3	own:00495340
+overrides/00495b10.c	007ce848	p3	own:00495b10
+overrides/00495b10.c	00960178	p3	own:00495b10
+overrides/00495b10.c	00960188	p3	own:00495b10
+overrides/00495b10.c	0096018c	p3	own:00495b10
+overrides/00495cf0.c	00960178	p3	own:00495cf0
+overrides/00495cf0.c	00960180	p3	own:00495cf0
+overrides/00496ad0.c	00960188	p3	own:00496ad0
+overrides/00496be0.c	0096017c	p3	own:00496be0
+overrides/00496be0.c	0096018c	p3	own:00496be0
+overrides/00496cd0.c	00960178	p3	own:00496cd0
+overrides/00496cd0.c	00960188	p3	own:00496cd0
+overrides/00497600.c	007ce850	p3	own:00497600
+overrides/00497600.c	00960070	p3	own:00497600
+overrides/00497600.c	00960178	p3	own:00497600
+overrides/00497600.c	0096017c	p3	own:00497600
+overrides/00497600.c	00960188	p3	own:00497600
+overrides/00497600.c	0096018c	p3	own:00497600
+overrides/004982b0.c	007ce850	p3	own:004982b0
+overrides/004982b0.c	00960074	p3	own:004982b0
+overrides/004982b0.c	00960178	p3	own:004982b0
+overrides/004982b0.c	0096017c	p3	own:004982b0
+overrides/004982b0.c	00960188	p3	own:004982b0
+overrides/004982b0.c	0096018c	p3	own:004982b0
+overrides/00499320.c	00960070	p3	own:00499320
+overrides/00499320.c	00960078	p3	own:00499320
+overrides/00499850.c	0077ddb0	p3	own:00499850
+overrides/00499850.c	0096017c	p3	own:00499850
+overrides/00499b90.c	007ceb28	p3	own:00499b90
+overrides/00499b90.c	00960070	p3	own:00499b90
+overrides/00499b90.c	00960074	p3	own:00499b90
+overrides/0049a290.c	0077ddd0	p3	own:0049a290
+overrides/0049a290.c	007ce860	p3	own:0049a290
+overrides/0049a290.c	00960070	p3	own:0049a290
+overrides/0049a290.c	0096017c	p3	own:0049a290
+overrides/0049a290.c	0096018c	p3	own:0049a290
+overrides/0049a400.c	0077ddb0	p3	own:0049a400
+overrides/0049a400.c	0077ddd0	p3	own:0049a400
+overrides/0049a400.c	007ce860	p3	own:0049a400
+overrides/0049a400.c	00960070	p3	own:0049a400
+overrides/0049a400.c	00960178	p3	own:0049a400
+overrides/0049a400.c	0096017c	p3	own:0049a400
+overrides/0049a400.c	00960188	p3	asm:00494eec (jtbl_00960188, the engine allocator word, read by the Persona 3 plugin code)
+overrides/0049aaf0.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/0049aaf0.c	0095df60	p3	own:0049aaf0
+overrides/0049aaf0.c	0095df90	p3	own:0049aaf0
+overrides/0049aaf0.c	00960070	p3	own:0049aaf0
+overrides/0049aaf0.c	00960078	p3	own:0049aaf0
+overrides/0049afa0.c	007ce878	p3	own:0049afa0
+overrides/0049afa0.c	00960070	p3	own:0049afa0
+overrides/0049afa0.c	00960188	p3	own:0049afa0
+overrides/0049b180.c	007ce86c	p3	own:0049b180
+overrides/0049b180.c	007ce878	p3	own:0049b180
+overrides/0049b180.c	00960070	p3	own:0049b180
+overrides/0049b180.c	0096018c	p3	own:0049b180
+overrides/0049b2e0.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/0049b2e0.c	00960070	p3	own:0049b2e0
+overrides/0049b440.c	007ce874	p3	own:0049b440
+overrides/0049b440.c	007ce878	p3	own:0049b440
+overrides/0049b440.c	00960074	p3	own:0049b440
+overrides/0049b440.c	00960188	p3	own:0049b440
+overrides/0049b440.c	0096018c	p3	own:0049b440
+overrides/0049c480.c	007ce874	p3	own:0049c480
+overrides/0049c480.c	007ce878	p3	own:0049c480
+overrides/0049c480.c	00960074	p3	own:0049c480
+overrides/0049c480.c	0096018c	p3	own:0049c480
+overrides/0049c7a0.c	00960090	p3	own:0049c7a0
+overrides/0049ca50.c	007cea60	p3	own:0049ca50
+overrides/0049e4f0.c	0096017c	p3	own:0049e4f0
+overrides/0049e5a0.c	00960178	p3	own:0049e5a0
+overrides/0049e5a0.c	0096017c	p3	own:0049e5a0
+overrides/0049e830.c	007cdc00	p3	own:0049e830
+overrides/0049e830.c	007ce890	p3	own:0049e830
+overrides/0049e9f0.c	007ce890	p3	own:0049e9f0
+overrides/0049e9f0.c	00960178	p3	own:0049e9f0
+overrides/0049ecd0.c	007ce890	p3	own:0049ecd0
+overrides/0049ee70.c	007cdc04	p3	own:0049ee70
+overrides/0049ee70.c	007ce888	p3	own:0049ee70
+overrides/0049f040.c	007ce888	p3	own:0049f040
+overrides/0049f040.c	00960178	p3	own:0049f040
+overrides/0049f340.c	007ce888	p3	own:0049f340
+overrides/0049ff10.c	007ce880	p3	own:0049ff10
+overrides/0049ff10.c	007ce884	p3	own:0049ff10
+overrides/004a05d0.c	007ceaf4	p3	own:004a05d0
+overrides/004a06c0.c	0096007a	p3	own:004a06c0
+overrides/004a08f0.c	00960178	p3	own:004a08f0
+overrides/004a09d0.c	007ce88c	p3	own:004a09d0
+overrides/004a09d0.c	007ce890	p3	own:004a09d0
+overrides/004a09d0.c	007ceaa4	p3	own:004a09d0
+overrides/004a09d0.c	00960070	p3	own:004a09d0
+overrides/004a0ce0.c	00960074	p3	own:004a0ce0
+overrides/004a0ce0.c	00960178	p3	own:004a0ce0
+overrides/004a2560.c	007ceaf4	p3	own:004a2560
+overrides/004a2560.c	00960070	p3	own:004a2560
+overrides/004a3f70.c	007ceaa4	p3	own:004a3f70
+overrides/004a3f70.c	00960070	p3	own:004a3f70
+overrides/004a4060.c	007ce888	p3	own:004a4060
+overrides/004a4060.c	007ceaf4	p3	own:004a4060
+overrides/004a4060.c	00960070	p3	own:004a4060
+overrides/004a4060.c	00960074	p3	own:004a4060
+overrides/004b6680.c	007ce8a0	p3	own:004b6680
+overrides/004b6680.c	0095fbe0	p3	own:004b6680
+overrides/004b67b0.c	007ce8a0	p3	own:004b67b0
+overrides/004b67b0.c	0095fbe0	p3	own:004b67b0
+overrides/004b6840.c	007ce8a0	p3	own:004b6840
+overrides/004b6840.c	0095fbe0	p3	own:004b6840
+overrides/004b6840.c	00960178	p3	own:004b6840
+overrides/004b6a40.c	007ce8a0	p3	own:004b6a40
+overrides/004b6a40.c	0095fbe0	p3	own:004b6a40
+overrides/004b6a40.c	00960178	p3	own:004b6a40
+overrides/004b7c60.c	0077e520	p3	own:004b7c60
+overrides/004b7c60.c	0077e550	p3	own:004b7c60
+overrides/004b82d0.c	007bcbc8	p3	own:004b82d0
+overrides/004b82d0.c	007bcbd8	p3	own:004b82d0
+overrides/004b8920.c	007ce8b4	p3	own:004b8920
+overrides/004b89d0.c	007ce8b4	p3	own:004b89d0
+overrides/004b8e70.c	0077e4e0	p3	own:004b8e70
+overrides/004b8e70.c	007ce8b4	p3	own:004b8e70
+overrides/004b91c0.c	0077e520	p3	own:004b91c0
+overrides/004b91c0.c	0077e550	p3	own:004b91c0
+overrides/004b91c0.c	007ce8b0	p3	own:004b91c0
+overrides/004b91c0.c	00960188	p3	own:004b91c0
+overrides/004b92d0.c	007ce8b0	p3	own:004b92d0
+overrides/004b92d0.c	0096018c	p3	own:004b92d0
+overrides/004b9370.c	0077e580	p3	own:004b9370
+overrides/004b9370.c	0077e584	p3	own:004b9370
+overrides/004b9370.c	0077e588	p3	own:004b9370
+overrides/004b9370.c	007bcbc8	p3	own:004b9370
+overrides/004b9370.c	007bcbd8	p3	own:004b9370
+overrides/004b9370.c	007ce8b4	p3	own:004b9370
+overrides/004b96f0.c	007ce8b4	p3	own:004b96f0
+overrides/004b9d40.c	00960178	p3	own:004b9d40
+overrides/004b9d40.c	0096017c	p3	own:004b9d40
+overrides/004bd260.c	0077e6d0	p3	own:004bd260
+overrides/004bdde0.c	0077e590	p3	own:004bdde0
+overrides/004bf6e0.c	0096013c	p3	own:004bf6e0
+overrides/004bf7e0.c	00960164	p3	own:004bf7e0
+overrides/004bf880.c	0096013c	p3	own:004bf880
+overrides/004bfbb0.c	007ce8bc	p3	own:004bfbb0
+overrides/004bfbb0.c	007ce8c0	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff10	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff14	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff18	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff1c	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff24	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff30	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff34	p3	own:004bfbb0
+overrides/004bfbb0.c	0095ff38	p3	own:004bfbb0
+overrides/004bfde0.c	0095ff10	p3	own:004bfde0
+overrides/004bfde0.c	0095ff24	p3	own:004bfde0
+overrides/004bfde0.c	00960158	p3	own:004bfde0
+overrides/004bfea0.c	007ce8c0	p3	own:004bfea0
+overrides/004bfea0.c	0095ff24	p3	own:004bfea0
+overrides/004c00f0.c	007ce8bc	p3	own:004c00f0
+overrides/004c00f0.c	0095ff10	p3	own:004c00f0
+overrides/004c00f0.c	0095ff18	p3	own:004c00f0
+overrides/004c00f0.c	0095ff24	p3	own:004c00f0
+overrides/004c00f0.c	00960160	p3	own:004c00f0
+overrides/004c00f0.c	00960164	p3	own:004c00f0
+overrides/004c0240.c	007cdd14	p3	own:004c0240
+overrides/004c0240.c	007cdd18	p3	own:004c0240
+overrides/004c0240.c	007cdd1c	p3	own:004c0240
+overrides/004c0240.c	007cdd20	p3	own:004c0240
+overrides/004c0240.c	007cdd24	p3	own:004c0240
+overrides/004c06c0.c	007ce8bc	p3	own:004c06c0
+overrides/004c06c0.c	0095ff10	p3	own:004c06c0
+overrides/004c06c0.c	0095ff18	p3	own:004c06c0
+overrides/004c06c0.c	0095ff24	p3	own:004c06c0
+overrides/004c06c0.c	00960160	p3	own:004c06c0
+overrides/004c06c0.c	00960164	p3	own:004c06c0
+overrides/004c2fc0.c	0077e5c0	p3	own:004c2fc0
+overrides/004c3760.c	0077e5c0	p3	own:004c3760
+overrides/004d1a50.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/004d2b50.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/004d2ed0.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/004d3300.c	007d2cf0	p3	gp:the Persona 3 global pointer; the displacements are Persona 3's (the function's own gp-relative accesses, audit/literals)
+overrides/004f4830.c	00960158	p3	own:004f4830
+overrides/004f4950.c	007ceb28	p3	own:004f4950
+overrides/004f4950.c	009600a8	p3	own:004f4950
+overrides/004f61c0.c	00960180	p3	own:004f61c0
+overrides/004f6970.c	0096017c	p3	own:004f6970
+overrides/004f6a10.c	00960178	p3	own:004f6a10
+overrides/004f6a10.c	0096017c	p3	own:004f6a10
+src/cri/acs.c	00316938	p3	own:00531f90
+src/cri/acs.c	007c04a8	p3	own:00531a28
+src/cri/acs.c	007c04e0	p3	own:00531a28
+src/cri/acs.c	007c0f48	p3	twin:00757368
+src/cri/acs.c	007c0f58	p3	twin:00757378
+src/cri/acs.c	007c0f90	p3	twin:007573b0
+src/cri/acs.c	007c0fc8	p3	twin:007573e8
+src/cri/acs.c	007c0ff8	p3	twin:00757418
+src/cri/acs.c	007c1038	p3	twin:00757458
+src/cri/acs.c	007c1078	p3	own:005351e8
+src/cri/acs.c	007c10b0	p3	own:005351e8
+src/cri/acs.c	007c10e8	p3	own:00535278
+src/cri/acs.c	007c1118	p3	own:00535278
+src/cri/acs_step.c	00316938	p3	own:00531c00
+src/cri/acs_step.c	007c0e68	p3	own:00533cd0
+src/cri/acssnd.c	007c07c8	p3	own:00532818
+src/cri/acssnd.c	007c07f8	p3	own:00532818
+src/cri/acssnd.c	007c0830	p3	content:00756c50
+src/cri/acssnd.c	007c0868	p3	own:00532818
+src/cri/acssnd.c	007c08a0	p3	content:00756cc0
+src/cri/acssnd.c	007c08d8	p3	own:00532818
+src/cri/acssnd.c	007c0918	p3	own:00532818
+src/cri/acssnd.c	007c0a30	p3	twin:00756e50
+src/cri/acssnd.c	007c0b28	p3	content:00756f48
+src/cri/acssnd.c	007c0b58	p3	content:00756f78
+src/cri/acssnd.c	007c0b90	p3	content:00756fb0
+src/cri/acssnd.c	007c0bc0	p3	twin:00756fe0
+src/cri/acssnd.c	007c0bf0	p3	twin:00757010
+src/cri/acssnd.c	007c0c20	p3	twin:00757040
+src/cri/acssnd.c	007c0c50	p3	twin:00757070
+src/cri/acssnd.c	007c0c80	p3	twin:007570a0
+src/cri/acssnd.c	007c0cb8	p3	twin:007570d8
+src/cri/acssnd.c	007c0cf0	p3	twin:00757110
+src/cri/acssnd.c	007c0d20	p3	twin:00757140
+src/cri/acssnd.c	007c0d58	p3	twin:00757178
+src/cri/acssnd.c	007c0d90	p3	twin:007571b0
+src/cri/acssnd.c	007c0dc8	p3	twin:007571e8
+src/cri/acssnd.c	007c0df8	p3	twin:00757218
+src/cri/acssnd.c	007c0e30	p3	twin:00757250
+src/cri/acssnd.c	007c0ea0	p3	twin:007572c0
+src/cri/adx_ac3_retail.c	007836a8	p3	own:00535dd8
+src/cri/adx_ac3_retail.c	007836ac	p3	own:00535e28
+src/cri/adx_init.c	0078ff80	p3	own:00541760
+src/cri/adx_init.c	00793b80	p3	twin:00724ed0
+src/cri/adx_init.c	00799964	p3	own:005526b0
+src/cri/adx_init.c	00799968	p3	own:005526b0
+src/cri/adx_init.c	00799978	p3	own:00552760
+src/cri/adx_init.c	0079a328	p3	own:00554720
+src/cri/adx_init.c	0079a330	p3	own:00555658
+src/cri/adx_init.c	007a08a0	p3	own:00555658
+src/cri/adx_init.c	007a114c	p3	own:0053ec20
+src/cri/adx_init.c	007a1d80	p3	own:00559f48
+src/cri/adx_init.c	007a1d88	p3	own:00559d78
+src/cri/adx_init.c	007a1df0	p3	own:00559f48
+src/cri/adx_init.c	007a2a70	p3	own:0055b5f0
+src/cri/adx_init.c	007a2a71	p3	own:0055b5f0
+src/cri/adx_init.c	007a2a72	p3	own:0055b5f0
+src/cri/adx_init.c	007a2a74	p3	own:0055b5f0
+src/cri/adx_init.c	007a2a80	p3	own:0055b610
+src/cri/adx_init.c	007a79b0	p3	asm:0055e1c0 (mfCiGetInterface forms D_007A79B0)
+src/cri/adx_init.c	007a7a18	p3	own:0055e320
+src/cri/adx_init.c	007a93f0	p3	twin:0073a740
+src/cri/adx_init.c	007a93f4	p3	twin:0073a744
+src/cri/adx_init.c	007a93f8	p3	twin:0073a748
+src/cri/adx_init.c	007a9418	p3	twin:0073a768
+src/cri/adx_init.c	007a941c	p3	twin:0073a76c
+src/cri/adx_init.c	007c26f0	p3	own:00547668
+src/cri/adx_init.c	007c26f8	p3	own:00547668
+src/cri/adx_init.c	007c31d8	p3	own:005526b0
+src/cri/adx_init.c	007c31e8	p3	own:005526b0
+src/cri/adx_init.c	007c4e30	p3	own:0055b610
+src/cri/adx_init.c	007c4e31	p3	own:0055b610
+src/cri/adx_init.c	007c6298	p3	twin:0075c6b8
+src/cri/adx_init.c	007c62c8	p3	twin:0075c6e8
+src/cri/adx_init.c	007c62f8	p3	twin:0075c718
+src/cri/adxi_rpc.h	007a19e0	p3	twin:00732d30
+src/cri/adxm.c	00787568	p3	own:00540d80
+src/cri/adxm.c	00788630	p3	own:0053f6d0
+src/cri/adxm.c	00788644	p3	own:00540d80
+src/cri/adxm.c	00788650	p3	own:00540588
+src/cri/adxm.c	00788654	p3	own:00540588
+src/cri/adxm.c	0078865c	p3	own:00540588
+src/cri/adxm.c	00788660	p3	own:00540588
+src/cri/adxm.c	00788664	p3	asm:00540588 (forms D_00788664; M2 report row 18: ADXM_PRIO_MAIN, Persona 4 0x007199b4)
+src/cri/adxm.c	00788668	p3	own:00540588
+src/cri/adxm.c	0078866c	p3	own:0053fac0
+src/cri/adxm.c	00788680	p3	twin:007199d0
+src/cri/adxm.c	00788684	p3	own:0053f9b0
+src/cri/adxm.c	00788688	p3	own:0053fbf0
+src/cri/adxm.c	0078868c	p3	own:00540d80
+src/cri/adxm.c	00788690	p3	own:00540d80
+src/cri/adxm.c	00788694	p3	own:0053fde8
+src/cri/adxm.c	0078869c	p3	own:00540588
+src/cri/adxm.c	007886a0	p3	own:0053fae8
+src/cri/adxm.c	007886c0	p3	own:0053fde8
+src/cri/adxm.c	007886d0	p3	own:00540d80
+src/cri/adxm.c	007886d8	p3	twin:00719a28
+src/cri/adxm.c	007886dc	p3	own:00540d80
+src/cri/adxm.c	007886e0	p3	own:00540d80
+src/cri/adxm.c	007886e4	p3	own:00540d80
+src/cri/adxm.c	007886e8	p3	own:00540f60
+src/cri/adxm.c	007886ec	p3	own:0053fbf0
+src/cri/adxm.c	007886f0	p3	own:0053fbf0
+src/cri/adxm.c	007886f8	p3	own:0053fb00
+src/cri/adxm.c	00788700	p3	own:0053fb00
+src/cri/adxm.c	00788718	p3	own:0053fbf0
+src/cri/adxm.c	00788728	p3	twin:00719a78
+src/cri/adxm.c	00788738	p3	own:0053fde8
+src/cri/adxm.c	00788740	p3	own:0053fde8
+src/cri/adxm.c	0078875c	p3	own:00540d80
+src/cri/adxm.c	00788760	p3	own:00540d80
+src/cri/adxm.c	00788768	p3	own:0053fbf0
+src/cri/adxm.c	00788770	p3	own:00540178
+src/cri/adxm.c	00789f70	p3	own:005402d8
+src/cri/adxm.c	0078af70	p3	own:00540360
+src/cri/adxm.c	0078bf70	p3	own:005403e8
+src/cri/adxm.c	0078ff70	p3	twin:007212c0
+src/cri/adxm.c	0078ff74	p3	twin:007212c4
+src/cri/adxm.c	0078ff78	p3	twin:007212c8
+src/cri/adxm.c	007c24f0	p3	own:0053f9b0
+src/cri/adxm.c	007d2cf0	p3	twin:007690f0
+src/cri/adxm.c	00997038	p3	own:00540588
+src/cri/adxm.c	0099703c	p3	own:00540588
+src/cri/adxm.c	00997040	p3	own:00540588
+src/cri/adxm.c	00997044	p3	own:00540588
+src/cri/adxstm_api.c	00784950	p3	own:0053ade0
+src/cri/adxstm_api.c	00784954	p3	own:0053ade0
+src/cri/adxt_start.c	007838cc	p3	own:005374e8
+src/cri/adxt_start.c	007838e4	p3	own:00538148
+src/cri/adxt_start.c	007838e6	p3	own:00538148
+src/cri/adxt_start.c	007838e8	p3	own:00538148
+src/cri/adxt_start.c	007c11b8	p3	own:00537528
+src/cri/adxt_start.c	007c12b8	p3	own:00537528
+src/cri/adxt_start.c	007c13b8	p3	own:00537528
+src/cri/adxt_start.c	007c15b8	p3	own:00537528
+src/cri/adxt_start.c	007c17b8	p3	own:00537528
+src/cri/adxt_start.c	007c2ef8	p3	own:0054b0d8
+src/cri/adxt_start.c	007c2f28	p3	own:0054b0d8
+src/cri/adxt_start.c	007c2f50	p3	own:0054b230
+src/cri/adxt_start.c	007c2f80	p3	own:0054b3f0
+src/cri/adxt_start.c	007c2fb0	p3	own:0054b3f0
+src/cri/adxt_start.c	007c2fe0	p3	own:0054b520
+src/cri/adxt_start.c	007c3010	p3	own:0054b520
+src/cri/adxt_start.c	00997048	p3	twin:00922e30
+src/cri/adxt_svr.c	00787568	p3	twin:007188b8
+src/cri/adxt_svr.c	00793b68	p3	asm:0054bcd8 (adxt_stat_decinfo forms D_00793B68, the enddecinfo callback word)
+src/cri/adxt_svr.c	00793b6c	p3	twin:00724ebc
+src/cri/adxt_svr.c	00793b70	p3	twin:00724ec0
+src/cri/adxt_svr.c	00793b74	p3	twin:00724ec4
+src/cri/adxt_svr.c	007c3040	p3	twin:00759460
+src/cri/adxt_svr.c	007c3070	p3	content:00759490
+src/cri/adxt_svr.c	007c30c8	p3	content:007594e8
+src/cri/adxt_wrap.c	007c2768	p3	content:00758b88
+src/cri/adxt_wrap.c	007c2790	p3	content:00758bb0
+src/cri/ahx.c	00793f48	p3	own:0054ddc8
+src/cri/ahx.c	00793f50	p3	own:0054ddc8
+src/cri/ahx.c	00796f54	p3	twin:007282a4
+src/cri/ahx.c	00796f58	p3	content:007282a8
+src/cri/ahx.c	00796f88	p3	own:0054dd08
+src/cri/ahx.c	00796fe0	p3	twin:00728330
+src/cri/ahx.c	007972a0	p3	own:0054f028
+src/cri/ahx.c	007973a0	p3	own:0054de90
+src/cri/ahx.c	007973a4	p3	own:0054de18
+src/cri/ahx.c	007973a8	p3	own:0054de18
+src/cri/ahx.c	007973b0	p3	own:0054ead8
+src/cri/ahx.c	00797538	p3	own:0054ead8
+src/cri/ahx.c	00797568	p3	own:0054e0d8
+src/cri/ahx.c	00797570	p3	own:0054f028
+src/cri/ahx.c	00797598	p3	twin:007288e8
+src/cri/ahx.c	007975d8	p3	own:0054e658
+src/cri/ahx.c	007975e4	p3	own:0054e658
+src/cri/ahx.c	007975e8	p3	own:0054e658
+src/cri/ahx.c	007975ec	p3	own:0054e658
+src/cri/ahx.c	007975f8	p3	own:0054f028
+src/cri/ahx.c	00797600	p3	own:005519e8
+src/cri/ahx.c	00798640	p3	own:00551990
+src/cri/ahx.c	00798644	p3	own:005519e8
+src/cri/ahx.c	00798648	p3	twin:00729998
+src/cri/ahx.c	00798688	p3	own:005519e8
+src/cri/ahx.c	0079868c	p3	own:005519e8
+src/cri/ahx.c	007986d0	p3	own:00551bf0
+src/cri/ahx.c	007986e0	p3	own:00551bf0
+src/cri/ahx.c	007986e8	p3	own:00551d38
+src/cri/ahx.c	007986f0	p3	twin:00729a40
+src/cri/ahx.c	00798730	p3	own:00552110
+src/cri/ahx.c	00798734	p3	own:00552110
+src/cri/ahx.c	00798738	p3	own:00552110
+src/cri/ahx.c	0079873c	p3	content:00729a8c
+src/cri/ahx.c	00798740	p3	own:0054f028
+src/cri/ahx.c	00798760	p3	own:0054f028
+src/cri/ahx.c	00798780	p3	own:0054f028
+src/cri/ahx.c	007987a0	p3	own:0054f028
+src/cri/ahx.c	00798820	p3	own:0054f028
+src/cri/ahx.c	007988a0	p3	own:0054f028
+src/cri/ahx.c	00798920	p3	own:0054f028
+src/cri/ahx.c	00798d20	p3	own:0054f028
+src/cri/ahx.c	00799120	p3	own:0054f028
+src/cri/ahx.c	00799520	p3	own:005519e8
+src/cri/ahx.c	007b2e10	p3	own:0057bf08
+src/cri/ahx.c	007c11b8	p3	content:007575d8
+src/cri/ahx.c	007c12b8	p3	content:007576d8
+src/cri/ahx.c	007c13b8	p3	own:0054de90
+src/cri/ahx.c	007c15b8	p3	own:0054de90
+src/cri/ahx.c	007c17b8	p3	own:0054de90
+src/cri/ahx.c	007c3140	p3	own:0054f5c0
+src/cri/ahx.c	007c3158	p3	own:0054f5c0
+src/cri/ahx.c	007c7ad0	p3	own:0057bf08
+src/cri/ahx.c	00997108	p3	own:0054e3c0
+src/cri/aixp.c	0079996c	p3	own:00553b70
+src/cri/aixp.c	00799978	p3	twin:0072acc8
+src/cri/aixp.c	0079a330	p3	twin:0072b680
+src/cri/aixp.c	007c31f8	p3	own:00552930
+src/cri/aixp.c	007c3228	p3	own:00552bd0
+src/cri/aixp.c	007c3258	p3	own:00552d68
+src/cri/aixp.c	007c3288	p3	own:00552d68
+src/cri/aixp.c	007c32b8	p3	own:00552d68
+src/cri/aixp.c	007c32e8	p3	own:00552ec8
+src/cri/aixp.c	007c3318	p3	own:00552fa0
+src/cri/aixp.c	007c3348	p3	own:00553028
+src/cri/aixp.c	007c3378	p3	own:005530d0
+src/cri/aixp.c	007c33d8	p3	own:005531b8
+src/cri/aixp.c	007c3408	p3	own:00553230
+src/cri/aixp.c	007c3438	p3	own:00553230
+src/cri/aixp.c	007c3470	p3	own:005533d8
+src/cri/aixp.c	007c34a0	p3	own:00553408
+src/cri/aixp.c	007c34d0	p3	own:00553438
+src/cri/aixp.c	007c3530	p3	own:00553498
+src/cri/aixp.c	007c3560	p3	content:00759980
+src/cri/aixp.c	007c35c0	p3	own:005535d0
+src/cri/aixp.c	007c3630	p3	twin:00759a50
+src/cri/aixp.c	007c3668	p3	content:00759a88
+src/cri/aixp.c	007c36a8	p3	content:00759ac8
+src/cri/aixp.c	007c36e8	p3	content:00759b08
+src/cri/aixp.c	007c3720	p3	twin:00759b40
+src/cri/aixp.c	007c3760	p3	own:00553bc0
+src/cri/aixp.c	007c3790	p3	own:00554048
+src/cri/aixp.c	007c37c0	p3	own:00554138
+src/cri/aixp.c	007c37f0	p3	own:00554138
+src/cri/aixp.c	007c3828	p3	own:00554ae8
+src/cri/aixp.c	007c3830	p3	own:00554aa0
+src/cri/aixp.c	007c3890	p3	own:00554fd0
+src/cri/aixp.c	007c38b8	p3	own:00555120
+src/cri/aixp.c	007c38e0	p3	own:00555120
+src/cri/aixp.c	00997308	p3	own:00552ec8
+src/cri/ci_dv.c	007a08b0	p3	own:00557a58
+src/cri/ci_dv.c	007a08ec	p3	own:00558ae0
+src/cri/ci_dv.c	007a08f4	p3	asm:00558a08 (func_00558a08 forms D_007A08F4)
+src/cri/ci_dv.c	007a08f8	p3	own:00557fe8
+src/cri/ci_dv.c	007a08fc	p3	own:00557fe8
+src/cri/ci_dv.c	007a0904	p3	own:00557fe8
+src/cri/ci_dv.c	007a090c	p3	own:00557e50
+src/cri/ci_dv.c	007a0910	p3	own:00557a58
+src/cri/ci_dv.c	007a0914	p3	own:00557ae0
+src/cri/ci_dv.c	007a0920	p3	own:00558b68
+src/cri/ci_dv.c	007a0924	p3	own:00558a70
+src/cri/ci_dv.c	007a19e0	p3	own:00559c10
+src/cri/ci_dv.c	007a1d74	p3	own:00559da8
+src/cri/ci_dv.c	007a1d78	p3	own:00559da8
+src/cri/ci_dv.c	007a1d7c	p3	own:0055a7f0
+src/cri/ci_dv.c	007a1df0	p3	asm:0055a198 (the dvCi handle table D_007A1DF0)
+src/cri/ci_dv.c	007a2930	p3	own:0055a050
+src/cri/ci_dv.c	007a2a60	p3	own:0055b220
+src/cri/ci_dv.c	007a2a64	p3	manual:func_0055b220 reads lw 4(D_007A2A60) at 0055b2d4 (a branch reloads the base register, so the linear check cannot see it)
+src/cri/ci_dv.c	007a2a70	p3	twin:00733dc0
+src/cri/ci_dv.c	007a2a71	p3	twin:00733dc1
+src/cri/ci_dv.c	007a2a72	p3	twin:00733dc2
+src/cri/ci_dv.c	007a2a74	p3	twin:00733dc4
+src/cri/ci_dv.c	007a2a80	p3	own:0055a9b0
+src/cri/ci_dv.c	007c4640	p3	own:00557ae0
+src/cri/ci_dv.c	007c4680	p3	own:00557ae0
+src/cri/ci_dv.c	007c46a0	p3	own:00557d80
+src/cri/ci_dv.c	007c46c0	p3	own:00557f80
+src/cri/ci_dv.c	007c46e0	p3	own:00557f80
+src/cri/ci_dv.c	007c46f8	p3	own:00557fe8
+src/cri/ci_dv.c	007c48c8	p3	content:0075ace8
+src/cri/ci_dv.c	007c48e0	p3	own:00558b68
+src/cri/ci_dv.c	007c4900	p3	own:00558b68
+src/cri/ci_dv.c	007c4920	p3	own:00558c20
+src/cri/ci_dv.c	007c4940	p3	own:00558c98
+src/cri/ci_dv.c	007c4960	p3	own:00558d00
+src/cri/ci_dv.c	007c4980	p3	own:00558d58
+src/cri/ci_dv.c	007c4c48	p3	content:0075b068
+src/cri/ci_dv.c	007c4c78	p3	own:0055a800
+src/cri/ci_dv.c	007c4ca0	p3	content:0075b0c0
+src/cri/ci_dv.c	007c4cd0	p3	content:0075b0f0
+src/cri/ci_dv.c	007c4cf8	p3	content:0075b118
+src/cri/ci_dv.c	007c4d20	p3	content:0075b140
+src/cri/ci_dv.c	007c4d50	p3	content:0075b170
+src/cri/ci_dv.c	007c4d78	p3	content:0075b198
+src/cri/ci_dv.c	007c4da8	p3	own:0055a3c0
+src/cri/ci_dv.c	007c4dc0	p3	content:0075b1e0
+src/cri/ci_dv.c	007c4de0	p3	content:0075b200
+src/cri/ci_dv.c	007c4e08	p3	own:0055a638
+src/cri/ci_dv.c	007c4e30	p3	own:0055a9b0
+src/cri/ci_dv.c	007c4e38	p3	own:0055a9b0
+src/cri/ci_dv.c	007c4ec0	p3	own:0055b160
+src/cri/ci_dv.c	007c4ed8	p3	own:0055b160
+src/cri/ci_dv.c	007c4ee8	p3	own:0055b160
+src/cri/ci_dv.c	007c4f00	p3	own:0055b220
+src/cri/ci_dv.c	007c4f08	p3	own:0055b220
+src/cri/ci_dv.c	009979c0	p3	own:00559c10
+src/cri/ci_dv.c	00997ac0	p3	own:00559c10
+src/cri/ci_ht.c	0063fff6	p3	own:0055c240
+src/cri/ci_ht.c	0078ff80	p3	own:005416e8
+src/cri/ci_ht.c	007a2c0c	p3	own:0055b7c8
+src/cri/ci_ht.c	007a2c10	p3	own:0055b7c8
+src/cri/ci_ht.c	007a2c14	p3	own:0055b9d8
+src/cri/ci_ht.c	007a2c80	p3	own:0055b9d8
+src/cri/ci_ht.c	007a2ef0	p3	own:0055ba68
+src/cri/ci_ht.c	007a3020	p3	own:0055cf08
+src/cri/ci_ht.c	007a3024	p3	own:0055cf08
+src/cri/ci_ht.c	007a3030	p3	twin:00734380
+src/cri/ci_ht.c	007a3038	p3	own:0055c610
+src/cri/ci_ht.c	007a3140	p3	own:0055c610
+src/cri/ci_ht.c	007c5058	p3	twin:0075b478
+src/cri/ci_ht.c	007c5088	p3	twin:0075b4a8
+src/cri/ci_ht.c	007c50a8	p3	twin:0075b4c8
+src/cri/ci_ht.c	007c50d0	p3	twin:0075b4f0
+src/cri/ci_ht.c	007c5108	p3	twin:0075b528
+src/cri/ci_ht.c	007c5130	p3	twin:0075b550
+src/cri/ci_ht.c	007c5168	p3	twin:0075b588
+src/cri/ci_ht.c	007c5198	p3	twin:0075b5b8
+src/cri/ci_ht.c	007c51c8	p3	content:0075b5e8
+src/cri/ci_ht.c	007c51f0	p3	content:0075b610
+src/cri/ci_ht.c	007c5218	p3	content:0075b638
+src/cri/ci_ht.c	007c5248	p3	content:0075b668
+src/cri/ci_ht.c	007c5270	p3	content:0075b690
+src/cri/ci_ht.c	007c5298	p3	own:0055bf40
+src/cri/ci_ht.c	007c52b0	p3	own:0055bfe0
+src/cri/ci_ht.c	007c52c8	p3	twin:0075b6e8
+src/cri/ci_ht.c	007c52e8	p3	twin:0075b708
+src/cri/ci_ht.c	007c5310	p3	own:0055c240
+src/cri/ci_ht.c	007c5328	p3	own:0055c240
+src/cri/ci_ht.c	007c5348	p3	own:0055c5b8
+src/cri/ci_ht.c	007c5350	p3	own:0055c610
+src/cri/ci_mf.c	007a3178	p3	own:0055dbe8
+src/cri/ci_mf.c	007a317c	p3	own:0055dbe8
+src/cri/ci_mf.c	007a3180	p3	own:0055dbe8
+src/cri/ci_mf.c	007a79a4	p3	own:0055e1d8
+src/cri/ci_mf.c	007a79a8	p3	own:0055e1d8
+src/cri/ci_mf.c	007a7a18	p3	own:0055e3b0
+src/cri/ci_mf.c	007a82d8	p3	own:0055e220
+src/cri/ci_mf.c	007c5688	p3	own:0055d790
+src/cri/ci_mf.c	007c56e8	p3	own:0055d7f0
+src/cri/ci_mf.c	007c5718	p3	own:0055d7f0
+src/cri/ci_mf.c	007c5740	p3	own:0055d880
+src/cri/ci_mf.c	007c5770	p3	own:0055d880
+src/cri/ci_mf.c	007c5800	p3	own:0055d9b0
+src/cri/ci_mf.c	007c5830	p3	own:0055d9b0
+src/cri/ci_mf.c	007c59e0	p3	own:0055e220
+src/cri/ci_mf.c	007c5a20	p3	own:0055e220
+src/cri/ci_mf.c	007c5a60	p3	twin:0075be80
+src/cri/ci_mf.c	007c5a88	p3	twin:0075bea8
+src/cri/ci_mf.c	007c5ab0	p3	twin:0075bed0
+src/cri/ci_mf.c	007c5ae0	p3	own:0055e580
+src/cri/ci_mf.c	007c5b00	p3	twin:0075bf20
+src/cri/ci_mf.c	007c5b20	p3	twin:0075bf40
+src/cri/ci_mf.c	007c5b40	p3	twin:0075bf60
+src/cri/ci_mf.c	007c5b60	p3	twin:0075bf80
+src/cri/ci_mf.c	007c5b88	p3	own:0055e800
+src/cri/ci_mf.c	007c5ba0	p3	own:0055e888
+src/cri/ci_mf.c	007c5bb8	p3	own:0055e8c0
+src/cri/ci_pl.c	007a8438	p3	own:0055ebd8
+src/cri/ci_pl.c	007a93f0	p3	own:00560eb0
+src/cri/ci_pl.c	007a93f8	p3	own:00560eb0
+src/cri/ci_pl.c	007a9420	p3	own:005603d8
+src/cri/ci_pl.c	007c5c60	p3	own:0055ee58
+src/cri/ci_pl.c	007c60d8	p3	own:0055f218
+src/cri/ci_pl.c	007c6100	p3	own:0055f218
+src/cri/ci_pl.c	007c6130	p3	own:0055f308
+src/cri/ci_pl.c	007c6158	p3	own:0055f308
+src/cri/ci_pl.c	007c6770	p3	own:005615b0
+src/cri/cri_glue.c	00788648	p3	twin:00719998
+src/cri/cri_glue.c	0078869c	p3	twin:007199ec
+src/cri/cvfs_port.c	007c3a08	p3	own:00555d70
+src/cri/cvfs_port.c	007c45c0	p3	own:005577b8
+src/cri/cvfs_port.c	0099765c	p3	own:00555d70
+src/cri/pl2_attach.c	007838dc	p3	own:0055f390
+src/cri/pl2_attach.c	007838e0	p3	own:0055f390
+src/cri/pl2_attach.c	0078ff94	p3	own:0055f390
+src/cri/pl2_attach.c	00793b30	p3	own:0055f4c8
+src/cri/pl2_attach.c	007a8408	p3	own:0055eb68
+src/cri/pl2_attach.c	007a8438	p3	own:0055eb68
+src/cri/pl2_attach.c	007a843c	p3	own:0055eaf0
+src/cri/pl2_attach.c	007a8440	p3	own:0055eaf0
+src/cri/pl2_attach.c	007c5c60	p3	own:0055f028
+src/cri/pl2_attach.c	007c6060	p3	own:0055ec38
+src/cri/pl2_attach.c	007c6088	p3	own:0055ec38
+src/cri/pl2_attach.c	007c60b0	p3	own:0055ec38
+src/cri/pl2_attach.c	007c6188	p3	own:0055f390
+src/cri/pl2_attach.c	007c61c8	p3	own:0055f390
+src/cri/pl2_attach.c	007c6200	p3	own:0055f4f0
+src/cri/pl2_attach.c	007c6230	p3	own:0055f4f0
+src/cri/sfd_port.c	007b470c	p3	own:0058be40
+src/cri/sfd_port.c	007c9db0	p3	own:00587100
+src/cri/sj_uni.c	007ac770	p3	own:00561758
+src/cri/sj_uni.c	007ac778	p3	own:00561758
+src/cri/sj_uni.c	007b0ca0	p3	twin:00741ff0
+src/cri/sj_uni.c	007c6aa8	p3	twin:0075cec8
+src/crt.c	0095c280	p3	asm:00100008 (_start forms the argument block)
+src/image.c	00100000	const	lowest guest RAM address (the same in both executables)
+src/movie/sfmpvp.c	007b476c	p3	content:00745abc
+src/movie/sfmpvp.c	007b47a8	p3	twin:00745af8
+src/movie/sfmpvp.c	009acb70	p3	asm:00594b88 (the libmpeg object shadow)
+src/movie/sfmpvp.c	009acbb8	p3	asm:00594e60 (D_009ACBB8 = shadow 0x9ACB70 + 0x48, as Persona 4's 0x948978 = 0x948930 + 0x48)
+src/movie/sfmpvp.c	009acbc0	p3	asm:00594e60 (D_009ACBC0 = shadow + 0x50)
+src/platform/capture_state.c	00100000	const	lowest guest RAM address
+src/platform/capture_state.c	00400000	const	a flag bit of the battle context
+src/platform/capture_state.c	007cd540	p3	twin:00762ea0
+src/platform/capture_state.c	007ce3ec	p3	twin:0076449c
+src/platform/cdvd_device.c	0096013c	p3	own:004bfa70
+src/platform/cdvd_device.c	00960164	p3	own:004bfa70
+src/platform/cdvd_device.c	00960178	p3	own:004bfa70
+src/platform/cdvd_device.c	0096017c	p3	own:004bfa70
+src/platform/diag/p4diag.c	00100000	const	lowest guest RAM address
+src/platform/diag/p4diag.c	007cd540	p3	twin:00762ea0
+src/platform/diag/p4diag.c	007ce3ec	p3	twin:0076449c
+src/platform/ee_decimal.c	00100000	const	2^20 in the decimal conversion
+src/platform/ee_decimal.h	007beb78	p3	twin:00754f38
+src/platform/ee_decimal.h	007bec40	p3	twin:00755000
+src/platform/ee_decimal.h	007bec68	p3	twin:00755028
+src/platform/ee_dlibm.c	00100000	const	double exponent bit
+src/platform/ee_dlibm.c	00200000	const	double exponent bit
+src/platform/ee_dlibm.c	00750000	port-owned	high half of that key: dlibm_constant(t7 + off) indexes the host table
+src/platform/ee_dlibm.c	00755078	port-owned	key of the host coefficient table dlibm_coefficients (a Persona 4 number, never an address)
+src/platform/ee_dtoa.c	007beac8	p3	string:00754e88 (Infinity)
+src/platform/ee_dtoa.c	007bead8	p3	string:00754e98 (NaN)
+src/platform/ee_dtoa.c	007beae0	p3	string:00754ea0 (0)
+src/platform/ee_heap.c	00782ec0	p3	manual:Persona 4 0x00710000 + 0x72EC0: tier-A votes 0x710070..0x71009c -> 0x782F30..0x782F5C, constant delta
+src/platform/ee_libm.c	001c0000	const	float bit pattern of a libm constant (high half of a lui)
+src/platform/ee_libm.c	001cc471	p3	own:0052b800
+src/platform/ee_libm.c	00350000	const	float bit pattern of a libm constant (high half of a lui)
+src/platform/ee_libm.c	0035c288	p3	own:0052b548
+src/platform/ee_libm.c	004a0000	const	float bit pattern of a libm constant (high half of a lui)
+src/platform/ee_libm.c	004afb20	p3	own:0052b548
+src/platform/ee_libm.c	005d0000	const	float bit pattern of a libm constant (high half of a lui)
+src/platform/ee_libm.c	005db3d6	p3	own:0052b800
+src/platform/ee_libm.c	00750000	port-owned	high half of a Persona 4 table address replaced by the host table K_xxxxxx
+src/platform/ee_libm.c	007f0000	const	float bit pattern of a libm constant (high half of a lui)
+src/platform/ee_libm.c	007fffff	p3	own:0052b380
+src/platform/ee_libm.c	00800000	const	float bit pattern of a libm constant (high half of a lui)
+src/platform/ee_printf.c	00782f30	p3	twin:00710070
+src/platform/ee_scanf.c	00782f30	p3	own:00523b40
+src/platform/ee_strtod.c	00100000	const	2^20 in strtod
+src/platform/files/adxf_fsvr.c	007c1ad8	p3	twin:00757ef8
+src/platform/files/adxf_partition.c	00784ea0	p3	twin:007161f0
+src/platform/files/adxf_partition.c	007852a8	p3	twin:007165f8
+src/platform/files/adxf_partition.c	007853a8	p3	twin:007166f8
+src/platform/files/adxf_partition.c	007853c8	p3	twin:00716718
+src/platform/files/adxf_partition.c	007853cc	p3	twin:0071671c
+src/platform/files/adxf_partition.c	007853d0	p3	twin:00716720
+src/platform/files/adxf_partition.c	007853d4	p3	twin:00716724
+src/platform/files/adxf_partition.c	007853d8	p3	twin:00716728
+src/platform/files/adxf_partition.c	007853e0	p3	manual:Persona 4 0x00716730 is 4 below 0x00716734 -> 0x007853E4 (tier-A twin)
+src/platform/files/adxf_partition.c	007853e4	p3	twin:00716734
+src/platform/files/rofs_host.c	007b2810	p3	twin:00743b60
+src/platform/files/rofs_host.c	007b2878	p3	manual:the ROFS volume interface table; its function words are the P4 table's shifted by the constant 0x74370 (M2 report, row 19)
+src/platform/files/sce_adxf.c	005cdd80	p3	twin:007107b0
+src/platform/files/sce_adxf.c	005cddf0	p3	twin:00710800
+src/platform/files/sce_adxf.c	005ce590	p3	twin:00711190
+src/platform/files/sce_adxf.c	005ce780	p3	twin:007113e0
+src/platform/guest.c	00100000	const	lowest guest RAM address
+src/platform/kernel_heap.c	0077f494	p3	twin:0070c5d4
+src/platform/kernel_heap.c	00782f30	p3	twin:00710070
+src/platform/kernel_heap.c	00782f40	p3	twin:00710080
+src/platform/kernel_heap.c	00782f44	p3	twin:00710084
+src/platform/kernel_heap.c	00783348	p3	twin:00710488
+src/platform/kernel_heap.c	00783358	p3	content:00710498
+src/platform/os/os_posix.c	00100000	const	lowest guest RAM address
+src/platform/pad/input_script.c	00100000	const	lowest guest RAM address
+src/platform/pad/input_script.c	007cd540	p3	symbol:gMtScene (decomp symbols_recovered; the field scene: major +0, minor +4, manager +8)
+src/platform/pad/input_script.c	007ce064	p3	manual:`static KwlnTask* sStagedTaskHead; // 007ce064` of decomp/src/Kernel/Kwln/kwlnTask.c
+src/platform/pad/input_script.c	007ce07c	p3	manual:`static KwlnTask* sRunningTaskHead; // 007ce07c` of decomp/src/Kernel/Kwln/kwlnTask.c
+src/platform/pad/input_script.c	007ce2e8	p3	symbol:gBcmWork (decomp symbols_recovered)
+src/platform/pad/input_script.c	007ce2e4	p3	manual:`static KwlnTask* sBtlPanelTask; // 007ce2e4` of decomp/src/Main/Battle/Panel/bp_root.c (its workData +0x3c is the BpRootWork, whose command[] at +0x20 is the BcmWork)
+src/platform/pad/input_script.c	007ce3ec	p3	symbol:gBtl (decomp symbols_recovered)
+src/platform/pad/input_script.c	007ce414	p3	symbol:iGpffffb724 (the pointer to the enemy affinity table of decomp/src/Main/Battle/Data/datCalc.c datCalcGetUnitAffinity: DatAffinityRow, 16 halfwords per DatUnit.id2)
+src/platform/pad/input_script.c	00959ed0	p3	manual:gItfMesManager (0x00959ec0, decomp symbols_recovered) + 0x10 = its FmGslContPool usedHead (include/fmGslCont.h, itfMesManager.h)
+src/platform/pad/input_script.c	007ce388	p3	manual:`static OpRootWork* sOpRoot; // 007ce388` of decomp/src/Main/OpEd/op_root.c
+src/platform/pad/input_script.c	007ce28c	p3	symbol:gFldUnitsEcCount (decomp symbols_recovered)
+src/platform/pad/input_script.c	0086eda0	p3	symbol:gFldUnitsEc (decomp symbols_recovered)
+src/platform/pad/input_script.c	007ce3b4	p3	manual:`static OpMenuWork* sOpMenu; // 007ce3b4` of decomp/src/Main/OpEd/op_menu.c
+src/platform/pad/input_script.c	007ce3ac	p3	manual:`static OpTitleWork* sOpTitle; // DAT_007ce3ac` of decomp/src/Main/Battle/Panel/op_title.c
+src/platform/pad/input_script.c	007ce3b8	p3	manual:`static OpWaitWork* sOpWait; // DAT_007ce3b8` of decomp/src/Main/OpEd/op_wait.c
+src/platform/pad/pad_sdl.c	00100000	const	lowest guest RAM address
+src/platform/pad/pad_sdl.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
+src/platform/pad/pad_sdl.c	0095d410	p3	twin:00885a90
+src/platform/pad/ps2_pad.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
+src/platform/pad/walk_script.c	00100000	const	lowest guest RAM address
+src/platform/pad/walk_script.c	00400000	const	a flag bit of the battle action word
+src/platform/pad/walk_script.c	007cd540	p3	twin:00762ea0
+src/platform/pad/walk_script.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
+src/platform/pad/walk_script.c	007ce268	p3	symbol:gDungeonTask (decomp symbols_recovered; Persona 4 0x00764334)
+src/platform/pad/walk_script.c	007ce3ec	p3	twin:0076449c
+src/platform/pad/walk_script.c	007ce410	p3	symbol:gBtlEnemyDataTable (decomp symbols_recovered; Persona 4 0x007644B4)
+src/platform/pad/walk_script.c	007ce778	p3	twin:00764708
+src/platform/pad/walk_script.c	0083a21c	p3	twin:0079b1cc
+src/platform/pad/walk_script.c	0095be90	p3	twin:00882f60
+src/platform/pad/walk_script.c	0095d410	p3	twin:00885a90
+src/platform/pad/walk_script.c	00960070	p3	twin:008872e0
+src/platform/ps2_dma.c	0077f2d0	p3	own:004fa8f0
+src/platform/ps2_fpbit.c	007fffff	p3	own:00530c60
+src/platform/ps2_fpbit.h	007c0488	p3	twin:007564e8
+src/platform/ps2_kernel.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
+src/platform/ps2_libc.c	00782f30	p3	own:00525c50
+src/platform/rw_device_handle.c	0077f0f0	p3	own:004e2f00
+src/platform/rw_device_register.c	0077e6b0	p3	twin:0070b7e0
+src/platform/rw_image_stream.c	0077e690	p3	own:004cd750
+src/platform/rw_image_stream.c	007ce938	p3	own:004cd750
+src/platform/rw_image_stream.c	00960070	p3	own:004cd750
+src/platform/rw_image_stream.c	00960188	p3	own:004cd750
+src/platform/rw_p2_stalac.c	007ceb38	p3	twin:00764ab8
+src/platform/rw_p2_stalac.c	007ceb3c	p3	twin:00764abc
+src/platform/rw_plugin_constructors.c	0095df30	p3	own:00499af0
+src/platform/rw_plugin_constructors.c	00960070	p3	twin:008872e0
+src/platform/rw_plugin_wrappers.c	0077e5e0	p3	own:004ca000
+src/platform/rw_plugin_wrappers.c	0077e670	p3	own:004c7d00
+src/platform/rw_plugin_wrappers.c	0077e6d0	p3	own:004d13b0
+src/platform/rw_rtanim.c	00960178	p3	own:004b6e10
+src/platform/rw_skin_callees.c	00960178	p3	own:00489550
+src/platform/sound/axrna.c	00787568	p3	twin:007188b8
+src/platform/sound/ps2_sndcom.c	00100000	const	IOP heap base and size (IOP memory, not EE)
+src/platform/sound/sdr.c	001c0000	const	SPU2 RAM size without the reserved part
+src/platform/sound/sdr.c	00200000	const	SPU2 RAM size
+src/platform/sound/sdr_mem.c	001fffff	const	IOP address mask
+src/platform/sound/sdr_mem.h	00200000	const	SPU2 RAM size
+src/platform/state_dump.c	00100000	const	lowest guest RAM address
+src/platform/state_dump.c	007cd540	p3	twin:00762ea0
+src/platform/state_dump.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
+src/platform/state_dump.c	007ce2a0	p3	twin:007643a8
+src/platform/state_dump.c	0083a21c	p3	twin:0079b1cc
+src/render/p4gl_atomic.c	007ce738	p3	twin:007646d0
+src/render/p4gl_atomic.c	0095de14	p3	twin:00886494
+src/render/p4gl_atomic.c	0095de18	p3	twin:00886498
+src/render/p4gl_context.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
+src/render/p4gl_device.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
+src/render/p4gl_device.c	0077e710	p3	twin:0070b840
+src/render/p4gl_device.c	0077f010	p3	twin:0070c140
+src/render/p4gl_device.c	0077f0f0	p3	content:0070c220
+src/render/p4gl_device.c	00965730	p3	twin:0088c9b0
+src/render/p4gl_im2d.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
+src/render/p4gl_image.c	00808081	const	division by 255 magic number
+src/render/p4gl_image.c	00965840	p3	twin:0088cac0
+src/render/p4gl_image.c	00965844	p3	twin:0088cac4
+src/render/p4gl_image.c	00965848	p3	twin:0088cac8
+src/render/p4gl_image.c	0096584c	p3	twin:0088cacc
+src/render/p4gl_raster.c	007cea70	p3	twin:007649f0
+src/render/p4gl_raster.c	007cea74	p3	twin:007649f4
+src/render/p4gl_raster.c	007ceaa8	p3	manual:skyRasterExt (gp-0x4248), written by func_004e00e0 (RwRasterRegisterPlugin(0x5c, 0x40c)) and read by RASTERCREATE func_004db350 at 0x004db380
+src/render/p4gl_state.c	00960088	p3	twin:008872f8
+src/vu0.c	00800000	const	float implicit bit
+src/cri/ahx.c	007c3138	p3	own:0054e048
+overrides/004adca0.c	00960188	p3	own:004adca0
+overrides/004adca0.c	0095ed8c	p3	own:004adca0
+src/cri/adx_init.c	00787550	p3	symbol:adxt_init_cnt (the decomp's retail data, as placed by config/port_symbols_statics.txt; read through P4_GDATA in the 64-bit build)
+src/cri/svm_port.c	00999e20	p3	symbol:svm_svr_ftbl (the decomp's SVM server table; P4_G2H in the 64-bit build)
+src/cri/svm_port.c	007b2638	p3	symbol:svm_exec_cnt (the decomp's per-type pass counters)
+src/cri/svm_port.c	007b2630	p3	symbol:svm_lock_level (the decomp's lock depth)
+src/cri/svm_port.c	007b2634	p3	symbol:svm_locking_type (the decomp's lock type)
+src/cri/svm_port.c	0099a0a0	p3	symbol:svm_lock_func (the decomp's lock callback pair, config/port_symbols_manual.txt)
+src/cri/svm_port.c	0099a0a8	p3	symbol:svm_unlock_func (the decomp's unlock callback pair, config/port_symbols_manual.txt)
+src/platform/p3_addr.c	007cd540	p3	twin:00762ea0
+src/cri/nadx_obj.h	00793b80	p3	own:0054cb78
+src/cri/nadx_obj.h	00793b78	p3	own:0054ce80
+src/cri/nadx_obj.h	007838f0	p3	own:00537890
+src/cri/nadx_obj.h	0078ff98	p3	own:00541e28
+src/cri/nadx_b.c	007838d8	p3	own:005379f8
+src/cri/nadx_b.c	007838dc	p3	own:00538860
+src/cri/nadx_b.c	007838ec	p3	own:00537770
+src/cri/nadx_b.c	007838e4	p3	own:005381c0
+src/cri/nadx_b.c	00537808	p3	own:00537890
+src/cri/nadx_b.c	007c1a08	p3	own:005381c0
+src/cri/nadx_b.c	007c19c0	p3	own:005379f8
+src/cri/nadx_b.c	007c19e0	p3	own:005379f8
+src/cri/nadx_sjd.c	0078ff90	p3	own:00541d48
+src/cri/nadx_sjd.c	0078ff94	p3	own:00542130
+src/cri/nadx_sjd.c	007c25c0	p3	own:00542130
+src/cri/nadx_sjd.c	007c25e0	p3	own:00542130
+src/cri/nadx_sjd.c	007c2600	p3	own:00542130
+src/cri/nadx_sjd.c	007c2620	p3	own:00542130
+src/cri/nadx_sjmem.c	007ac7b8	p3	own:005618a0
+src/cri/nadx_sjmem.c	007ac780	p3	own:005619b8
+src/cri/nadx_sjmem.c	007c67f0	p3	own:005619b8
+src/cri/nadx_sjmem.c	00561808	p3	own:005619b8
+src/cri/nadx_sjmem.c	007c6820	p3	own:00561ab0
+src/cri/nadx_sjmem.c	007c6850	p3	own:00561ab0
+src/cri/nadx_sjmem.c	007c68b0	p3	own:00561ca8
+src/cri/nadx_sjmem.c	007c68c0	p3	own:00561c18
+src/cri/nadx_sjmem.c	007c6810	p3	own:00561ab0
+src/cri/nadx_sjmem.c	007c6840	p3	own:00561ab0
+src/cri/nadx_sjmem.c	007c6870	p3	own:00561b70
+src/cri/nadx_sjmem.c	007c6880	p3	own:00561b70
+src/cri/nadx_sjmem.c	007c6890	p3	own:00561c18
+src/cri/nadx_sjmem.c	007c68a0	p3	own:00561c18
+src/cri/nadx_sjmem.c	007c68d0	p3	own:00561ca8
+src/cri/nadx_sjmem.c	007c68e0	p3	own:00561db8
+src/cri/nadx_sjmem.c	007c68f0	p3	own:00561ee8
+src/cri/nadx_sjmem.c	007c6900	p3	own:00561ee8
+src/cri/nadx_sjmem.c	007c6910	p3	own:00561fd8
+src/cri/nadx_sjmem.c	007c6920	p3	own:00561ee8
+src/cri/nadx_sjmem.c	007c6930	p3	own:00562140
+src/cri/nadx_sjmem.c	007c6940	p3	own:00562140
+src/cri/nadx_sjrbf.c	007acca0	p3	own:005622b8
+src/cri/nadx_sjrbf.c	007acc68	p3	own:005623e0
+src/cri/nadx_sjrbf.c	007c6950	p3	own:005623e0
+src/cri/nadx_sjrbf.c	007c69d0	p3	own:005625b0
+src/cri/nadx_sjrbf.c	007c6980	p3	own:005624e0
+src/cri/nadx_sjrbf.c	007c69e0	p3	own:005625b0
+src/cri/nadx_sjrbf.c	007c69b0	p3	own:005624e0
+src/cri/nadx_sjrbf.c	007c6970	p3	own:005624e0
+src/cri/nadx_sjrbf.c	007c69a0	p3	own:005624e0
+src/cri/nadx_sjrbf.c	007c69f0	p3	own:005625b0
+src/cri/nadx_sjrbf.c	007c6a00	p3	own:005626e0
+src/cri/nadx_sjrbf.c	007c6a10	p3	own:005625b0
+src/cri/nadx_sjrbf.c	007c6a20	p3	own:005626e0
+src/cri/nadx_sjrbf.c	007c6a38	p3	own:005628d0
+src/cri/nadx_sjrbf.c	007c6a48	p3	own:005628d0
+src/cri/nadx_sjrbf.c	007c6a58	p3	own:00562aa0
+src/cri/nadx_sjrbf.c	007c6a68	p3	own:00562aa0
+src/cri/nadx_sjrbf.c	007c6a78	p3	own:00562aa0
+src/cri/nadx_stm.c	00792bb8	p3	own:00545c78
+src/cri/nadx_stm.c	00792bbc	p3	own:00545e20
+src/cri/nadx_stm.c	00792bc0	p3	own:00545c48
+src/cri/nadx_stm.c	00792bc4	p3	own:00545c58
+src/cri/nadx_stm.c	00792bc8	p3	own:00545c58
+src/cri/nadx_stm.c	00792bcc	p3	own:00546db8
+src/cri/nadx_stm.c	00792bd0	p3	own:00546788
+src/cri/nadx_stm.c	00792bd8	p3	own:00545c78
+src/cri/nadx_stm.c	00793b08	p3	own:00546788
+src/cri/nadx_stm.c	007a0928	p3	own:00546788
+src/cri/nadx_stm.c	007a092c	p3	own:00546788
+src/cri/nadx_stm.c	007c26c0	p3	own:00546bb0
+src/cri/nadx_cvfs.c	007a08a8	p3	own:005558e8
+src/cri/nadx_cvfs.c	00997518	p3	own:00555918
+src/cri/nadx_cvfs.c	00997658	p3	own:00555918
+src/cri/nadx_cvfs.c	00997858	p3	own:00555918
+src/cri/nadx_cvfs.c	00997868	p3	own:00557700
+src/cri/nadx_cvfs.c	007c0000	p3	own:0052c000
+src/cri/nadx_adxf.c	00784a60	p3	own:0053c770
+src/cri/nadx_adxf.c	00787538	p3	own:0053e0e0
+src/cri/nadx_adxf.c	007852a0	p3	own:0053cd60
+src/cri/nadx_adxf.c	007c0000	p3	own:0052c000
+src/cri/nadx_adxf.c	00784a58	p3	own:0053b080
+src/cri/nadx_adxf.c	00997028	p3	own:0053b080
+src/cri/nadx_adxf.c	007c1a88	p3	own:0053b080
+src/cri/nadx_adxf.c	00784ea0	p3	own:0053b080
+src/cri/nadx_adxf.c	007852a8	p3	own:0053b080
+src/cri/nadx_adxf.c	007853a8	p3	own:0053b080
+src/cri/nadx_adxf.c	007853d4	p3	own:0053b080
+src/cri/nadx_adxf.c	007853d8	p3	own:0053b080
+src/cri/nadx_adxf.c	007853c8	p3	own:0053b080
+src/cri/nadx_adxf.c	007853cc	p3	own:0053b080
+src/cri/nadx_adxf.c	007853d0	p3	own:0053b080
+src/cri/nadx_lsc.c	007a32a0	p3	own:0055d240
+src/cri/nadx_lsc.c	007a3298	p3	own:0055dc88
+src/cri/nadx_adxt.c	00787570	p3	own:00547c18
+src/cri/nadx_adxt.c	00787560	p3	own:005491b0
+src/cri/nadx_adxt.c	00787568	p3	own:0053ea08
+src/cri/nadx_adxt.c	00793b14	p3	own:0054a400
+src/cri/nadx_adxt.c	00793b18	p3	own:00549ec8
+src/cri/nadx_adxt.c	00793b1c	p3	own:00547c18
+src/cri/nadx_adxt.c	00793b20	p3	own:00549ec8
+src/cri/nadx_adxt.c	00793b2c	p3	own:005486a8
+src/cri/nadx_adxt.c	00793b38	p3	own:00548b38
+src/cri/nadx_adxt.c	00793b60	p3	own:00548b38
+src/cri/nadx_adxt.c	00793b64	p3	own:00548b38
+src/cri/nadx_adxt.c	00793f44	p3	own:0054cfe8
+src/cri/nadx_adxt.c	007c0000	p3	own:0052c000
+src/cri/nadx_acs.c	007c0000	p3	own:0052c000
+src/cri/nadx_acs.c	00793f44	p3	own:0054cfe8
+src/cri/nadx_au.c	007836b0	p3	own:00535e58
+src/cri/nadx_au.c	007838f0	p3	own:00537790
+src/platform/pad/input_script.c	0086e580	p3	symbol:gFldDungeonTeleport (decomp symbols_recovered; state +0: 1 = the Access Point is placed)
+src/platform/pad/input_script.c	00836224	p3	symbol:gGlobalWork (0x00836200, decomp symbols_recovered) + 0x24 = heroUnit (g_data.h: `DatUnit heroUnit; // 00836224`)
+src/platform/pad/input_script.c	00836268	p3	symbol:gGlobalWork (0x00836200, decomp symbols_recovered) + 0x68 = heroStatus.exp (g_data.h: `DatHeroStatus heroStatus; // 00836260`, exp at +0x08)
+src/platform/pad/input_script.c	00836274	p3	symbol:gGlobalWork (0x00836200, decomp symbols_recovered) + 0x74 = heroStatus.socialLink (g_data.h: `DatHeroStatus heroStatus; // 00836260`, `DatSocialLinkBlock socialLink; // 0x14`): activeSocialLink s16 +0, socialLinkStat[30] s8 +2
+src/platform/pad/input_script.c	0083a5a8	p3	manual:gGlobalWork (0x00836200) + 0x43a8 = auxData[0x33], the command wheel's remembered command (bcm_main.c; orpheus an earlier batch measured it: lib/monorail.route reads it as word=0x83a5a8)
+src/platform/pad/input_script.c	00836ba8	p3	symbol:gGlobalWork (0x00836200, decomp symbols_recovered) + 0x9a8 = heroPersona (g_data.h: `DatHeroPersona heroPersona; // 00836ba8`: equippedPersona s16 +0, personas[12] of 0x34 bytes at +4, id at +2 of each)
+src/platform/pad/input_script.c	00833948	p3	symbol:gPcs (decomp symbols_recovered; DatPc[PC_MAX], 0x364 bytes each, `DatUnit unit` at +4)
+src/platform/pad/input_script.c	00960070	p3	symbol:rwGlobals (decomp symbols_recovered; RpRandomGlobals = rwGlobals + *iGpffffba88: decomp/src/rw/rprandom.c RANDOMGLOBALS)
+src/platform/pad/input_script.c	007ce778	p3	symbol:iGpffffba88 (decomp config/symbol_addrs.txt; the offset of RpRandomGlobals inside rwGlobals, decomp/src/rw/rprandom.c)
+src/platform/pad/input_script.c	0095d410	p3	manual:`extern RwUInt32 D_0095D410[];` of decomp/src/rw/rprandom.c (RpRandomSeedMT's 624 words)
+src/platform/pad/input_script.c	007cdbc4	p3	symbol:uGpffffaed4 (decomp config/symbol_addrs.txt 0x007CDBC4; the MT index, decomp/src/rw/rprandom.c)
+src/platform/pad/input_script.c	00957bf0	p3	manual:`static EffRandState sRandState; // 00957bf0` of decomp/src/Graphics/Effect/effMisc.c
+src/platform/pad/input_script.c	007ce510	p3	manual:`static u32 sPrevPercentRand; // 007ce510` of decomp/src/Main/Battle/Data/datCalc.c
+src/cri/nadx_svm.c	00999e20	p3	own:00564e38
+src/cri/nadx_svm.c	0099a060	p3	own:00565158
+src/cri/nadx_svm.c	0099a0c8	p3	own:005654a8
+src/cri/nadx_svm.c	007b2638	p3	own:00565260
+src/cri/nadx_svm.c	007b2658	p3	own:00565260
+src/cri/nadx_svm.c	007b262c	p3	own:00565550
+src/cri/nadx_svm.c	007b1ab4	p3	own:005642d0
+src/cri/nadx_svm.c	007c0000	p3	own:0052c000
+src/cri/nadx_svm.c	007a93f0	p3	own:0055f688
+src/cri/nadx_svm.c	007a93f4	p3	own:0055f688
+src/cri/nadx_svm.c	007a93f8	p3	own:0055f688
+src/cri/nadx_svm.c	007a9418	p3	own:0055f688
+src/cri/nadx_svm.c	007a941c	p3	own:0055f688
+src/cri/nadx_svm.c	007a79a4	p3	own:0055e1d8
+src/cri/nadx_svm.c	007a79a8	p3	own:0055e1d8
+src/cri/nadx_dev.c	007a08b0	p3	own:00557a28
+src/cri/nadx_dev.c	007a08ec	p3	own:00558500
+src/cri/nadx_dev.c	007a08f0	p3	own:00558500
+src/cri/nadx_dev.c	007a08f4	p3	own:00558500
+src/cri/nadx_dev.c	007a0918	p3	own:00558988
+src/cri/nadx_dev.c	007a091c	p3	own:00558988
+src/cri/nadx_dev.c	007a1d74	p3	own:00559fc0
+src/cri/nadx_dev.c	00784940	p3	own:005397b8
+src/cri/nadx_dev.c	00784938	p3	own:005397b8
+src/cri/nadx_dev.c	00799978	p3	own:005526b0
+src/cri/nadx_dev.c	00997030	p3	own:0053ea90
+src/cri/nadx_dev.c	007c2268	p3	own:0053ea90
+src/cri/nadx_dev.c	00787550	p3	own:0053ea90
+src/cri/nadx_dev.c	00787558	p3	own:0053ea90
+src/cri/nadx_dev.c	00787564	p3	own:0053ea90
+src/cri/nadx_dev.c	00787560	p3	own:0053ea90
+src/cri/nadx_dev.c	00787568	p3	own:0053ea90
+src/cri/nadx_dev.c	00787570	p3	own:0053ea90
+src/cri/nadx_dev.c	007c0000	p3	own:0052c000

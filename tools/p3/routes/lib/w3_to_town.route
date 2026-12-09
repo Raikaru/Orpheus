@@ -1,0 +1,17 @@
+# From Classroom 2-F with control (After School) to the Town Map's place $SLOT (0 Gekkoukan High, 1 Paulownia Mall, 2 Port Island Station, 3 Iwatodai Station, 4 Naganaki Shrine, 5 Dorm) with control there: door B, the 2F Hallway,
+# the stairs, the lobby's centre exit, the School Entranceway's gate (the Town Map: the cursor is moved until `slot=$SLOT`), Cross (as lib/school_to_lounge.route, which picks the Dorm).
+wait field=f006_003 control timeout=600
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 20
+spam down every=10 hold=1 until slot=$SLOT timeout=300
+press cross
+wait control timeout=3000

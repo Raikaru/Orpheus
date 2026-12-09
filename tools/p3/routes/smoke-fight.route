@@ -1,0 +1,68 @@
+# Smoke test of a community-save fixture, part 2 (docs/p3/SAVE-IMPORT.md): from the loaded control, ONE Tartarus fight where the save allows it: at the Tartarus Entrance (f032_002, the Dark
+# Hour) the Clock gate and the stairs up to the first floor with a living Shadow; from the 1F Lounge (f007_002) first the dorm door (lib/lounge_reenter.route: the party is back) and Mitsuru's
+# "Go to Tartarus tonight" (lib/tartaros_mitsuru_try.route); anywhere else the part is skipped. The fight is Attack on the first foe every turn (lib/bt_attack.route; the saves are PLv 28-99).
+# Log lines (SMOKE ...): loaded, control, entrance (the Tartarus Entrance with control), floor (past the Clock gate), battle (a fight started), fight-over (control after it), skip-place / no-mitsuru / wheel-fail / battle-stuck.
+# Run:  ROUTE_PARAMS="LOAD=any" (The Journey) or "LOAD=answer" (The Answer), P4PC_INPUT_SCRIPT=tools/p3/routes/smoke-fight.route.
+include lib/load_slot1_$LOAD.route
+log SMOKE loaded
+sleep 120
+goto fin if nocontrol
+log SMOKE control
+goto entrance if field=f032_002 control
+goto lounge if field=f007_002 control
+log SMOKE skip-place
+goto fin
+label lounge
+include lib/lounge_reenter.route
+include lib/tartaros_mitsuru_try.route
+goto entrance
+label none
+log SMOKE no-mitsuru
+goto fin
+label entrance
+log SMOKE entrance
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1 else=fin
+press cross
+talk until choice_ready timeout=900 else=fin
+press cross
+talk idle=60 until control timeout=3000 else=fin
+hold up 6
+log SMOKE floor
+label look
+goto fight if enemy
+goto fin if floor=9
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fin
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=look
+log SMOKE battle
+# the turns: the wheel remembers its last command (a fixture made after a Power Charge opens on Skill), so Attack is navigated to, not assumed (lib/bt_attack.route, lib/bt_first.route)
+label turn
+goto over if nobattle
+talk idle=40 until battle=command or battle=allout or nobattle timeout=3000 else=stuck     # the result screens and the Shuffle Time cards are pages for `talk`
+goto over if nobattle
+goto allout if battle=allout
+include lib/bt_attack.route
+include lib/bt_first.route
+goto turn
+label allout
+press cross
+sleep 30
+goto turn
+label fail
+log SMOKE wheel-fail
+goto fin
+label stuck
+log SMOKE battle-stuck
+goto fin
+label over
+talk idle=60 until control timeout=3000 else=fin
+log SMOKE fight-over
+label fin
+shot end
+exit 0

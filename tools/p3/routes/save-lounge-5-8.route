@@ -1,0 +1,26 @@
+# The 5/8 (F) Evening lounge fixture ("Next: 1" day to the full moon): four runs of lib/sleep_day.route from dorm-5-1-evening (5/2 Sa; 5/6 W after three days off: the bed; 5/7 Th; 5/8 F), then the sign-in
+# sheet: Save -> slot 1 (overwrite Yes). Fixture `dorm-5-8-evening`.
+include lib/load_slot1.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+assert field=f007_002 control
+assert date=5/8
+hold down 10
+hold right 3
+spam cross every=40 until choice_ready timeout=1500        # "What will you do?" Save / Go back to your room / Do nothing
+press cross                                                # Save
+sleep 150
+shot sv-slots
+press cross                                                # slot 1
+sleep 80
+shot sv-overwrite
+press left                                                 # the cursor starts on No
+press cross
+sleep 200
+shot sv-saved
+press cross                                                # "Save successful."
+wait control timeout=600
+shot sv-end
+exit 0

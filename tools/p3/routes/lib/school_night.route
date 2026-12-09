@@ -1,0 +1,50 @@
+# The 6/8 (Mon) night at Gekkoukan High: after the dorm door of 6/8 After School the Command Room event (172_001: Mitsuru cannot reach the Chairman, Junpei has "unlocked a door") and e175_1toKF
+# put the team in Classroom 2-F at night (field f006_003, time 6 "Evening", flag 3680 = the school operation; the party in the field is the protagonist and Yukari). Every door of the school is a
+# party-member line (script `party_yukari` / `f007_operation`: the facing decides whether Cross meets the door or Yukari) except the ones the story needs:
+#   door A of 2-F (3400, dest 6/4/1) -> the 2F hallway (f006_004) -> the stairs `entrance_stair` (-3000 -56 -495; with flag 3680 it sets flag 71 and plays event 176: footsteps, Yukari: "It's just a security guard")
+#   -> the lobby f006_001 -> hit box 3403 (-755 9 2, auto) -> the 1F hallway f006_007 -> the faculty office door (3401 / 3402 `teachers_room_r/l`; flag 3680 and flag 72 = 0: `teachers_room_key_get` sets
+#   flag 72, event 177) -> back in the 1F hallway -> its east end 3400 (`entrance_connect`, auto: with flags 72 and 3680 it clears 3680, sets 73 / 3682, plays event 178; the calendar skips to the Dark Hour,
+#   events 179 (f007_015), 180 (the Tartarus Entrance f032_002), 181 `e181_1totoDUNGEON` (cmd120 401)) -> f052_001 "Arqa ???F" (floor 401) with control, time 8.
+# Ends with control on Arqa floor 401 (lib/arqa.route climbs it).
+wait field=f006_003 control timeout=600
+teleport 610 3 -599 nudge=up post=2
+wait prompt timeout=60 stable=1
+press cross
+wait field=f006_004 control timeout=3000
+teleport -3000 -56 -495 nudge=up post=2
+talk idle=60 until field=f006_001 control timeout=9000
+teleport -755 9 2 nudge=left post=2
+wait field=f006_007 control timeout=3000
+hold left 3
+sleep 20
+# the faculty office door: four facings, the right one starts `teachers_room_l` (the others meet Yukari, `party_yukari`: a message that `talk` closes)
+teleport hit 3402 nudge=up post=0
+wait prompt timeout=30 stable=1 else=f2
+press cross
+wait proc=teachers_room_l timeout=40 else=f2
+goto key
+label f2
+talk idle=40 until control timeout=600
+teleport hit 3402 nudge=left post=0
+wait prompt timeout=30 stable=1 else=f3
+press cross
+wait proc=teachers_room_l timeout=40 else=f3
+goto key
+label f3
+talk idle=40 until control timeout=600
+teleport hit 3402 nudge=down post=0
+wait prompt timeout=30 stable=1 else=f4
+press cross
+wait proc=teachers_room_l timeout=40 else=f4
+goto key
+label f4
+talk idle=40 until control timeout=600
+teleport hit 3402 nudge=right post=0
+wait prompt timeout=30 stable=1
+press cross
+wait proc=teachers_room_l timeout=40
+label key
+talk idle=60 until proc=f006_007_init control timeout=9000                # event 177 in the faculty office (f006_008), then the hallway again
+assert flag=72
+teleport hit 3400 nudge=right post=2
+talk idle=60 until field=f052_001 control timeout=15000

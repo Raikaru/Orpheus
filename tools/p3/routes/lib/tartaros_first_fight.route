@@ -1,0 +1,21 @@
+# The first fight of a run from any 5/11 or 6/6 fixture (the wheel's remembered command is part of the save: Item in the old ones, Skill in the -b ones): climb until a floor has a living Shadow, touch it first
+# (`teleport enemy`) and fight it with lib/bt_policy.route, which finds the wheel's cursor itself.
+# From floor 6 with control; ends with control after the fight. Later fights of the run find the wheel on Skill.
+label look
+goto ff if enemy
+goto fin if floor=9                       # never beyond in-game 8F (the guardian floors above are not for a PLv 8 party)
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto look
+label ff
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=nofight
+talk idle=60 until battle=command timeout=3000
+include bt_policy.route                   # state-keyed (lib/bt_*.route): the wheel's cursor is read, not assumed (the old fixtures open it on Item, the -b fixtures on Skill; the fixed `press up` of this fragment broke the old ones: thebel-grind-5-12.route stopped at its step 214), and the Persona is changed to Orpheus when Pixie is equipped
+talk idle=60 until control timeout=6000
+goto fin
+label nofight
+spam circle every=20 until control timeout=900
+goto look
+label fin

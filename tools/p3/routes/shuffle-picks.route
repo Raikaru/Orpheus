@@ -1,0 +1,115 @@
+# Shuffle Time card picks (w3routes): the fight of smoke-fight.route (fixture rd-u38az6-1102-Save0-11-2: 11/2 Dark Hour at the Tartarus Entrance, PLv 47, a full Persona stock), but the cards of the Shuffle Time
+# are picked by hand: the result screens, "card num 3" (the cards face up, one Persona card and two others: the game prints `card type persona / sarcana`), Cross starts the shuffle ("sfl_root: start create shuffle command",
+# `sfli: SWAP` / `START_ACT` of the shuffle script), a second Cross skips the rest of the shuffle (br_root.c state 8), then `right` x $PICK and Cross (a countdown picks the card under the cursor by itself): PICK=0 and 1 are Minor Arcana
+# cards (`sfl_get_item`: Sword rank 1, Wand rank 1), PICK=2 the Persona card (Pixie: the stock is full, so the dismiss question follows: No opens the Persona list, Square its details page, then Yes). ROUTE_PARAMS="PICK=0|1|2".
+# Exit 0 at the end of the smoke (`SMOKE fight-over` in the log when the fight is over with control; `SHUF cards` / `SHUF pick-N` / `SHUF dismiss-prompt` / `SHUF done` say what the Shuffle Time reached).
+default PICK 0
+default LOAD any
+include lib/load_slot1_$LOAD.route
+log SMOKE loaded
+sleep 120
+goto fin if nocontrol
+log SMOKE control
+goto entrance if field=f032_002 control
+goto lounge if field=f007_002 control
+log SMOKE skip-place
+goto fin
+label lounge
+include lib/lounge_reenter.route
+include lib/tartaros_mitsuru_try.route
+goto entrance
+label none
+log SMOKE no-mitsuru
+goto fin
+label entrance
+log SMOKE entrance
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1 else=fin
+press cross
+talk until choice_ready timeout=900 else=fin
+press cross
+talk idle=60 until control timeout=3000 else=fin
+hold up 6
+log SMOKE floor
+label look
+goto fight if enemy
+goto fin if floor=9
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fin
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=look
+log SMOKE battle
+# the turns: the wheel remembers its last command (a fixture made after a Power Charge opens on Skill), so Attack is navigated to, not assumed (lib/bt_attack.route, lib/bt_first.route)
+label turn
+goto over if nobattle
+wait battle=command or battle=allout or nobattle timeout=240 else=shuf
+goto over if nobattle
+goto allout if battle=allout
+include lib/bt_attack.route
+include lib/bt_first.route
+goto turn
+label allout
+press cross
+sleep 30
+goto turn
+label shuf
+zero 2
+log SHUF cards
+sleep 40
+shot cards
+press cross                                        # the first button starts the shuffle script ("sfl_root: start create shuffle command", `sfli: SWAP ...`)
+sleep 26
+press cross                                        # a Cross once the shuffle has run for 15 flips skips the rest of it (br_root.c state 8): the cards are dealt, the cursor is on the first, a countdown runs
+sleep 14
+shot dealt
+log SHUF pick-$PICK
+include lib/w3_pick_$PICK.route
+press cross                                        # the pick (br_root.c state 11; the countdown picks the card under the cursor by itself when it runs out)
+sleep 30
+label after
+talk idle=40 until battle=command or battle=allout or nobattle or choice_ready timeout=3000 else=stuck
+goto psel if choice_ready !battle=command
+log SHUF done
+goto turn
+label psel
+# the Persona card with the stock full: "Are you sure you'd like to dismiss this Persona?" opens on No and asks about the first row of the list, the new card. The first time: No, which opens the Persona list ("Own: 13/12", the
+# stock plus the new card; Cross = choose the row, Square = its details page, which loads the Persona's model: sflPersonaLoad); `down` to the second row, Square, wait for the page, Cross: the question comes again for that row:
+# Yes (`up`) dismisses IT, so the new Persona is kept (the Persona's birth scene follows: brp_birth.c) (lib/bt_policy.route's `psel` answers Yes to the first, the new card, and never sees the list)
+log SHUF dismiss-prompt
+goto psel_yes if ctr2>=1
+inc 2
+press cross
+sleep 90
+log SHUF persona-list
+press down
+sleep 20
+press square
+sleep 160
+log SHUF persona-details
+press cross
+sleep 60
+goto after
+label psel_yes
+goto psel_go if choice_cursor=0
+press up
+sleep 10
+label psel_go
+press cross
+sleep 30
+goto after
+label fail
+log SMOKE wheel-fail
+goto fin
+label stuck
+log SMOKE battle-stuck
+goto fin
+label over
+talk idle=60 until control timeout=3000 else=fin
+log SMOKE fight-over
+label fin
+shot end
+exit 0

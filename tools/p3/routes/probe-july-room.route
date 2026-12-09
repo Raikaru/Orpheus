@@ -1,0 +1,24 @@
+# Probe (nothing saved): 7/7 in the Command Room (f007_006) with control: the exit door (`out_operation_room`, hit box 3400) and see which scene / battle follows (the NPCs of the room give nothing)
+# (P4PC_SCENE_LOG=1 prints the scenes; P4PC_INPUT_STATE_LOG=1 the foes and their `aff` row).
+include lib/load_slot1.route
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f007_006 control timeout=30000
+log room
+teleport hit 3400 nudge=down post=3 press=cross
+talk idle=60 until control timeout=6000 else=n1
+label n1
+log door-done
+label fin
+talk idle=60 until battle timeout=6000 else=nob
+talk idle=60 until battle=command timeout=8000 else=nob
+sleep 300
+log first-wheel
+exit 0
+label nob
+log no-battle
+exit 3

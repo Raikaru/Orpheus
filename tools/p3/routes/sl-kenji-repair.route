@@ -1,0 +1,24 @@
+# Social Link reversal and repair (w3routes): fixture gf-p3v-15543-Save12-1-21 (an original Persona 3 save in the FES layout: Thu 1/21 Evening, 1F Lounge, PLv 76): the Magician link (Kenji, link 1) is at rank 4
+# and REVERSED (flag 2305 = 0x900 + 1: FUN_00171c40(link, 1) set it), a rank-up is also due. The day loop to 1/22 (Fri) After School in Classroom 2-F, Kenji in the classroom: the reversal's scene and what the
+# link is afterwards (the flag, the rank). Exit 4: the link is still reversed, 3: the walk or the day went another way.
+include lib/load_slot1_any.route
+include lib/w3_to_school.route
+log W3 school-day
+assert date=1/22
+assert flag=2305
+assert slrank=1:4
+include lib/w3_npc.route X=49 Z=314
+talk idle=60 until control timeout=14000
+log W3 after-kenji
+goto fixed if noflag=2305
+log W3 kenji-still-reversed
+exit 4
+label fixed
+log W3 kenji-repaired
+exit 0
+label freeday
+log W3 free-day
+exit 3
+label nonpc
+log W3 no-npc
+exit 3

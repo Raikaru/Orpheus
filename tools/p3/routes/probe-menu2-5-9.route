@@ -1,0 +1,25 @@
+# Probe (nothing saved): bt_persona.route (Persona -> Orpheus, id 1) and the skill list of Orpheus (ids of Bash, Agi, ...), the first fight of the Monorail from dorm-5-8-evening.
+include lib/load_slot1.route
+include lib/to_monorail.route
+include lib/priestess.route
+talk idle=60 until battle=command timeout=3000
+include lib/bt_persona.route PERSONA=1
+log persona-switched
+nav down until wheel=1 timeout=600
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+log done-skills
+exit 0
+label fail
+log FAIL
+exit 3

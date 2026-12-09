@@ -1,0 +1,5 @@
+# The message choice that takes input (`choice_ready`): move its cursor to entry $N (0 = first) and wait until it stands there; the caller presses Cross.
+wait choice_ready timeout=3000
+spam up every=12 until choice_cursor=0 timeout=300
+spam down every=12 until choice_cursor=$N timeout=300
+sleep 12

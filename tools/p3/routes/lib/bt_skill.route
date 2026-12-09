@@ -1,0 +1,11 @@
+# The hero's turn, part 1 (state-keyed; docs/p3/INPUT-SCRIPTS.md "The battle command menu"): from a ready command wheel to the target cursor with the skill $SKILL chosen. Every press waits for the battle UI to take it
+# (`ui_ready`: bcmUpdate ignores the d-pad and Cross while its panel is busy: flags 0x40 / 1 / 0x20000000, on the wheel also while a list is still being torn down, unk_0004) and every step looks at the cursor it moved
+# (`wheel=`, `skill=`). $SKILL: the skill id (the list's rows[].id). `goto ^fail`: a wait timed out (the includer backs out of the menus and starts the turn again).
+wait wheel_ready stable=3 timeout=1500 else=^fail
+nav down until wheel=1 timeout=900 else=^fail
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300 else=^fail
+nav down until skill=$SKILL timeout=900 else=^fail
+press cross
+wait battle=target timeout=400 else=^fail
+wait ui_ready stable=3 timeout=300 else=^fail

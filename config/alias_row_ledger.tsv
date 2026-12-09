@@ -1,0 +1,2 @@
+# Accepted findings of tools/p3/check_alias_rows.py: `alias<TAB>reason`. A linker alias (tools/gen_port.py tables) whose row in gen/obj64w/abi.json differs from its target's.
+# Fix the row (tools/port64/unit64.py merge, tools/p3/p4rw_abi.py) rather than list the alias; a row here needs the reason the difference is right.

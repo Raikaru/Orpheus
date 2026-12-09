@@ -1,0 +1,3 @@
+# Back out of the battle menus to the ready wheel (a wait of the hero's turn timed out): Circle returns from a list and from the target cursor; on the wheel it only resets the cursor to Attack, which every
+# fragment re-navigates. Ends at a ready wheel, or when the battle is over.
+spam circle every=40 until wheel_ready or nobattle timeout=600

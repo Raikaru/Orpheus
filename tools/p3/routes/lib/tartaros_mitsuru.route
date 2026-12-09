@@ -1,0 +1,20 @@
+# From the 1F Lounge on an Evening with control (arrived through the dorm door: the arrival event has put the party members in the lounge; a loaded sign-in sheet has none) to the Tartarus
+# Entrance (f032_002, Dark Hour) with control, by the game's own way (the Megami Tensei wiki, Persona 3: "To enter Tartarus, the protagonist must talk to Mitsuru or Fuuka at the dorm"; GameFAQs
+# walkthrough of MasterVG782 "Basics": "You can choose to go to Tartarus in the Evening hours by speaking to Mitsuru (before obtaining Fuuka)"): Mitsuru sits on the sofa at the back of the lounge
+# (the NPC id 0c06 of the scene dump, (506,3,-112) on 5/12; `teleport 506 3 -30 nudge=up` gives the prompt), "...Yes? How can I help you?", the menu "Check everyone's status / Go to Tartarus tonight / Talk / Done"
+# (the second entry), "Very well. We'll meet at Tartarus around midnight. Don't be late." and the clock. When she is not there (no prompt in 40 flips) the fragment ends where it is: the includer asks `field=f032_002`.
+teleport 506 3 -30 nudge=up post=0
+wait prompt timeout=40 stable=1 else=armchair
+press cross
+spam cross every=40 until choice_ready timeout=900          # the page(s) of "...Yes? How can I help you?", then the menu
+goto menu
+label armchair
+# 6/6 and 4/22: Mitsuru sits in the armchair (the NPC 0c05 at (497, 3, 315)), the same menu
+teleport 400 3 415 nudge=left post=3 press=cross
+spam cross every=40 until choice_ready timeout=900
+label menu
+sleep 40
+press down
+sleep 20
+press cross
+talk idle=60 until field=f032_002 control timeout=8000

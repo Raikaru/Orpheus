@@ -1,0 +1,14 @@
+# From the title (a fresh card) to the 1F Lounge on 4/18 (Sa) Evening with control: newgame-to-hall-4-9, then the roof walk and the first battle of the fifth session (docs/p3/M3-REPORT.md "The roof and the
+# first battle") state-keyed: the stair boxes of the 2F hallway and of the 3F landing (`f007_003_upstair`, `f007_004_upstair`: auto, hit boxes 3402 and 3400) by `teleport hit`, Yukari's cut-ins on the
+# 4F landing, the roof door, the movies (the awakening of Orpheus), the Command Room, the roof, the fight (2 x Cowardly Maya: Attack, `lib/fight.route`), the result screens, the Velvet Room, the hospital
+# of 4/17 and the school of 4/18 pass by `talk`. (The teleports used to bounce back to the 2F hallway: a teleport stayed armed in the next scene when a party member never updates.)
+include newgame-to-hall-4-9.route
+hold up 6
+teleport hit 3402 nudge=up post=3                        # 2F -> 3F landing
+talk idle=60 until field=f007_004 control timeout=3000
+hold up 6
+teleport hit 3400 nudge=up post=3                        # 3F -> the 4F landing: Yukari "What was that!?", the roof door, the movies, the Command Room, the roof
+talk idle=60 until battle timeout=40000                   # the cut-ins first (nothing takes control until the fight)
+talk idle=40 until nobattle timeout=12000                # Attack, the first foe (Cowardly Maya x 2); the result, EXP, LEVEL UP pages
+talk idle=60 until field=f007_002 control timeout=60000  # Yukari "Are you okay!?", the Velvet Room (Igor), the hospital of 4/17, the school of 4/18, the dorm
+shot lounge-4-18

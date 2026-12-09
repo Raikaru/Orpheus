@@ -1,0 +1,8 @@
+# From the lounge with control on an Evening (a loaded fixture) to the 2F Hallway with control after the next school day's classes (lib/w3_to_school.route, lib/w3_class_to_hall.route);
+# `goto ^freeday` (the includer's label) when that day is a day off.
+include w3_to_school.route
+include w3_class_to_hall.route
+goto hall_done
+label freeday
+goto ^freeday
+label hall_done

@@ -1,0 +1,13 @@
+# From the 1F Lounge with control (a loaded sign-in sheet: the room has no NPCs) back through the dorm door: the front door (hit box 3400, script `dormitory_entrance`) leads outside (f007_009), the
+# dorm door (`hold up 10, left 11, up 42`) loads the lounge again with its NPCs (on 6/6: Mitsuru in the armchair, 0c05): lib/tartaros_mitsuru.route can talk to her. The Evening does not advance.
+wait field=f007_002 control timeout=3000
+teleport -2 3 889 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f007_009 control timeout=3000
+hold up 10
+hold left 11
+hold up 42
+talk idle=60 until field=f007_002 control timeout=6000
+talk idle=60 until control timeout=14000
+sleep 200

@@ -1,0 +1,21 @@
+# lib/tartaros_gate.route: Thebel from the Entrance (Dark Hour, control) to floor 6 with control: the Clock gate ("Are you ready?" Yes) and the stairs of floors 2-5 (the type-13 hit box 3400,
+# `teleport hit 3400`; Thebel 5F `f051_004` has its guardian beaten, so its stairs are 3400 as well).
+# (The whole visit is lib/tartaros_climb.route:) Thebel from the Entrance (Dark Hour, control) to the Entrance again: the Clock gate ("Are you ready?" Yes), the floors 2-5 by their stairs (the type-13 hit box 3400, `teleport hit 3400`; Thebel 5F
+# `f051_004` has its guardian beaten, so its stairs are 3400 as well), and on floors 6-9 (the guardian of 10F, Dancing Hand, is not met) a fight with every living Shadow with the player's advantage (the swing
+# hits first: `teleport enemy off=0,120 nudge=up post=3 press=cross`) and Orpheus' Agi (lib/fight_skill.route, the wheel on Skill); the party is healed from the field menu between the fights
+# (lib/field_heal.route: Pixie's Dia, lib/field_soul.route: Snuff Soul) and leaves by the floor's Access Point (hit box 3401: "Good, you found the Access Point." / Yes) when it is hurt or the floor is 9.
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+hold up 6
+label g
+goto done if floor=6
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto g
+label done

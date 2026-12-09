@@ -1,0 +1,28 @@
+# On Thebel 14F (f051_003, the guardian Rampage Drive not fought: its zone is the hit box 3401, the pad 3402 `fix_dungeon_warp_02` is at (5598, 3, 7199)) with control: the pad's Terminal Point list
+# (`task=y_StratumParts_proc`, the cursor starts on the floor he stands on, the list runs 14F, 5F, 1F from the top and wraps), `up` (wraps to the bottom entry) = 1F, the Entrance. The facing of a `mode 1` box depends on the camera:
+# the four are tried in turn (as lib/dungeon_pad.route does for 5F). Ends at the Entrance (f032_002) or, when the list had 10F, on another fixed floor (the includer looks).
+label p_right
+teleport 5598 3 7049 nudge=right post=4 press=cross
+wait proc=fix_dungeon_warp_02 timeout=60 else=p_up
+goto p_ok
+label p_up
+spam circle every=20 until control timeout=900
+teleport 5598 3 7049 nudge=up post=4 press=cross
+wait proc=fix_dungeon_warp_02 timeout=60 else=p_left
+goto p_ok
+label p_left
+spam circle every=20 until control timeout=900
+teleport 5598 3 7049 nudge=left post=4 press=cross
+wait proc=fix_dungeon_warp_02 timeout=60 else=p_down
+goto p_ok
+label p_down
+spam circle every=20 until control timeout=900
+teleport 5598 3 7049 nudge=down post=4 press=cross
+wait proc=fix_dungeon_warp_02 timeout=60
+label p_ok
+talk idle=300 until task=y_StratumParts_proc timeout=900
+sleep 150
+press up                                                 # the list is 14F, 5F, 1F from the top and the cursor starts on 14F: `up` wraps round to the bottom, 1F
+sleep 40
+press cross
+talk idle=60 until control timeout=3000

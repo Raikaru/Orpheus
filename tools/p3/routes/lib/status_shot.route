@@ -1,0 +1,22 @@
+# The field COMMAND menu's Status page of the protagonist, as a screenshot (PLv, HP/SP): Triangle -> Status (the fifth entry: Skill, Item, Persona, Equip, Status), shot `status`, back out.
+press triangle
+wait task=H_CampRootDraw timeout=300
+sleep 60
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press cross
+sleep 120
+shot status
+press circle
+sleep 60
+press circle
+wait task=H_CampRootDraw timeout=300
+sleep 60
+press circle
+wait control timeout=600

@@ -1,0 +1,8 @@
+# The hero's turn, part 2, aimed at the foe with the most HP (`tstrong`: the highest HP of the foes still standing; the cursor wraps: `right` all the way round finds it): the dangerous one first whatever the fight
+# (the first fight of the Monorail: foe 322 with 100 HP against 321 with 60: 14 of 21 first-wheel waits won against 9 of 21 with the cursor's first foe; the Priestess 300 HP against her Tiaras). Cross, and wait for the turn to start.
+goto pick if tstrong
+goto pick if tcount=1
+nav right until tstrong timeout=300 else=pick
+label pick
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail

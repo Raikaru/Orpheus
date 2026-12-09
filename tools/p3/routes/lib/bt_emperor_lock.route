@@ -1,0 +1,127 @@
+# The Emperor (258) and the Empress (257) of 6/8 by the guides' "keep them suppressed" plan (an earlier batch; GameFAQs board topic 43217849 "Questions about 6/08", gamefaqs.gamespot.com/boards/937269-shin-megami-tensei-persona-3-fes/43217849:
+# "Cast Agi on Emperor. Attack Empress. ... they spend their turns getting up instead of attacking", "the trick to those bosses is to keep them suppressed"; TidalsNotes' walkthrough, June 8 box: "weapons on the Empress, spells on the
+# Emperor. After every Paradigm Shift, check Fuuka's scan and swap targets"). A foe that is knocked down (a hit on its weakness) spends its next action standing up, so the hero knocks down EVERY foe that stands, each turn, with the
+# skill the game's own affinity table says it is weak to (`efweakID_E`, docs/p3/INPUT-SCRIPTS.md: the Emperor starts weak to fire, null to physical, the Empress the reverse, Paradigm Shift swaps; the weakness hit gives the hero another
+# command, "1 More"), and the foes never get to Magarula or Fatal End. `efdownID` tells which foe is down. When both are down the All-Out Attack prompt comes: $ALLOUT `allatk` = Cross, the party hits them (big damage), `relent` = Circle: they
+# lose their turn getting up and the lock goes on. Priority at the hero's command: ailment: Attack; a dead ally and a Revival Bead: the bead; SP under 8 and a Snuff Soul: the Snuff Soul; the hero under $HEALHP or an ally (Junpei 5, Akihiko 7) under
+# $ALLYHP: Pixie's Dia; else a standing foe: the Emperor (Agi when weak to fire, Bash when weak to strike, else the weapon when weak to slash / pierce), then the Empress the same way; else (everyone down) the same casts again for the damage, else Attack the first foe.
+default HEALHP 90
+default ALLYHP 60
+default BASHHP 40
+default CADSP 24                             # Cadenza costs 20% of the hero's SP (about 24 of 118): cast it only with this much SP
+default CH 115                               # ... when two of the three are under their thresholds: the hero $CH, Junpei $CJ, Akihiko $CA HP
+default CJ 105
+default CA 115
+default FH 150                               # the FREE command (every living foe is down: the hero's "1 More" after a knock-down): heal while nothing can hit back, thresholds for the hero, Junpei, Akihiko
+default FJ 140
+default FA 150
+default ALLOUT allatk                      # `allatk`: Cross at the All-Out Attack prompt (the party hits both foes); `relent`: Circle (they lose a turn getting up, the lock goes on)
+label turn
+talk idle=60 nomenu until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=pump
+goto atk if herobad
+goto free if efdown258 efdown257
+goto free if efdown258 !efoe257
+goto free if efdown257 !efoe258
+label notfree
+goto revive if anydead have=4009
+goto soul if herosp<8 have=4004
+goto cadenza if !herosp<$CADSP herohp<$CH bpc5<$CJ
+goto cadenza if !herosp<$CADSP herohp<$CH bpc7<$CA
+goto cadenza if !herosp<$CADSP bpc5<$CJ bpc7<$CA
+goto med if herohp<$HEALHP !herosp<4
+goto medj if bpc5<$ALLYHP !herosp<4
+goto meda if bpc7<$ALLYHP !herosp<4
+goto cast
+goto cast
+label free
+goto revive if anydead have=4009
+goto cadenza if !herosp<$CADSP herohp<$FH bpc5<$FJ
+goto cadenza if !herosp<$CADSP herohp<$FH bpc7<$FA
+goto cadenza if !herosp<$CADSP bpc5<$FJ bpc7<$FA
+goto med if herohp<$FH !herosp<4
+goto medj if bpc5<$FJ !herosp<4
+goto meda if bpc7<$FA !herosp<4
+goto cast
+label cadenza
+goto cadenza2 if equipped=1
+include bt_persona.route PERSONA=1
+label cadenza2
+include bt_cadenza.route
+goto turn
+label revive
+include bt_revive.route
+label soul
+include bt_soul.route
+label med
+include bt_dia.route WHO=1
+label medj
+include bt_dia.route WHO=5
+label meda
+include bt_dia.route WHO=7
+label cast
+goto cast2 if equipped=1
+include bt_persona.route PERSONA=1
+label cast2
+goto agi258 if efoe258 !efdown258 efweak258_3 !herosp<3
+goto bash258 if efoe258 !efdown258 efweak258_1 !herohp<$BASHHP
+goto wpn258 if efoe258 !efdown258 efweak258_0
+goto wpn258 if efoe258 !efdown258 efweak258_2
+goto agi257 if efoe257 !efdown257 efweak257_3 !herosp<3
+goto bash257 if efoe257 !efdown257 efweak257_1 !herohp<$BASHHP
+goto wpn257 if efoe257 !efdown257 efweak257_0
+goto wpn257 if efoe257 !efdown257 efweak257_2
+goto agi258 if efoe258 efweak258_3 !herosp<3          # nothing stands that the hero can knock down: damage on a foe that is down (the hero's free command): its weakness hits again, for the full weakness damage
+goto bash258 if efoe258 efweak258_1 !herohp<$BASHHP
+goto wpn258 if efoe258 efweak258_0
+goto agi257 if efoe257 efweak257_3 !herosp<3
+goto bash257 if efoe257 efweak257_1 !herohp<$BASHHP
+goto wpn257 if efoe257 efweak257_0
+goto atk
+label agi258
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=258
+goto turn
+label agi257
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=257
+goto turn
+label bash258
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label bash257
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=257
+goto turn
+label wpn258
+include bt_attack.route
+include bt_aim.route TGT=258
+goto turn
+label wpn257
+include bt_attack.route
+include bt_aim.route TGT=257
+goto turn
+label atk
+include bt_attack.route
+include bt_first.route
+goto turn
+label allout
+goto $ALLOUT
+label allatk
+press cross                   # "Here's our chance for an All-Out Attack!": Cross attacks
+sleep 100
+goto turn
+label relent
+press circle                  # Relent: both foes lose their next action getting up
+sleep 100
+goto turn
+label pump
+talk idle=100000 nomenu until wheel_ready or battle=allout or nobattle timeout=3000
+goto turn
+label fail
+include bt_backout.route
+goto turn
+label done

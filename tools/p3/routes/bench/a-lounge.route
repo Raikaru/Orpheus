@@ -1,0 +1,8 @@
+# bench (a): the dorm lounge, evening (fixture dorm-4-18-evening). Load slot 1, 900 flips of settling, then a 3000-flip idle window.
+include ../lib/load_slot1.route
+sleep 900
+log BENCH_START
+sleep 3000
+log BENCH_END
+sleep 600
+exit

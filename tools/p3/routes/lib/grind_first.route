@@ -1,0 +1,17 @@
+# The first visit of the grind: the same, but the first fight switches the Persona to Orpheus (Bash / Agi instead of Pixie's Dia: lib/persona_from_attack.route, the wheel is on Attack after the guardian's
+# fight) and the first turn moves the skill list to Agi (lib/fight_agi_first.route); the Persona stays Orpheus in the save.
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+hold up 6
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle=command timeout=3000
+include persona_from_attack.route
+include fight_agi_first.route
+include fight_skill.route
+talk idle=60 until control timeout=6000
+include grind_loop.route

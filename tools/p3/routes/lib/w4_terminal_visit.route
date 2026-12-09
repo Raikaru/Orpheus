@@ -1,0 +1,67 @@
+# lib/w4_terminal_visit.route K= (w4routes): one visit of the Tartarus' Terminal Point list from the Entrance (f032_002 with control, Dark Hour, a late-game fixture whose list has several floors): the warp pad of the
+# Entrance (the box `warp_point`, 3403 at (685, 938), area 0: stand beside it, lib/w3_npc.route), the list "Select the Terminal Point" (task y_StratumParts_proc; the cursor starts on 1F and `up` goes to the next
+# listed floor), $K presses of `up`, Cross: the party arrives on that floor (a fixed floor, f051_00x / f021_000 ...); a fight with one Shadow of the floor if one is there (`teleport enemy`, lib/fight.route),
+# the stairs (hit box 3400) floor after floor (at most 8) until a floor has an Access Point, every battle on the way fought with Cross, and back to the Entrance by that Access Point (`teleport ap`, "Good, you found the Access Point.": Yes).
+# `goto ^stuck` (the includer's label) when a step did not come.
+wait field=f032_002 control timeout=600
+hold up 6
+sleep 30
+include w3_npc.route X=685 Z=938 D=70
+goto go
+label nonpc
+goto ^stuck
+label go
+sleep 100
+wait task=y_StratumParts_proc timeout=300 else=^stuck
+zero 2
+label ups
+goto pick if ctr2>=$K
+press up
+sleep 40
+inc 2
+goto ups
+label pick
+press cross
+sleep 60
+talk idle=60 until control or battle timeout=6000 else=^stuck
+goto f0 if battle
+goto n0
+label f0
+include fight.route
+label n0
+hold up 6
+sleep 60
+log W4 terminal-floor $K
+goto e1 if enemy
+goto s1
+label e1
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=s1
+talk idle=60 until battle=command timeout=3000 else=s1
+include fight.route
+hold up 6
+label s1
+zero 3
+label climb
+goto ap if access
+goto ^stuck if ctr3>=8
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control or battle timeout=3000 else=^stuck
+goto f1 if battle
+goto n1
+label f1
+include fight.route
+label n1
+hold up 6
+sleep 60
+inc 3
+log W4 terminal-stairs $K
+goto climb
+label ap
+goto done if field=f032_002 control
+teleport ap nudge=up post=3 press=cross
+talk until choice_ready timeout=900 else=^stuck
+press cross
+talk idle=60 until field=f032_002 control timeout=4000 else=^stuck
+label done
+log W4 terminal-back $K

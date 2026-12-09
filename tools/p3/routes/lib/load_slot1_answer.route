@@ -1,0 +1,12 @@
+# load_slot1_any.route for The Answer (a BASLUS-21621SaveG<N> fixture): the first list's second entry, then LOAD GAME.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+press down
+wait title=17 title_cursor=1 stable=3
+press cross                                              # first list: The Answer
+wait title=9 title_ready title_cursor=0 stable=3
+press cross                                              # LOAD GAME
+spam cross every=60 until control or battle or msg_open timeout=6000

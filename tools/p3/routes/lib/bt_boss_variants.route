@@ -1,0 +1,17 @@
+# The High Priestess' policy by attempt number (counter 0 of `inc 0` in lib/monorail_bt.route: the number of lost fights so far): a lost fight reloads the save and the next attempt fights her with another choice
+# (the fight is a lottery that follows the flips of the first command and the policy's choices, M3-REPORT "July": no single policy wins it for every timing). Foe ids: the Priestess 256, her Tiaras 275 / 276.
+#   attempt 0: Agi at the Priestess only, no healing   attempt 1: Agi at the first foe, Pixie's Dia under 45 HP (allies under 25)
+#   attempt 2: Agi at the Priestess, Dia under 40      attempt 3 on: Agi at the first foe, no healing
+goto v3 if ctr0>=3
+goto v2 if ctr0>=2
+goto v1 if ctr0>=1
+include bt_policy.route HEALHP=0 ALLYHP=0 FOCUS=256
+goto ^afterboss
+label v1
+include bt_policy.route HEALHP=45 ALLYHP=25 FOCUS=0
+goto ^afterboss
+label v2
+include bt_policy.route HEALHP=40 ALLYHP=0 FOCUS=256
+goto ^afterboss
+label v3
+include bt_policy.route HEALHP=0 ALLYHP=0 FOCUS=0

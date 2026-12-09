@@ -1,0 +1,11 @@
+# Boot to the title and LOAD GAME slot 1 of the memory card (a lrun.sh/rrun.sh --save-in fixture). Ends with the loaded scene under the player's control.
+# title= is the opening root's mode (op_root.c): 5 the opening movie, 8 "PRESS ANY BUTTON", 17 the first menu list, 9 the second (LOAD GAME / NEW GAME ...).
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000          # Start ends the movie; mode 6 loads the title
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000          # the title takes one press to start its menu and a second to show it, or just one
+wait title=17 title_ready title_cursor=0 stable=3
+press cross                                              # first list: The Journey
+wait title=9 title_ready title_cursor=0 stable=3
+press cross                                              # LOAD GAME (the first entry of the second list when a card is present)
+spam cross every=60 until control timeout=5000           # the card screens: slot, "Load this file?", "Load successful."

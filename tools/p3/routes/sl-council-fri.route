@@ -1,0 +1,21 @@
+# A Social Link rank-up in a club room (w3routes): fixture gf-24308-Save5-9-3 (9/3 Thu Evening, 1F Lounge, PLv 99; the Emperor link, Student Council = link 4, rank 3 with the rank-up due). The day loop to 9/4 (Fri)
+# After School, the 2F Hallway, the Student Council Room's door (3402 `student_council`, area 3: the facing is looked for): "Would you like to spend some time after school in the Student Council Room?" (Yes),
+# the council scene (Mitsuru: "Is Odagiri absent today?", Chihiro, a member: "Busy playing Private DICK") and the event that follows (`comu_student_council`): rank 3 -> 4. Exit 4: the rank did not rise, 3: the walk went another way.
+include lib/load_slot1_any.route
+include lib/w3_to_hall.route
+log W3 hall
+assert date=9/4
+assert slrank=4:3
+include lib/mall_door.route X=-656 Z=-294 PROC=student_council
+log W3 council-door
+talk idle=60 until control timeout=8000
+log W3 council-over
+goto e4 if slrank=4:4
+log W3 council-no-rankup
+exit 4
+label e4
+log W3 council-rank-4
+exit 0
+label freeday
+log W3 free-day
+exit 3

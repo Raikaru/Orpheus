@@ -1,0 +1,46 @@
+# After-school activities of a school day (w3routes): fixture gf-p3v-15536-Save5-9-11 (an original Persona 3 save in the FES layout: Fri 9/11 Evening, 1F Lounge, PLv 40). The day loop to 9/12 (Sat) After School
+# in Classroom 2-F, the 2F Hallway, the stairs to the lobby (f006_001), its side exit (hit box 3403, dest 6/7) to the 1F Hallway (f006_007): the exam bulletin board (3405 `exam_bulletin_board`: "Exam results for the
+# 1st term are posted here", "Whose name would you like to look for?" is a message choice that comes back after every name: the first, the second, then `up` = the last entry leaves) and the library (3404 `reading_room`:
+# "Would you like to study here?" Yes, "Your Academics has increased."), then the rest of the day (lib/to_evening.route's states). Exit 4: a step did not come.
+include lib/load_slot1_any.route
+include lib/w3_to_hall.route
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+hold up 12
+teleport -755 9 2 nudge=left post=2
+wait field=f006_007 control timeout=600
+hold up 12
+log W3 hall-1f
+include lib/mall_door.route X=602 Z=294 PROC=exam_bulletin_board
+talk idle=40 until choice_ready timeout=1500
+sleep 10
+press cross
+log W3 board-name-1
+talk idle=40 until choice_ready timeout=1500
+press down
+sleep 14
+press cross
+log W3 board-name-2
+talk idle=40 until choice_ready timeout=1500
+press up
+sleep 14
+press cross
+log W3 board-left
+talk idle=40 until control timeout=1500 else=stuck
+hold up 6
+sleep 30
+include lib/mall_door.route X=-517 Z=-292 PROC=reading_room
+talk idle=40 until choice_ready timeout=1500 else=stuck
+log W3 library-question
+sleep 10
+press cross
+log W3 library-study
+talk idle=60 until control timeout=3000 else=stuck
+log W3 library-done
+exit 0
+label stuck
+log W3 stuck
+exit 4
+label freeday
+log W3 free-day
+exit 3

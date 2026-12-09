@@ -1,0 +1,2853 @@
+/* State-keyed scripted input: P4PC_INPUT_SCRIPT=<file> (docs/p3/INPUT-SCRIPTS.md, include/p4pc/input_script.h).
+ *
+ * A step waits on the game's own memory before it presses: the field scene, the hero's control, a message window, a procedure that
+ * started, the Town Map cursor, the battle command wheel, a flag. Every flip (the pad poll, game thread) the state is read once into
+ * a snapshot; the current step looks at it. A wait that does not come true within its timeout (in flips) fails loudly: the step,
+ * the state and the last log lines on stderr, exit code 4. The state is read from the words the game keeps (gMtScene, the kwln task
+ * lists, the field event task's work, the message manager's pool, the lmap menu task, gBcmWork, the flags): never from pixels.
+ *
+ * Script (one step per line, `#` comments):
+ *   wait COND... [timeout=N] [stable=N]       until every COND holds on `stable` consecutive flips (default 2; with `control` 4)
+ *   press BTN [hold=N] [gap=N]                BTN down for hold flips (3), then gap flips up (2)
+ *   hold BTN N                                BTN down for N flips (BTN may be several: up+left)
+ *   hold BTN until COND... [timeout=N]        BTN down until the COND holds (the timeout fails)
+ *   spam BTN [every=N] [hold=N] until COND... [timeout=N]   press BTN every N flips (40) until the COND holds
+ *   talk [idle=N] [hold=BTN] until COND... [timeout=N] Cross whenever a message page waits for a button or a choice window takes input (at most one press per 8 flips),
+ *                                             and every idle=N (90) flips when nothing else happens, until the COND holds
+ *   sleep N                                   N flips
+ *   teleport X Y Z [nudge=BTN] [post=N] [press=BTN]       the party is put there at the next hero update (debug only). The hero's controller updates only while he moves, so BTN
+ *                                             (up) is held until it happened and for post (4) flips after: he faces that way (hit boxes with mode 1 want that)
+  *   teleport enemy [N] [maxgroup=G] [nudge=BTN] [post=N]   onto the nearest living enemy (with at most G in its encounter group) of the field (gFldUnitsEc) or onto enemy N: contact starts the fight (P4PC_INPUT_STATE_LOG=3 lists them)
+ *   teleport hit ID [off=X,Z] [nudge=BTN] [post=N] [press=BTN]   onto the middle (off: this far from it) of the scene's hit box ID (hex; a Tartarus floor: 3400 the stairs up, 3401 the Access Point when the floor has one)
+ *   assert COND...                            fail now unless the COND holds
+ *   rngarm                                    DEV ONLY: the route's `rng` lines load immediately before the next datCalcRand call (a battle's set-up rolls), from inside the game
+ *   rnglog 0|1                                DEV ONLY: the RpRandom / effMiscRand draw log on / off (`RngDraw n value flip=f`, `EffRng n value flip=f`; P4PC_LOG_RNG=1 from the start)
+ *   rngload [FILE]                            DEV ONLY: a retail RNG snapshot (tools/p3/oracle/rngstate.py) into guest RAM; FILE, else the route's `rng KEY WORDS..` lines, else P4PC_RNG_LOAD (without a step: at the first command wheel). See the rngload section below
+ *   log TEXT...                               a line "[input_script] log: TEXT" on stderr
+ *   shot NAME                                 a screenshot of the next presented frame (shot_NAME.png beside P4PC_CAPTURE_PNG)
+ *   exit [CODE]                               leave the process (after a pending shot)
+ * COND: field=f007_009 | control | nocontrol | msg_open | msg_closed | msg_ready | choice | nochoice | choice_ready | choice_cursor=N |
+ *       proc=NAME | proc_end=NAME | log=TEXT | task=NAME | notask=NAME | menu=townmap | cursor=N | slot=N | battle | battle=command (the player's COMMAND wheel) | battle=target |
+ *       battle=allout (the All-Out Attack prompt) | date=M/D | day=N (days since 4/5) | time=N (1 early morning .. 5 after school, 6 evening, 7 late night, 8 dark hour) | floor=N (Tartarus) | access (the floor has its Access Point) | hit=ID / nohit=ID (the scene has that hit box; hex) |
+ *       herohp<N | herosp<N | allylow<N (a living ally below N HP) | anydead (the battle's party: HP and SP of the DatUnits) | enemy (a living Shadow on the field) | enemy<N (one whose encounter group has fewer than N members)
+ *       COND... or COND...  (alternatives: the step holds when every condition of one group holds) | nobattle | flag=N[:V] | flip=N (at least) | near=X,Z,R | event=N | prompt (the prompt icon is up: Cross acts) | title=N | title_ready (mode 8: the title's parts are done; modes 9 and 17: the menu takes input) | title_cursor=N | word=ADDR[>OFF...]:VALUE (a game word; `>` follows a pointer)
+ * `proc=`, `proc_end=` and `log=` see the lines the game printed since the previous `wait` completed.
+ *
+  * P4PC_INPUT_SCRIPT_EXIT=1 leaves the process (code 0) when the last step is done (a test run). P4PC_INPUT_SCRIPT_LOG=0 silences the per-step lines; P4PC_INPUT_STATE_LOG=1 prints the state whenever it changes (a probe for new scripts: works
+ * without a script), 2 adds the task list changes and the message manager's raw words. P4PC_INPUT_SCRIPT_TIMEOUT_SCALE=PERCENT scales every timeout. */
+#include <ctype.h>
+#include <math.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "p4pc/guest.h"
+#include "p4pc/input_script.h"
+#include "pad_sdl.h"
+
+extern uint32_t datGetFlag(int32_t bit);
+extern int16_t datGetDaysSinceApr5(void);   /* the calendar: 0 = 4/5 (g_data.c) */
+extern uint8_t datGetTime(void);            /* the time of day: 1 early morning .. 5 after school, 6 evening, 7 late night, 8 dark hour (datCalendar.h) */
+extern uint32_t K_FldDungeon_GetCurrentFloor(void);   /* the Tartarus floor (0 outside a dungeon) */
+extern uint16_t datGetItemCount(int16_t pcId, int16_t index);   /* g_data.c: the equipment / item counts of pc 1 (the bag): index 4000 + n is consumable n of sDatConsumableNames */
+extern void p4gl_context_capture_next(const char *path);
+extern int p4gl_context_capture_written(void);
+extern uint32_t p4pc_flip_count(void);
+extern void p4pc_rng_log_set(int on);                  /* kernel_init.c: the RpRandom / effMiscRand draw log (P4PC_LOG_RNG), the `rnglog` step */
+extern void p4pc_state_dump_request(unsigned flip);   /* state_dump.c: the RAM dump of that flip (P4PC_DUMP_RAM prefix), the `dump` step */
+
+/* ---- the game's words (guest addresses of the retail image) ---- */
+#define A_MTSCENE 0x007cd540u        /* gMtScene: major +0, minor +4, manager +8 */
+#define A_TASK_RUNNING 0x007ce07cu   /* kwlnTask lists (kwlnTask.c): running head, staged head; next at +0x40 */
+#define A_TASK_STAGED 0x007ce064u
+#define A_ITFMES_USED 0x00959ed0u    /* gItfMesManager.pool.usedHead (0x959ec0 + 0x10); entry: next +4, object +0xc */
+#define A_AFFTBL 0x007ce414u         /* iGpffffb724 (decomp datCalc.c): the pointer to the enemy affinity table, DatAffinityRow (16 halfwords) per DatUnit.id2 */
+#define A_BTL 0x007ce3ecu            /* gBtl */
+#define A_BCM 0x007ce2e8u            /* gBcmWork: flags +0, state +0x10 (reads 0 in the port: the port's gBcmWork is not at its retail address; the work is found through the panel task below) */
+#define A_BTLPANEL 0x007ce2e4u       /* sBtlPanelTask (bp_root.c): the "battle panel" task; workData (+0x3c) is the BpRootWork: flags +0 (4 = the command input runs), the BcmWork at +0x20 */
+#define A_OPWAIT 0x007ce3b8u         /* sOpWait (op_wait.c): flags +0 (4, 8) */
+#define A_OPMENU 0x007ce3b4u         /* sOpMenu (op_menu.c): flags +0 (8 = busy: the menu modes 9 and 0x11 take no input) */
+#define A_OPTITLE 0x007ce3acu        /* sOpTitle (op_title.c): flags +0 (4) */
+#define A_ENEMIES 0x0086eda0u        /* gFldUnitsEc: FldUnit[] (0x1c0 each: genusBase +0x48, model +0x50; the model's matrix position is at model +0x30) */
+#define A_ENEMY_COUNT 0x007ce28cu    /* gFldUnitsEcCount */
+#define A_FLDTELE 0x0086e580u        /* gFldDungeonTeleport: state +0 (0 not chosen, 1 the Access Point is placed, 2 none on this floor) */
+#define A_HEROUNIT 0x00836224u       /* gGlobalWork.heroUnit (gGlobalWork 0x00836200 + 0x24): the protagonist's DatUnit */
+#define A_HERONEXTEXP 0x00836268u    /* gGlobalWork.heroStatus.exp (gGlobalWork 0x00836200 + 0x60 + 8; the decomp's name said the opposite until gate 552): the protagonist's total EXP, a counter that rises (docs/p3/M3-REPORT.md "Measured EXP"); the Status page's NEXT EXP is the next level's threshold minus it */
+#define A_SLBLOCK 0x00836274u        /* gGlobalWork.heroStatus.socialLink (gGlobalWork 0x00836200 + 0x60 + 0x14, DatSocialLinkBlock, 0x508 bytes): activeSocialLink s16 +0, socialLinkStat[30] s8 +2 (the rank), socialLinkExp[30] u32 +0x20 */
+#define A_WHEELCMD 0x0083a5a8u       /* gGlobalWork.auxData[0x33]: the command wheel's remembered command (0 none = Attack, 12 / 11 the ids stored for the entries of type 0 and 2, a skill's id otherwise: bcm_main.c) */
+#define A_HEROPERSONA 0x00836ba8u     /* gGlobalWork.heroPersona (DatHeroPersona): equippedPersona s16 +0 (0..11), personas[12] of 0x34 bytes at +4 (DatPersonaWork: flags u16 +0, id u16 +2, level u8 +4) */
+#define A_PCS 0x00833948u            /* gPcs: DatPc[] of 0x364 bytes, the unit at +4 (party member id N: gPcs[N]) */
+#define A_OPROOT 0x007ce388u         /* sOpRoot (op_root.c, the title): mode +4, selected item +0x4520, stage +0x4528 */
+
+#ifdef P4_GUEST64
+#define IS_TOP (P4_GUEST_SIZE - 4u)
+#else
+#define IS_TOP 0x01FFFFFCu
+#endif
+
+static uint32_t rd32(uint32_t a)
+{
+    uint32_t v;
+
+    if (a < 0x00100000u || a > IS_TOP) {
+        return 0;
+    }
+    memcpy(&v, P4_G2H(a), 4);
+    return v;
+}
+
+static int rd16s(uint32_t a)
+{
+    uint16_t v;
+
+    if (a < 0x00100000u || a > IS_TOP) {
+        return 0;
+    }
+    memcpy(&v, P4_G2H(a), 2);
+    return (int16_t)v;
+}
+
+static int rd8s(uint32_t a)
+{
+    if (a < 0x00100000u || a > IS_TOP) {
+        return 0;
+    }
+    return *(volatile int8_t *)P4_G2H(a);
+}
+
+/* ---- the script ---- */
+enum { C_FIELD = 1, C_CONTROL, C_NOCONTROL, C_MSG, C_NOMSG, C_CHOICE, C_NOCHOICE, C_CCURSOR, C_LOG, C_TASK, C_NOTASK, C_TOWNMAP, C_CURSOR, C_SLOT,
+       C_BATTLE, C_BCMD, C_NOBATTLE, C_FLAG, C_FLIP, C_NEAR, C_EVENT, C_MSGREADY, C_CHOICEREADY, C_TITLE, C_TITLECUR, C_WORD, C_TITLEREADY, C_PROMPT, C_BTARGET, C_DATE, C_TIME, C_HIT, C_ACCESS, C_FLOOR, C_BALLOUT, C_NOHIT, C_OR, C_HEROHP, C_HEROSP, C_ALLYLOW, C_ANYDEAD, C_ENEMY, C_HEROBAD, C_FHP, C_FHERO, C_FSP, C_FDEAD, C_FPC, C_FSPC, C_FLV, C_BPC, C_EFOE, C_ENEMYG, C_EFAFF, C_ATAC, C_TACCUR, C_EFDOWN,
+       C_UIREADY, C_WHEEL, C_BSTATE, C_BSUB, C_SKILLID, C_SKILLCUR, C_ITEMID, C_PERSONAID, C_TURN, C_TARGET, C_EFHP, C_EFSP, C_BSP, C_BDEAD, C_TCOUNT, C_HAVE, C_EQUIPPED, C_SKILLOK, C_CTR, C_TSTRONG, C_TWEAK, C_SLRANK, C_SLACTIVE, C_TW };
+
+typedef struct {
+    int kind;
+    int a, b;
+    float x, z, r;
+    char text[96];
+    uint32_t chain[4];   /* word=: the base address, then the offsets of the pointer chain */
+    int nchain, neg;
+    int inv;               /* !COND: the condition is negated (any condition) */
+} Cond;
+
+enum { S_WAIT = 1, S_PRESS, S_HOLD, S_HOLDUNTIL, S_SPAM, S_SLEEP, S_TELEPORT, S_ASSERT, S_LOG, S_SHOT, S_EXIT, S_TALK, S_LABEL, S_GOTO, S_FOEHP, S_NAV, S_INC, S_DUMP, S_RNGLOAD, S_RNGLOG, S_RNG, S_RNGARM };
+
+#define MAX_CONDS 12
+typedef struct {
+    int kind, line;
+    uint16_t button;
+    int n1, n2, n3;        /* press: hold, gap; spam: hold, every; sleep: n1; goto: the step index */
+    int timeout, stable;
+    float f[3];
+    int maxgrp;            /* teleport enemy maxgroup=N: only a Shadow whose encounter group has at most N members (0: any) */
+    int hitid;             /* teleport hit ID: the hit box (type 13 id 0x3400 + n) of the scene to stand on */
+    int elsepc;            /* wait/spam/talk/hold until ... else=LABEL: where a timeout goes instead of failing (-1: fail) */
+    char elsename[48];
+    Cond cond[MAX_CONDS];
+    int ncond;
+    char text[200];
+    /* run state */
+    int begun;
+    unsigned t0, stable_count, last_press;
+    int navsig, navready;   /* nav: the menu's signature at the last press, flips the UI has been ready */
+} Step;
+
+#define MAX_STEPS 20000
+static Step *sSteps;
+static int sNSteps, sPc;
+static int sMode = -1;        /* -1 unknown, 0 off, 1 on */
+static int sStepLog = 1, sStateLog;
+static int sTimeoutScale = 100;
+#define N_CTR 8
+static int sCtr[N_CTR];     /* `inc K` counts (a retry loop's attempt number), `ctrK>=N` asks: they survive goto and a reloaded save (the process lives on) */
+
+static const struct { const char *name; uint16_t bit; } kButtons[] = {
+    { "start", P4PC_PAD_START }, { "select", P4PC_PAD_SELECT }, { "cross", P4PC_PAD_CROSS }, { "circle", P4PC_PAD_CIRCLE },
+    { "triangle", P4PC_PAD_TRIANGLE }, { "square", P4PC_PAD_SQUARE }, { "l1", P4PC_PAD_L1 }, { "r1", P4PC_PAD_R1 }, { "l2", P4PC_PAD_L2 },
+    { "r2", P4PC_PAD_R2 }, { "l3", P4PC_PAD_L3 }, { "r3", P4PC_PAD_R3 }, { "up", P4PC_PAD_UP }, { "down", P4PC_PAD_DOWN },
+    { "left", P4PC_PAD_LEFT }, { "right", P4PC_PAD_RIGHT },
+};
+
+/* one button, or several held together: up+left */
+static uint16_t buttonBit(const char *s)
+{
+    uint16_t mask = 0;
+
+    while (*s != '\0') {
+        const char *plus = strchr(s, '+');
+        const size_t n = plus != NULL ? (size_t)(plus - s) : strlen(s);
+        size_t i;
+        uint16_t bit = 0;
+
+        for (i = 0; i < sizeof kButtons / sizeof kButtons[0]; i++) {
+            if (strlen(kButtons[i].name) == n && strncmp(kButtons[i].name, s, n) == 0) {
+                bit = kButtons[i].bit;
+            }
+        }
+        if (bit == 0) {
+            return 0;
+        }
+        mask |= bit;
+        s += n;
+        if (*s == '+') {
+            s++;
+        }
+    }
+    return mask;
+}
+
+static void die(const char *fmt, ...)
+{
+    va_list ap;
+
+    fprintf(stderr, "p4pc: INPUT_SCRIPT: ");
+    va_start(ap, fmt);
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
+    fprintf(stderr, "\n");
+    fflush(stderr);
+    exit(2);
+}
+
+/* ---- rngload: a retail RNG snapshot into guest RAM (dev only: tools/p3/oracle/rngstate.py writes the file) ----
+ * The generators of the game: RpRandom (src/rw/rprandom.c: an additive lagged-Fibonacci over 31 words behind RpRandomGlobals {state, jptr, kptr, end} at rwGlobals + *iGpffffba88; one draw per
+ * game frame even when nothing happens, kwlnRootUpdateShowRasterTask, plus the field's and the result screens' own draws), the Mersenne Twister of RpRandomSeedMT (624 words at 0x0095d410, index
+ * at 0x007cdbc4), the effect generator effMiscRand (four words at 0x00957bf0: datCalcRand, i.e. every battle roll, and every particle emitter draw from it) and datCalcRand's previous percent roll
+ * (0x007ce510: a roll within 3 of it is rerolled). The state words live in guest RAM in the port too, so a snapshot is a handful of stores. The state array's address is the port's own
+ * (a heap block), so the file holds words and the two indices, never pointers. File lines (hex words; `#` comments):
+ *   rp W0 .. W30      the 31 state words      rpj J / rpk K   jptr / kptr as word indices into them      mti N / mt W..   the MT index / words (any number per line, in order)
+ *   eff X0 X1 X2 X3   effMiscRand             prev V          sPrevPercentRand                           frame N   (informational: the retail game-frame counter of the snapshot, logged)
+ * A route can carry the snapshot itself (a remote run ships only the route): `rng KEY WORDS..` lines (at most 30 words each; the MT is left out), applied by an `rngload` with no FILE.
+ * Neutral when unused (nothing runs without an `rngload` step or P4PC_RNG_LOAD). A missing part of the file leaves that generator alone. */
+#define A_RWGLOBALS 0x00960070u
+#define A_RPOFFSET 0x007ce778u       /* iGpffffba88: the offset of RpRandomGlobals inside rwGlobals */
+#define A_MTWORDS 0x0095d410u
+#define A_MTINDEX 0x007cdbc4u        /* uGpffffaed4 */
+#define A_EFFRAND 0x00957bf0u        /* effMisc.c sRandState */
+#define A_PREVPCT 0x007ce510u        /* datCalc.c sPrevPercentRand */
+#define RP_WORDS 31
+#define MT_WORDS 624
+
+static void wr32(uint32_t a, uint32_t v)
+{
+    if (a >= 0x00100000u && a <= IS_TOP) {
+        memcpy(P4_G2H(a), &v, 4);
+    }
+}
+
+#define MAX_ROLLS 2048
+typedef struct {
+    uint32_t rp[RP_WORDS], mt[MT_WORDS], eff[4], prev, frame, mti;
+    int have_rp, rpj, rpk, have_mt, nmt, have_eff, have_prev, have_mti;
+    uint16_t rollMax[MAX_ROLLS], rollVal[MAX_ROLLS];   /* `rolls M V M V ..`: the retail outcomes of the battle's rolls (datCalcRand), in order: injected when the snapshot loads */
+    int nrolls;
+} RngSnap;
+static RngSnap sRngPending = {{0}, {0}, {0}, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, {0}, {0}, 0};   /* what the `rng` steps of the route (not a file) have collected since the last `rngload` */
+static struct { uint16_t max[MAX_ROLLS], val[MAX_ROLLS]; int n, idx, on, mismatch; } sInject;   /* the installed table */
+static RngSnap sRngArmed;      /* `rngarm`: the snapshot that p4pc_dcr_pre loads before the next battle roll */
+static int sRngIsArmed;
+static char *sRngLines[512];   /* the text of the route's `rng` steps */
+static int sNRngLines;
+
+static char *rngTok(char **p)
+{
+    char *t;
+
+    while (**p == ' ' || **p == '\t' || **p == '\r' || **p == '\n') {
+        (*p)++;
+    }
+    if (**p == '\0') {
+        return NULL;
+    }
+    t = *p;
+    while (**p != '\0' && **p != ' ' && **p != '\t' && **p != '\r' && **p != '\n') {
+        (*p)++;
+    }
+    if (**p != '\0') {
+        *(*p)++ = '\0';
+    }
+    return t;
+}
+
+/* one line of a snapshot (`rp W0 .. W30`, `rpj J`, `rpk K`, `mti N`, `mt W..`, `eff X0 X1 X2 X3`, `prev V`, `frame N`) into S */
+static void rngParseLine(RngSnap *s, char *line, const char *where)
+{
+    char *tok, *save = line;
+    const char *key;
+    int n = 0;
+
+    if (line[0] == '#') {
+        return;
+    }
+    key = rngTok(&save);
+    if (key == NULL) {
+        return;
+    }
+    if (strcmp(key, "rp") == 0) {
+        while (n < RP_WORDS && (tok = rngTok(&save)) != NULL) {
+            s->rp[n++] = (uint32_t)strtoul(tok, NULL, 16);
+        }
+        if (n != RP_WORDS) {
+            die("rngload: %s: rp has %d words, not %d", where, n, RP_WORDS);
+        }
+        s->have_rp = 1;
+    } else if (strcmp(key, "rpj") == 0 || strcmp(key, "rpk") == 0) {
+        tok = rngTok(&save);
+        if (tok != NULL) {
+            *(key[2] == 'j' ? &s->rpj : &s->rpk) = (int)strtol(tok, NULL, 0);
+        }
+    } else if (strcmp(key, "mti") == 0) {
+        tok = rngTok(&save);
+        if (tok != NULL) {
+            s->mti = (uint32_t)strtoul(tok, NULL, 0);
+            s->have_mti = 1;
+        }
+    } else if (strcmp(key, "mt") == 0) {
+        while ((tok = rngTok(&save)) != NULL) {
+            if (s->nmt >= MT_WORDS) {
+                die("rngload: %s: more than %d MT words", where, MT_WORDS);
+            }
+            s->mt[s->nmt++] = (uint32_t)strtoul(tok, NULL, 16);
+        }
+        s->have_mt = s->nmt == MT_WORDS;
+    } else if (strcmp(key, "eff") == 0) {
+        while (n < 4 && (tok = rngTok(&save)) != NULL) {
+            s->eff[n++] = (uint32_t)strtoul(tok, NULL, 16);
+        }
+        s->have_eff = n == 4;
+    } else if (strcmp(key, "prev") == 0) {
+        tok = rngTok(&save);
+        if (tok != NULL) {
+            s->prev = (uint32_t)strtoul(tok, NULL, 16);
+            s->have_prev = 1;
+        }
+    } else if (strcmp(key, "rolls") == 0) {
+        while ((tok = rngTok(&save)) != NULL) {
+            char *tv = rngTok(&save);
+
+            if (tv == NULL || s->nrolls >= MAX_ROLLS) {
+                die("rngload: %s: rolls wants MAX VALUE pairs (at most %d)", where, MAX_ROLLS);
+            }
+            s->rollMax[s->nrolls] = (uint16_t)strtoul(tok, NULL, 10);
+            s->rollVal[s->nrolls] = (uint16_t)strtoul(tv, NULL, 10);
+            s->nrolls++;
+        }
+    } else if (strcmp(key, "frame") == 0) {
+        tok = rngTok(&save);
+        if (tok != NULL) {
+            s->frame = (uint32_t)strtoul(tok, NULL, 0);
+        }
+    } else {
+        die("rngload: %s: unknown key '%s'", where, key);
+    }
+}
+
+static void rngApply(const RngSnap *s, const char *what, unsigned flip)
+{
+    int i;
+
+    if (s->have_rp) {
+        const uint32_t g = A_RWGLOBALS + rd32(A_RPOFFSET), state = rd32(g), end = rd32(g + 12u);
+
+        if (state < 0x00100000u || state + 4u * RP_WORDS > IS_TOP || end != state + 4u * RP_WORDS) {
+            die("rngload: RpRandomGlobals at 0x%08x does not look initialised (state 0x%08x end 0x%08x)", g, state, end);
+        }
+        for (i = 0; i < RP_WORDS; i++) {
+            wr32(state + 4u * (uint32_t)i, s->rp[i]);
+        }
+        if (s->rpj >= 0 && s->rpj < RP_WORDS && s->rpk >= 0 && s->rpk < RP_WORDS) {
+            wr32(g + 4u, state + 4u * (uint32_t)s->rpj);
+            wr32(g + 8u, state + 4u * (uint32_t)s->rpk);
+        }
+    }
+    if (s->have_mt) {
+        for (i = 0; i < MT_WORDS; i++) {
+            wr32(A_MTWORDS + 4u * (uint32_t)i, s->mt[i]);
+        }
+    }
+    if (s->have_mti) {
+        wr32(A_MTINDEX, s->mti);
+    }
+    if (s->have_eff) {
+        for (i = 0; i < 4; i++) {
+            wr32(A_EFFRAND + 4u * (uint32_t)i, s->eff[i]);
+        }
+    }
+    if (s->have_prev) {
+        wr32(A_PREVPCT, s->prev);
+    }
+    if (s->nrolls > 0) {   /* the battle's rolls from here on are retail's, in order, as long as the maxima agree */
+        memcpy(sInject.max, s->rollMax, sizeof sInject.max);
+        memcpy(sInject.val, s->rollVal, sizeof sInject.val);
+        sInject.n = s->nrolls;
+        sInject.idx = 0;
+        sInject.on = 1;
+        sInject.mismatch = 0;
+    }
+    fprintf(stderr, "[input_script] rngload %s: flip=%u rp=%d(j=%d k=%d) mt=%d eff=%d prev=%d rolls=%d (retail frame %u)\n", what, flip, s->have_rp, s->rpj, s->rpk, s->have_mt, s->have_eff, s->have_prev, s->nrolls, s->frame);
+}
+
+static void rngLoadFile(const char *path, unsigned flip)
+{
+    FILE *f;
+    char line[4096];
+    RngSnap s;
+
+    if (path == NULL || path[0] == '\0') {   /* no FILE, no P4PC_RNG_LOAD: the `rng` lines of the route */
+        if (!sRngPending.have_rp && !sRngPending.have_eff) {
+            die("rngload: no FILE, P4PC_RNG_LOAD is not set and the route has no `rng` lines");
+        }
+        rngApply(&sRngPending, "(the route's rng lines)", flip);
+        memset(&sRngPending, 0, sizeof sRngPending);   /* the next `rngload` wants its own `rng` steps */
+        sRngPending.rpj = sRngPending.rpk = -1;
+        return;
+    }
+    memset(&s, 0, sizeof s);
+    s.rpj = s.rpk = -1;
+    f = fopen(path, "r");
+    if (f == NULL) {
+        die("rngload: cannot open %s", path);
+    }
+    while (fgets(line, sizeof line, f) != NULL) {
+        rngParseLine(&s, line, path);
+    }
+    fclose(f);
+    rngApply(&s, path, flip);
+}
+
+/* decimal numbers by hand: strtod / sscanf round by the thread's float mode (the EE mode is round-toward-zero on Windows) */
+static float parseNum(const char **pp)
+{
+    const char *p = *pp;
+    double v = 0.0, scale = 1.0;
+    int neg = 0;
+
+    if (*p == '-' || *p == '+') {
+        neg = *p == '-';
+        p++;
+    }
+    while (*p >= '0' && *p <= '9') {
+        v = v * 10.0 + (*p++ - '0');
+    }
+    if (*p == '.') {
+        p++;
+        while (*p >= '0' && *p <= '9') {
+            scale /= 10.0;
+            v += (*p++ - '0') * scale;
+        }
+    }
+    *pp = p;
+    return (float)(neg ? -v : v);
+}
+
+static int parseCond1(const char *tok, Cond *c, int line);
+
+static int parseCond(const char *tok, Cond *c, int line)
+{
+    if (tok[0] == '!' && tok[1] != '\0') {   /* !COND: true while the condition is false (`wait !battle=target`) */
+        parseCond1(tok + 1, c, line);
+        c->inv = 1;
+        return 0;
+    }
+    return parseCond1(tok, c, line);
+}
+
+/* The game's calendar: days since April 5 (day 0), the year of the story 4/5/2009 .. 3/31/2010 (February 2010 has 28 days). `date=M/D` and the state log's date use it
+ * (it stopped at July before: a late-game fixture printed `7/215`). */
+static const int kCalMonthDays[12] = { 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28, 31 };   /* April .. March */
+
+static int calendar_day_of(int month, int dom)
+{
+    int idx = month >= 4 ? month - 4 : month + 8, day = dom - 5, i;
+
+    for (i = 0; i < idx; i++) {
+        day += kCalMonthDays[i];
+    }
+    return day;
+}
+
+static int is_calendar_day(int month, int dom)
+{
+    int idx = month >= 4 ? month - 4 : month + 8;
+
+    return month >= 1 && month <= 12 && dom >= 1 && dom <= kCalMonthDays[idx] && !(month == 4 && dom < 5);
+}
+
+static void calendar_month_day(int day, int *month, int *dom)
+{
+    int idx = 0, left = day + 5;   /* 1-based day of April */
+
+    while (idx < 11 && left > kCalMonthDays[idx]) {
+        left -= kCalMonthDays[idx];
+        idx++;
+    }
+    *month = idx < 9 ? idx + 4 : idx - 8;
+    *dom = left;
+}
+
+static int parseCond1(const char *tok, Cond *c, int line)
+{
+    const char *v = strchr(tok, '=');
+    size_t nl = v != NULL ? (size_t)(v - tok) : strlen(tok);
+    unsigned major, minor;
+
+    memset(c, 0, sizeof *c);
+    if (strcmp(tok, "or") == 0) {   /* COND... or COND...: the groups are alternatives, the conditions of a group all hold */
+        c->kind = C_OR;
+        return 0;
+    }
+    if (strncmp(tok, "ctr", 3) == 0 && tok[3] >= '0' && tok[3] <= '7' && strncmp(tok + 4, ">=", 2) == 0) {   /* ctrK>=N: the counter K (`inc K`) has reached N */
+        c->kind = C_CTR; c->b = tok[3] - '0'; c->a = atoi(tok + 6);
+        return 0;
+    }
+    {   /* battle party numbers: herohp<N herosp<N (the protagonist, the first unit of the party list), allylow<N (a living ally with fewer HP), anydead (a party member is dead) */
+        const char *lt = strchr(tok, '<');
+
+        if (lt != NULL && strncmp(tok, "herohp", 6) == 0) {
+            c->kind = C_HEROHP; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "herosp", 6) == 0) {
+            c->kind = C_HEROSP; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "allylow", 7) == 0) {
+            c->kind = C_ALLYLOW; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (strncmp(tok, "herobad", 7) == 0) {   /* herobad[=MASK] (hex, default 0x1f: charm, distress, dizzy, fear, rage): the hero has one of those ailments (\"Too panicked to use a skill!\") */
+            c->kind = C_HEROBAD;
+            c->a = tok[7] == '=' ? (int)strtoul(tok + 8, NULL, 16) : 0x1f;
+            return 0;
+        }
+        if (lt != NULL && (strncmp(tok, "fpc", 3) == 0 || strncmp(tok, "fspc", 4) == 0)) {   /* fpcID<N / fspcID<N: the HP / SP of the party member with this id (1 the protagonist, 2 Yukari, 5 Junpei) in the field is below N (a member who is not in the party: false) */
+            const int sp = tok[1] == 's';
+
+            c->kind = sp ? C_FSPC : C_FPC; c->b = atoi(tok + (sp ? 4 : 3)); c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "fhp", 3) == 0) {   /* the party in the field (not in a battle): fhp<N a living member with fewer HP, fhero<N the protagonist, fsp<N the protagonist's SP, fdead a member is dead */
+            c->kind = C_FHP; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt == NULL && strncmp(tok, "efdown", 6) == 0 && tok[6] >= '0' && tok[6] <= '9') {   /* efdownID: in a battle, a living foe with this enemy id is knocked down (DatUnit.bad bit 0x100000: the third number of the state log's foe list reads 100000): a weakness hit puts it there and it loses its next action getting up */
+            c->kind = C_EFDOWN; c->b = atoi(tok + 6);
+            return 0;
+        }
+        if (lt == NULL && strncmp(tok, "atac", 4) == 0 && strchr(tok, '_') != NULL) {   /* atacID_N: in a battle, the party member with this character id has the AI tactic N (DatUnit.aiTactic: 1 Act Freely, 2 Knock Down, 3 Attack Fallen, 4 Full Assault, 5 Heal/Support, 6 Conserve SP, 7 Assign Target, 8 Same Target, 9 Stand By) */
+            c->kind = C_ATAC; c->b = atoi(tok + 4); c->a = atoi(strchr(tok, '_') + 1);
+            return 0;
+        }
+        if (lt == NULL && (strncmp(tok, "efweak", 6) == 0 || strncmp(tok, "efnull", 6) == 0) && strchr(tok, '_') != NULL) {   /* efweakID_E / efnullID_E: a living foe with this enemy id is weak to / nulls-repels-drains the element E (0 slash, 1 strike, 2 pierce, 3 fire, 4 ice, 5 elec, 6 wind: the affinity row of the unit's id2, datCalcGetUnitAffinity; Paradigm Shift of the Emperor and the Empress changes id2) */
+            c->kind = C_EFAFF; c->b = atoi(tok + 6); c->a = (atoi(strchr(tok, '_') + 1) << 4) | (tok[2] == 'w' ? 1 : 2);   /* a: element << 4 | 1 weak, 2 null */
+            return 0;
+        }
+        if (lt == NULL && strncmp(tok, "efoe", 4) == 0) {   /* efoeID: in a battle, a living foe with this enemy id is on the field (the `e` ids of the state log's L158 list: the Emperor 258, the Empress 257) */
+            c->kind = C_EFOE; c->b = atoi(tok + 4);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "bpc", 3) == 0) {   /* bpcID<N: in a battle, the living party member with this character id (1 the protagonist, 5 Junpei, 7 Akihiko of the Emperor fight: the `c` ids of the state log) has fewer than N HP */
+            c->kind = C_BPC; c->b = atoi(tok + 3); c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && (strncmp(tok, "efhp", 4) == 0 || strncmp(tok, "efsp", 4) == 0)) {   /* efhpID<N / efspID<N: a living foe with this enemy id has fewer than N HP / SP */
+            c->kind = tok[2] == 'h' ? C_EFHP : C_EFSP; c->b = atoi(tok + 4); c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "bsp", 3) == 0) {   /* bspID<N: in a battle, the party member with this character id has fewer than N SP */
+            c->kind = C_BSP; c->b = atoi(tok + 3); c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt == NULL && strncmp(tok, "bdead", 5) == 0 && tok[5] >= '0' && tok[5] <= '9') {   /* bdeadID: in a battle, the party member with this character id is dead */
+            c->kind = C_BDEAD; c->b = atoi(tok + 5);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "flv", 3) == 0) {   /* flv<N: the protagonist's level (DatUnit.level of gGlobalWork.heroUnit, +6) is below N (field and battle) */
+            c->kind = C_FLV; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "fhero", 5) == 0) {
+            c->kind = C_FHERO; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "fsp", 3) == 0) {
+            c->kind = C_FSP; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (strcmp(tok, "fdead") == 0) {
+            c->kind = C_FDEAD;
+            return 0;
+        }
+        if (lt != NULL && strncmp(tok, "enemy", 5) == 0 && lt == tok + 5) {   /* enemy<N: a living Shadow whose encounter group has fewer than N members (`enemy<3`: one or two) */
+            c->kind = C_ENEMYG; c->a = atoi(lt + 1);
+            return 0;
+        }
+        if (strcmp(tok, "enemy") == 0) {   /* a living Shadow on the field (gFldUnitsEc): `teleport enemy` has a target */
+            c->kind = C_ENEMY;
+            return 0;
+        }
+        if (strcmp(tok, "anydead") == 0) {
+            c->kind = C_ANYDEAD;
+            return 0;
+        }
+    }
+#define IS(name) (nl == strlen(name) && strncmp(tok, name, nl) == 0)
+    if (v != NULL) {
+        v++;
+    }
+    if (IS("field") && v != NULL && sscanf(v, "f%u_%u", &major, &minor) == 2) {
+        c->kind = C_FIELD; c->a = (int)major; c->b = (int)minor;
+    } else if (IS("control")) {
+        c->kind = C_CONTROL;
+    } else if (IS("nocontrol")) {
+        c->kind = C_NOCONTROL;
+    } else if (IS("msg_open") || IS("msg")) {
+        c->kind = C_MSG;
+    } else if (IS("msg_closed")) {
+        c->kind = C_NOMSG;
+    } else if (IS("prompt")) {
+        c->kind = C_PROMPT;
+    } else if (IS("msg_ready")) {
+        c->kind = C_MSGREADY;
+    } else if (IS("choice_ready")) {
+        c->kind = C_CHOICEREADY;
+    } else if (IS("title") && v != NULL) {
+        c->kind = C_TITLE; c->a = atoi(v);
+    } else if (IS("title_ready")) {
+        c->kind = C_TITLEREADY;
+    } else if (IS("title_cursor") && v != NULL) {
+        c->kind = C_TITLECUR; c->a = atoi(v);
+    } else if (IS("word") && v != NULL) {
+        const char *p = v;
+        char *e;
+
+        c->kind = C_WORD;
+        c->chain[c->nchain++] = (uint32_t)strtoul(p, &e, 0);
+        while (*e == '>' && c->nchain < 4) {
+            p = e + 1;
+            c->chain[c->nchain++] = (uint32_t)strtoul(p, &e, 0);
+        }
+        if (*e != ':') {
+            c->kind = 0;
+        } else {
+            e++;
+            if (*e == '!') {
+                c->neg = 1;
+                e++;
+            }
+            c->a = (int)strtoul(e, NULL, 0);
+        }
+    } else if (IS("choice")) {
+        c->kind = C_CHOICE;
+    } else if (IS("nochoice")) {
+        c->kind = C_NOCHOICE;
+    } else if (IS("choice_cursor") && v != NULL) {
+        c->kind = C_CCURSOR; c->a = atoi(v);
+    } else if (IS("proc") && v != NULL) {
+        c->kind = C_LOG; snprintf(c->text, sizeof c->text, "procedure start <%s>", v);
+    } else if (IS("proc_end") && v != NULL) {
+        c->kind = C_LOG; snprintf(c->text, sizeof c->text, "end <%s>", v);
+    } else if (IS("log") && v != NULL) {
+        c->kind = C_LOG; snprintf(c->text, sizeof c->text, "%s", v);
+    } else if (IS("task") && v != NULL) {
+        c->kind = C_TASK; snprintf(c->text, sizeof c->text, "%s", v);
+    } else if (IS("notask") && v != NULL) {
+        c->kind = C_NOTASK; snprintf(c->text, sizeof c->text, "%s", v);
+    } else if (IS("menu") && v != NULL && strcmp(v, "townmap") == 0) {
+        c->kind = C_TOWNMAP;
+    } else if (IS("cursor") && v != NULL) {
+        c->kind = C_CURSOR; c->a = atoi(v);
+    } else if (IS("slot") && v != NULL) {
+        c->kind = C_SLOT; c->a = atoi(v);
+    } else if (IS("battle")) {
+        if (v == NULL) {
+            c->kind = C_BATTLE;
+        } else if (strcmp(v, "command") == 0) {
+            c->kind = C_BCMD;
+        } else if (strcmp(v, "target") == 0) {
+            c->kind = C_BTARGET;
+        } else if (strcmp(v, "allout") == 0) {
+            c->kind = C_BALLOUT;                                  /* the All-Out Attack prompt: an action in state 28 ROUNDUP_MES */
+        } else {
+            c->kind = 0;
+        }
+    } else if (IS("ui_ready")) {   /* the battle UI takes a press now: the wheel (no tear-down of a list pending), a list, the target cursor */
+        c->kind = C_UIREADY; c->a = 1;
+    } else if (IS("wheel_ready")) {
+        c->kind = C_UIREADY; c->a = 0;
+    } else if (IS("wheel") && v != NULL) {   /* the command wheel's cursor (commandMessageIndex): 0 Attack, 1 Skill, 2 Item, 3 Tactics, 4 Persona, 5 Escape, 6 Wait */
+        c->kind = C_WHEEL; c->a = atoi(v);
+    } else if (IS("bstate") && v != NULL) {   /* the battle command menu's state: 0 the wheel, 1 the skill list, 2 the item list, 3 the persona list, 4 the tactics list */
+        c->kind = C_BSTATE; c->a = atoi(v);
+    } else if (IS("bsub") && v != NULL) {
+        c->kind = C_BSUB; c->a = atoi(v);
+    } else if (IS("skill") && v != NULL) {    /* the skill list's cursor is on the skill with this id */
+        c->kind = C_SKILLID; c->a = atoi(v);
+    } else if (IS("skillcur") && v != NULL) {
+        c->kind = C_SKILLCUR; c->a = atoi(v);
+    } else if (IS("itemid") && v != NULL) {
+        c->kind = C_ITEMID; c->a = atoi(v);
+    } else if (IS("personaid") && v != NULL) {
+        c->kind = C_PERSONAID; c->a = atoi(v);
+    } else if (IS("turn") && v != NULL) {     /* the unit whose action takes the command (COMMAND) or the target (TARGET) has this character id */
+        c->kind = C_TURN; c->a = atoi(v);
+    } else if (IS("tacticcur") && v != NULL) {   /* the Tactics list (state 4) has its cursor on row N */
+        c->kind = C_TACCUR; c->a = atoi(v);
+    } else if (IS("target") && v != NULL) {   /* the target cursor is on the unit with this character id (enemy id for a foe); target=0: the cursor is up, wherever it is */
+        c->kind = C_TARGET; c->a = atoi(v);
+    } else if (IS("tstrong")) {   /* the target cursor is on a foe with the highest HP of the foes still standing (the dangerous one first, whatever the fight) */
+        c->kind = C_TSTRONG;
+    } else if (IS("tweak")) {   /* the target cursor is on a foe with the lowest HP of the foes still standing (the quickest kill: one attacker fewer) */
+        c->kind = C_TWEAK;
+    } else if (IS("tcount") && v != NULL) {   /* the target cursor reaches N units */
+        c->kind = C_TCOUNT; c->a = atoi(v);
+    } else if (IS("skillok")) {   /* the skill list's cursor is on a skill the hero can pay for (BcmRow.flags bit 0 clear): a Cross on a greyed one does nothing */
+        c->kind = C_SKILLOK;
+    } else if (IS("equipped") && v != NULL) {   /* the protagonist's equipped Persona has this id (Orpheus 1, Pixie 46) */
+        c->kind = C_EQUIPPED; c->a = atoi(v);
+    } else if (IS("have") && v != NULL) {     /* have=ID[:N]: the bag holds at least N (default 1) of the item ID (4000 + the consumable's number: Medicine 4001, Snuff Soul 4004, Revival Bead 4009) */
+        c->kind = C_HAVE; c->a = atoi(v); c->b = strchr(v, ':') != NULL ? atoi(strchr(v, ':') + 1) : 1;
+    } else if (IS("slrank") && v != NULL && strchr(v, ':') != NULL) {   /* slrank=L:N: the rank of social link L (socialLinkStat[L], 0 = not open) is N; slrank=L:>N: above N */
+        const char *q = strchr(v, ':') + 1;
+
+        c->kind = C_SLRANK; c->a = atoi(v);
+        if (*q == '>') {
+            c->neg = 1;
+            q++;
+        }
+        c->b = atoi(q);
+    } else if ((IS("tw") || IS("tw16") || IS("tw8")) && v != NULL) {   /* tw=TASK:OFF[>OFF..]:VAL (tw16, tw8: a halfword, a byte): the work of the running task named TASK (task + 0x3c) holds VAL at OFF; each `>` follows the pointer there and adds the next offset (up to four); `:!VAL` not equal; false while the task or a pointer is missing. The menus keep their cursors there (the camp root: H_CampRootDraw +0x10; the memory card list's cursor node: mcProc +0x39c>0xc>0) */
+        char tmp[96];
+        char *c2, *c1, *q;
+
+        snprintf(tmp, sizeof tmp, "%s", v);
+        c2 = strrchr(tmp, ':');
+        c1 = NULL;
+        if (c2 != NULL) {
+            *c2++ = '\0';
+            c1 = strrchr(tmp, ':');
+        }
+        if (c2 == NULL || c1 == NULL) {
+            c->kind = 0;
+        } else {
+            *c1++ = '\0';
+            c->kind = C_TW;
+            snprintf(c->text, sizeof c->text, "%s", tmp);
+            c->b = IS("tw") ? 4 : IS("tw16") ? 2 : 1;
+            for (q = c1; c->nchain < 4; ) {
+                char *e;
+
+                c->chain[c->nchain++] = (uint32_t)strtoul(q, &e, 0);
+                if (*e != '>') {
+                    break;
+                }
+                q = e + 1;
+            }
+            if (*c2 == '!') {
+                c->neg = 1;
+                c2++;
+            }
+            c->a = (int)strtol(c2, NULL, 0);
+        }
+    } else if (IS("slactive") && v != NULL) {   /* slactive=L: the active social link (the block's activeSocialLink: the link whose event runs) is L */
+        c->kind = C_SLACTIVE; c->a = atoi(v);
+    } else if (IS("nobattle")) {
+        c->kind = C_NOBATTLE;
+    } else if (IS("flag") && v != NULL) {
+        c->kind = C_FLAG; c->a = atoi(v); c->b = 1;
+        if (strchr(v, ':') != NULL) {
+            c->b = atoi(strchr(v, ':') + 1);
+        }
+    } else if (IS("noflag") && v != NULL) {
+        c->kind = C_FLAG; c->a = atoi(v); c->b = 0;
+    } else if (IS("date") && v != NULL && strchr(v, '/') != NULL) {
+        /* date=M/D (April 5 is day 0; the game's year runs 4/5/2009 to 3/31/2010, February has 28 days) */
+        const int m = atoi(v), d = atoi(strchr(v, '/') + 1);
+
+        c->kind = C_DATE;
+        c->a = is_calendar_day(m, d) ? calendar_day_of(m, d) : -1000;
+    } else if (IS("day") && v != NULL) {
+        c->kind = C_DATE; c->a = atoi(v);     /* days since April 5 */
+    } else if (IS("time") && v != NULL) {
+        c->kind = C_TIME; c->a = atoi(v);     /* datGetTime(): 5 after school, 6 evening, 7 late night, 8 dark hour */
+    } else if (IS("hit") && v != NULL) {
+        c->kind = C_HIT; c->a = (int)strtoul(v, NULL, 16);       /* the scene has the hit box with this id (hex: 3400, the Access Point is 3401) */
+    } else if (IS("nohit") && v != NULL) {
+        c->kind = C_NOHIT; c->a = (int)strtoul(v, NULL, 16);
+    } else if (IS("access")) {
+        c->kind = C_ACCESS;                                       /* this Tartarus floor has its Access Point (gFldDungeonTeleport.state 1) */
+    } else if (IS("floor") && v != NULL) {
+        c->kind = C_FLOOR; c->a = atoi(v);                        /* K_FldDungeon_GetCurrentFloor() */
+    } else if (IS("flip") && v != NULL) {
+        c->kind = C_FLIP; c->a = atoi(v);
+    } else if (IS("event") && v != NULL) {
+        c->kind = C_EVENT; c->a = atoi(v);
+    } else if (IS("near") && v != NULL) {
+        const char *p = v;
+
+        c->x = parseNum(&p);
+        if (*p == ',') {
+            p++;
+            c->z = parseNum(&p);
+        }
+        if (*p == ',') {
+            p++;
+            c->r = parseNum(&p);
+            c->kind = C_NEAR;
+        }
+    }
+#undef IS
+    if (c->kind == 0) {
+        die("line %d: bad condition '%s'", line, tok);
+    }
+    return 0;
+}
+
+/* a line into whitespace-separated tokens; "double quotes" keep a token together (log=" a b") */
+static int tokenize(char *line, char **tok, int max)
+{
+    int n = 0;
+    char *p = line;
+
+    while (*p != '\0' && n < max) {
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') {
+            p++;
+        }
+        if (*p == '\0' || (*p == '#')) {
+            break;
+        }
+        tok[n++] = p;
+        {
+            char *w = p;
+            int quoted = 0;
+
+            while (*p != '\0' && (quoted || (*p != ' ' && *p != '\t' && *p != '\r' && *p != '\n'))) {
+                if (*p == '"') {
+                    quoted = !quoted;
+                } else {
+                    *w++ = *p;
+                }
+                p++;
+            }
+            if (*p != '\0') {
+                p++;
+            }
+            *w = '\0';
+        }
+    }
+    return n;
+}
+
+static void parseScript(const char *text)
+{
+    char *copy = strdup(text), *save = copy;
+    int line = 0;
+
+    sSteps = (Step *)calloc(MAX_STEPS, sizeof(Step));
+    while (save != NULL && *save != '\0') {
+        char *nl = strchr(save, '\n'), *tok[40];
+        int nt, i;
+        Step *st;
+
+        line++;
+        if (nl != NULL) {
+            *nl = '\0';
+        }
+        {
+            char *cur = save;
+
+            save = nl != NULL ? nl + 1 : NULL;
+            nt = tokenize(cur, tok, 40);
+        }
+        if (nt == 0) {
+            continue;
+        }
+        if (sNSteps >= MAX_STEPS) {
+            die("more than %d steps", MAX_STEPS);
+        }
+        st = &sSteps[sNSteps];
+        st->line = line;
+        st->elsepc = -1;
+        for (i = 1; i < nt; i++) {   /* `else=LABEL` (timeout target) of the steps that wait: taken out of the token list */
+            if (strncmp(tok[i], "else=", 5) == 0) {
+                snprintf(st->elsename, sizeof st->elsename, "%s", tok[i] + 5);
+                memmove(&tok[i], &tok[i + 1], (size_t)(nt - i - 1) * sizeof tok[0]);
+                nt--;
+                i--;
+            }
+        }
+        st->timeout = 6000;
+        st->stable = 2;
+        snprintf(st->text, sizeof st->text, "%s", tok[0]);
+        for (i = 1; i < nt; i++) {
+            size_t k = strlen(st->text);
+
+            snprintf(st->text + k, sizeof st->text - k, " %s", tok[i]);
+        }
+        if (strcmp(tok[0], "wait") == 0 || strcmp(tok[0], "assert") == 0) {
+            st->kind = tok[0][0] == 'w' ? S_WAIT : S_ASSERT;
+            for (i = 1; i < nt; i++) {
+                if (strncmp(tok[i], "timeout=", 8) == 0) {
+                    st->timeout = atoi(tok[i] + 8);
+                } else if (strncmp(tok[i], "stable=", 7) == 0) {
+                    st->stable = atoi(tok[i] + 7);
+                } else if (st->ncond < MAX_CONDS) {
+                    parseCond(tok[i], &st->cond[st->ncond++], line);
+                } else {
+                    die("line %d: more than %d conditions", line, MAX_CONDS);
+                }
+            }
+            if (st->ncond == 0) {
+                die("line %d: %s without a condition", line, tok[0]);
+            }
+        } else if (strcmp(tok[0], "press") == 0) {
+            st->kind = S_PRESS;
+            st->n1 = 3;
+            st->n2 = 2;
+            if (nt < 2 || (st->button = buttonBit(tok[1])) == 0) {
+                die("line %d: press wants a button", line);
+            }
+            for (i = 2; i < nt; i++) {
+                if (strncmp(tok[i], "hold=", 5) == 0) {
+                    st->n1 = atoi(tok[i] + 5);
+                } else if (strncmp(tok[i], "gap=", 4) == 0) {
+                    st->n2 = atoi(tok[i] + 4);
+                } else {
+                    die("line %d: bad press argument '%s'", line, tok[i]);
+                }
+            }
+        } else if (strcmp(tok[0], "hold") == 0) {
+            if (nt < 3 || (st->button = buttonBit(tok[1])) == 0) {
+                die("line %d: hold wants a button and a count or `until`", line);
+            }
+            if (strcmp(tok[2], "until") == 0) {
+                st->kind = S_HOLDUNTIL;
+                for (i = 3; i < nt; i++) {
+                    if (strncmp(tok[i], "timeout=", 8) == 0) {
+                        st->timeout = atoi(tok[i] + 8);
+                    } else if (st->ncond < MAX_CONDS) {
+                        parseCond(tok[i], &st->cond[st->ncond++], line);
+                    }
+                }
+                if (st->ncond == 0) {
+                    die("line %d: hold until without a condition", line);
+                }
+            } else {
+                st->kind = S_HOLD;
+                st->n1 = atoi(tok[2]);
+            }
+        } else if (strcmp(tok[0], "spam") == 0) {
+            int seen = 0;
+
+            st->kind = S_SPAM;
+            st->n1 = 3;
+            st->n2 = 40;
+            if (nt < 2 || (st->button = buttonBit(tok[1])) == 0) {
+                die("line %d: spam wants a button", line);
+            }
+            for (i = 2; i < nt; i++) {
+                if (strncmp(tok[i], "every=", 6) == 0) {
+                    st->n2 = atoi(tok[i] + 6);
+                } else if (strncmp(tok[i], "hold=", 5) == 0) {
+                    st->n1 = atoi(tok[i] + 5);
+                } else if (strcmp(tok[i], "until") == 0) {
+                    seen = 1;
+                } else if (strncmp(tok[i], "timeout=", 8) == 0) {
+                    st->timeout = atoi(tok[i] + 8);
+                } else if (strncmp(tok[i], "stable=", 7) == 0) {
+                    st->stable = atoi(tok[i] + 7);
+                } else if (seen && st->ncond < MAX_CONDS) {
+                    parseCond(tok[i], &st->cond[st->ncond++], line);
+                } else {
+                    die("line %d: bad spam argument '%s'", line, tok[i]);
+                }
+            }
+            if (st->ncond == 0 || st->n2 <= 0 || st->n1 <= 0) {
+                die("line %d: spam wants `until COND`, every >= 1, hold >= 1", line);
+            }
+        } else if (strcmp(tok[0], "nav") == 0) {
+            /* nav BTN until COND... [every=N] [hold=N]: the battle menu's cursor walk: presses BTN (hold flips) only while the UI takes a press (ui_ready for 3 flips in a row) and the COND is false, and
+             * not again before the cursor (the menu's signature) has moved or 90 flips have passed (a lost press), at least `every` flips apart; done when the COND holds (stable flips) */
+            int seen = 0;
+
+            st->kind = S_NAV;
+            st->n1 = 3;
+            st->n2 = 10;
+            if (nt < 2 || (st->button = buttonBit(tok[1])) == 0) {
+                die("line %d: nav wants a button", line);
+            }
+            for (i = 2; i < nt; i++) {
+                if (strncmp(tok[i], "every=", 6) == 0) {
+                    st->n2 = atoi(tok[i] + 6);
+                } else if (strncmp(tok[i], "hold=", 5) == 0) {
+                    st->n1 = atoi(tok[i] + 5);
+                } else if (strcmp(tok[i], "until") == 0) {
+                    seen = 1;
+                } else if (strncmp(tok[i], "timeout=", 8) == 0) {
+                    st->timeout = atoi(tok[i] + 8);
+                } else if (strncmp(tok[i], "stable=", 7) == 0) {
+                    st->stable = atoi(tok[i] + 7);
+                } else if (seen && st->ncond < MAX_CONDS) {
+                    parseCond(tok[i], &st->cond[st->ncond++], line);
+                } else {
+                    die("line %d: bad nav argument '%s'", line, tok[i]);
+                }
+            }
+            if (st->ncond == 0 || st->n1 <= 0) {
+                die("line %d: nav wants `until COND`", line);
+            }
+        } else if (strcmp(tok[0], "talk") == 0) {
+            int seen = 0;
+
+            st->kind = S_TALK;
+            st->n1 = 3;
+            st->n2 = 90;
+            for (i = 1; i < nt; i++) {
+                if (strncmp(tok[i], "idle=", 5) == 0) {
+                    st->n2 = atoi(tok[i] + 5);
+                } else if (strncmp(tok[i], "hold=", 5) == 0 && buttonBit(tok[i] + 5) != 0) {
+                    st->n3 = (st->n3 & 0x10000) | buttonBit(tok[i] + 5);     /* talk hold=up until ...: walks that way, Cross at the prompt of a hit box too */
+                } else if (strcmp(tok[i], "until") == 0) {
+                    seen = 1;
+                } else if (strcmp(tok[i], "nomenu") == 0) {
+                    st->n3 |= 0x10000;                  /* talk nomenu until ...: no press while the battle menu takes input (the wheel, a list, the target cursor: the policy's own presses) */
+                } else if (strncmp(tok[i], "timeout=", 8) == 0) {
+                    st->timeout = atoi(tok[i] + 8);
+                } else if (strncmp(tok[i], "stable=", 7) == 0) {
+                    st->stable = atoi(tok[i] + 7);
+                } else if (seen && st->ncond < MAX_CONDS) {
+                    parseCond(tok[i], &st->cond[st->ncond++], line);
+                } else {
+                    die("line %d: bad talk argument '%s'", line, tok[i]);
+                }
+            }
+            if (st->ncond == 0 || st->n2 <= 0) {
+                die("line %d: talk wants `until COND`", line);
+            }
+            st->button = P4PC_PAD_CROSS;
+        } else if (strcmp(tok[0], "inc") == 0 || strcmp(tok[0], "zero") == 0) {   /* inc K: counter K (0..7) += 1; zero K: counter K = 0; `ctrK>=N` is the condition (an attempt counter of a retry loop, a fight's cast number) */
+            st->kind = S_INC;
+            st->n2 = tok[0][0] == 'z';
+            st->n1 = nt > 1 ? atoi(tok[1]) : 0;
+            if (st->n1 < 0 || st->n1 >= N_CTR) {
+                die("line %d: inc wants a counter 0..%d", line, N_CTR - 1);
+            }
+        } else if (strcmp(tok[0], "sleep") == 0) {
+            st->kind = S_SLEEP;
+            st->n1 = nt > 1 ? atoi(tok[1]) : 1;
+        } else if (strcmp(tok[0], "teleport") == 0) {
+            st->kind = S_TELEPORT;
+            st->button = P4PC_PAD_UP;
+            st->n1 = 4;
+            if (nt >= 2 && strcmp(tok[1], "ap") == 0) {
+                /* teleport ap: onto the floor's Access Point (gFldDungeonTeleport: state 1 = placed, the marker's position at +4 + 0x100: a Tartarus floor's Access Point is a scene marker,
+                 * not a hit box of the floor's table) */
+                st->hitid = -1;
+                i = 2;
+            } else if (nt >= 3 && strcmp(tok[1], "hit") == 0) {
+                /* teleport hit ID: onto the middle of the scene's hit box ID (hex), e.g. the stairs 3400 or the Access Point 3401 of a Tartarus floor */
+                st->hitid = (int)strtoul(tok[2], NULL, 16);
+                i = 3;
+            } else if (nt >= 2 && strcmp(tok[1], "enemy") == 0) {
+                /* teleport enemy [N]: onto the nearest living enemy of the field (gFldUnitsEc), or onto enemy N: contact starts the fight */
+                st->n2 = 1;
+                i = 2;
+                if (nt > 2 && (tok[2][0] >= '0' && tok[2][0] <= '9')) {
+                    st->n2 = atoi(tok[2]) + 2;
+                    i = 3;
+                }
+            } else {
+                if (nt < 4) {
+                    die("line %d: teleport X Y Z [nudge=BTN] [post=N] [press=BTN] | teleport enemy [N] ...", line);
+                }
+                for (i = 0; i < 3; i++) {
+                    const char *p = tok[i + 1];
+
+                    st->f[i] = parseNum(&p);
+                }
+                i = 4;
+            }
+            for (; i < nt; i++) {
+                if (strncmp(tok[i], "nudge=", 6) == 0 && buttonBit(tok[i] + 6) != 0) {
+                    st->button = buttonBit(tok[i] + 6);
+                } else if (strncmp(tok[i], "post=", 5) == 0) {
+                    st->n1 = atoi(tok[i] + 5);
+                } else if (strncmp(tok[i], "press=", 6) == 0 && buttonBit(tok[i] + 6) != 0) {
+                    st->n3 = buttonBit(tok[i] + 6);   /* also held for the post flips: a prompt that exists only while he is still walking */
+                } else if (strncmp(tok[i], "timeout=", 8) == 0) {
+                    st->timeout = atoi(tok[i] + 8);
+                } else if (strncmp(tok[i], "maxgroup=", 9) == 0) {
+                    st->maxgrp = atoi(tok[i] + 9);   /* teleport enemy: the nearest Shadow whose encounter group has at most N members */
+                } else if (strncmp(tok[i], "off=", 4) == 0) {
+                    const char *p = tok[i] + 4;
+
+                    st->f[0] = parseNum(&p);    /* teleport enemy: this far from it (x, z) */
+                    if (*p == ',') {
+                        p++;
+                        st->f[2] = parseNum(&p);
+                    }
+                } else {
+                    die("line %d: bad teleport argument '%s'", line, tok[i]);
+                }
+            }
+            if (st->timeout == 6000) {
+                st->timeout = 600;
+            }
+        } else if (strcmp(tok[0], "foehp") == 0) {
+            /* foehp N: DEBUG ONLY (like teleport): every foe of the running battle gets N hit points (the foes' list at gBtl+0x158, DatUnit +8 low half), so a fight the
+             * route's party cannot win yet ends and the scenes after it can be looked at; a route that uses it says so and its fixture is not a played one */
+            st->kind = S_FOEHP;
+            st->n1 = nt > 1 ? atoi(tok[1]) : 1;
+        } else if (strcmp(tok[0], "log") == 0) {
+            st->kind = S_LOG;
+            st->text[0] = '\0';
+            for (i = 1; i < nt; i++) {
+                size_t k = strlen(st->text);
+
+                snprintf(st->text + k, sizeof st->text - k, "%s%s", i > 1 ? " " : "", tok[i]);
+            }
+        } else if (strcmp(tok[0], "rng") == 0) {
+            /* rng KEY WORDS..: one line of a snapshot in the route itself (a remote run ships only the route; at most 30 words a line): `rng rp 48c80282 ..`, `rng eff ..`, `rng prev 53`, `rng rpj 27`; the next `rngload` without a FILE applies the ones before it (and empties them) */
+            char buf[1024];
+            size_t k = 0;
+
+            for (i = 1; i < nt && k + 16 < sizeof buf; i++) {
+                k += (size_t)snprintf(buf + k, sizeof buf - k, "%s%s", i > 1 ? " " : "", tok[i]);
+            }
+            if (sNRngLines >= (int)(sizeof sRngLines / sizeof sRngLines[0])) {
+                die("line %d: more than %d rng lines", line, (int)(sizeof sRngLines / sizeof sRngLines[0]));
+            }
+            sRngLines[sNRngLines] = (char *)malloc(strlen(buf) + 1);
+            strcpy(sRngLines[sNRngLines], buf);
+            st->kind = S_RNG;
+            st->n1 = sNRngLines++;
+        } else if (strcmp(tok[0], "rngarm") == 0) {
+            /* rngarm: DEV ONLY: like `rngload` with the route's `rng` lines, but the snapshot goes in immediately BEFORE the next datCalcRand call (the battle's own rolls: the set-up rolls
+             * of the actions, the initiative, the ambush), from inside the game (config/mirror_fixes_late.txt, p4pc_dcr_pre): the opening of a fight is then drawn from retail's state */
+            st->kind = S_RNGARM;
+        } else if (strcmp(tok[0], "rnglog") == 0) {
+            /* rnglog 0|1: DEV ONLY: the draw log of both generators (kernel_init.c, P4PC_LOG_RNG) on or off from this step on */
+            st->kind = S_RNGLOG;
+            st->n1 = nt > 1 ? atoi(tok[1]) : 1;
+        } else if (strcmp(tok[0], "rngload") == 0) {
+            /* rngload [FILE]: DEV ONLY (retail oracle, docs/p3/ORACLE.md "RNG-aligned battle comparison"): copies a retail RNG snapshot (tools/p3/oracle/rngstate.py) into guest RAM
+             * at this point of the route: the RpRandom state words, the MT, effMiscRand's four words, datCalcRand's previous percent roll. FILE, else P4PC_RNG_LOAD. Not in any shipped route. */
+            st->kind = S_RNGLOAD;
+            st->text[0] = '\0';
+            if (nt > 1) {
+                snprintf(st->text, sizeof st->text, "%s", tok[1]);
+            }
+        } else if (strcmp(tok[0], "dump") == 0) {
+            /* dump TAG: the guest RAM at this point of the route (tools/p3/oracle: the retail oracle compares a checkpoint's game state, not a flip's) */
+            st->kind = S_DUMP;
+            if (nt != 2) {
+                die("line %d: dump TAG", line);
+            }
+            snprintf(st->text, sizeof st->text, "%s", tok[1]);
+        } else if (strcmp(tok[0], "shot") == 0) {
+            st->kind = S_SHOT;
+            if (nt != 2) {
+                die("line %d: shot NAME", line);
+            }
+            snprintf(st->text, sizeof st->text, "%s", tok[1]);
+        } else if (strcmp(tok[0], "label") == 0) {
+            st->kind = S_LABEL;
+            if (nt != 2) {
+                die("line %d: label NAME", line);
+            }
+            snprintf(st->text, sizeof st->text, "%s", tok[1]);
+        } else if (strcmp(tok[0], "goto") == 0) {
+            /* goto NAME [if COND...]: jumps (forward or back) when the condition holds now, always without one */
+            st->kind = S_GOTO;
+            if (nt < 2) {
+                die("line %d: goto NAME [if COND...]", line);
+            }
+            snprintf(st->text, sizeof st->text, "%s", tok[1]);
+            if (nt > 2) {
+                if (strcmp(tok[2], "if") != 0) {
+                    die("line %d: goto NAME [if COND...]", line);
+                }
+                for (i = 3; i < nt; i++) {
+                    if (st->ncond < MAX_CONDS) {
+                        parseCond(tok[i], &st->cond[st->ncond++], line);
+                    }
+                }
+            }
+            st->n3 = -1;
+        } else if (strcmp(tok[0], "exit") == 0) {
+            st->kind = S_EXIT;
+            st->n1 = nt > 1 ? atoi(tok[1]) : 0;
+        } else {
+            die("line %d: unknown step '%s'", line, tok[0]);
+        }
+        if (st->timeout > 0) {
+            st->timeout = (int)((long long)st->timeout * sTimeoutScale / 100);
+        }
+        for (i = 0; i < st->ncond; i++) {
+            if (st->cond[i].kind == C_CONTROL && st->stable < 4) {
+                st->stable = 4;
+            }
+        }
+        sNSteps++;
+    }
+    free(copy);
+    {
+        int i, k;
+
+        for (i = 0; i < sNSteps; i++) {
+            if (sSteps[i].elsename[0] != '\0') {
+                for (k = 0; k < sNSteps; k++) {
+                    if (sSteps[k].kind == S_LABEL && strcmp(sSteps[k].text, sSteps[i].elsename) == 0) {
+                        sSteps[i].elsepc = k;
+                    }
+                }
+                if (sSteps[i].elsepc < 0) {
+                    die("line %d: else=%s: no such label", sSteps[i].line, sSteps[i].elsename);
+                }
+            }
+            if (sSteps[i].kind == S_GOTO) {
+                for (k = 0; k < sNSteps; k++) {
+                    if (sSteps[k].kind == S_LABEL && strcmp(sSteps[k].text, sSteps[i].text) == 0) {
+                        sSteps[i].n3 = k;
+                    }
+                }
+                if (sSteps[i].n3 < 0) {
+                    die("line %d: goto %s: no such label", sSteps[i].line, sSteps[i].text);
+                }
+            }
+        }
+    }
+}
+
+/* ---- the log lines the game printed ---- */
+#define RING 256
+static struct { uint32_t seq; char text[192]; } sRing[RING];
+static volatile uint32_t sSeq;
+static volatile int sRingLock;
+static uint32_t sMark;
+
+static void ringLock(void)
+{
+    while (__sync_lock_test_and_set(&sRingLock, 1)) {
+    }
+}
+
+static void ringUnlock(void)
+{
+    __sync_lock_release(&sRingLock);
+}
+
+void p4pc_input_script_log_line(const char *line)
+{
+    size_t n;
+    uint32_t seq;
+
+    if (sMode == 0 || line == NULL) {
+        return;
+    }
+    if (sMode < 0 && !p4pc_input_script_active()) {
+        return;
+    }
+    n = strlen(line);
+    while (n > 0 && (line[n - 1] == '\n' || line[n - 1] == '\r')) {
+        n--;
+    }
+    if (n == 0) {
+        return;
+    }
+    ringLock();
+    seq = ++sSeq;
+    sRing[seq % RING].seq = seq;
+    snprintf(sRing[seq % RING].text, sizeof sRing[0].text, "%.*s", (int)n, line);
+    ringUnlock();
+}
+
+static int ringFind(const char *text, uint32_t after)
+{
+    uint32_t seq, from, last;
+    int found = 0;
+
+    ringLock();
+    last = sSeq;
+    from = last > RING ? last - RING + 1 : 1;
+    if (from <= after) {
+        from = after + 1;
+    }
+    for (seq = from; seq <= last && !found; seq++) {
+        found = sRing[seq % RING].seq == seq && strstr(sRing[seq % RING].text, text) != NULL;
+    }
+    ringUnlock();
+    return found;
+}
+
+/* called by datCalcRand after its draws (config/mirror_fixes_late.txt): the retail outcome of this roll while an `rng rolls` table is installed and every maxima so far agreed; -1 else. A roll whose
+ * maximum is not the retail one (the battle made another decision) switches the injection off: from there the port plays on its own and the log says where. */
+int32_t p4pc_dcr_inject(uint32_t max, uint32_t value)
+{
+    int32_t r = -1;
+
+    (void)value;
+    if (sInject.on) {
+        if (sInject.idx >= sInject.n) {
+            sInject.on = 0;
+            fprintf(stderr, "[input_script] rolls: the table (%d rolls) is used up at flip %u\n", sInject.n, p4pc_flip_count());
+        } else if (sInject.max[sInject.idx] != max) {
+            fprintf(stderr, "[input_script] rolls: MAXIMUM MISMATCH at roll %d: retail max %u, port max %u (flip %u): the injection stops here\n", sInject.idx, sInject.max[sInject.idx], max, p4pc_flip_count());
+            sInject.on = 0;
+            sInject.mismatch = 1;
+        } else {
+            r = (int32_t)sInject.val[sInject.idx++];
+        }
+    }
+    return r;
+}
+
+/* called by datCalcRand before its first draw (a mirror row of config/mirror_fixes_late.txt): the armed snapshot, once */
+void p4pc_dcr_pre(uint32_t max)
+{
+    (void)max;
+    if (sRngIsArmed) {
+        sRngIsArmed = 0;
+        rngApply(&sRngArmed, "(armed: before the next datCalcRand)", p4pc_flip_count());
+    }
+}
+
+/* ---- the state snapshot ---- */
+typedef struct {
+    unsigned flip;
+    unsigned major, minor, mgr;
+    int tasks;
+    uint32_t fevent, ppad;
+    int event_type, in_locked, ia_locked, obj_scr, battle_task, camp_task, prompt, fldhit, npc, tgt, fc, f8, opening;
+    int pp_state, pp_mode, pp_flags;
+    int padfree, control;
+    int nmsg, msg_open, msg_ready, choice, choice_ready, choice_cursor;
+    int op_mode, op_sel, op_stage, op_ready;
+    int town_state, town_sel, town_count, town_slot, town_ready;
+    int in_battle, bcm_state, bcm_flags, bcm_ready;
+    unsigned bact_states;   /* bit n: an action of the battle is in state n (btlAction.c sActionStateTable: 5 COMMAND takes the player's command, 6 TARGET) */
+    /* the battle command menu (BcmWork, bcm_main.h) found through the battle panel task: the wheel's cursor (commandMessageIndex +0x24: 0 Attack, 1 Skill, 2 Item, 3 Tactics, 4 Persona, 5 Escape, 6 Wait),
+     * the menu state (+0x10: 0 the wheel, 1 the skill list, 2 the item list, 3 the persona list (+0x14: 0 the list, 1 the details), 4 the tactics list, 9..11 tutorials), the lists' cursors
+     * (BpListWork.selected: rowList +0x7664, itemList +0x7698, personaList +0x76cc) and what is under them (rows[].id, itemIds[], personaRows[].id) */
+    int bw_tac, bw_ok, bw_root_flags, bw_flags, bw_unk4, bw_state, bw_sub, bw_wheel, bw_row, bw_rowid, bw_rowflags, bw_item, bw_itemid, bw_pers, bw_persid;
+    int tgt_hp, foe_maxhp, foe_minhp;   /* the HP of the unit under the target cursor (-1 none); the highest and the lowest HP of a living foe */
+    int turn_char, tgt_char, tgt_count, ui_ready;   /* the charId of the unit whose action is in COMMAND / TARGET state; the charId of the unit under the target cursor; how many the cursor can reach; the menu takes a press now */
+} State;
+
+#define MAX_TASKS 1024
+static struct { uint32_t addr; char name[64]; } sTasks[MAX_TASKS], sOldTasks[MAX_TASKS];   /* the task's name field is 0x40 bytes (next at +0x40): up to 63 characters */
+static int sNTasks, sNOldTasks;
+
+#define MAX_ENEMIES 64
+static struct { float p[3]; int alive; int grp; } sEnemy[MAX_ENEMIES];   /* grp: the members of the Shadow's encounter group (DatUnitGenusBase.count, u16 at genusBase + 2 of FldUnit.genusBase +0x48) */
+static int sNEnemy;
+static float sHero[3];
+static unsigned sHeroFlip = 0xffffffffu;
+static int sHeroSeen;
+
+static void collectTasks(void)
+{
+    static const uint32_t heads[2] = { A_TASK_RUNNING, A_TASK_STAGED };
+    int k;
+
+    sNTasks = 0;
+    for (k = 0; k < 2; k++) {
+        uint32_t t = rd32(heads[k]);
+        int guard = 0;
+
+        while (t != 0 && guard++ < 4096 && sNTasks < MAX_TASKS) {
+            if (t < 0x00100000u || t > IS_TOP) {
+                break;
+            }
+            sTasks[sNTasks].addr = t;
+            memcpy(sTasks[sNTasks].name, P4_G2H(t), 63);
+            sTasks[sNTasks].name[63] = '\0';
+            sNTasks++;
+            t = rd32(t + 0x40u);
+        }
+    }
+}
+
+static uint32_t findTask(const char *name)
+{
+    int i;
+
+    for (i = 0; i < sNTasks; i++) {
+        if (strcmp(sTasks[i].name, name) == 0) {
+            return sTasks[i].addr;
+        }
+    }
+    return 0;
+}
+
+static struct { uint32_t flags; int row, sel, cur, cnt, box0, handle; uint32_t obj; } sMes[16];
+
+static int battleUnit(uint32_t listOff, int idx, int *hp, int *sp, int *dead);
+
+static void readState(State *s, unsigned flip)
+{
+    uint32_t sc, e, w;
+    int i, nm = 0;
+
+    memset(s, 0, sizeof *s);
+    s->flip = flip;
+    s->turn_char = s->tgt_char = -1;
+    s->tgt_hp = -1;
+    sc = rd32(A_MTSCENE);
+    if (sc != 0) {
+        s->major = rd32(sc) & 0xffffu;
+        s->minor = rd32(sc + 4) & 0xffffu;
+        s->mgr = rd32(sc + 8);
+    }
+    collectTasks();
+    s->tasks = sNTasks;
+    sNEnemy = 0;
+    {
+        const uint32_t cnt = rd32(A_ENEMY_COUNT);
+        uint32_t i;
+
+        for (i = 0; i < cnt && i < MAX_ENEMIES; i++) {
+            const uint32_t u = A_ENEMIES + 0x1c0u * i, mdl = rd32(u + 0x50);
+
+            if (mdl < 0x00100000u || mdl > IS_TOP) {
+                continue;
+            }
+            memcpy(sEnemy[sNEnemy].p, P4_G2H(mdl + 0x30u), 12);
+            sEnemy[sNEnemy].alive = rd32(u + 0x48) != 0;
+            sEnemy[sNEnemy].grp = sEnemy[sNEnemy].alive ? (rd16s(rd32(u + 0x48) + 2u) & 0xffff) : 0;
+            sNEnemy++;
+        }
+    }
+    s->fevent = findTask("field event");
+    s->ppad = findTask("player pad proc");
+    s->event_type = -1;
+    if (s->fevent != 0) {
+        w = rd32(s->fevent + 0x3c);
+        if (w != 0) {
+            s->event_type = (int)rd32(w);
+            s->in_locked = (int)rd32(w + 4);
+            s->ia_locked = (int)rd32(w + 8);
+            s->obj_scr = rd32(w + 0x60) != 0;
+            s->battle_task = rd32(w + 0x64) != 0;
+            s->camp_task = findTask("H_CampDraw") != 0;   /* not the word at +0x68: the event task never clears campTask after the menu closed (k_event.c case 24), a stale pointer kept `control` false for the rest of the scene */
+            s->prompt = (int)rd32(w + 0xe0) == 1;   /* FldEvent.promptShown: the hero stands where Cross acts (a hit box in view, an NPC, an object) */
+            s->fldhit = (int)(rd32(w + 0x0c) & 0xffffu);
+            s->npc = rd32(w + 0x1c) != 0;           /* interactableNpc */
+            s->tgt = rd32(w + 0x24) != 0;           /* target (an enemy in reach) */
+            s->fc = (int)rd32(w + 0xfc);            /* the talk cool-down */
+            s->f8 = (int)rd32(w + 0xf8);
+            s->opening = rd16s(w + 0x28) & 0xffff;   /* startInfo.openingFlags: 1 | 2 = the enemy touched him first (ambush), 2 | 4 | 8 set by his weapon swing hitting (advantage) */
+        }
+    }
+    s->pp_state = -1;
+    if (s->ppad != 0) {
+        w = rd32(s->ppad + 0x3c);
+        if (w != 0) {
+            s->pp_state = (int)rd32(w);
+            s->pp_mode = (int)rd32(w + 0x5c);
+            s->pp_flags = (int)rd32(w + 0x60);
+            s->padfree = s->pp_state == 1 && s->pp_mode != 1 && s->pp_flags != 1;
+        }
+    }
+    /* the message manager's live windows */
+    e = rd32(A_ITFMES_USED);
+    for (i = 0; e != 0 && i < 64; i++, e = rd32(e + 4)) {
+        uint32_t obj = rd32(e + 0xc);
+
+        if (obj == 0) {
+            continue;
+        }
+        if (nm < 16) {
+            sMes[nm].obj = obj;
+            sMes[nm].handle = (int)rd32(e + 8);
+            sMes[nm].flags = rd32(obj);
+            sMes[nm].row = rd8s(obj + 0x34);
+            sMes[nm].sel = rd16s(obj + 0x54);
+            sMes[nm].cur = rd16s(obj + 0x56);
+            sMes[nm].cnt = rd16s(obj + 0x5a);
+            sMes[nm].box0 = (int)rd32(obj + 0xa8);
+            /* a text window: row 1 shows a page (flags & 7: 2 opening, 3 typing, 4 the page is complete and waits for a button), -1 closing;
+             * a choice window: sel 1 opening, 2 takes input (cur = the highlighted entry), 3 and 4 confirmed, -1 done */
+            if (sMes[nm].sel > 0) {
+                s->choice = 1;
+                if (sMes[nm].sel == 2) {
+                    s->choice_ready = 1;
+                    s->choice_cursor = sMes[nm].cur;
+                }
+            }
+            if (sMes[nm].row > 0 && (sMes[nm].flags & 7u) == 4u) {
+                s->msg_ready = 1;
+            }
+            if (sMes[nm].row > 0 || sMes[nm].sel > 0) {
+                s->msg_open = 1;
+            }
+            nm++;
+        }
+    }
+    s->nmsg = nm;
+    /* the title (the opening root): mode 8 the title, 9 and 0x11 the menu lists */
+    s->op_mode = -1;
+    {
+        uint32_t o = rd32(A_OPROOT);
+
+        if (o != 0) {
+            s->op_mode = (int)rd32(o + 4);
+            s->op_sel = (int)rd32(o + 0x4520);
+            s->op_stage = (int)rd32(o + 0x4528);
+            /* mode 8 takes the title's button only when the wait and title parts are done (opRoot00265030: opWait0026ee80, opTitleIsReady, opWait0026ee30) */
+            if (s->op_mode == 8) {
+                const uint32_t w = rd32(A_OPWAIT), t = rd32(A_OPTITLE);
+
+                s->op_ready = w != 0 && t != 0 && (rd32(w) & 8u) != 0 && (rd32(t) & 4u) != 0 && (rd32(w) & 4u) != 0;
+            } else if (s->op_mode == 9 || s->op_mode == 17) {
+                const uint32_t m = rd32(A_OPMENU);   /* opMenu0026dcc0: flags & 8 = busy */
+
+                s->op_ready = m != 0 && (rd32(m) & 8u) == 0;
+            }
+        }
+    }
+    /* the Town Map (the lmap menu task): state 5 takes input (UP / DOWN / CROSS act when released) */
+    s->town_state = -1;
+    {
+        uint32_t t = findTask("y_LMapMenu proc");
+
+        if (t != 0) {
+            w = rd32(t + 0x3c);
+            if (w != 0) {
+                s->town_state = rd8s(w);
+                s->town_count = rd8s(w + 0x8e);
+                s->town_sel = rd8s(w + 0x96);
+                s->town_slot = s->town_sel >= 0 && s->town_sel < 6 ? rd8s(w + 0x8f + (uint32_t)s->town_sel) : -1;
+                s->town_ready = s->town_state == 5;
+            }
+        }
+    }
+    /* the battle: gBtl set, the command wheel takes input when gBcmWork's state is 0 and its flag 0x20 clear (bcmIsCommandInputReady) */
+    s->in_battle = rd32(A_BTL) != 0;
+    if (s->in_battle) {
+        const uint32_t b = rd32(A_BTL);
+        int w, guard;
+        uint32_t cmdAct = 0, tgtAct = 0;
+
+        for (w = 0; w < 2; w++) {
+            uint32_t a = rd32(b + 0x148u + 4u * (uint32_t)w);   /* BtlActionList {head, tail}: walk both ways: next +0x4a4, prev +0x4a8 */
+
+            for (guard = 0; a != 0 && guard < 48; guard++) {
+                const unsigned st = (unsigned)rd16s(a + 0x0cu) & 0xffffu;
+
+                if (st < 32u) {
+                    s->bact_states |= 1u << st;
+                }
+                if (st == 5u) {
+                    cmdAct = a;
+                } else if (st == 6u) {
+                    tgtAct = a;
+                }
+                a = rd32(a + (w == 0 ? 0x4a4u : 0x4a8u));
+            }
+        }
+        s->turn_char = -1;
+        s->tgt_char = -1;
+        if (cmdAct != 0 || tgtAct != 0) {   /* BtlAction: unit +0x30 (BtlUnit charId +0xa4); in TARGET state target.targetedActions[0] (+0x38) is the action under the cursor, selection.count (+0x88 + 0x38) how many the cursor reaches */
+            const uint32_t act = tgtAct != 0 ? tgtAct : cmdAct, au = rd32(act + 0x30u);
+
+            s->turn_char = au != 0 ? (int)(rd32(au + 0xa4u) & 0xffffu) : -1;
+            if (tgtAct != 0) {
+                const uint32_t ta = rd32(tgtAct + 0x38u), tu = ta != 0 ? rd32(ta + 0x30u) : 0;
+
+                s->tgt_char = tu != 0 ? (int)(rd32(tu + 0xa4u) & 0xffffu) : -1;
+                s->tgt_hp = -1;
+                if (tu != 0 && rd32(tu + 0xa2cu) != 0) {
+                    s->tgt_hp = (int)(rd32(rd32(tu + 0xa2cu) + 8u) & 0xffffu);
+                }
+                s->tgt_count = rd16s(tgtAct + 0xc0u) & 0xffff;
+            }
+        }
+        {   /* the highest HP of a living foe (the foe list at +0x158) */
+            int fi, fhp, fsp, fdead;
+
+            s->foe_maxhp = 0;
+            s->foe_minhp = 0x7fffffff;
+            for (fi = 0; fi < 8 && battleUnit(0x158u, fi, &fhp, &fsp, &fdead); fi++) {
+                if (!fdead && fhp > s->foe_maxhp) {
+                    s->foe_maxhp = fhp;
+                }
+                if (!fdead && fhp > 0 && fhp < s->foe_minhp) {
+                    s->foe_minhp = fhp;
+                }
+            }
+        }
+        {   /* the battle command menu */
+            const uint32_t task = rd32(A_BTLPANEL), root = task != 0 ? rd32(task + 0x3cu) : 0;
+
+            if (root != 0) {
+                const uint32_t bw = root + 0x20u;
+                const int sel = (int)rd32(bw + 0x7664u), isel = (int)rd32(bw + 0x7698u), psel = (int)rd32(bw + 0x76ccu);
+
+                s->bw_ok = 1;
+                s->bw_tac = (int)rd32(bw + 0x7734u);   /* tacticsList (BpListWork at +0x7728).selected: the row of the Tactics list (state 4) */
+                s->bw_root_flags = (int)rd32(root);
+                s->bw_flags = (int)rd32(bw);
+                s->bw_unk4 = (int)rd32(bw + 4u);
+                s->bw_state = (int)rd32(bw + 0x10u);
+                s->bw_sub = (int)rd32(bw + 0x14u);
+                s->bw_wheel = (int)rd32(bw + 0x24u);
+                s->bw_row = sel;
+                s->bw_rowid = sel >= 0 && sel < 8 ? rd16s(bw + 0x28u + 8u * (uint32_t)sel + 4u) & 0xffff : -1;   /* rows[] (BcmRow 8 bytes: flags, id) */
+                s->bw_rowflags = sel >= 0 && sel < 8 ? (int)rd32(bw + 0x28u + 8u * (uint32_t)sel) : 0;   /* BcmRow.flags: bit 0 cannot be used (not enough SP / HP), bit 1 not available */
+                s->bw_item = isel;
+                s->bw_itemid = isel >= 0 && isel < 0xe0 ? rd16s(bw + 0x9cu + 2u * (uint32_t)isel) & 0xffff : -1;   /* itemIds[] */
+                s->bw_pers = psel;
+                s->bw_persid = psel >= 0 && psel < 12 ? rd16s(bw + 0x268u + 8u * (uint32_t)psel) & 0xffff : -1;   /* personaRows[] (BcmPersonaRow 8 bytes: id, level) */
+                /* when a press is taken (bcmUpdate): the wheel and the lists look at justPressed / justReleased only while no flag says the panel is busy: FUN_00201AF0 = flags 1 | 0x20000000, flags 0x40 (set for
+                 * the frame a refresh ran), and for the wheel (state 0) and the tactics list (4) unk_0004 == 0 (a list is still being torn down: that is where presses were lost); flag 0x20: the command is decided */
+                if (s->bw_root_flags & 4) {
+                    switch (s->bw_state) {
+                    case 0: s->ui_ready = (s->bact_states & (1u << 5)) != 0 && (s->bw_flags & (1 | 0x20 | 0x40 | 0x20000000)) == 0 && s->bw_unk4 == 0; break;
+                    case 1:
+                    case 2: s->ui_ready = (s->bw_flags & (1 | 0x20 | 0x40 | 0x20000000)) == 0; break;
+                    case 3: s->ui_ready = s->bw_sub == 0 && (s->bw_flags & (0x20 | 0x40)) == 0; break;
+                    case 4: s->ui_ready = (s->bw_flags & (1 | 0x20 | 0x40 | 0x20000000)) == 0 && s->bw_unk4 == 0; break;
+                    default: break;
+                    }
+                }
+            }
+        }
+        if ((s->bact_states & (1u << 6)) != 0 && tgtAct != 0) {
+            s->ui_ready = 1;   /* the target cursor takes the d-pad on every frame */
+        }
+    }
+    s->bcm_state = -1;
+    {
+        uint32_t b = rd32(A_BCM);
+
+        if (b != 0) {
+            s->bcm_flags = (int)rd32(b);
+            s->bcm_state = (int)rd32(b + 0x10);
+            s->bcm_ready = s->bcm_state == 0 && (s->bcm_flags & 0x20) == 0;
+        }
+    }
+    s->control = s->padfree && s->event_type == 1 && s->in_locked == 0 && s->ia_locked == 0 && !s->obj_scr && !s->battle_task && !s->camp_task &&
+                 !s->msg_open && s->town_state < 0 && !s->in_battle;
+}
+
+static int hero_alive(const State *s)
+{
+    return sHeroSeen && s->flip - sHeroFlip <= 3u;
+}
+
+/* the battle's party (gBtl->unitLists[UNIT_GENUS_PC] at +0x150: BtlUnit chain by next +0xa34, DatUnit at +0xa2c: hp +8, sp +0xa, bad +0xc (0x80000 = dead)); hero = charId 1 */
+static uint32_t sPartyBad, sPartyChar;   /* the status word and the charId (BtlUnit +0xa4) of the unit partyUnit() read last */
+
+static int battleUnit(uint32_t listOff, int idx, int *hp, int *sp, int *dead)
+{
+    uint32_t u = rd32(rd32(A_BTL) + listOff);
+    int i;
+
+    for (i = 0; u != 0 && i < 8; i++, u = rd32(u + 0xa34u)) {
+        if (i == idx) {
+            const uint32_t d = rd32(u + 0xa2cu);
+
+            if (d == 0) {
+                return 0;
+            }
+            *hp = (int)(rd32(d + 8u) & 0xffffu);
+            *sp = (int)((rd32(d + 8u) >> 16) & 0xffffu);
+            sPartyBad = rd32(d + 0xcu);
+            sPartyChar = rd32(u + 0xa4u) & 0xffffu;
+            *dead = (sPartyBad & 0x80000u) != 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int partyUnit(int idx, int *hp, int *sp, int *dead)
+{
+    return battleUnit(0x150u, idx, hp, sp, dead);
+}
+
+/* the foes: the next list of gBtl (unitLists[1] at +0x154; charId = the enemy id) */
+static int foeUnit(int idx, int *hp, int *sp, int *dead)
+{
+    return battleUnit(0x154u, idx, hp, sp, dead);
+}
+
+/* the protagonist is the party unit with charId 1 (the list order is Yukari, Junpei, the hero in the Monorail fights); ally = any other */
+static int partyHero(int *hp, int *sp, int *dead)
+{
+    int i;
+
+    for (i = 0; i < 4 && partyUnit(i, hp, sp, dead); i++) {
+        if (sPartyChar == 1u) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* the party outside a battle: the protagonist is gGlobalWork.heroUnit (0x00836224), the others gPcs[id].unit (0x00833948 + id * 0x364 + 4; Yukari 2, Junpei 3); a DatUnit has flags +0 (1 = in use),
+ * hp +8, sp +0xa, bad +0xc. Returns 0 for a member that is not in the party (the unit's flags have no 1 bit and its hp is 0) */
+static int fieldUnit(int pc, int *hp, int *sp, int *dead)
+{
+    const uint32_t u = pc == 1 ? A_HEROUNIT : A_PCS + 0x364u * (uint32_t)pc + 4u;
+
+    if ((rd32(u) & 1u) == 0 || ((rd32(u + 8u) & 0xffffu) == 0 && (rd32(u + 0xcu) & 0x80000u) == 0)) {
+        return 0;
+    }
+    *hp = (int)(rd32(u + 8u) & 0xffffu);
+    *sp = (int)((rd32(u + 8u) >> 16) & 0xffffu);
+    *dead = (rd32(u + 0xcu) & 0x80000u) != 0;
+    return 1;
+}
+
+/* the scene's hit box (type 13 of the scene manager's resource lists) with id `id`: its middle in x and z (the corners at +0x11c, 12 bytes each), y of its centre record (+0x108) */
+static int findHit(uint32_t id, float *out)
+{
+    const uint32_t sc = rd32(A_MTSCENE), mgr = sc != 0 ? rd32(sc + 8) : 0;
+    uint32_t h;
+    int n;
+
+    if (mgr == 0) {
+        return 0;
+    }
+    for (h = rd32(mgr + 4u * 13u), n = 0; h != 0 && n < 300; n++, h = rd32(h + 0xf8u)) {
+        if (((unsigned)rd16s(h) & 0xffffu) == id) {
+            float v[4][3], cy;
+            int i;
+            float x0 = 1e30f, x1 = -1e30f, z0 = 1e30f, z1 = -1e30f;
+
+            memcpy(&cy, P4_G2H(h + 0x108u), 4);
+            for (i = 0; i < 4; i++) {
+                memcpy(v[i], P4_G2H(h + 0x11cu + 12u * (uint32_t)i), 12);
+                x0 = v[i][0] < x0 ? v[i][0] : x0;
+                x1 = v[i][0] > x1 ? v[i][0] : x1;
+                z0 = v[i][2] < z0 ? v[i][2] : z0;
+                z1 = v[i][2] > z1 ? v[i][2] : z1;
+            }
+            out[0] = 0.5f * (x0 + x1);
+            out[1] = cy;
+            out[2] = 0.5f * (z0 + z1);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int condTrue1(const Cond *c, const State *s);
+
+/* the id of the persona the protagonist has equipped (-1: none): gGlobalWork.heroPersona.equippedPersona indexes personas[] */
+static int heroPersonaId(void)
+{
+    const int idx = rd16s(A_HEROPERSONA);
+
+    return idx >= 0 && idx < 12 ? rd16s(A_HEROPERSONA + 4u + 0x34u * (uint32_t)idx + 2u) & 0xffff : -1;
+}
+
+static int condTrue(const Cond *c, const State *s)
+{
+    return c->inv ? !condTrue1(c, s) : condTrue1(c, s);
+}
+
+static int condTrue1(const Cond *c, const State *s)
+{
+    switch (c->kind) {
+    case C_FIELD: return s->mgr != 0 && (int)s->major == c->a && (int)s->minor == c->b;
+    case C_CONTROL: return s->control;
+    case C_NOCONTROL: return !s->control;
+    case C_MSG: return s->msg_open;
+    case C_NOMSG: return !s->msg_open;
+    case C_CHOICE: return s->choice;
+    case C_NOCHOICE: return !s->choice;
+    case C_CCURSOR: return s->choice_ready && s->choice_cursor == c->a;
+    case C_PROMPT: return s->prompt && s->event_type == 1;
+    case C_MSGREADY: return s->msg_ready;
+    case C_CHOICEREADY: return s->choice_ready;
+    case C_TITLE: return s->op_mode == c->a;
+    case C_TITLECUR: return s->op_mode >= 0 && s->op_sel == c->a;
+    case C_TITLEREADY: return s->op_ready;
+    case C_WORD: {
+        uint32_t addr = c->chain[0], v;
+        int i;
+
+        for (i = 1; i < c->nchain; i++) {
+            addr = rd32(addr);
+            if (addr == 0) {
+                return c->neg;
+            }
+            addr += c->chain[i];
+        }
+        v = rd32(addr);
+        return c->neg ? v != (uint32_t)c->a : v == (uint32_t)c->a;
+    }
+    case C_LOG: return ringFind(c->text, sMark);
+    case C_TASK: return findTask(c->text) != 0;
+    case C_NOTASK: return findTask(c->text) == 0;
+    case C_TOWNMAP: return s->town_ready;
+    case C_CURSOR: return s->town_ready && s->town_sel == c->a;
+    case C_SLOT: return s->town_ready && s->town_slot == c->a;
+    case C_BATTLE: return s->in_battle;
+    case C_BCMD: return s->in_battle && ((s->bact_states & (1u << 5)) != 0 || s->bcm_ready);
+    case C_BTARGET: return s->in_battle && (s->bact_states & (1u << 6)) != 0;
+    case C_NOBATTLE: return !s->in_battle;
+    case C_FLAG: {
+        const int v = (int)datGetFlag(c->a);
+
+        return c->b == 1 ? v != 0 : v == c->b;
+    }
+    case C_FLIP: return s->flip >= (unsigned)c->a;
+    case C_HIT: {
+        float p[3];
+
+        return s->mgr != 0 && findHit((uint32_t)c->a, p);
+    }
+    case C_NOHIT: {
+        float p[3];
+
+        return s->mgr != 0 && !findHit((uint32_t)c->a, p);
+    }
+    case C_ACCESS: return rd32(A_FLDTELE) == 1u;
+    case C_HEROBAD: {
+        int hp, sp, dead;
+
+        return s->in_battle && partyHero(&hp, &sp, &dead) && (sPartyBad & (uint32_t)c->a) != 0;
+    }
+    case C_ENEMYG: {
+        int k;
+
+        for (k = 0; k < sNEnemy; k++) {
+            if (sEnemy[k].alive && sEnemy[k].grp < c->a) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_ENEMY: {
+        int k;
+
+        for (k = 0; k < sNEnemy; k++) {
+            if (sEnemy[k].alive) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_HEROHP:
+    case C_HEROSP: {
+        int hp, sp, dead;
+
+        if (!s->in_battle || !partyHero(&hp, &sp, &dead)) {
+            return 0;
+        }
+        return c->kind == C_HEROHP ? hp < c->a : sp < c->a;
+    }
+    case C_ALLYLOW:
+    case C_ANYDEAD: {
+        int i, hp, sp, dead;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; i < 4 && partyUnit(i, &hp, &sp, &dead); i++) {
+            if (c->kind == C_ANYDEAD ? dead : (!dead && sPartyChar != 1u && hp < c->a)) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_FPC:
+    case C_FSPC: {
+        int hp, sp, dead;
+
+        return !s->in_battle && fieldUnit(c->b, &hp, &sp, &dead) && (c->kind == C_FPC ? !dead && hp < c->a : sp < c->a);
+    }
+    case C_FHP:
+    case C_FHERO:
+    case C_FSP:
+    case C_FDEAD: {
+        int pc, hp, sp, dead;
+
+        if (s->in_battle) {
+            return 0;
+        }
+        for (pc = 1; pc <= 5; pc++) {
+            if (!fieldUnit(pc, &hp, &sp, &dead)) {
+                continue;
+            }
+            switch (c->kind) {
+            case C_FHP: if (!dead && hp < c->a) return 1; break;
+            case C_FHERO: if (pc == 1 && hp < c->a) return 1; break;
+            case C_FSP: if (pc == 1 && sp < c->a) return 1; break;
+            default: if (dead) return 1; break;
+            }
+        }
+        return 0;
+    }
+    case C_BPC: {
+        int i, hp, sp, dead;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; i < 4 && partyUnit(i, &hp, &sp, &dead); i++) {
+            if ((int)sPartyChar == c->b && !dead && hp < c->a) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_EFOE: {
+        int i, hp, sp, dead;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; i < 6 && battleUnit(0x158u, i, &hp, &sp, &dead); i++) {
+            if ((int)sPartyChar == c->b && !dead && hp > 0) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_UIREADY: return s->in_battle && s->ui_ready && (c->a != 0 || (s->bw_state == 0 && (s->bact_states & (1u << 5)) != 0 && (s->bact_states & (1u << 6)) == 0));
+    case C_WHEEL: return s->in_battle && s->bw_ok && s->bw_state == 0 && s->bw_wheel == c->a;
+    case C_BSTATE: return s->in_battle && s->bw_ok && s->bw_state == c->a;
+    case C_BSUB: return s->in_battle && s->bw_ok && s->bw_sub == c->a;
+    case C_SKILLID: return s->in_battle && s->bw_ok && s->bw_state == 1 && s->bw_rowid == c->a;
+    case C_SKILLCUR: return s->in_battle && s->bw_ok && s->bw_state == 1 && s->bw_row == c->a;
+    case C_ITEMID: return s->in_battle && s->bw_ok && s->bw_state == 2 && s->bw_itemid == c->a;
+    case C_PERSONAID: return s->in_battle && s->bw_ok && s->bw_state == 3 && s->bw_persid == c->a;
+    case C_TURN: return s->in_battle && s->turn_char == c->a;
+    case C_TARGET: return s->in_battle && (s->bact_states & (1u << 6)) != 0 && (c->a == 0 || s->tgt_char == c->a);   /* target=0: the cursor is up, wherever it is */
+    case C_TSTRONG: return s->in_battle && (s->bact_states & (1u << 6)) != 0 && s->tgt_hp > 0 && s->tgt_hp >= s->foe_maxhp;
+    case C_TWEAK: return s->in_battle && (s->bact_states & (1u << 6)) != 0 && s->tgt_hp > 0 && s->tgt_hp <= s->foe_minhp;
+    case C_TCOUNT: return s->in_battle && (s->bact_states & (1u << 6)) != 0 && s->tgt_count == c->a;
+    case C_EFDOWN: {
+        int i, hp, sp, dead;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; i < 6 && battleUnit(0x158u, i, &hp, &sp, &dead); i++) {
+            if ((int)sPartyChar == c->b && !dead && hp > 0 && (sPartyBad & 0x100000u) != 0) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_TACCUR: return s->in_battle && s->bw_ok && s->bw_state == 4 && s->bw_tac == c->a;
+    case C_ATAC: {
+        uint32_t u = rd32(rd32(A_BTL) + 0x150u);
+        int i;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; u != 0 && i < 8; i++, u = rd32(u + 0xa34u)) {
+            const uint32_t d = rd32(u + 0xa2cu);
+
+            if (d != 0 && (int)(rd32(u + 0xa4u) & 0xffffu) == c->b) {
+                return (int)(int8_t)(rd32(d + 0x10u) & 0xffu) == c->a;
+            }
+        }
+        return 0;
+    }
+    case C_EFAFF: {
+        /* the foes' list at gBtl + 0x158 (BtlUnit.datUnit +0xa2c, next +0xa34); an enemy DatUnit (flags & 4) takes its affinity from the row id2 (+4) of the table behind the pointer at 0x007ce414 (DatAffinityRow:
+         * 16 halfwords, element index = the word; bit 0x0800 weak, 0x2700 null / repel / drain / strong: the game's datCalcGetUnitAffinity shifts them to 0x08000000 / 0x27000000) */
+        uint32_t u = rd32(rd32(A_BTL) + 0x158u);
+        int i;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; u != 0 && i < 8; i++, u = rd32(u + 0xa34u)) {
+            const uint32_t d = rd32(u + 0xa2cu), tbl = rd32(A_AFFTBL);
+
+            if (d != 0 && tbl != 0 && (int)(rd32(u + 0xa4u) & 0xffffu) == c->b && (rd32(d + 8u) & 0xffffu) != 0 && (rd32(d) & 4u) != 0) {
+                const unsigned id2 = (unsigned)(rd16s(d + 4u) & 0xffff), el = (unsigned)(c->a >> 4) & 15u;
+                const unsigned raw = (unsigned)(rd16s(tbl + id2 * 0x20u + el * 2u) & 0xffff);
+
+                if ((c->a & 3) == 1 ? (raw & 0x0800u) != 0 : (raw & 0x2700u) != 0) {
+                    return 1;
+                }
+            }
+        }
+        return 0;
+    }
+    case C_EFHP:
+    case C_EFSP: {
+        int i, hp, sp, dead;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; i < 6 && battleUnit(0x158u, i, &hp, &sp, &dead); i++) {
+            if ((int)sPartyChar == c->b && !dead && hp > 0 && (c->kind == C_EFHP ? hp : sp) < c->a) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    case C_BSP:
+    case C_BDEAD: {
+        int i, hp, sp, dead;
+
+        if (!s->in_battle) {
+            return 0;
+        }
+        for (i = 0; i < 4 && partyUnit(i, &hp, &sp, &dead); i++) {
+            if ((int)sPartyChar == c->b) {
+                return c->kind == C_BDEAD ? dead : (!dead && sp < c->a);
+            }
+        }
+        return 0;
+    }
+    case C_SKILLOK: return s->in_battle && s->bw_ok && s->bw_state == 1 && (s->bw_rowflags & 3) == 0;
+    case C_CTR: return sCtr[c->b] >= c->a;
+    case C_EQUIPPED: return heroPersonaId() == c->a;
+    case C_HAVE: return (int)datGetItemCount(1, (int16_t)c->a) >= c->b;
+    case C_SLRANK: {   /* gGlobalWork.heroStatus.socialLink (0x00836274): activeSocialLink s16 +0, socialLinkStat[30] s8 +2 */
+        const int lv = c->a >= 0 && c->a < 30 ? rd8s(A_SLBLOCK + 2u + (uint32_t)c->a) : 0;
+
+        return c->neg ? lv > c->b : lv == c->b;
+    }
+    case C_SLACTIVE: return rd16s(A_SLBLOCK) == c->a;
+    case C_TW: {   /* tw=TASK:OFF[>OFF..]:VAL: a word of the task's work (task + 0x3c is workData), through the pointer chain */
+        const uint32_t t = findTask(c->text);
+        uint32_t addr, v;
+        int i;
+
+        if (t == 0) {
+            return 0;
+        }
+        addr = rd32(t + 0x3cu);
+        if (addr == 0) {
+            return 0;
+        }
+        addr += c->chain[0];
+        for (i = 1; i < c->nchain; i++) {
+            addr = rd32(addr);
+            if (addr == 0) {
+                return 0;
+            }
+            addr += c->chain[i];
+        }
+        v = c->b == 4 ? rd32(addr) : c->b == 2 ? (uint32_t)rd16s(addr) : (uint32_t)rd8s(addr);
+        return c->neg ? v != (uint32_t)c->a : v == (uint32_t)c->a;
+    }
+    case C_FLV: return (int)((rd32(A_HEROUNIT + 4u) >> 16) & 0xffu) < c->a;
+    case C_FLOOR: return (int)K_FldDungeon_GetCurrentFloor() == c->a;
+    case C_BALLOUT: return s->in_battle && (s->bact_states & (1u << 28)) != 0;
+    case C_DATE: return (int)datGetDaysSinceApr5() == c->a;
+    case C_TIME: return (int)datGetTime() == c->a;
+    case C_NEAR: return hero_alive(s) && fabsf(sHero[0] - c->x) <= c->r && fabsf(sHero[2] - c->z) <= c->r;
+    case C_EVENT: return s->event_type == c->a;
+    default: return 0;
+    }
+}
+
+static int condsTrue(const Step *st, const State *s)
+{
+    int i, ok = 1;
+
+    for (i = 0; i < st->ncond; i++) {
+        if (st->cond[i].kind == C_OR) {
+            if (ok) {
+                return 1;
+            }
+            ok = 1;
+        } else if (ok && !condTrue(&st->cond[i], s)) {
+            ok = 0;
+        }
+    }
+    return ok;
+}
+
+static void describeState(FILE *f, const State *s)
+{
+    fprintf(f, "flip=%u field=f%03u_%03u mgr=%x control=%d (padfree=%d event=%d locks=%d/%d obj=%d btl=%d camp=%d) msg=%d%s choice=%d%s cursor=%d town=%d/%d/%d battle=%d/%x bcm=%d/%x title=%d/%d/%d%s hero=(%d,%d,%d)%s prompt=%d hit=%x npc=%d tgt=%d fc=%d f8=%d open=%x tasks=%d",
+            s->flip, s->major, s->minor, s->mgr, s->control, s->padfree, s->event_type, s->in_locked, s->ia_locked, s->obj_scr, s->battle_task, s->camp_task,
+            s->msg_open, s->msg_ready ? "R" : "", s->choice, s->choice_ready ? "R" : "", s->choice_cursor, s->town_state, s->town_sel, s->town_slot, s->in_battle, s->bact_states, s->bcm_state, (unsigned)s->bcm_flags,
+            s->op_mode, s->op_sel, s->op_stage, s->op_ready ? "R" : "",
+            (int)sHero[0], (int)sHero[1], (int)sHero[2], hero_alive(s) ? "" : "(stale)", s->prompt, s->fldhit, s->npc, s->tgt, s->fc, s->f8, s->opening, s->tasks);
+    if (s->in_battle) {   /* the party: hp/sp/status word (0x80000 dead; 0x1f the mental ailments) */
+        int i, hp, sp, dead;
+
+        if (s->bw_ok) {   /* the command menu: state/sub, flags, unk4, the wheel, the skill / item / persona cursor and the id under it, the unit whose turn it is, the target under the cursor, ready */
+            fprintf(f, " menu=%d/%d/f%x/u%x wheel=%d skill=%d:%d%s item=%d:%d pers=%d:%d turn=%d tgt=%d/%d ready=%d", s->bw_state, s->bw_sub, s->bw_flags, s->bw_unk4, s->bw_wheel, s->bw_row, s->bw_rowid, (s->bw_rowflags & 3) != 0 ? "x" : "", s->bw_item, s->bw_itemid, s->bw_pers, s->bw_persid,
+                    s->turn_char, s->tgt_char, s->tgt_count, s->ui_ready);
+        }
+        fprintf(f, " party");
+        for (i = 0; i < 4 && partyUnit(i, &hp, &sp, &dead); i++) {
+            fprintf(f, " c%u:%d/%d/%x", (unsigned)sPartyChar, hp, sp, (unsigned)sPartyBad);
+        }
+        {   /* the foes' affinities (the table row of the unit's id2: weak / null bits of the elements 0 slash, 1 strike, 2 pierce, 3 fire, 4 ice, 5 elec, 6 wind): ` aff e258:w78/n6` */
+            uint32_t u = rd32(rd32(A_BTL) + 0x158u);
+            const uint32_t tbl = rd32(A_AFFTBL);
+            int k;
+
+            fprintf(f, " tac%d", s->bw_state == 4 ? s->bw_tac : -1);
+            if (s->bw_ok) {   /* the cursor words of the six lists of the BcmWork (+0xc of each BpListWork: row 0x7658, item 0x768c, persona 0x76c0, action 0x76f4, tactics 0x7728, target 0x775c) */
+                const uint32_t bwk = rd32(rd32(A_BTLPANEL) + 0x3cu) + 0x20u;
+
+                fprintf(f, " sel=%d/%d/%d/%d/%d/%d", (int)rd32(bwk + 0x7664u), (int)rd32(bwk + 0x7698u), (int)rd32(bwk + 0x76ccu), (int)rd32(bwk + 0x7700u), (int)rd32(bwk + 0x7734u), (int)rd32(bwk + 0x7768u));
+            }
+            {
+                uint32_t pu = rd32(rd32(A_BTL) + 0x150u);
+
+                for (k = 0; pu != 0 && k < 4; k++, pu = rd32(pu + 0xa34u)) {
+                    const uint32_t pd = rd32(pu + 0xa2cu);
+
+                    if (pd != 0) {
+                        fprintf(f, " t%u:%d", (unsigned)(rd32(pu + 0xa4u) & 0xffffu), (int)(int8_t)(rd32(pd + 0x10u) & 0xffu));
+                    }
+                }
+            }
+            u = rd32(rd32(A_BTL) + 0x158u);
+            fprintf(f, " aff");
+            for (k = 0; u != 0 && k < 6; k++, u = rd32(u + 0xa34u)) {
+                const uint32_t d = rd32(u + 0xa2cu);
+
+                if (d != 0 && tbl != 0 && (rd32(d) & 4u) != 0) {
+                    const unsigned id2 = (unsigned)(rd16s(d + 4u) & 0xffff);
+                    unsigned w = 0, n = 0, el;
+
+                    for (el = 0; el < 7; el++) {
+                        const unsigned raw = (unsigned)(rd16s(tbl + id2 * 0x20u + el * 2u) & 0xffff);
+
+                        w |= (raw & 0x0800u) != 0 ? 1u << el : 0u;
+                        n |= (raw & 0x2700u) != 0 ? 1u << el : 0u;
+                    }
+                    fprintf(f, " e%u:w%x/n%x", (unsigned)(rd32(u + 0xa4u) & 0xffffu), w, n);
+                }
+            }
+        }
+        {   /* the other unit lists of gBtl (+0x154 ...: which one holds the foes is probed here) */
+            unsigned l;
+
+            for (l = 0x154u; l <= 0x160u; l += 4u) {
+                fprintf(f, " L%x", l);
+                for (i = 0; i < 6 && battleUnit(l, i, &hp, &sp, &dead); i++) {
+                    fprintf(f, " e%u:%d/%d/%x", (unsigned)sPartyChar, hp, sp, (unsigned)sPartyBad);
+                }
+            }
+        }
+    }
+    if (!s->in_battle) {   /* the party in the field: pc:hp/sp(/flags) */
+        int pc, hp, sp, dead;
+
+        fprintf(f, " fparty");
+        for (pc = 1; pc <= 5; pc++) {
+            const uint32_t u = pc == 1 ? A_HEROUNIT : A_PCS + 0x364u * (uint32_t)pc + 4u;
+
+            fieldUnit(pc, &hp, &sp, &dead);
+            fprintf(f, " %d:%d/%d/f%x/b%x/L%u", pc, (int)(rd32(u + 8u) & 0xffffu), (int)((rd32(u + 8u) >> 16) & 0xffffu), (unsigned)(rd32(u) & 0xffffu), (unsigned)rd32(u + 0xcu), (unsigned)((rd32(u + 4u) >> 16) & 0xffu));
+        }
+    }
+    {
+        const int d = (int)datGetDaysSinceApr5();   /* the calendar (4/5 = 0 .. 3/31 = 360) */
+        int month, dom;
+
+        calendar_month_day(d, &month, &dom);
+        fprintf(f, " equipped=%d", heroPersonaId());
+        fprintf(f, " wcmd=%u nexp=%u floor=%d access=%u date=%d/%d(day %d) time=%d", (unsigned)rd32(A_WHEELCMD), (unsigned)rd32(A_HERONEXTEXP), (int)K_FldDungeon_GetCurrentFloor(), (unsigned)rd32(A_FLDTELE), month, dom, d, (int)datGetTime());
+    }
+}
+
+static void describeConds(FILE *f, const Step *st, const State *s)
+{
+    int i;
+
+    for (i = 0; i < st->ncond; i++) {
+        fprintf(f, " [%d:%s]", st->cond[i].kind, condTrue(&st->cond[i], s) ? "yes" : "NO");
+    }
+}
+
+static void fail(const Step *st, const State *s, const char *why)
+{
+    int i;
+    uint32_t last, from, seq;
+
+    fprintf(stderr, "p4pc: INPUT_SCRIPT FAIL line %d (step %d): %s: %s\n", st->line, sPc, why, st->text);
+    fprintf(stderr, "p4pc: INPUT_SCRIPT   state: ");
+    describeState(stderr, s);
+    fprintf(stderr, "\n");
+    if (st->ncond > 0) {
+        fprintf(stderr, "p4pc: INPUT_SCRIPT   conditions:");
+        describeConds(stderr, st, s);
+        fprintf(stderr, " (kinds: 1 field 2 control 3 nocontrol 4 msg 5 nomsg 6 choice 7 nochoice 8 choice_cursor 9 log 10 task 11 notask 12 townmap 13 cursor 14 slot 15 battle 16 battle=command 17 nobattle 18 flag 19 flip 20 near 21 event 22 msg_ready 23 choice_ready 24 title 25 title_cursor 26 word 27 title_ready 28 prompt 29 battle=target 30 date/day 31 time 32 hit 33 access 34 floor 35 battle=allout 36 nohit 37 or 38 herohp 39 herosp 40 allylow 41 anydead 42 enemy 43 herobad)\n");
+    }
+    fprintf(stderr, "p4pc: INPUT_SCRIPT   tasks:");
+    for (i = 0; i < sNTasks && i < 40; i++) {
+        fprintf(stderr, " %s", sTasks[i].name);
+    }
+    fprintf(stderr, "\n");
+    ringLock();
+    last = sSeq;
+    from = last > 8 ? last - 7 : 1;
+    for (seq = from; seq <= last; seq++) {
+        fprintf(stderr, "p4pc: INPUT_SCRIPT   log[%u]: %s\n", seq, sRing[seq % RING].text);
+    }
+    ringUnlock();
+    fflush(stderr);
+    exit(4);
+}
+
+/* ---- the hero ---- */
+static int sTeleArmed, sTeleMask;
+static unsigned sTeleMgr, sTeleField;   /* the scene (manager and field id) the teleport was armed in: a teleport belongs to one scene */
+static float sTelePos[3];
+
+void p4pc_input_script_hero(unsigned id, float *pos)
+{
+    extern uint32_t p4pc_flip_count(void);
+
+    if (id >= 3 || sMode == 0) {
+        return;
+    }
+    if (sTeleArmed && (sTeleMask & (1 << id))) {
+        sTeleMask &= ~(1 << id);
+        pos[0] = sTelePos[0] - 90.0f * (float)id;
+        pos[1] = sTelePos[1];
+        pos[2] = sTelePos[2] + 70.0f * (float)id;
+        if (sTeleMask == 0) {
+            sTeleArmed = 0;
+        }
+    }
+    if (id == 0) {
+        sHero[0] = pos[0];
+        sHero[1] = pos[1];
+        sHero[2] = pos[2];
+        sHeroFlip = p4pc_flip_count();
+        sHeroSeen = 1;
+    }
+}
+
+/* ---- the probe: the state whenever it changes ---- */
+static void stateLog(const State *s)
+{
+    static int have;
+    static int lastSig[28];
+    int sig[28], i, changed = 0;
+
+    sig[0] = (int)s->major; sig[1] = (int)s->minor; sig[2] = s->control; sig[3] = s->padfree; sig[4] = s->event_type; sig[5] = s->msg_open; sig[6] = s->choice;
+    sig[7] = s->choice_cursor; sig[8] = s->town_state; sig[9] = s->town_sel; sig[10] = s->in_battle; sig[11] = s->bcm_state; sig[12] = s->in_locked | (s->ia_locked << 1) | (s->obj_scr << 2);
+    sig[13] = s->nmsg; sig[14] = (int)(s->mgr != 0); sig[15] = s->battle_task | (s->camp_task << 1);
+    sig[16] = s->op_mode; sig[17] = s->op_sel; sig[18] = s->msg_ready | (s->choice_ready << 1) | (s->prompt << 2) | (s->npc << 3) | (s->tgt << 4) | (s->opening << 8); sig[19] = s->bcm_flags | (s->op_ready << 8) | ((int)s->bact_states << 12);
+    sig[20] = s->bw_state | (s->bw_sub << 4) | (s->bw_wheel << 8) | (s->ui_ready << 12); sig[21] = s->bw_row | (s->bw_item << 8) | (s->bw_pers << 16); sig[22] = s->turn_char; sig[23] = s->tgt_char;
+    sig[24] = 0; sig[25] = 0; sig[26] = s->bw_rowid; sig[27] = s->bw_itemid ^ (s->bw_persid << 16);
+    for (i = 0; i < 28; i++) {
+        if (!have || sig[i] != lastSig[i]) {
+            changed = 1;
+        }
+    }
+    if (changed) {
+        fprintf(stderr, "[state ");
+        describeState(stderr, s);
+        fprintf(stderr, "]\n");
+        memcpy(lastSig, sig, sizeof sig);
+        have = 1;
+    }
+    if (sStateLog >= 3 && sNEnemy > 0) {
+        static unsigned lastE;
+        unsigned sig = 0;
+        int k;
+
+        for (k = 0; k < sNEnemy; k++) {
+            sig = sig * 31u + (unsigned)(int)sEnemy[k].p[0] + 7u * (unsigned)(int)sEnemy[k].p[2] + (unsigned)sEnemy[k].alive;
+        }
+        if (sig != lastE && s->flip % 30u == 0) {
+            lastE = sig;
+            fprintf(stderr, "[enemies flip=%u n=%d]", s->flip, sNEnemy);
+            for (k = 0; k < sNEnemy; k++) {
+                fprintf(stderr, " %d:%s%d(%d,%d,%d)", k, sEnemy[k].alive ? "a" : "x", sEnemy[k].grp, (int)sEnemy[k].p[0], (int)sEnemy[k].p[1], (int)sEnemy[k].p[2]);
+            }
+            fprintf(stderr, "\n");
+        }
+    }
+    if (sStateLog >= 2) {
+        static int lastMes[16 * 8], lastN = -1;
+        int mes[16 * 8], k;
+
+        for (k = 0; k < 16; k++) {
+            mes[k * 8 + 0] = (int)sMes[k].flags; mes[k * 8 + 1] = sMes[k].row; mes[k * 8 + 2] = sMes[k].sel; mes[k * 8 + 3] = sMes[k].cur;
+            mes[k * 8 + 4] = sMes[k].cnt; mes[k * 8 + 5] = sMes[k].box0 != 0; mes[k * 8 + 6] = sMes[k].handle; mes[k * 8 + 7] = (int)sMes[k].obj;
+        }
+        if (k > 0 && (lastN != s->nmsg || memcmp(mes, lastMes, (size_t)(s->nmsg * 8) * sizeof(int)) != 0)) {
+            fprintf(stderr, "[mes flip=%u n=%d]", s->flip, s->nmsg);
+            for (k = 0; k < s->nmsg; k++) {
+                if (sMes[k].flags == 0 && sMes[k].row == 0 && sMes[k].sel == 0 && sMes[k].box0 == 0) {
+                    continue;   /* an idle handle */
+                }
+                fprintf(stderr, " {h%d obj=%x flags=%x row=%d sel=%d cur=%d cnt=%d box=%d}", sMes[k].handle, (unsigned)sMes[k].obj, (unsigned)sMes[k].flags, sMes[k].row, sMes[k].sel,
+                        sMes[k].cur, sMes[k].cnt, sMes[k].box0 != 0);
+            }
+            fprintf(stderr, "\n");
+            memcpy(lastMes, mes, sizeof mes);
+            lastN = s->nmsg;
+        }
+        /* the task list: names that appeared or went away */
+        {
+            int a, b;
+
+            for (a = 0; a < sNTasks; a++) {
+                for (b = 0; b < sNOldTasks; b++) {
+                    if (sOldTasks[b].addr == sTasks[a].addr && strcmp(sOldTasks[b].name, sTasks[a].name) == 0) {
+                        break;
+                    }
+                }
+                if (b == sNOldTasks) {
+                    fprintf(stderr, "[task flip=%u +%s]\n", s->flip, sTasks[a].name);
+                }
+            }
+            for (b = 0; b < sNOldTasks; b++) {
+                for (a = 0; a < sNTasks; a++) {
+                    if (sOldTasks[b].addr == sTasks[a].addr && strcmp(sOldTasks[b].name, sTasks[a].name) == 0) {
+                        break;
+                    }
+                }
+                if (a == sNTasks) {
+                    fprintf(stderr, "[task flip=%u -%s]\n", s->flip, sOldTasks[b].name);
+                }
+            }
+            memcpy(sOldTasks, sTasks, sizeof(sTasks[0]) * (size_t)sNTasks);
+            sNOldTasks = sNTasks;
+        }
+    }
+}
+
+/* ---- the executor ---- */
+static unsigned sLastFlip;
+static int sHaveFlip;
+static uint16_t sOut;
+static int sDone;
+static unsigned sStartFlip;
+static int sShotPending;
+static unsigned sShotFlip;
+
+static void stepOk(const Step *st, const State *s, unsigned waited)
+{
+    if (sStepLog) {
+        fprintf(stderr, "[input_script] line %d ok flip=%u waited=%u: %s\n", st->line, s->flip, waited, st->text);
+    }
+}
+
+static void doShot(const Step *st, const State *s)
+{
+    const char *pat = getenv("P4PC_CAPTURE_PNG");
+    char path[600];
+    const char *slash;
+    size_t dir;
+
+    if (pat == NULL || pat[0] == '\0') {
+        pat = "shot_%d.png";
+    }
+    slash = strrchr(pat, '/');
+    if (slash == NULL) {
+        slash = strrchr(pat, '\\');
+    }
+    dir = slash != NULL ? (size_t)(slash - pat) + 1 : 0;
+    snprintf(path, sizeof path, "%.*sshot_%s.png", (int)dir, pat, st->text);
+    p4gl_context_capture_next(path);
+    sShotPending = 1;
+    sShotFlip = s->flip;
+}
+
+/* goto: the steps from `pc` on run again (their run state is cleared) */
+static void jumpTo(int pc)
+{
+    int k;
+
+    sMark = sSeq;
+    sPc = pc;
+    for (k = pc; k < sNSteps; k++) {
+        sSteps[k].begun = 0;
+    }
+}
+
+/* a timeout (or a false assert) of a step with `else=LABEL` goes there instead of failing: an adaptive route (retry a fight, try the next facing) */
+#define TIMEOUT_ELSE(why) {                                                                                                  \
+        if (st->elsepc >= 0) {                                                                                               \
+            fprintf(stderr, "[input_script] line %d %s -> else %s: %s\n", st->line, why, st->elsename, st->text);          \
+            jumpTo(st->elsepc);                                                                                              \
+            continue;                                                                                                        \
+        }                                                                                                                    \
+        fail(st, s, why);                                                                                                    \
+    }
+
+static void run(const State *s)
+{
+    int guard;
+    unsigned flip = s->flip;
+
+    for (guard = 0; guard < 256 && sPc < sNSteps; guard++) {
+        Step *st = &sSteps[sPc];
+
+        if (!st->begun) {
+            st->begun = 1;
+            st->t0 = flip;
+            st->stable_count = 0;
+            if (st->kind == S_NAV) {
+                st->last_press = 0;
+                st->navready = 0;
+                st->navsig = -1;
+            }
+        }
+        switch (st->kind) {
+        case S_WAIT:
+        case S_ASSERT: {
+            const int ok = condsTrue(st, s);
+
+            if (st->kind == S_ASSERT) {
+                if (!ok) {
+                    TIMEOUT_ELSE("assertion false");
+                }
+                stepOk(st, s, 0);
+                sPc++;
+                continue;
+            }
+            st->stable_count = ok ? st->stable_count + 1 : 0;
+            if (st->stable_count >= (unsigned)st->stable) {
+                stepOk(st, s, flip - st->t0);
+                sMark = sSeq;
+                sPc++;
+                continue;
+            }
+            if (st->timeout > 0 && flip - st->t0 > (unsigned)st->timeout) {
+                TIMEOUT_ELSE("TIMEOUT");
+            }
+            return;
+        }
+        case S_PRESS: {
+            const unsigned t = flip - st->t0;
+
+            if (t == 0) {
+                stepOk(st, s, 0);
+            }
+            if (t < (unsigned)st->n1) {
+                sOut |= st->button;
+            }
+            if (t + 1 >= (unsigned)(st->n1 + st->n2)) {
+                sPc++;
+                return;   /* the next step starts on the next flip */
+            }
+            return;
+        }
+        case S_HOLD: {
+            const unsigned t = flip - st->t0;
+
+            if (t == 0) {
+                stepOk(st, s, 0);
+            }
+            if (t < (unsigned)st->n1) {
+                sOut |= st->button;
+            }
+            if (t + 1 >= (unsigned)st->n1) {
+                sPc++;
+                return;
+            }
+            return;
+        }
+        case S_HOLDUNTIL:
+            if (condsTrue(st, s)) {
+                stepOk(st, s, flip - st->t0);
+                sMark = sSeq;
+                sPc++;
+                continue;
+            }
+            if (st->timeout > 0 && flip - st->t0 > (unsigned)st->timeout) {
+                TIMEOUT_ELSE("TIMEOUT");
+            }
+            sOut |= st->button;
+            return;
+        case S_SPAM: {
+            const unsigned t = flip - st->t0;
+            const int ok = condsTrue(st, s);
+
+            st->stable_count = ok ? st->stable_count + 1 : 0;
+            if (st->stable_count >= (unsigned)st->stable) {
+                stepOk(st, s, t);
+                sMark = sSeq;
+                sPc++;
+                continue;
+            }
+            if (st->timeout > 0 && t > (unsigned)st->timeout) {
+                TIMEOUT_ELSE("TIMEOUT");
+            }
+            if (!ok && (t % (unsigned)st->n2) < (unsigned)st->n1) {
+                sOut |= st->button;
+            }
+            return;
+        }
+        case S_NAV: {
+            const unsigned t = flip - st->t0;
+            const int ok = condsTrue(st, s);
+            const int sig = s->bw_state | (s->bw_sub << 4) | (s->bw_wheel << 8) | (s->bw_row << 12) | (s->bw_item << 16) | (s->bw_pers << 20) | ((s->tgt_char & 0x3ff) << 22);
+
+            st->stable_count = ok ? st->stable_count + 1 : 0;
+            if (st->stable_count >= (unsigned)st->stable) {
+                stepOk(st, s, t);
+                sMark = sSeq;
+                sPc++;
+                continue;
+            }
+            if (st->timeout > 0 && t > (unsigned)st->timeout) {
+                TIMEOUT_ELSE("TIMEOUT");
+            }
+            if (st->last_press != 0 && flip - st->last_press < (unsigned)st->n1) {
+                sOut |= st->button;
+                return;
+            }
+            if (ok) {
+                return;
+            }
+            if (!s->ui_ready) {
+                st->navready = 0;
+                return;
+            }
+            st->navready++;
+            if (st->navready >= 3 && (st->last_press == 0 || (flip - st->last_press >= (unsigned)st->n2 && (sig != st->navsig || flip - st->last_press >= 90u)))) {
+                st->last_press = flip;
+                st->navsig = sig;
+                sOut |= st->button;
+            }
+            return;
+        }
+        case S_TALK: {
+            const unsigned t = flip - st->t0;
+            const int ok = condsTrue(st, s);
+
+            st->stable_count = ok ? st->stable_count + 1 : 0;
+            if (st->stable_count >= (unsigned)st->stable) {
+                stepOk(st, s, t);
+                sMark = sSeq;
+                sPc++;
+                continue;
+            }
+            if (st->timeout > 0 && t > (unsigned)st->timeout) {
+                TIMEOUT_ELSE("TIMEOUT");
+            }
+            if (ok) {
+                return;
+            }
+            if ((st->n3 & 0x10000) != 0 && s->in_battle && s->ui_ready) {
+                return;     /* nomenu: the battle menu takes input, the route's own presses are for it */
+            }
+            if ((st->n3 & 0xffff) != 0 && s->control) {
+                sOut |= (uint16_t)(st->n3 & 0xffff);   /* talk hold=BTN: he walks that way while nothing else is going on */
+            }
+            /* st->t1 is the flip of the last press start (0 = none yet since the step began) */
+            if (st->last_press != 0 && flip - st->last_press < (unsigned)st->n1) {
+                sOut |= st->button;
+                return;
+            }
+            if ((s->msg_ready || s->choice_ready || ((st->n3 & 0xffff) != 0 && s->control && s->prompt)) && (st->last_press == 0 || flip - st->last_press >= 8u)) {
+                st->last_press = flip;
+                sOut |= st->button;
+            } else if (flip - (st->last_press != 0 ? st->last_press : st->t0) >= (unsigned)st->n2) {
+                st->last_press = flip;
+                sOut |= st->button;
+            }
+            return;
+        }
+        case S_SLEEP:
+            if (flip - st->t0 >= (unsigned)st->n1) {
+                stepOk(st, s, flip - st->t0);
+                sPc++;
+                continue;
+            }
+            return;
+        case S_TELEPORT:
+            /* the hero's controller updates only while he moves: the nudge direction is held until the teleport has happened (the first update),
+             * then for `post` more flips so that he turns to face that way (the hit boxes with mode 1 want that) */
+            if (flip == st->t0) {   /* a member that never updates (not in this scene) must not keep an old teleport armed */
+                float tp[3] = { st->f[0], st->f[1], st->f[2] };   /* st->f stays the step's own parameters (the target of X Y Z, or the off= of hit / enemy): a step that a goto runs again starts from them */
+
+                if (st->hitid == -1) {
+                    uint32_t b[3];
+                    float p[3];
+                    int k;
+
+                    if (rd32(A_FLDTELE) != 1u) {
+                        fail(st, s, "no Access Point on this floor (gFldDungeonTeleport.state != 1)");
+                    }
+                    for (k = 0; k < 3; k++) {
+                        b[k] = rd32(A_FLDTELE + 4u + 0x100u + 4u * (uint32_t)k);
+                        memcpy(&p[k], &b[k], 4);
+                    }
+                    tp[0] = p[0] + st->f[0];
+                    tp[1] = p[1];
+                    tp[2] = p[2] + st->f[2];
+                    fprintf(stderr, "[input_script] teleport ap at (%d,%d,%d)\n", (int)tp[0], (int)tp[1], (int)tp[2]);
+                } else if (st->hitid != 0) {
+                    float p[3];
+
+                    if (!findHit((uint32_t)st->hitid, p)) {
+                        fail(st, s, "no such hit box in this scene");
+                    }
+                    tp[0] = p[0] + st->f[0];   /* off=X,Z: this far from the middle (the parse put it in f[0], f[2]) */
+                    tp[1] = p[1];
+                    tp[2] = p[2] + st->f[2];
+                    fprintf(stderr, "[input_script] teleport hit %x at (%d,%d,%d)\n", (unsigned)st->hitid, (int)tp[0], (int)tp[1], (int)tp[2]);
+                } else if (st->n2 != 0) {
+                    int best = -1, k;
+                    float bd = 1e30f;
+
+                    for (k = 0; k < sNEnemy; k++) {
+                        const float dx = sEnemy[k].p[0] - sHero[0], dz = sEnemy[k].p[2] - sHero[2], d = dx * dx + dz * dz;
+
+                        if (st->n2 > 1 ? k == st->n2 - 2 : (sEnemy[k].alive && (st->maxgrp == 0 || sEnemy[k].grp <= st->maxgrp) && d < bd)) {
+                            best = k;
+                            bd = d;
+                        }
+                    }
+                    if (best < 0) {
+                        fail(st, s, "no enemy in this field");
+                    }
+                    tp[0] = sEnemy[best].p[0] + st->f[0];
+                    tp[1] = sEnemy[best].p[1];
+                    tp[2] = sEnemy[best].p[2] + st->f[2];
+                    fprintf(stderr, "[input_script] teleport enemy %d at (%d,%d,%d)\n", best, (int)tp[0], (int)tp[1], (int)tp[2]);
+                }
+                sTelePos[0] = tp[0];
+                sTelePos[1] = tp[1];
+                sTelePos[2] = tp[2];
+                sTeleMask = 7;
+                sTeleArmed = 1;
+                sTeleMgr = s->mgr;
+                sTeleField = (s->major << 16) | s->minor;
+                st->last_press = 0;
+            }
+            if (!(sTeleMask & 1) && st->last_press == 0) {
+                st->last_press = flip;
+            }
+            if (st->last_press != 0 && flip - st->last_press >= (unsigned)st->n1) {
+                stepOk(st, s, flip - st->t0);
+                sPc++;
+                continue;
+            }
+            if (st->timeout > 0 && flip - st->t0 > (unsigned)st->timeout) {
+                fail(st, s, "TIMEOUT (the hero never updated: no control?)");
+            }
+            sOut |= st->button;
+            if (st->last_press != 0) {
+                sOut |= (uint16_t)st->n3;
+            }
+            return;
+        case S_INC:
+            sCtr[st->n1] = st->n2 ? 0 : sCtr[st->n1] + 1;
+            if (st->n1 == 0 || st->n2) {   /* the attempt counter (0) is logged, the cast counters are not (a line per cast) */
+                fprintf(stderr, "[input_script] counter %d = %d (line %d)\n", st->n1, sCtr[st->n1], st->line);
+            }
+            sPc++;
+            continue;
+        case S_LABEL:
+            sPc++;
+            continue;
+        case S_GOTO:
+            if (st->ncond == 0 || condsTrue(st, s)) {
+                stepOk(st, s, 0);
+                jumpTo(st->n3);
+            } else {
+                sPc++;
+            }
+            continue;
+        case S_LOG:
+            fprintf(stderr, "[input_script] log: flip=%u %s\n", flip, st->text);
+            sPc++;
+            continue;
+        case S_FOEHP:
+            if (rd32(A_BTL) == 0) {
+                return;   /* waits for a battle */
+            } else {
+                uint32_t u = rd32(rd32(A_BTL) + 0x158u);
+                int i, n = 0;
+
+                for (i = 0; u != 0 && i < 8; i++, u = rd32(u + 0xa34u)) {
+                    const uint32_t d = rd32(u + 0xa2cu);
+
+                    if (d != 0) {
+                        uint32_t v = rd32(d + 8u);
+
+                        v = (v & 0xffff0000u) | ((uint32_t)st->n1 & 0xffffu);
+                        memcpy(P4_G2H(d + 8u), &v, 4);
+                        n++;
+                    }
+                }
+                fprintf(stderr, "[input_script] debug foehp %d: %d foes at flip=%u\n", st->n1, n, flip);
+            }
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        case S_RNG: {
+            char buf[1024];
+
+            snprintf(buf, sizeof buf, "%s", sRngLines[st->n1]);
+            rngParseLine(&sRngPending, buf, "rng step");
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        }
+        case S_RNGARM:
+            sRngArmed = sRngPending;
+            sRngIsArmed = 1;
+            memset(&sRngPending, 0, sizeof sRngPending);
+            sRngPending.rpj = sRngPending.rpk = -1;
+            fprintf(stderr, "[input_script] rngarm at flip=%u: the snapshot loads before the next datCalcRand\n", flip);
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        case S_RNGLOG:
+            p4pc_rng_log_set(st->n1);
+            fprintf(stderr, "[input_script] rnglog %d at flip=%u\n", st->n1, flip);
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        case S_RNGLOAD:
+            rngLoadFile(st->text[0] != '\0' ? st->text : getenv("P4PC_RNG_LOAD"), flip);
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        case S_DUMP: {
+            /* DEBUG tool, no game effect: asks the flip hook (state_dump.c) for the RAM dump of the NEXT flip (this one's frame is done by then) and names the file:
+             * <P4PC_DUMP_RAM>_<flip>.bin, 31 MiB. Without P4PC_DUMP_RAM the step only logs. */
+            const char *prefix = getenv("P4PC_DUMP_RAM");
+
+            if (prefix != NULL && prefix[0] != '\0') {
+                p4pc_state_dump_request(flip + 1);
+            }
+            fprintf(stderr, "[input_script] dump %s: flip=%u -> %s_%u.bin\n", st->text, flip, prefix != NULL && prefix[0] != '\0' ? prefix : "(P4PC_DUMP_RAM unset: nothing written)", flip + 1);
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        }
+        case S_SHOT:
+            doShot(st, s);
+            stepOk(st, s, 0);
+            sPc++;
+            continue;
+        case S_EXIT:
+            if (sShotPending && !p4gl_context_capture_written() && flip - sShotFlip < 60) {
+                return;
+            }
+            stepOk(st, s, 0);
+            fprintf(stderr, "[input_script] exit %d at flip=%u (%u flips since the first step)\n", st->n1, flip, flip - sStartFlip);
+            fflush(stderr);
+            exit(st->n1);
+        default:
+            sPc++;
+        }
+    }
+    if (sPc >= sNSteps && !sDone) {
+        sDone = 1;
+        fprintf(stderr, "[input_script] DONE flip=%u (%u flips since the first step), %d steps\n", flip, flip - sStartFlip, sNSteps);
+        fflush(stderr);
+        if (getenv("P4PC_INPUT_SCRIPT_EXIT") != NULL) {   /* a test run: leave when the route is done */
+            sPc = sNSteps - 1;
+            sSteps[sPc].kind = S_EXIT;
+            sSteps[sPc].n1 = 0;
+            sSteps[sPc].begun = 0;
+            sDone = 0;
+        }
+    }
+}
+
+int p4pc_input_script_active(void)
+{
+    if (sMode < 0) {
+        const char *path = getenv("P4PC_INPUT_SCRIPT");
+        const char *lg = getenv("P4PC_INPUT_STATE_LOG");
+        const char *sl = getenv("P4PC_INPUT_SCRIPT_LOG");
+        const char *ts = getenv("P4PC_INPUT_SCRIPT_TIMEOUT_SCALE");
+
+        sStateLog = lg != NULL ? atoi(lg) : 0;
+        sStepLog = sl != NULL ? atoi(sl) != 0 : 1;
+        if (ts != NULL && atoi(ts) > 0) {
+            sTimeoutScale = atoi(ts);
+        }
+        sMode = (path != NULL && path[0] != '\0') || sStateLog > 0 || getenv("P4PC_RNG_LOAD") != NULL;
+        if (path != NULL && path[0] != '\0') {
+            FILE *f = fopen(path, "rb");
+            char *text;
+            size_t n;
+
+            if (f == NULL) {
+                die("cannot open %s", path);
+            }
+            text = (char *)malloc(1u << 21);
+            n = fread(text, 1, (1u << 21) - 1, f);
+            fclose(f);
+            text[n] = '\0';
+            parseScript(text);
+            free(text);
+            fprintf(stderr, "[input_script] %s: %d steps\n", path, sNSteps);
+        }
+    }
+    return sMode > 0;
+}
+
+/* P4PC_RNG_LOAD=FILE without an `rngload` step in the route: the snapshot goes in at the first command wheel (an action of the battle in state 5 COMMAND) that has stood for 2 flips
+ * (P4PC_RNG_LOAD_STABLE=N), once per process. Dev only; neutral when the variable is not set. */
+static void rngAuto(const State *s, unsigned flip)
+{
+    static int done, stable = -1;
+    int i;
+
+    if (done || (stable < 0 && getenv("P4PC_RNG_LOAD") == NULL)) {
+        return;
+    }
+    if (stable < 0) {
+        stable = 0;
+        for (i = 0; i < sNSteps; i++) {
+            if (sSteps[i].kind == S_RNGLOAD) {
+                done = 1;   /* the route loads it itself */
+                return;
+            }
+        }
+    }
+    if (s->in_battle && (s->bact_states & (1u << 5)) != 0) {
+        const char *n = getenv("P4PC_RNG_LOAD_STABLE");
+
+        if (++stable >= (n != NULL ? atoi(n) : 2)) {
+            done = 1;
+            rngLoadFile(getenv("P4PC_RNG_LOAD"), flip);
+        }
+    } else {
+        stable = 0;
+    }
+}
+
+uint16_t p4pc_input_script_buttons(uint32_t flip)
+{
+    State s;
+
+    if (!p4pc_input_script_active()) {
+        return 0;
+    }
+    if (sHaveFlip && flip == sLastFlip) {
+        return sOut;
+    }
+    if (!sHaveFlip) {
+        sStartFlip = flip;
+    }
+    sHaveFlip = 1;
+    sLastFlip = flip;
+    sOut = 0;
+    readState(&s, flip);
+    if (sTeleArmed && (s.mgr != sTeleMgr || ((s.major << 16) | s.minor) != sTeleField)) {
+        /* a party member that has not updated yet (on the Dark Hour of 4/9 the party is two: id 2 never updates) would keep the teleport armed for the next scene and put the hero on
+         * these coordinates there too: the stair boxes of 2F, 3F and 4F bounced him back down, `teleport` into a box that leads to another scene never worked twice */
+        sTeleArmed = 0;
+        sTeleMask = 0;
+    }
+    if (sStateLog > 0) {
+        stateLog(&s);
+    }
+    rngAuto(&s, flip);
+    if (sSteps != NULL && !sDone) {
+        run(&s);
+    }
+    return sOut;
+}

@@ -1,0 +1,6 @@
+# monorail-5-9.route with the state-keyed fight policy (lib/monorail_bt.route): dorm-5-8-evening loaded, the 5/9 operation, control in the protagonist's room on 5/10 (Su) Daytime, exit.
+# `ROUTE_PARAMS="W=NNN"` is the wait (flips) before the Priestess' first command: the sweep of docs/p3/M3-REPORT.md "July".
+include lib/load_slot1.route
+include lib/monorail_bt.route
+assert field=f007_001 control
+exit 0

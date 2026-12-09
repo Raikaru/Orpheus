@@ -1,0 +1,15 @@
+# From the title (a fresh card) to the 2nd Floor Hallway on the Dark Hour of 4/9 (Th), Yukari beside him, with control: the fourth session's route of docs/p3/M3-REPORT.md
+# (flip script ap_d4.txt, control at flip 63,400) in 37,712 flips, state-keyed. The walk up to the roof and the first battle follow (not converted yet: the teleports to the stair boxes
+# send him back to the 2F hallway on this night; the flip script walked `up 14, left 60` and `up 14, left 120` with Yukari).
+include newgame-to-lounge-4-7.route
+press down
+wait choice_cursor=1
+press cross                                              # Go back to your room
+talk idle=60 until field=f009_001 timeout=20000          # 4/8: the gate, class (Junpei's choice: the first entry), the Bookworms street
+talk idle=60 until field=f007_002 timeout=6000
+talk idle=60 until choice_ready timeout=6000             # Ikutsuki's welcome: Why are you here? / Who else lives here? / The other night, I saw... / No, I'm good.
+spam up every=15 hold=1 until choice_cursor=3 timeout=200
+press cross
+talk idle=60 until control timeout=60000                 # the Command Room, the Dark Hour, the Velvet Room (Igor), 4/9, the Dark Hour again, "Wake up!!"
+assert field=f007_003 control
+shot hall-night-4-9

@@ -1,0 +1,8 @@
+# The title, idling for 3,300 flips with its music: the scene of the audio stall test (docs/p3/OVERHEAD-PLAN.md section 8.2). Needs no fixture. Run it in REAL TIME (no P4PC_TURBO), with
+#   P4PC_STALL_TEST=4000,1500,2000  (a 1.5 s stall of the game thread every 4 s from flip 2000) and SDL_AUDIODRIVER=dummy, on a host that keeps the game at 30 flips/s (the title runs at 10 flips/s
+#   for its first minute on llvmpipe: start the stalls after flip 2000), and read the `audio stream gap` counters of the p4diag audio lines (`stream-gaps`, `stream-gap-max`).
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+sleep 3300
+exit 0

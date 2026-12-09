@@ -1,0 +1,41 @@
+# The ending of The Journey (w4routes): fixture gf-24308-Save1-3-3 (3/3 Evening, 1F Lounge, PLv 99). lib/w4_days.route plays 3/3 -> 3/4 -> the morning of 3/5 (the graduation events e3xx, the roof, the movies e338_4 / e338_5
+# `H_SfdPlayCmd_CALL_MOVIE`, then `Game_Ending_StaffRoll`: the credits, `edsr`, ~11,000 flips) and leaves with `log W4 stop` when the control stays away for 40,000 flips (it does: the day loop's `talk` is still pressing Cross).
+# What the end of the game waits for (decomp src/Event/mt_evtMain... EVENT/COMUPACK.PAK `Game_Ending_StaffRoll`: cmd468 `func_0027b460` the credits task, cmd480/481 `func_00188b50` / `func_00188be0`): the task `GameClearDraw`
+# (`func_00188900`, datCalendar.c): "Would you like to save your clear data?" in the memory-card message window (`mcWNDProc`: Left / Right move the choice, Cross takes it) and, on No, a second question (message 0x13)
+# whose No asks the first again: **a `talk` that presses Cross takes the default (No) of both questions for ever (313 rounds in a 24,000-flip probe: `func_004215b0` called every ~58 flips)**; the route presses Left, then Cross
+# (Yes at whichever question is up: the first one saves the clear data, the second ends the task without saving) until the task is gone, and the game goes back to the title (`+op`, the opening movie, "PRESS ANY BUTTON":
+# `title=8`). Exit 0 at the title (`log W4 ending-title`); 3: the task never answered (`log W4 clear-save-never-answered`); 4: no title.
+default N 5
+include lib/load_slot1_any.route
+zero 0
+include lib/w4_days.route
+label done
+log W4 days-done
+exit 0
+label stop
+log W4 stop
+wait task=GameClearDraw timeout=100 else=noprompt
+zero 1
+label ask
+goto answered if notask=GameClearDraw
+goto giveup if ctr1>=20
+press left
+sleep 20
+press cross
+sleep 80
+inc 1
+goto ask
+label answered
+log W4 clear-save-answered
+wait title=8 timeout=20000 else=notitle
+log W4 ending-title
+exit 0
+label giveup
+log W4 clear-save-never-answered
+exit 3
+label noprompt
+log W4 no-clear-save-prompt
+exit 3
+label notitle
+log W4 no-title
+exit 4

@@ -1,0 +1,16 @@
+# retail oracle: from dorm-4-21-evening: load slot 1, the sign-in sheet, "Go back to your room", Late Night "Sleep earlier", through the calendar to 4/22.
+include ../../routes/lib/load_slot1.route
+assert field=f007_002 control
+log CP-A lounge 4/21 loaded with control
+hold up 10
+hold right 6
+spam cross every=40 until choice_ready timeout=1500        # "What will you do?" Save / Go back to your room / Do nothing
+press down
+wait choice_cursor=1
+press cross                                                # Go back to your room
+talk idle=60 until date=4/22 timeout=6000                  # "It's almost midnight", HELP, the room, Late Night: first choice = Sleep earlier
+log CP-B date reached 4/22
+talk idle=60 until field=f007_002 control timeout=9000   # 4/22: cut-ins to the evening in the lounge
+log CP-D lounge 4/22 evening with control
+sleep 200
+exit 0

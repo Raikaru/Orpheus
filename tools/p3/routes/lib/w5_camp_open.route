@@ -1,0 +1,5 @@
+# w5routes: with control in a field scene, Triangle opens the COMMAND menu and the root list takes input (the task `H_CampRootDraw`, work +0 state 6 = waiting for a button; +0x28 selectionReady).
+press triangle
+wait task=H_CampRootDraw timeout=900
+wait tw=H_CampRootDraw:0:6 tw=H_CampRootDraw:0x28:1 timeout=900
+sleep 10

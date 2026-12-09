@@ -1,0 +1,43 @@
+# lib/w4_climb_to_ap.route ENTRANCE= (w4routes): from the arrival floor of a Tartarus / Abyss block with control (just arrived: the first controller update is `hold up 6`): a fight with one Shadow of the floor if one is there
+# (`teleport enemy`, lib/fight.route), then the stairs (hit box 3400) floor after floor (at most 8) until a floor has an Access Point, every battle on the way fought with Cross, then the Access Point
+# (`teleport ap`, "Good, you found the Access Point.": Yes) back to the field $ENTRANCE (f032_002 the Tartarus Entrance, f039_003 the Abyss of Time's). `goto ^stuck` (the includer's label) when a step did not come.
+hold up 6
+sleep 60
+goto e1 if enemy
+goto s1
+label e1
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=s1
+talk idle=60 until battle=command timeout=3000 else=s1
+include fight.route
+hold up 6
+label s1
+zero 3
+label climb
+goto ap if access
+goto ^stuck if ctr3>=8
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control or battle timeout=3000 else=^stuck
+goto f1 if battle
+goto n1
+label f1
+include fight.route
+label n1
+hold up 6
+sleep 60
+inc 3
+goto climb
+label ap
+goto done if field=$ENTRANCE control
+talk idle=60 until control or battle timeout=3000 else=^stuck
+goto f2 if battle
+goto n2
+label f2
+include fight.route
+label n2
+hold up 6
+teleport ap nudge=up post=3 press=cross
+talk until choice_ready timeout=900 else=^stuck
+press cross
+talk idle=60 until field=$ENTRANCE control timeout=4000 else=^stuck
+label done

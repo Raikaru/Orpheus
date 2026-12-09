@@ -1,0 +1,7 @@
+# w5routes: the System page's menu (task H_CampSystemMenuDraw, work +0 state 3 = the list takes input, +0x30 entriesReady, +4 selectedRow): move to row $N
+# (0 Calendar, 1 Quest, 2 Fusion Spells, 3 Dictionary, 4 Config, 5 Back to title) and press Cross.
+wait tw=H_CampSystemMenuDraw:0:3 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+spam down every=24 hold=2 until tw=H_CampSystemMenuDraw:4:$N timeout=900
+wait tw=H_CampSystemMenuDraw:0x30:1 timeout=300
+sleep 6
+press cross

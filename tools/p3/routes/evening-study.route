@@ -1,0 +1,28 @@
+# An evening activity (w3routes): fixture gf-p3v-15536-Save5-9-11 (an original Persona 3 save in the FES layout: Fri 9/11 Evening, 1F Lounge, PLv 40). The room door of the 2F hallway (
+# the room at Late Night: the question "What will you do?" is a message choice, Sleep earlier (0) / Study, then go to sleep (1): Study. The study pages, the day change, the next day to its first control
+# (lib/w3_to_school.route's tail: Classroom 2-F After School on a school day). Exit 4: the choice did not come, 3: a day off.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=40 until choice_ready timeout=900 else=stuck       # the room at Late Night: "What will you do?"
+log W3 room
+sleep 20
+include lib/choice_to.route N=1
+press cross
+log W3 study
+talk idle=60 until control timeout=12000
+log W3 next-day
+goto freeday if field=f007_001 control
+wait field=f006_003 control timeout=600
+log W3 school
+exit 0
+label stuck
+log W3 stuck
+exit 4
+label freeday
+log W3 free-day
+exit 3

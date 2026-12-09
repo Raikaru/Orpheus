@@ -1,0 +1,11 @@
+# The hero's turn, part 2: at the target cursor, move it onto the unit with the character id $TGT (a foe: its enemy id; an ally: 1 the protagonist, 2 Yukari, 5 Junpei, 7 Akihiko) with `right`, else `left` (the cursor
+# follows the units' places on the screen, it does not wrap: a unit that is not reachable leaves it where it was), Cross, and wait for the turn to start running (no action takes a command or a target any more).
+goto pick if target=$TGT
+goto pick if tcount=1
+nav right until target=$TGT timeout=240 else=left
+goto pick
+label left
+nav left until target=$TGT timeout=240 else=pick
+label pick
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail

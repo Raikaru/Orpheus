@@ -1,0 +1,3 @@
+# Text fixes applied to the mirror (tools/gen_port.py apply_mirror_fixes): old<TAB>new<TAB>reason[<TAB>count]. None yet for Persona 3.
+src/cri/re4/svm.c	} SvmSvrFunc;	const Char8 *name;\n} SvmSvrFunc;	retail's server table keeps a third word per slot (the name string 'Unknown'; 12-byte slots at 0x00999E20): the translated retail SVM functions index by 12, so the decomp's table must too
+src/Battle/btlSupport.c	extern u32 func_00524388(const char* text);	extern size_t func_00524388(const char* text);	the decomp's own declaration of a libc function (strlen's retail address) must be the prototype libc.h declares: `u32` conflicts with `size_t` where size_t is 8 bytes (the 64-bit build); the same type on i386	1

@@ -1,0 +1,37 @@
+# Vendor (RenderWare, CRI, SCE, libc) draft C bodies the port compiles (tools/gen_port.py strip_unverified_vendor). Byte-matched C is always
+# compiled; every other vendor function is a trap unless it is listed here.
+#   group <renderware|cri|c_runtime|sce>   every draft C body of that census group (tools/p3/data/function_state.tsv)
+#   addr <hex>                              one function
+#   deny <hex>                              never (the draft does not compile, or a port native / override owns the address)
+# group renderware   # every RenderWare draft: 116 compile errors across 7 units and wrong Ghidra signatures; enable by address instead
+deny 00488d40   # carried override that has never compiled against P3 (undeclared P4 externs / conflicting types): trap until fixed
+deny 00489f20   # carried override that has never compiled against P3 (undeclared P4 externs / conflicting types): trap until fixed
+deny 00495a30   # carried override that has never compiled against P3 (undeclared P4 externs / conflicting types): trap until fixed
+deny 0049a400   # carried override that has never compiled against P3 (undeclared P4 externs / conflicting types): trap until fixed
+deny 004f7f40   # carried override that has never compiled against P3 (undeclared P4 externs / conflicting types): trap until fixed
+addr 004ca850   # RwEngineInit (renderware) hit as a trap
+addr 0046a750   # func_0046a750 (renderware) hit as a trap
+addr 0046a830   # func_0046a830 (renderware) hit as a trap
+addr 0049a980   # func_0049a980 (renderware) hit as a trap
+addr 0045f7d0   # func_0045f7d0 (renderware) hit as a trap
+addr 00468c50   # func_00468c50 (renderware) hit as a trap
+addr 0048a1a0   # func_0048a1a0 (renderware) hit as a trap
+addr 0046a530   # func_0046a530 (renderware) hit as a trap
+addr 004f8e10   # func_004f8e10 (renderware) hit as a trap
+addr 0048f030   # func_0048f030 (renderware) hit as a trap
+addr 004ca700   # func_004ca700 (renderware) hit as a trap
+addr 004d82a0   # func_004d82a0 (renderware) hit as a trap
+addr 004c4c00   # func_004c4c00 (renderware) hit as a trap
+addr 004d6ab0   # func_004d6ab0 (renderware) hit as a trap
+addr 004ca640   # func_004ca640 (renderware) hit as a trap
+addr 004947c0   # func_004947c0 (renderware) hit as a trap
+addr 004ca090   # func_004ca090 (renderware) hit as a trap
+addr 004c72e0   # func_004c72e0 (renderware) hit as a trap
+addr 0046a970   # FUN_0046a970 (renderware) hit as a trap
+addr 004c4450   # func_004c4450 (renderware) hit as a trap
+addr 004c3970   # func_004c3970 (renderware) hit as a trap
+addr 004c5f70   # func_004c5f70 (renderware) hit as a trap
+addr 004c4570   # func_004c4570 (renderware) hit as a trap
+addr 004ca190   # func_004ca190 (renderware) hit as a trap
+addr 004c6000   # func_004c6000 (renderware) hit as a trap
+addr 004c3b70   # FUN_004c3b70 (renderware) hit as a trap

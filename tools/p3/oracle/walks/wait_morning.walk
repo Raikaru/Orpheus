@@ -1,0 +1,5 @@
+timeout:6000
+waitstate16:0x83679c==17
+waitstate16:0x83679e==1
+wait:30
+exit

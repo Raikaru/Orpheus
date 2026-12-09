@@ -1,0 +1,31 @@
+# Probe (docs/p3/SAVE-IMPORT.md): NEW GAME with "Transfer your data?" answered YES on a card that holds an original Persona 3 save (a `saveimport.py convert --p3 raw` fixture:
+# BASLUS-21569Save0), which is FES's other-game load (gMcOtherGameSaveMode, g_data_2.c FUN_0017a430): shots of every screen after the question, the log lines of the transfer.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+press cross                                              # first list: The Journey
+wait title=9 title_ready title_cursor=0 stable=3
+press down                                               # second list: LOAD GAME, NEW GAME
+wait title=9 title_cursor=1 stable=3
+press cross
+talk until choice_ready timeout=3000                     # Do you want to know what was added?
+press cross
+talk until choice_ready timeout=3000                     # Continue the game? / Hear the details again
+press cross
+talk until choice_ready timeout=3000                     # Transfer your data?
+press cross                                              # Yes
+log TRANSFER yes
+sleep 200
+shot t1
+press cross
+sleep 200
+shot t2
+press cross
+sleep 200
+shot t3
+press cross
+sleep 300
+shot t4
+exit 0

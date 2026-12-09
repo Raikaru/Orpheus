@@ -1,0 +1,45 @@
+# The hero's fight policy of the Monorail: Orpheus' Agi (3 SP) every turn (lib/fight_skill.route), but Attack while he is in an ailment (`herobad`: the High Priestess' Pulinpa leaves him
+# "Too panicked to use a skill!" and a Cross on Skill does nothing: the turn hangs). The wheel remembers its last command: in panic mode the cursor sits on Attack (Skill is `down` from it, Attack
+# `up` from Skill) and the policy goes back to Skill when the ailment is gone. The All-Out Attack prompt (battle=allout) takes Cross = Attack. Ends when the battle is over (nobattle).
+label skill
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout1 if battle=allout
+goto panic if herobad
+press cross
+sleep 30
+press cross
+sleep 30
+press cross
+sleep 90
+goto skill
+label allout1
+press cross
+sleep 100
+goto skill
+label panic
+press up
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+label attack
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout2 if battle=allout
+goto stay if herobad
+press down
+sleep 14
+goto skill
+label stay
+press cross
+sleep 30
+press cross
+sleep 90
+goto attack
+label allout2
+press cross
+sleep 100
+goto attack
+label done

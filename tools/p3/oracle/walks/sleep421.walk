@@ -1,0 +1,25 @@
+# from lounge421.p2s (4/21 Evening, lounge, control): the sign-in sheet, "Go back to your room", Late Night "Sleep earlier", then stop at 4/22 early morning (+30 frames) and save
+timeout:6000
+wait:30
+press:up:20
+wait:20
+press:right:12
+wait:50
+press:cross:6
+wait:94
+press:cross:6
+wait:74
+press:down:6
+wait:54
+press:cross:6
+wait:134
+press:cross:6
+wait:100
+press:cross:6
+waitstate16:0x83679e==7
+wait:120
+press:cross:6
+waitstate16:0x83679c==17
+waitstate16:0x83679e==1
+wait:30
+exit

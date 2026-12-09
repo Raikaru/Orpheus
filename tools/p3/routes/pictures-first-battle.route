@@ -1,0 +1,17 @@
+# New Game to the first battle of the fifth session (2 x Cowardly Maya on the roof) and out of it, with shots of the battle itself, for the picture check of tools/p3/matrix.py (the `pictures`
+# set: <picture-host>'s Radeon, `P4PC_TURBO=1` so that every frame is drawn; under `P4PC_TURBO=2` or on a no-GPU host a shot is black / llvmpipe's). The steps are those of
+# newgame-to-lounge-4-18.route, with a shot at the hall of 4/9 (newgame-to-hall-4-9.route's own), when the battle's first wheel is up, when its result screens are up and in the lounge afterwards; then `exit 0`.
+include newgame-to-hall-4-9.route
+hold up 6
+teleport hit 3402 nudge=up post=3                        # 2F -> 3F landing
+talk idle=60 until field=f007_004 control timeout=3000
+hold up 6
+teleport hit 3400 nudge=up post=3                        # 3F -> the 4F landing: Yukari "What was that!?", the roof door, the movies, the Command Room, the roof
+talk idle=60 until battle timeout=40000                   # the cut-ins first (nothing takes control until the fight)
+wait battle=command timeout=6000
+shot battle-wheel
+talk idle=40 until nobattle timeout=12000                # Attack, the first foe (Cowardly Maya x 2); the result, EXP, LEVEL UP pages
+shot battle-over
+talk idle=60 until field=f007_002 control timeout=60000  # Yukari "Are you okay!?", the Velvet Room (Igor), the hospital of 4/17, the school of 4/18, the dorm
+shot lounge-4-18
+exit 0

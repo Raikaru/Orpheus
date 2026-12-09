@@ -1,0 +1,109 @@
+# w5routes: the COMMAND menu's Item page with a party (fixture gf-24308-Save0-1-31): the three tabs (USE / EQUIP / KEY: left / right; the tab list wraps: Left from USE is KEY), the cursor, the paging (L2 / R2),
+# the target window of a consumable ("Use it on whom?") and the use on a member, **Discard (Square on the EQUIP tab: a Yes / No window that opens on No: answered No, then Yes on the next item)**, Triangle.
+# Pages and tabs are the task H_CampNewItem (the root list's cursor is read: `tw=`, lib/w5_camp_root_to.route).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=1
+wait task=H_CampNewItem timeout=900
+sleep 200
+log ITEM use-tab
+press down
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press up
+sleep 40
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press up
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press l2
+sleep 40
+press r2
+sleep 40
+press right
+sleep 100
+log ITEM equip-tab
+press down
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press l2
+sleep 40
+press r2
+sleep 40
+press square
+sleep 100
+log ITEM discard-ask
+wait choice_ready timeout=400 else=nod1
+include lib/choice_to.route N=1
+press cross
+sleep 120
+label nod1
+press down
+sleep 40
+press square
+sleep 100
+log ITEM discard-yes
+wait choice_ready timeout=400 else=nod2
+include lib/choice_to.route N=0
+press cross
+sleep 200
+talk idle=40 until msg_closed timeout=600 else=nod2
+label nod2
+press up
+sleep 40
+press triangle
+sleep 60
+press right
+sleep 100
+log ITEM key-tab
+press down
+sleep 40
+press down
+sleep 40
+press down
+sleep 40
+press square
+sleep 60
+press left
+sleep 100
+press left
+sleep 100
+press left
+sleep 100
+press right
+sleep 100
+press right
+sleep 100
+press right
+sleep 100
+press cross
+sleep 60
+press circle
+sleep 60
+spam circle every=50 until control timeout=2000
+log DONE closed
+exit 0

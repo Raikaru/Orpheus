@@ -1,0 +1,18 @@
+# Town leisure (w4routes): the Mall's boxes that spend the afternoon, fixture gf-p3v-15538-Save7-11-1 (Sun 11/1 afternoon, PLv 51): Paulownia Mall (f008_001) from the lounge through the Town Map (lib/w4_to_place.route), then the crane
+# game, the record shop, the game centre, the karaoke bar (y 356: the upper level) and the cafe in turn (lib/w4_talk_npc.route: standing points beside each box, the four facings, Cross, the pages with `talk`, a menu left with
+# Circle). The first of them that ends the afternoon sends him home (the cafe: `comu_coffee_shop`, the scene f008_008, `comu_out_coffee_shop`, the lounge on the Evening); the boxes after it are `log W4 npc-missing`.
+# Exit 0 at the end.
+include lib/load_slot1_any.route
+include lib/w4_to_place.route SLOT=1
+log W4 mall
+sleep 40
+include lib/w4_talk_npc.route X=1340 Y=3 Z=-88 D=90    # box 340d ufo_catcher
+include lib/w4_talk_npc.route X=1308 Y=3 Z=-492 D=90    # box 340b record_shop
+include lib/w4_talk_npc.route X=1441 Y=3 Z=59 D=90    # box 340c game_center
+include lib/w4_talk_npc.route X=124 Y=356 Z=-1727 D=90    # box 3408 karaoke_shop
+include lib/w4_talk_npc.route X=-1278 Y=3 Z=-494 D=90    # box 3404 coffee_shop
+log W4 town-leisure-done
+exit 0
+label nonpc
+log W4 leisure-failed
+exit 3

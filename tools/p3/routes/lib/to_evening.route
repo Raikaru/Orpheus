@@ -1,0 +1,33 @@
+# From wherever a day left control to the next Evening in the 1F Lounge with control: the lounge itself (done), Classroom 2-F after school (the walk home, lib/school_to_lounge.route),
+# the protagonist's room on a day off (lib/free_day.route: the bed), the Tartarus Entrance on a night the story sends the team there (lib/entrance_to_dorm.route; while the boss of Thebel 5F is not beaten, flag 3562, lib/forced_night.route first); then this again.
+# 6/8: the school at night and the Arqa floors to the Emperor and Empress (lib/school_night.route, lib/arqa.route), where the route stops.
+# Any other state: the assertion fails with the state dump.
+label top
+goto home if field=f007_002 control
+goto freeday if field=f007_001 control
+goto nightschool if field=f006_003 control flag=3680
+goto school if field=f006_003 control
+goto night if field=f032_002 control
+assert field=f007_002 control
+label freeday
+include free_day.route
+goto top
+label nightschool
+# 6/8 (Mon): the team sneaks into the school (flag 3680). The operation ends at the Emperor and Empress, which the party of PLv 8 cannot beat (docs/p3/M3-REPORT.md "June"): the route stops at
+# the first command wheel of that fight, on Skill (lib/fight_boss.route plays it).
+include school_night.route
+include arqa.route
+log emperor-wheel
+shot emperor-wheel
+exit 0
+label school
+include school_to_lounge.route
+goto top
+label night
+goto boss if flag=3562
+include entrance_to_dorm.route
+goto top
+label boss
+include forced_night.route
+goto top
+label home

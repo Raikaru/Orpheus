@@ -1,0 +1,20 @@
+# The same with the wheel's cursor on Skill (the remembered command is a skill: lib/fight_skill.route leaves it there from turn to turn and fight to fight within one load; a Game Over's LOAD DATA gives the save's value back, 0 = Attack:
+# lib/monorail.route reads gGlobalWork.auxData[0x33] first): Persona is down x3 from Skill.
+press down
+sleep 12
+press down
+sleep 12
+press down
+sleep 15
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+press up
+sleep 12
+press up
+sleep 12
+press up
+sleep 15

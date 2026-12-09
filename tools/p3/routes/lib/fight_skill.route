@@ -1,0 +1,21 @@
+# A fight where the hero casts Orpheus' Agi (3 SP, "Deals light Fire damage to 1 foe") every turn instead of Attacking (the Persona must be Orpheus: lib/persona_from_*.route; Bash costs 6-7 HP and
+# is greyed out when the hero's HP is lower, which hangs a turn: the first turn of the operation took the hero from 93 HP to 4). The party's turns run by themselves. The command wheel keeps its last
+# command (Skill) and the skill list its last entry (Agi) from turn to turn and from fight to fight (the list goes back to the top when the Persona is switched: lib/fight_agi_first.route moves it
+# to Agi once), so a turn is three Cross presses: the Skill list, Agi, the first foe. The All-Out Attack prompt (battle=allout) takes Cross = Attack. Message pages and the result screens go by
+# `talk`. Ends when the battle is over (nobattle).
+label turn
+talk idle=60 until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+press cross
+sleep 30
+press cross
+sleep 30
+press cross
+sleep 90
+goto turn
+label allout
+press cross
+sleep 100
+goto turn
+label done

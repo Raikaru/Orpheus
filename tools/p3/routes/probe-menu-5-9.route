@@ -1,0 +1,56 @@
+# Probe (nothing saved): the battle command menu's readouts (docs/p3/INPUT-SCRIPTS.md "The battle command menu"). From dorm-5-8-evening to the first wheel of the Monorail's first fight, then a walk through the
+# wheel, the Item list, the Persona list and the Skill list with `nav`, every cursor move printed by P4PC_INPUT_STATE_LOG=1 (`menu=state/sub/flags/unk4 wheel=N skill=row:id item=row:id pers=row:id turn= tgt=`).
+include lib/load_slot1.route
+include lib/to_monorail.route
+include lib/priestess.route
+talk idle=60 until battle=command timeout=3000
+wait wheel_ready stable=3 timeout=600
+log wheel-ready
+nav down until wheel=2 timeout=600
+log at-item
+press cross
+wait bstate=2 ui_ready stable=3 timeout=300
+log item-list
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+log back-to-wheel
+nav down until wheel=4 timeout=600
+press cross
+wait bstate=3 ui_ready stable=3 timeout=300
+log persona-list
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+nav up until wheel=1 timeout=600
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300
+log skill-list
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+nav down until wheel=0 timeout=600
+press cross
+wait battle=target timeout=300
+log target-cursor
+wait ui_ready stable=3 timeout=300
+press left
+sleep 30
+press right
+sleep 30
+press cross
+sleep 200
+exit 0

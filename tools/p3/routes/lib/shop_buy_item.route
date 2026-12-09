@@ -1,0 +1,6 @@
+# In a shop's item list (the "Buy which item?" message stays open), the cursor on an item that is not worn (a consumable, or any sale): Cross, the price page (a page, then the choice: Yes); no page follows, the list is back.
+press cross
+talk idle=40 until choice_ready timeout=800
+include choice_to.route N=0
+press cross
+sleep 100

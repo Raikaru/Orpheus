@@ -1,0 +1,55 @@
+# Probe (nothing saved): the Emperor / Empress wheel's menus (tartarus-entrance-6-6-l10): the skill list of Orpheus Lv 7 (ids and costs), the item list, the persona list, the target cursor.
+include lib/load_slot1.route
+assert field=f032_002 control
+include lib/entrance_to_dorm.route
+include lib/to_emperor.route
+log emperor-start
+wait wheel_ready stable=3 timeout=3000
+nav down until wheel=1 timeout=600
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+nav down until wheel=2 timeout=600
+press cross
+wait bstate=2 ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+nav down until wheel=4 timeout=600
+press cross
+wait bstate=3 ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press down
+wait ui_ready stable=3 timeout=300
+press circle
+wait wheel_ready stable=3 timeout=300
+nav up until wheel=0 timeout=600
+press cross
+wait battle=target timeout=300
+wait ui_ready stable=3 timeout=300
+press right
+sleep 30
+press right
+sleep 30
+press right
+sleep 30
+exit 0
+label fail
+exit 3

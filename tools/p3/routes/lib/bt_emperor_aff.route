@@ -1,0 +1,107 @@
+# The Emperor (258) and the Empress (257) of 6/8 with the foes' affinities read from the game (an earlier batch; docs/p3/INPUT-SCRIPTS.md "efweakID_E"): no cast sequence, no searched action string. The guides' plan (wiki "Arcana Emperor" /
+# "Arcana Empress", GameFAQs "BOSS -- EMPRESS & EMPEROR"): the Emperor starts weak to the four elements and null to slash / strike / pierce, the Empress the reverse, Paradigm Shift swaps them, so every hero turn hits
+# whichever foe is weak to a skill the protagonist has: Orpheus' Agi (fire, element 3) or Bash (strike, 1), the EMPRESS first (her Magaru / Magarula is the wind attack on all three that kills the party: remote-o18-js98.out, the Emperor was untouched at 600 when the hero fell, the Empress at 89), then the Emperor. `efweakID_E` /
+# `efnullID_E` read the affinity row of the foe's id2 (the row Paradigm Shift replaces), so the choice follows the phase with no counter. Priority at the hero's turn: ailment: Attack; a dead ally and a Revival Bead: the bead;
+# SP under 8 and a Snuff Soul: the Snuff Soul; the hero under $HEALHP or an ally (Junpei 5, Akihiko 7) under $ALLYHP: Pixie's Dia (the Persona is switched to Pixie and back); else the first of: Bash at the Empress while she is
+# weak to strike, Agi at the Empress weak to fire, Agi at the Emperor while he is weak to fire, Bash at the Emperor weak to strike, Bash at a foe that does not null strike, Agi at one that does not null fire, Attack.
+# Bash costs HP (11 at Orpheus Lv 7): it is skipped under $BASHHP HP. Ends when the battle is over (nobattle).
+default HEALHP 100
+default ALLYHP 70
+default BASHHP 40
+default TARGOTO pick                         # `tarcheck`: Tarunda (206, the Emperor's attack down) at the 1st, 5th and 9th cast turn of the hero (counter 1 counts them); `pick`: never
+label turn
+talk idle=60 nomenu until battle=command or battle=allout or nobattle timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=pump
+goto atk if herobad
+goto revive if anydead have=4009
+goto soul if herosp<8 have=4004
+goto med if herohp<$HEALHP !herosp<4
+goto medj if bpc5<$ALLYHP !herosp<4
+goto meda if bpc7<$ALLYHP !herosp<4
+goto cast
+label revive
+include bt_revive.route
+label soul
+include bt_soul.route
+label med
+include bt_dia.route WHO=1
+label medj
+include bt_dia.route WHO=5
+label meda
+include bt_dia.route WHO=7
+label cast
+goto cast2 if equipped=1
+include bt_persona.route PERSONA=1
+label cast2
+goto $TARGOTO
+label tarcheck
+inc 1
+goto tar if !ctr1>=2
+goto tar if ctr1>=5 !ctr1>=6
+goto tar if ctr1>=9 !ctr1>=10
+goto pick
+label tar
+include bt_skill.route SKILL=206
+include bt_aim.route TGT=258
+goto turn
+label pick
+goto bash257 if efoe257 efweak257_1 !herohp<$BASHHP
+goto agi257 if efoe257 efweak257_3 !herosp<3
+goto agi258 if efoe258 efweak258_3 !herosp<3
+goto bash258 if efoe258 efweak258_1 !herohp<$BASHHP
+goto bash257b if efoe257 !efnull257_1 !herohp<$BASHHP
+goto bash258b if efoe258 !efnull258_1 !herohp<$BASHHP
+goto agi257b if efoe257 !efnull257_3 !herosp<3
+goto agi258b if efoe258 !efnull258_3 !herosp<3
+goto atk
+label agi258
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=258
+goto turn
+label agi257
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=257
+goto turn
+label agi258b
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=258
+goto turn
+label agi257b
+include bt_skill.route SKILL=1
+include bt_aim.route TGT=257
+goto turn
+label bash257
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=257
+goto turn
+label bash258
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label bash258b
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=258
+goto turn
+label bash257b
+include bt_skill.route SKILL=112
+include bt_aim.route TGT=257
+goto turn
+label atk
+include bt_attack.route
+include bt_first.route
+goto turn
+label allout
+press cross
+sleep 100
+goto turn
+label pump
+# the wheel did not come in 1,500 flips although `battle=command` holds: a page can be up (the guardian's start of Thebel 5F: msg=1R, turn=1, menu state 9: remote-o18-fnl4.out looped here for 1.9 million flips). `talk nomenu` with an idle of
+# 100,000 flips presses Cross for a PAGE only (msg_ready / choice_ready), never at a menu and never on its own timer; only this fallback does it, so the normal turns keep the timing of the plain wait (a `talk` there moved monorail-5-9-bt by a flip per turn: 24 lost attempts)
+talk idle=100000 nomenu until wheel_ready or battle=allout or nobattle timeout=3000
+goto turn
+label fail
+include bt_backout.route
+goto turn
+label done

@@ -1,0 +1,54 @@
+# lib/w4_days.route (w4routes): the story's day loop with a clean way out. From the 1F Lounge with control (an Evening or a free daytime of a loaded fixture), up to $N days: the room door, the bed (Go back /
+# Sleep earlier: `talk`), the day passes (cut-scenes, classes, the night's events, a story fight with Cross = Attack: lib/fight.route), and the control it ends with is taken home: the lounge (done),
+# Classroom 2-F after school (lib/school_to_lounge.route), the protagonist's room on a day off (lib/free_day.route), the Tartarus Entrance on a night the story sends the team there (lib/entrance_to_dorm.route).
+# Any other place with control (a field the story leaves him in: Kyoto, the shrine on New Year's Day, the Monorail, a full moon's operation) is the way out: `goto ^stop` with `log W4 stop` (the state line has the field and
+# the date); the includer decides what to do there. `goto ^done` after $N days or when the date $UNTIL (M/D) is reached at the lounge. ctr0 counts the days (the includer does `zero 0`), ctr2 the handler passes of one day (more than 40: `goto ^stop`: a room at Evening on a summer day whose bed does not pass the time looped for ever in the first version).
+default N 30
+default UNTIL 0/0
+label loop
+zero 2
+goto ^done if ctr0>=$N
+goto ^done if date=$UNTIL
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+label wake
+talk idle=60 until control or battle timeout=40000 else=^stop
+label top
+inc 2
+goto ^stop if ctr2>=40
+goto fight if battle
+goto home if field=f007_002 control
+goto freeday if field=f007_001 control
+goto school if field=f006_003 control flag=3680
+goto school if field=f006_003 control
+goto night if field=f032_002 control
+goto ^stop if control
+talk idle=60 until control or battle timeout=40000 else=^stop
+goto top
+label fight
+include fight.route
+talk idle=60 until control or battle timeout=40000 else=^stop
+goto top
+label freeday
+# lib/free_day.route with a longer wait (New Year's Day's events take ~12,000 flips)
+wait field=f007_001 control timeout=600
+teleport -85 3 -101 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control or battle timeout=40000 else=^stop
+goto top
+label school
+goto ^stop if flag=3680
+include school_to_lounge.route
+goto top
+label night
+goto ^stop if flag=3562
+include entrance_to_dorm.route
+goto top
+label home
+inc 0
+goto loop

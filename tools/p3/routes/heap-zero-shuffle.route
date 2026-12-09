@@ -1,0 +1,25 @@
+# Pictures of the Shuffle Time ground (the card screen's background particles, sfl_ground.c: BrCardWork.particle[48], an RwMalloc'd area that nothing initialises) for the P4PC_HEAP_ZERO
+# before / after of docs/p3/bug-classes.md class 26: the first fight of tartarus-4-22-visit-exit.route, then four shots (+10, +40, +70, +100 flips) from the first line of the Shuffle Time ("sfl_root:
+# start create shuffle command"). Run it twice on the SAME binary, once with P4PC_HEAP_ZERO unset and once with P4PC_HEAP_ZERO=1, on <picture-host> (rrun.sh --pictures: a shot under P4PC_TURBO=2 is black).
+include lib/load_slot1.route
+assert field=f032_002 control
+# the Clock gate (3401 at (-3, 628, -663), prompt 6, area point 3): the one frame on the spot with `up` held; "Are you ready?" Yes
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+# the nearest Shadow touches him first: the fight, its wheel and target windows on Cross
+teleport enemy nudge=up post=6
+wait battle timeout=900
+talk idle=40 until log=sfl_root timeout=9000
+sleep 10
+shot sfl-a
+sleep 30
+shot sfl-b
+sleep 30
+shot sfl-c
+sleep 30
+shot sfl-d
+exit 0

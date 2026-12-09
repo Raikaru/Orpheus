@@ -1,0 +1,148 @@
+# w5routes: the COMMAND menu's Skill page with a party (fixture gf-24308-Save0-1-31: 1/31 Dark Hour at the Entrance, PLv 99, Mitsuru / Yukari / Koromaru): the list of skills the protagonist's Personas
+# know (Mediarahan, Salvation, Samarecarm, Masukukaja, Marakukaja ...), for each skill the target window ("Use it on whom?": the party panel, `down` moves it) and the cast on each member, Circle back to the list.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=0
+wait task=H_NewCampSkillDraw timeout=900
+sleep 200
+log SKILL list
+log SKILL row0
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press down
+sleep 40
+log SKILL row1
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press down
+sleep 40
+log SKILL row2
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press down
+sleep 40
+log SKILL row3
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press down
+sleep 40
+log SKILL row4
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press down
+sleep 40
+log SKILL row5
+press cross
+sleep 60
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press down
+sleep 30
+press cross
+sleep 80
+press cross
+sleep 80
+press circle
+sleep 60
+press circle
+sleep 60
+press down
+sleep 40
+log SKILL scrolled
+press up
+sleep 40
+press up
+sleep 40
+press cross
+sleep 60
+press circle
+sleep 60
+spam circle every=50 until control timeout=1500
+log SKILL closed
+exit 0

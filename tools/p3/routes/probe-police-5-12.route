@@ -1,0 +1,55 @@
+# Probe (nothing saved): dorm-5-11-evening-b -> 5/12 After School in Classroom 2-F (lib/sleep_day.route without its to_evening) -> the Town Map, Paulownia Mall (entry 1) -> the police box (hit box 3406: Kurosawa)
+# -> the shop of the police station: shots of the menus (P4PC_INPUT_STATE_LOG=2: tasks and message words). Run with `rrun.sh --draw` (llvmpipe at TURBO=1: the shots are drawn).
+include lib/load_slot1.route
+wait field=f007_002 control timeout=3000
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until control timeout=12000
+assert field=f006_003 control
+log classroom
+teleport 597 3 581 nudge=up post=2
+hold down 8
+spam cross every=40 until field=f006_004 control timeout=3000
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+teleport 12 3 1510 nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=3000
+talk idle=60 until control timeout=6000
+teleport -6 3 2540 nudge=up post=2
+spam cross every=40 until menu=townmap timeout=1500
+press down
+wait cursor=1
+press cross
+wait field=f008_001 control timeout=3000
+log mall
+shot mall
+teleport -590 3 -1181 nudge=up post=2
+spam cross every=40 until proc=police_box timeout=1500
+log police-box
+sleep 200
+shot p1
+spam cross every=40 until task=y_shopmenu timeout=400 else=notask
+label notask
+sleep 100
+shot p2
+press down
+sleep 30
+shot p3
+press cross
+sleep 60
+shot p4
+press cross
+sleep 120
+shot p5
+sleep 100
+shot p6
+press l1
+sleep 40
+shot p7
+press circle
+sleep 60
+shot p8
+exit 0

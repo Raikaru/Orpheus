@@ -1,0 +1,9 @@
+# From dorm-4-25-evening (the lounge, 4/25 Sa Evening): three runs of lib/sleep_day.route: 4/26 (Su) is a day off (the bed), 4/27 (M) and 4/28 (Tu) end in the lounge, the next goes through 4/29 (W,
+# a day off: the bed), 4/30 (Th) After School (the walk home), Elizabeth's call and Mitsuru's "We are going to Tartarus tonight" in the lounge, the forced night in Tartarus (lib/forced_night.route:
+# Thebel 2F-5F, the guardian of 5F with its All-Out Attack, the Access Point, the Entrance) and the south exit: 5/1 (F) Evening in the lounge with control ("Next: 8" days to the full moon).
+include lib/load_slot1.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+include lib/sleep_day.route
+assert field=f007_002 control
+shot lounge-5-1

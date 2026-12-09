@@ -1,0 +1,83 @@
+# The hero's fight policy, state-keyed (docs/p3/INPUT-SCRIPTS.md "The battle command menu"; docs/p3/M3-REPORT.md "July"). Every hero turn is decided from what the game says at that moment: whose turn (`turn=1`),
+# the party's HP and SP (`herohp<`, `herosp<`, `bpcID<`, `anydead`), the bag (`have=`), the equipped Persona (`equipped=`), the ailment (`herobad`), the foes (`efoeID`), and every menu press waits for the UI
+# (lib/bt_*.route), so it does not care how many flips the first wheel took to come. It ends when the battle is over (`nobattle`). Priority at the hero's turn:
+#   1. ailment (panic, charm ...): Attack (a skill's Cross does nothing: "Too panicked to use a skill!")
+#   2. a dead ally and a Revival Bead in the bag: the bead on the dead
+#   3. SP under 6 and Snuff Soul in the bag: the Snuff Soul on himself
+#   4. the hero under $HEALHP HP, an ally under $ALLYHP: Pixie's Dia on the lowest (Persona changes are free; the next cast changes back)
+#   5. otherwise Orpheus' (id 1) skill $AGI (default Agi, 1) at the foe with the enemy id $FOCUS (0: the one the cursor starts on); Attack when the hero cannot pay for it
+# `default` values are overridden by the includer's NAME=VALUE (the retry loop varies them from attempt to attempt).
+default AGI 1                       # $MAIN is the skill cast while the hero has $ALTHP HP or more, $AGI under it (Bash costs 11 HP: id 112; Agi 3 SP: id 1)
+default MAIN 1
+default AIM bt_aim                  # bt_aim = the foe id $FOCUS (lib/bt_aim.route); bt_aim_strong = the foe with the most HP (lib/bt_aim_strong.route)
+default ALTHP 0
+default FOCUS 0
+default CASTTO cast1              # `atk`: the weapon every turn (Attack at the foe the cursor starts on): against a foe that drains Orpheus' fire (the Venus Eagles, 3 on Thebel 5F: Fire Drain, Wind Null, Pierce weak: the guide)
+default HEALHP 45
+default ALLYHP 35
+default PSELCOND flip=999999999          # `choice_ready` (the levelling visits pass it): the result's Persona-select list (a new card with the stock full) is handled by `psel`; the default is a condition that never holds, so no other route changes by a flip
+label turn
+talk idle=60 nomenu until battle=command or battle=allout or nobattle or $PSELCOND timeout=20000
+goto done if nobattle
+goto allout if battle=allout
+goto psel if $PSELCOND !battle=command
+wait wheel_ready stable=3 timeout=1500 else=pump
+goto atk if herobad
+goto revive if anydead have=4009
+goto soul if herosp<6 have=4004
+goto heal if herohp<$HEALHP !herosp<4
+goto healj if bpc5<$ALLYHP !herosp<4
+goto healy if bpc2<$ALLYHP !herosp<4
+goto cast
+label revive
+include bt_revive.route
+label soul
+include bt_soul.route
+label heal
+include bt_dia.route WHO=1
+label healj
+include bt_dia.route WHO=5
+label healy
+include bt_dia.route WHO=2
+label cast
+goto $CASTTO
+label cast1
+goto cast2 if equipped=1
+include bt_persona.route PERSONA=1
+label cast2
+goto castalt if herohp<$ALTHP
+include bt_skill.route SKILL=$MAIN
+include $AIM.route TGT=$FOCUS
+goto turn
+label castalt
+goto atk if herosp<4
+include bt_skill.route SKILL=$AGI
+include $AIM.route TGT=$FOCUS
+goto turn
+label atk
+include bt_attack.route
+include bt_first.route
+goto turn
+label allout
+press cross                   # "Here's our chance for an All-Out Attack!": Cross attacks; the prompt's action state stays up while the attack plays, so the turn loop comes back here every 100 flips
+sleep 100
+goto turn
+label psel
+# Shuffle Time with the Persona stock full: the list of the stock plus the new card (found by an earlier batch's runs and an earlier batch: `talk` pressed Cross on its first row, "Are you sure you'd like to dismiss this Persona?" opens on No and the
+# loop never ended, 370,000 flips). The dialog's cursor is looked at: Yes (0) = dismiss the first row, the new card; the list goes on until the stock fits.
+goto psel_go if choice_cursor=0
+press up
+sleep 10
+label psel_go
+press cross
+sleep 30
+goto turn
+label pump
+# the wheel did not come in 1,500 flips although `battle=command` holds: a page can be up (the guardian's start of Thebel 5F: msg=1R, turn=1, menu state 9: remote-o18-fnl4.out looped here for 1.9 million flips). `talk nomenu` with an idle of
+# 100,000 flips presses Cross for a PAGE only (msg_ready / choice_ready), never at a menu and never on its own timer; only this fallback does it, so the normal turns keep the timing of the plain wait (a `talk` there moved monorail-5-9-bt by a flip per turn: 24 lost attempts)
+talk idle=100000 nomenu until wheel_ready or battle=allout or nobattle timeout=3000
+goto turn
+label fail
+include bt_backout.route
+goto turn
+label done

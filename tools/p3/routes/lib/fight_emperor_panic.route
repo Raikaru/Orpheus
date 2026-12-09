@@ -1,0 +1,9 @@
+# The hero cannot use a skill (herobad: charmed, panicked, ...): one plain Attack on the first foe (the wheel: Skill -> up = Attack), then back to Skill (down). Leaves the skill list cursor where it was.
+press up
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 90
+press down
+sleep 14

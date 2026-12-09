@@ -1,0 +1,19 @@
+# The COMMAND menu's "BACK TO TITLE" on a Tartarus floor (w4routes): fixture rd-u38az6-1102-Save0-11-2 (11/2 Dark Hour at the Entrance, PLv 47). The Clock gate (`start_exploration`), the first floor, then lib/w4_system_title.route:
+# the field's shutdown through the dungeon task (`K_FldDungeon_RequestShutdown`: the function no earlier route ran), the title screen (`title=8`). Exit 0 at the title; 3 = it did not come.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+hold up 6
+sleep 100
+log W4 floor-1
+include lib/w4_system_title.route
+log W4 title
+exit 0
+label notitle
+log W4 no-title
+exit 3

@@ -1,0 +1,31 @@
+# Social Link rank-up in town (w3routes): fixture gf-24308-Save5-9-3 (9/3 Thu Evening, 1F Lounge, PLv 99): the Hierophant link (Bunkichi and Mitsuko, link 5) is at rank 9 with the rank-up due. The day loop to 9/4 (Fri)
+# After School in Classroom 2-F, the way out of the school (the Town Map: Iwatodai Station, lib/w3_to_town.route), the station's exit to the strip mall (f009_001; hit box 3400 of f009_002, dest 9/1), Bookworms Used
+# Books (3404 `secondhand_bookseller`, area 0: the standing point and the facing are looked for, lib/w3_npc.route): the hang-out and the rank-up event; rank 9 -> 10. Exit 4: the rank did not rise, 3: the walk or the day went another way.
+include lib/load_slot1_any.route
+include lib/w3_to_school.route
+log W3 school-day
+assert date=9/4 time=5
+assert slrank=5:9
+include lib/w3_to_town.route SLOT=3
+hold up 12
+teleport -1217 29 1003 nudge=left post=2
+wait field=f009_001 control timeout=600 else=other
+hold up 12
+log W3 strip-mall
+include lib/w3_npc.route X=-563 Z=-320 D=70
+talk idle=60 until control timeout=14000
+goto h10 if slrank=5:10
+log W3 hierophant-no-rankup
+exit 4
+label h10
+log W3 hierophant-rank-10
+exit 0
+label nonpc
+log W3 no-prompt
+exit 3
+label other
+log W3 not-the-strip-mall
+exit 3
+label freeday
+log W3 free-day
+exit 3

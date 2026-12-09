@@ -1,0 +1,5 @@
+# dorm-6-6-evening -> the first command wheel of the Emperor and Empress (6/8 night): the day loop (lib/sleep_day.route -> lib/to_evening.route) takes 6/6 -> the room of 6/7 (a day off: the bed) -> 6/8
+# After School in Classroom 2-F -> the walk home -> the dorm door (the Command Room event) -> Classroom 2-F at night (flag 3680), where lib/to_evening.route's `nightschool` branch plays
+# lib/school_night.route (the school's doors, the faculty office key, event 178), lib/arqa.route (the Arqa floors 401-403, Fuuka, the battle's start), shoots the wheel and stops (exit 0).
+include lib/load_slot1.route
+include lib/sleep_day.route

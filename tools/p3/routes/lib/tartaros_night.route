@@ -1,0 +1,32 @@
+# lib/tartaros_night.route: ONE voluntary Tartarus night as a levelling night, bounded by the number of fights (an earlier batch; docs/p3/M3-REPORT.md "Strength").
+# From the 1F Lounge on an Evening with control (arrived through the dorm door, so Mitsuru and the party members are in it) to the Tartarus Entrance with control (the Dark Hour), after $NFIGHTS fights,
+# or `goto ^skipped` (a label of the includer) when Mitsuru cannot be talked to or the menu has no "Go to Tartarus tonight" (the night is closed: the exams, the days she is away). The includer runs lib/to_evening.route
+# (the Entrance -> the next Evening in the lounge) after it.
+# Why a night is bounded: the party's fatigue. A night of ~30 fights from the Entrance saw the party of three shrink to the hero and one ally and then to the hero alone (`<evidence>/remote-o16-chunk2.out`,
+# `pty.py`: fights 1-8 Yukari + Junpei, 9-30 Akihiko + Junpei, 31+ Akihiko, 69+ hero only), and a hero alone against 3 Shadows of Arqa 17F dies (the l10 fixture: every fight lost, g1). A night of ~8 fights with a rest in between
+# (the next day) keeps the party of three. The levels come from many nights (the calendar has ~20 open evenings between 5/12 and 6/6), as the guides say.
+# A visit: the Clock gate, the stairs up to Arqa 17F (`teleport hit 3400`; the guardian floors 10F and 14F are a zone the teleport passes), ONE fight with the nearest Shadow of floors 17-21 (the player's advantage,
+# `teleport enemy off=0,120`; the fight fragment $FIGHT: lib/bt_policy.route, state-keyed), the floor's Access Point (`teleport ap`), the Entrance (the party is healed) and its save point (Save slot 1): a Game Over loads that save
+# (the Entrance, control), which the route knows by arriving at the Entrance straight from a fight (`died`). A death counts as a fight and the next visit waits a few flips more (another timeline).
+# Counters: 2 = fights this night (deaths included), 3 = deaths this night. The visits are lib/tartaros_visits.route (the part from the Entrance on, which lib/forced_night.route runs too).
+default NFIGHTS 8
+default FIGHT bt_policy
+default HEALHP 70
+default ALLYHP 50
+default GMAX 2                      # touch only Shadows whose encounter group has at most $GMAX members (`teleport enemy maxgroup=`; `enemy<$GLT`, GLT = GMAX + 1: a living Shadow of such a group is on the floor): a hero with one or two allies loses against 3-4 Shadows of Arqa 17F
+default GLT 3
+default FLO 17                       # the floor (`floor=N`, the in-game floor plus 1) where the fights start: the stairs are climbed to it
+default FLP 18
+default FLX 21                       # the last floor to fight on: a visit with no suitable Shadow there leaves by the Access Point
+default HH 110                       # the field heal's thresholds (lib/field_heal_hi.route): the protagonist, Yukari, Junpei
+default HY 60
+default HJ 70
+zero 2
+zero 3
+include tartaros_mitsuru_try.route
+goto ok if field=f032_002 control
+label none
+log no-mitsuru
+goto ^skipped
+label ok
+include tartaros_visits.route

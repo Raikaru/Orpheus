@@ -1,0 +1,25 @@
+# Probe (nothing saved): the command wheel's Tactics list (wheel entry 3) in the Monorail's first fight (dorm-5-8-evening): shots of the list and of the party's choice; P4PC_INPUT_STATE_LOG=1.
+include lib/load_slot1.route
+include lib/to_monorail.route
+include lib/priestess.route
+talk idle=60 until battle=command timeout=3000
+wait wheel_ready stable=3 timeout=1500
+nav down until wheel=3 timeout=900
+shot w3
+press cross
+wait bstate=4 ui_ready stable=3 timeout=300 else=notac
+label notac
+sleep 60
+shot t1
+press down
+sleep 40
+shot t2
+press down
+sleep 40
+shot t3
+press cross
+sleep 120
+shot t4
+sleep 120
+shot t5
+exit 0
