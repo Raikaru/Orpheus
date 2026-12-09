@@ -34,9 +34,12 @@ cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... && ninja -C build-w3
 notes' "Built from" paragraph and `VERSION.txt` carries the Orpheus commit. Build on a host nothing else is using (one build at a time); a cold build is 10 to 15 minutes (Linux), 10 (win32) and
 25 (win64) at `-j2`.
 
-The Windows packages take the four DLLs from the `/opt/p4win32` and `/opt/p4win64` prefixes of the image, which `ci/win32/build_deps.sh` made (SDL3 3.2.10, FFmpeg 7.1.1 with the LGPL-only
-configuration and `ci/ffmpeg-7.1.1-hca-window-alignment.patch`). To prove the image's DLLs are what the recipe makes, run the recipe in the image into a scratch prefix
-(`sh orpheus/ci/win32/build_deps.sh /tmp/p4win64 /opt/llvm-mingw x86_64-w64-mingw32`) and compare the DLLs' sha256.
+The Windows executables can equally be built natively on a Windows PC (Git Bash, llvm-mingw 20261006: [docs/p3/WINDOWS.md](p3/WINDOWS.md); the maintainers' `tools/p3/local/lbuild.sh` is that build with a compiler cache);
+the v0.1.0 Windows packages were. Either way the inputs, the commits and `P4PC_BUILD_ID` / `P4PC_BUILD_VERSION` are the same, and **the build id must be the release's: a build directory that was configured for an
+earlier commit keeps its old id until CMake is re-run** (check `p3pc --version` on the result: it prints the release and the first 12 hex of the commit).
+
+The Windows packages take the four DLLs (`SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll`) from the prefix that `ci/win32/build_deps.sh` made (SDL3 3.2.10, FFmpeg 7.1.1 with the LGPL-only
+configuration and `ci/ffmpeg-7.1.1-hca-window-alignment.patch`): `/opt/p4win32` and `/opt/p4win64` in the image, `tools/p3/win/setup.sh`'s `p4win32` / `p4win64` on a Windows PC. Record their sha256 in the notes.
 
 ## 2. Package
 
@@ -58,14 +61,16 @@ log; not published), the DLLs (Windows), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, 
 
 On a machine or container without the build setup: unzip each package into an empty directory, point the program at the disc image, and run it from there.
 
-- **Linux:** a fresh Debian 13 container with only what QUICKSTART.txt tells a player to install. **Windows x64 and i386:** Wine 10 with a virtual display on a fresh Debian 13 container (a stand-in for
-  Windows; `P4PC_GL_API=gl` and `P4PC_HIDDEN_WINDOW=1`, as in [docs/p3/REMOTE.md](p3/REMOTE.md) "Windows exes under Wine"). The only files are the zip's.
+- **Linux:** a fresh Debian 13 container with only what QUICKSTART.txt tells a player to install (`debian:trixie-slim` plus those packages; add Xvfb to stand in for a desktop when the player path, with no test
+  variable, is to be run: settings file, log files). **Windows x64 and i386:** natively on a Windows PC, unzipped into an empty folder, through `tools/p3/local/lrun.sh --bin <unzipped p3pc.exe>` (hidden window, silent,
+  soft stop, one game at a time: [docs/p3/LOCAL-RUN.md](p3/LOCAL-RUN.md)); Wine 10 on a Linux host ([docs/p3/REMOTE.md](p3/REMOTE.md) "Windows exes under Wine") is the fallback. The only files are the zip's.
 - Headless smoke routes from the unzipped files, `P4PC_TURBO=2 P4PC_INPUT_STATE_LOG=1 P4PC_INPUT_SCRIPT=<flattened route> P4PC_AUDIO_HASH=<file>` with the disc image: `newgame-4-18-exit.route` (New Game
   to the lounge on 4/18 with the first battle: **74 steps, 53,529 flips, 0 `TRAP` lines, exit 0, audio PCM sha256 `e261520cc756...`**) and `tartarus-4-22-visit-exit.route` from the fixture
   `tartarus-entrance-4-22` (28 steps, 5,410 flips, audio `e09594fbdab7...`). They must be the same on all three targets, and equal to the proof matrix's numbers
   ([docs/p3/REMOTE.md](p3/REMOTE.md)). A change of game behaviour moves these numbers: then they are updated here, from the matrix, in the commit that moved them.
-- One visible-window check of the Windows x64 zip on a real Windows PC: unzip, run `p3pc.exe` windowed for a few minutes through the logos to the title, a screenshot, close the window with the
-  window's close button (never kill a process that has a GL context alive: [docs/p3/LOCAL-RUN.md](p3/LOCAL-RUN.md)).
+- The command line of the Windows executable (`--version`, `--help`, `--import-save` with `P4PC_SAVE_DIR` pointing at a scratch folder; its text goes to a file: `> out.txt 2>&1`): it has no console.
+- A visible window is **not** part of the routine test: it opens on a person's desktop. If one is wanted, ask the machine's owner first, use the same soft stop as `lrun.sh`, and keep it short. The first-run
+  flow (the file dialog for the disc image) cannot be scripted; a maintainer does it once by hand on a Windows PC they own.
 - Read QUICKSTART.txt against what you saw: the data folder, the log, importing a save (`--import-save`), the settings keys.
 
 Anything missing or crashing is fixed in the packaging (`package.sh`, QUICKSTART.txt) or in the tree (a new sync, and a new build: the tested packages must be the published ones), and the test is repeated.
@@ -82,7 +87,8 @@ gh release create v0.1.0 --repo Raikaru/Orpheus --draft --prerelease --target <t
    dist/Orpheus-v0.1.0-windows-x64.zip dist/Orpheus-v0.1.0-windows-i386.zip dist/Orpheus-v0.1.0-linux-i386.zip dist/SHA256SUMS.txt
 ```
 
-A draft has no tag yet: GitHub makes the tag `v0.1.0` on `--target` when the draft is published. **Publishing is the maintainer's act** (a draft is private to the repository's writers): check the draft's
+A draft has no tag yet: GitHub makes the tag `v0.1.0` on `--target` when the draft is published. (`--target` is the public `main` commit the maintainers publish from: the commit the binaries were built from, or a
+later one that differs from it in documentation only; the notes say which. Every zip's `VERSION.txt` and `--version` name the commit it was built from.) **Publishing is the maintainer's act** (a draft is private to the repository's writers): check the draft's
 files against `SHA256SUMS.txt` (download them again), read the notes once more, then `gh release edit v0.1.0 --draft=false` (or the web page). After publishing, `git fetch --tags` and check that the tag is on
 the commit the binaries were built from (`git rev-parse v0.1.0^{commit}`; it is also in each zip's `VERSION.txt`).
 
