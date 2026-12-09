@@ -25,14 +25,19 @@ What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3
   PlayStation 2 saves from cards, emulators and common save formats can be imported, [docs/p3/SAVE-IMPORT.md](docs/p3/SAVE-IMPORT.md)).
 - Field scenes, the dorm, school, the Velvet Room, Tartarus, and battles (Attack, Skill, Item, Persona, Shuffle Time, results and level-ups) run. Music,
   voices, sound effects and movie audio play, and the movies play.
-- Driven by scripted input (the routes in [tools/p3/routes](tools/p3/routes)), the game has been played from New Game through the story to the evening
-  of 6/9: the first Tartarus visits, the 5/9 monorail operation (the High Priestess) and the 6/8 operation (the Emperor and Empress). The same routes run
-  on Linux i386, Windows i386 and Windows x64 with identical game state, and the Windows 64-bit build keeps the game's memory in a 64-bit model.
+- Driven by scripted input (the routes in [tools/p3/routes](tools/p3/routes)), the game has been played continuously from New Game to the evening
+  of 6/9: the first Tartarus visits, the 5/9 monorail operation (the High Priestess) and the 6/8 operation (the Emperor and Empress).
+- Later parts of the game have been played from imported saves ([docs/p3/SAVE-IMPORT.md](docs/p3/SAVE-IMPORT.md)): day loops in August,
+  October and December, Social Link rank-ups, the Kyoto school trip, New Year's Day, Tartarus up to 59F (Terminal Point warps, the Reaper), the
+  ending on 3/5 through the staff roll back to the title, and *The Answer* (its camp and several Abyss blocks).
+- All routes run on Linux i386, Windows i386 and Windows x64 with identical game state, and the Windows 64-bit build keeps the game's memory in a
+  64-bit model.
 
 Known gaps, stated plainly:
 
-- **The story after 6/9, optional content (Social Link scenes beyond those the routes pass, Elizabeth's requests, the other floors and bosses), and
-  *The Answer* have not been played.** Expect crashes and logged "trap" lines where code the port has not translated is reached.
+- **Not everything has been played.** No single run goes from New Game to the ending (the continuous run stops at 6/9; the July full moon
+  needs a stronger party than the routes build). Many story events, most Social Link scenes, Elizabeth's requests and the later full-moon bosses
+  have not been played. Expect crashes and logged "trap" lines where code the port has not translated is reached.
 - **RenderWare.** The decompilation has no clean bodies for the RenderWare graphics library. The working build takes them from two build inputs that are
   not in this repository (the Persona 4 decompilation's RenderWare units and a pinned Izanagi checkout; see [BUILDING.md](BUILDING.md)). 32 library
   functions have no Persona 3 twin and stay logged traps, and about 140 more were never translated (they stay traps too).
