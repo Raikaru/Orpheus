@@ -16,7 +16,7 @@ Inherited from Izanagi (MIT)
 ----------------------------
 Copyright (c) 2026 Izanagi contributors. Izanagi (https://github.com/Raikaru/Izanagi) is the Persona 4 port whose tree this repository started from (UPSTREAM.md).
 Its platform layer (src/platform, src/render, src/movie, src/viewer, include/p4pc), its shared build tools (tools/, cmake/, ci/win32 and the like), its documentation
-under docs/platform and its RenderWare math layer (src/rwclean, config/rwclean) are licensed under the MIT licence in LICENSES/MIT-Izanagi.txt, including the
+under docs/platform and its RenderWare clean layer (third_party/izanagi-rwclean, config/rwclean) are licensed under the MIT licence in LICENSES/MIT-Izanagi.txt, including the
 changes Orpheus made to those files (Orpheus's changes are offered under the same terms). The copyright notice and the licence text must stay with copies of these files.
 
 No licence for reconstructed code (SPDX: LicenseRef-reconstructed)

@@ -1,0 +1,95 @@
+Orpheus: QUICKSTART
+===================
+
+Orpheus is an unofficial native port of Shin Megami Tensei: Persona 3 FES (PlayStation 2, USA, SLUS-21621). This package holds the port and the
+libraries it loads, and NONE of the game: you need your own disc image. It is a pre-release: early and incomplete (see README.md of the project).
+Not affiliated with or endorsed by Atlus or SEGA.
+
+1. What you need
+----------------
+* Your own disc image of Persona 3 FES (USA), SLUS-21621: a plain .iso with 2048-byte sectors, 4,594,302,976 bytes, made from your own disc
+  (Windows: ImgBurn, "Create image file from disc"; Linux: dd if=/dev/sr0 of=persona3fes.iso bs=2048). Other regions, the original Persona 3 and
+  the PS2 Classics releases are not supported. Details: docs/bring_your_own_iso.md in the project.
+* Windows 10 or 11 with a graphics driver that has OpenGL ES 3.0 or OpenGL 3.3 (any current NVIDIA, AMD or Intel driver); about 200 MB of memory.
+  p3pc.exe in the windows-x64 package is a 64-bit program, in the windows-i386 package a 32-bit one (it also runs on 64-bit Windows).
+* Linux (the linux-i386 package is a 32-bit program, built on Debian 13 "trixie"): the 32-bit libraries it loads. On Debian 13 or newer:
+
+      sudo dpkg --add-architecture i386 && sudo apt update
+      sudo apt install libsdl3-0:i386 libavcodec61:i386 libavutil59:i386 libswscale8:i386 libgl1:i386 libegl1:i386 libgles2:i386 libgl1-mesa-dri:i386 libegl-mesa0:i386
+
+  (a 32-bit glibc 2.41 or newer, which those packages bring along). A distribution without SDL3 3.2 and FFmpeg 7.1 as packages needs them built
+  as 32-bit libraries by hand.
+* No game files are included, and none are downloaded. Never share your disc image, the game's executable, saves or screenshots of the game.
+
+2. Start it and point it at your disc image
+-------------------------------------------
+Unzip the whole folder anywhere (p3pc.exe must stay beside its .dll files), then:
+
+* Windows: double-click p3pc.exe. The first time it opens a file picker: choose your .iso. It checks that it is the USA disc, remembers the
+  path and reads the game's executable from it. Keep the .iso where it is: the game reads its files from it on every run. Closing the window quits.
+* Linux: ./p3pc (if it will not start: chmod +x p3pc). Same file picker.
+* Without the picker (or to use another image for one run): set the environment variable P4PC_ISO to the .iso's path, for example
+  (Windows, cmd.exe)  set P4PC_ISO=%USERPROFILE%\Games\persona3fes.iso  then p3pc.exe     or (Linux)  P4PC_ISO=$HOME/games/persona3fes.iso ./p3pc
+  or write "iso = <path>" under [game] in p4pc.ini (below). p3pc --help lists the command line.
+
+Controls: arrow keys or W A S D = D-pad; Z X C V = Cross, Circle, Triangle, Square; Enter = Start; Backspace = Select; Q E = L1 R1; 1 3 = L2 R2;
+Left/Right Shift = L3/R3. A game controller works too (the first one found). F11 or Alt+Enter toggles fullscreen. The window can be resized.
+
+3. Where things are
+-------------------
+Everything the port writes is in one folder per user (plain files):
+
+    Windows   %APPDATA%\p3pc\Persona3FES\       (paste that into the Explorer address bar)
+    Linux     ~/.local/share/p3pc/Persona3FES/
+
+    p4pc.ini                      settings (below)
+    p4pc.log, p4pc.prev.log       the log of this run and of the one before: send it with a bug report
+    SLUS_216.21                   the game's executable, read from your disc once (do not share it)
+    save/mc0/BASLUS-21621Save0/   the memory card the game saves to: one folder per save slot (Save0 is slot 1 of the game's LOAD menu), and
+                                  BASLUS-21621SaveG0 etc. for The Answer. Back it up by copying the folder.
+    shadercache/                  the graphics driver's compiled shaders (safe to delete)
+
+Another memory card folder for one run: P4PC_SAVE_DIR.
+
+4. Import a PlayStation 2 save
+------------------------------
+Saves from a PS2 memory card, from an emulator (PCSX2 memory card images and folders) and the common save-file formats (.psu, .psv, .max, .cbs, .sps, .xps,
+a card image, or a folder that holds BASLUS-21621Save<N>) can be copied into the port's memory card. Close the game, then in a command prompt:
+
+    p3pc.exe --import-save "C:\path\to\the save file or folder" [--slot N]          (Linux: ./p3pc --import-save /path/to/save)
+
+--slot N (0 to 15) puts it in that slot, replacing what is there; the message says which slot got it (slot 0 is the first one in LOAD GAME). Then start the
+game and choose LOAD GAME. Only saves of the USA Persona 3 FES (SLUS-21621) work. More: docs/p3/SAVE-IMPORT.md in the project.
+
+5. Settings
+-----------
+p4pc.ini is created at the first run (folder above). Environment variables of the same meaning win over the file. The ones a player needs:
+
+    [game]    iso = <path of the .iso>                   P4PC_ISO
+    [video]   fullscreen = 0|1                           P4PC_FULLSCREEN
+              width, height = window size                P4PC_WINDOW_W, P4PC_WINDOW_H
+              vsync = 0|1                                P4PC_VSYNC
+              aspect = 4:3 (default)                     P4PC_ASPECT        16:9 and auto are EXPERIMENTAL (the menus were laid out for 4:3)
+              resolution = native (default)              P4PC_RESOLUTION    scale:2 and the like are EXPERIMENTAL
+    [audio]   volume = 0..100                            P4PC_VOLUME
+    [input]   deadzone = 0..50 (percent)                 P4PC_STICK_DEADZONE         kb.<button> = key names: rebind the keyboard
+    [updates] check = 0                                  P4PC_UPDATE_CHECK  0 (the default): the game never connects to the internet.
+                                                         1: at most one request a day to the project's GitHub releases page, to tell you
+                                                         when a newer release exists (Config > SUPPORT). No identifier, no telemetry.
+
+The game runs at its native 30 frames per second (there is no 60 fps mode yet). The full list of keys: docs/platform/settings.md and
+docs/platform/video_presentation.md in the project.
+
+6. Known problems
+-----------------
+This is early software. Large parts of the game have not been played through on the port; expect crashes and "trap" lines in the log where code that
+the port does not have yet is reached. Saving often, in more than one slot, is wise. Real-time play on desktop graphics cards has had little testing.
+
+7. Report a bug
+---------------
+https://github.com/Raikaru/Orpheus/issues : say what you were doing, your Windows (or Linux) version and graphics card, and attach p4pc.log (and
+p4pc.prev.log if the problem was in the run before). The first line of the log names the build. Do NOT attach saves, the disc image or screenshots
+that show game content. After a crash, Config > SUPPORT in the game offers a crash report archive.
+
+Licences: LICENSE, NOTICE, THIRD_PARTY.md and the LICENSES and third_party folders of this package. The libraries it loads (SDL3: zlib licence;
+FFmpeg: LGPL 2.1 or later, replaceable: source/ has the recipe) are listed in THIRD_PARTY.md.

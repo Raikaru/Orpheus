@@ -1,0 +1,101 @@
+{
+ "_doc": "RenderWare clean layer subsystems (docs/rw_clean.md). Each subsystem lists the decomp units it replaces (units), the port transcriptions it retires (port_sources) and its clean sources (sources, src/rwclean). CMake P4_RW_CLEAN selects subsystems (empty: the default list below; none: none); the census baselines are those of the default. A clean source's FUN_ markers make it the only owner of those retail addresses: the mirror strips the definitions at them from every other compiled unit.",
+ "default": ["math", "plcore-error", "plcore-list", "plcore-mem", "plcore-stream", "plcore-bastream", "plcore-res", "plcore-registry"],
+ "subsystems": {
+  "math": {
+   "units": [
+    "src/renderware/plcore/bavector.c",
+    "src/renderware/plcore/bamatrix.c",
+    "src/renderware/plcore/babinmtx.c",
+    "src/renderware/plcore/bacolor.c",
+    "src/renderware/core/babbox.c"
+   ],
+   "port_sources": [
+    "src/platform/rw_normalize2.c",
+    "src/platform/rw_normalize3.c",
+    "src/platform/rw_skytran.c"
+   ],
+   "sources": [
+    "src/rwclean/rwc_vector.c",
+    "src/rwclean/rwc_matrix.c",
+    "src/rwclean/rwc_vu0.c",
+    "src/rwclean/rwc_bbox.c",
+    "src/rwclean/rwc_color.c",
+    "src/rwclean/rwc_quat.c"
+   ]
+  },
+  "plcore-error": {
+   "units": [
+    "src/renderware/plcore/baerr.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_error.c"
+   ]
+  },
+  "plcore-list": {
+   "units": [
+    "src/renderware/plcore/balist.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_list.c"
+   ]
+  },
+  "plcore-mem": {
+   "units": [
+    "src/renderware/plcore/bamemory.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_mem.c"
+   ]
+  },
+  "math-stream": {
+   "units": [],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_matrix_stream.c"
+   ]
+  },
+  "plcore-stream": {
+   "units": [
+    "src/renderware/plcore/babinary.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_stream.c"
+   ]
+  },
+  "plcore-bastream": {
+   "units": [
+    "src/renderware/plcore/bastream.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_bastream.c"
+   ]
+  },
+  "plcore-res": {
+   "units": [
+    "src/renderware/plcore/resmem.c",
+    "src/renderware/plcore/baresour.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_resmem.c",
+    "src/rwclean/rwc_res.c"
+   ]
+  },
+  "plcore-registry": {
+   "units": [
+    "src/renderware/plcore/batkreg.c",
+    "src/renderware/plcore/batkbin.c"
+   ],
+   "port_sources": [],
+   "sources": [
+    "src/rwclean/rwc_registry.c"
+   ]
+  }
+ }
+}

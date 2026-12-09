@@ -15,9 +15,28 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 > disc images, the game's executable, saves or captures. This project is not affiliated with or endorsed by Atlus or SEGA; Persona and Shin Megami Tensei
 > are trademarks of their respective owners.
 
+## Download and play
+
+**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.1.0`):
+
+| File | For |
+|---|---|
+| `Orpheus-<version>-windows-x64.zip` | Windows 10 or 11, 64-bit: the main target, use this one |
+| `Orpheus-<version>-windows-i386.zip` | 32-bit Windows (also runs on 64-bit Windows) |
+| `Orpheus-<version>-linux-i386.zip` | Linux with the 32-bit libraries installed (the zip's `QUICKSTART.txt` lists them) |
+| `SHA256SUMS.txt` | checksums of the files above |
+
+1. **Unzip** the file anywhere. It holds the program and the libraries it loads, and none of the game.
+2. **Run `p3pc.exe`** (Linux: `./p3pc`). The first time it asks for your disc image, a plain `.iso` of your own Persona 3 FES (USA) disc, checks it and remembers where it is
+   ([docs/bring_your_own_iso.md](docs/bring_your_own_iso.md) says how to make one). Keep the `.iso` where it is: the game reads its files from it on every run.
+3. **Play.** Keyboard: arrow keys or WASD, `Z` `X` `C` `V` for Cross, Circle, Triangle and Square, `Enter` for Start; a game controller works as well; `F11` toggles fullscreen.
+
+[docs/QUICKSTART.txt](docs/QUICKSTART.txt) (it is in the zip as `QUICKSTART.txt`) says more: where your saves are, how to import a PlayStation 2 save, the settings file and its main options, and how to report a bug.
+Releases are marked **pre-release** while the status below says early and incomplete.
+
 ## Status
 
-**Early and incomplete: this is a work in progress, not a finished or playable-by-default port.** There are no release packages; you build it yourself.
+**Early and incomplete: this is a work in progress, not a finished port.** The first releases are pre-releases.
 
 What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3/M2-REPORT.md), [M3](docs/p3/M3-REPORT.md)):
 
@@ -38,7 +57,7 @@ Known gaps, stated plainly:
 - **Not everything has been played.** No single run goes from New Game to the ending. Many story events, most Social Link scenes, Elizabeth's requests and the later full-moon bosses
   have not been played. Expect crashes and logged "trap" lines where code the port has not translated is reached.
 - **RenderWare.** The decompilation has no clean bodies for the RenderWare graphics library. The working build takes them from two build inputs that are
-  not in this repository (the Persona 4 decompilation's RenderWare units and a pinned Izanagi checkout; see [BUILDING.md](BUILDING.md)). 32 library
+  not in this repository (the Persona 4 decompilation's RenderWare units and a pinned Izanagi checkout; the release packages are built with them, [BUILDING.md](BUILDING.md)). 32 library
   functions have no Persona 3 twin and stay logged traps, and about 140 more were never translated (they stay traps too).
 - **Fidelity against the original has been checked mostly by game state and audio, and against retail frames on a few scenes**; the effect system's
   output, widescreen and the higher resolutions were not compared systematically ([docs/platform/performance.md](docs/platform/performance.md)).
@@ -52,20 +71,13 @@ Known gaps, stated plainly:
 
 - Your own disc image of **Persona 3 FES (USA), `SLUS-21621`**, as a plain 2048-byte-sector `.iso` (4,594,302,976 bytes), made from your own disc. Other regions
   and the PS2 Classics releases are not supported. The loader checks that `SLUS_216.21` is in the image's root.
-- To build: a C compiler (clang 19), CMake 3.20+, Ninja, Python 3.11+, and, for the Linux build, the 32-bit development libraries of SDL3 and FFmpeg
-  (libavcodec, libavutil, libswscale). Details and the Windows cross build are in [BUILDING.md](BUILDING.md). Building needs no game files.
+- **Windows:** Windows 10 or 11 and a graphics driver with OpenGL ES 3.0 or OpenGL 3.3 (any current NVIDIA, AMD or Intel driver). About 200 MB of memory.
+- **Linux:** a 32-bit userland: the 32-bit SDL3, FFmpeg and Mesa libraries ([docs/QUICKSTART.txt](docs/QUICKSTART.txt) names the Debian packages).
 
-## Building and running
+## Building from source
 
-```sh
-git clone --recurse-submodules <this repository> orpheus && cd orpheus      # the decomp is the `decomp` submodule
-cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang
-ninja -C build p3pc
-P4PC_ISO=/path/to/persona3fes.iso build/p3pc
-```
-
-[BUILDING.md](BUILDING.md) has the Linux and Windows (i386 and x64) instructions, the build options and the extra inputs that RenderWare needs.
-Without those inputs the build links but the game stops at the first RenderWare function that has no body.
+Players do not need this; it is for contributors. [BUILDING.md](BUILDING.md) has the instructions (clang 19, CMake, Ninja, Python 3.11+, the 32-bit libraries for the Linux build or llvm-mingw for the
+Windows builds, and the two public build inputs that supply the RenderWare library). Building needs no game files. [docs/RELEASING.md](docs/RELEASING.md) says how the release packages are made.
 
 ## Configuration
 

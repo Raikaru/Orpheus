@@ -232,3 +232,10 @@ was removed: the build of the removal commit, of the scrub commit and of the ori
 The private-pattern scan (the categories above: drive and home paths, host names, agent and work-batch names, the maintainers' working vocabulary, evidence-store references, e-mail
 addresses, credentials) finds nothing in the files of this tree except author e-mail addresses inside third-party licence texts and miniz headers, and symbol versions
 such as `stdout@GLIBC_2.0` that look like addresses. The 51 broken local documentation links are repaired (`python tools/check_doc_links.py`: 0 broken).
+
+## Added after the first import
+
+Files added to the public tree after the audit above (their rows are at the end of [publication-audit.tsv](publication-audit.tsv)): `docs/QUICKSTART.txt`, `docs/RELEASING.md` and `tools/p3/release/package.sh`
+(written for Orpheus, for the release packages); `ci/ffmpeg-7.1.1-hca-window-alignment.patch`, which the first import had removed by mistake although `ci/win32/build_deps.sh` and `ci/Dockerfile` need it (an FFmpeg
+patch under the LGPL, stated in its header); and `third_party/izanagi-rwclean/`, the 19 files of Izanagi's clean RenderWare layer that `config/rwclean_pin.txt` pins, copied unchanged (MIT, Izanagi contributors), because the Izanagi
+commit they come from is not in the public Izanagi history. None contains a private pattern; the scan of the tree after these additions finds only the two e-mail-shaped false positives.

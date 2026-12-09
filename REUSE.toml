@@ -212,6 +212,7 @@ path = [
   "src/render/p4texture_key.c",
   "src/render/p4tmx.c",
   "src/rwclean/**",
+  "third_party/izanagi-rwclean/**",
   "src/viewer/**",
   "src/vu0.c",
   "tools/audit_live_args.py",

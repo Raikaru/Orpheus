@@ -1,54 +1,92 @@
-# Building Orpheus
+# Building Orpheus (for contributors)
+
+**Players do not build anything: download a release package from the [Releases page](https://github.com/Raikaru/Orpheus/releases) ([README](README.md#download-and-play)).** This page is for people who change
+the code, and for [docs/RELEASING.md](docs/RELEASING.md), which builds the release packages with exactly the commands below.
 
 Orpheus builds `p3pc`, a native executable, from the Persona 3 FES decompilation (the `decomp` submodule) and this repository's platform layer.
 **Building needs no game files.** To run the result you need your own disc image ([docs/bring_your_own_iso.md](docs/bring_your_own_iso.md)).
 
 | Target | How | Status |
 |---|---|---|
-| Linux i386 (`p3pc`) | clang 19 with the 32-bit libraries, below | the primary target |
-| Windows i386 (`p3pc.exe`) | cross or native build with llvm-mingw, [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) | works, same game state as Linux |
-| Windows x64 (`p3pc.exe`, 64-bit guest-memory model) | `cmake/toolchain-win64.cmake`, [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) "x64" | works, same game state as Linux |
+| Windows x64 (`p3pc.exe`, 64-bit guest-memory model) | `cmake/toolchain-win64.cmake`, cross build on Linux below, or [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) "x64" on Windows | works, same game state as Linux; the main target |
+| Windows i386 (`p3pc.exe`) | `cmake/toolchain-win32.cmake`, below, or [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) | works, same game state as Linux |
+| Linux i386 (`p3pc`) | clang 19 with the 32-bit libraries, below | works; the target the routes and the proof matrix use first |
 
 ## What you need
 
 - CMake 3.20+, Ninja, Python 3.11+ and git.
-- clang 19 (the host C compiler for Linux; the Windows builds use llvm-mingw, see below).
-- Linux: the 32-bit multiarch development libraries for SDL3 and FFmpeg (`/usr/lib/i386-linux-gnu`: `libSDL3.so`, `libavcodec.so`, `libavutil.so`,
-  `libswscale.so`) and the 32-bit glibc (`libc6-dev-i386`). Debian trixie works; `ci/Dockerfile` is the image the maintainers build in.
-- Windows: Git for Windows, llvm-mingw, SDL3 and FFmpeg DLLs: `tools/p3/win/setup.sh` fetches and builds them ([docs/p3/WINDOWS.md](docs/p3/WINDOWS.md)).
+- clang 19 (the host C compiler for the Linux build).
+- Linux build: the 32-bit multiarch development libraries for SDL3 and FFmpeg (`/usr/lib/i386-linux-gnu`: `libSDL3.so`, `libavcodec.so`, `libavutil.so`,
+  `libswscale.so`) and the 32-bit glibc (`libc6-dev-i386`). Debian 13 "trixie" works.
+- Windows builds: **llvm-mingw 20261006** (UCRT; its clang/lld place the `.ps2ram` section) and SDL3 3.2.10 and FFmpeg 7.1.1 built for the target (headers, import libraries, DLLs):
+  `sh ci/win32/build_deps.sh <prefix> <llvm-mingw> [x86_64-w64-mingw32]` makes them (`/opt/p4win32` for i686, `/opt/p4win64` for x86_64: the defaults of `P4_WIN32_PREFIX` and
+  `P4_WIN64_PREFIX`; it downloads the two source tarballs, checks their sha256 and applies `ci/ffmpeg-7.1.1-hca-window-alignment.patch`).
+- **All of it in one image:** `ci/Dockerfile` is the image the maintainers build in (Debian trixie with the Linux i386 libraries, llvm-mingw in `/opt/llvm-mingw`, the SDL3 / FFmpeg builds
+  in `/opt/p4win32` and `/opt/p4win64`, Wine to run the Windows executables headless). `docker build -t p4pc-ci ci/` (an hour, 15 GB), then run the commands below in it
+  (`docker run --rm -it -v "$PWD":/work -w /work p4pc-ci bash`).
 - The two **RenderWare inputs** below, for a build that can draw.
 
-## Linux
+## The RenderWare inputs
+
+The decompilation has no clean bodies for the RenderWare graphics library. Orpheus gets them from two read-only checkouts that are build inputs and are never committed here
+(docs/p3/M2-REPORT.md says how the Persona 4 library is bound to Persona 3 through the twin map). Both repositories are public; use exactly these commits:
+
+| Input | Repository | Commit |
+|---|---|---|
+| `P3_P4RW_DECOMP`: the Persona 4 decompilation (the library's units) | [Raikaru/Persona4-Decompilation](https://github.com/Raikaru/Persona4-Decompilation) | `18016afe60c6c73bdc5d0c72177a29c6f25878c6` |
+| `P3_P4RW_IZANAGI`: Izanagi (its mirror tools, configuration, overrides and headers build the library) | [Raikaru/Izanagi](https://github.com/Raikaru/Izanagi) | `5aea509f6fc47167f1119f420d34b235dd32b802` ("Update to upstream c070edcb0fa7") |
 
 ```sh
-git clone --recurse-submodules <this repository> orpheus && cd orpheus
-# an existing clone: git submodule update --init decomp
-cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=clang \
-      -DP3_P4RW_DECOMP=<Persona 4 decomp at the pin> -DP3_P4RW_IZANAGI=<Izanagi checkout> -DP3_RWCLEAN_IZANAGI=<Izanagi checkout at the rwclean pin>
+git clone https://github.com/Raikaru/Persona4-Decompilation.git p4decomp
+mkdir p4pin && git -C p4decomp archive 18016afe60c6c73bdc5d0c72177a29c6f25878c6 | tar -x -C p4pin
+git clone https://github.com/Raikaru/Izanagi.git izanagi
+mkdir izroot && git -C izanagi archive 5aea509f6fc47167f1119f420d34b235dd32b802 | tar -x -C izroot
+```
+
+Izanagi's clean-room RenderWare layer (the math and the `plcore` subsystems, [docs/p3/RWCLEAN.md](docs/p3/RWCLEAN.md)) needs no checkout: its 19 pinned files are in
+[third_party/izanagi-rwclean](third_party/izanagi-rwclean/README.md) (the Izanagi commit they come from is not in the public history), and CMake verifies them against
+`config/rwclean_pin.txt` at every configure. `-DP3_RW_CLEAN=none` builds without the layer; `-DP3_RWCLEAN_IZANAGI=<checkout at the pin>` takes the files from a checkout instead.
+
+Without the two inputs the build links, but the RenderWare functions that Persona 3 has no body for stay logged traps and the game cannot draw.
+
+## Linux i386
+
+```sh
+git clone --recurse-submodules https://github.com/Raikaru/Orpheus.git orpheus       # the decomp is the `decomp` submodule (an existing clone: git submodule update --init decomp)
+cmake -S orpheus -B build -G Ninja -DCMAKE_C_COMPILER=clang \
+      -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot
 ninja -C build p3pc          # at most 2 parallel compiles on a small machine: ninja -j2
 P4PC_ISO=/path/to/disc.iso build/p3pc
 ```
 
-Configuration takes a few minutes on a Windows-mounted checkout (the decomp is globbed). The first build compiles the whole mirror (~375 decomp units and
-~150 platform sources). Build in a directory on the Linux file system, not under `/mnt/c`.
+The first build compiles the whole mirror (~375 decomp units and ~150 platform sources): 10 to 15 minutes at `-j2`, and the configure takes a few minutes on a Windows-mounted checkout (the decomp is
+globbed). Build in a directory on the Linux file system, not under `/mnt/c`.
 
-## The RenderWare inputs
+## Windows x64 and i386, cross-built on Linux
 
-The decompilation has no clean bodies for the RenderWare graphics library. Orpheus gets them from two read-only checkouts that are build inputs and are never
-committed here (docs/p3/M2-REPORT.md says how the Persona 4 library is bound to Persona 3 through the twin map):
+In the image above, or anywhere llvm-mingw 20261006 is in `/opt/llvm-mingw` and the DLL prefixes are in `/opt/p4win64` and `/opt/p4win32`. The toolchain file picks the compiler
+(`P4PC_LLVM_MINGW` moves llvm-mingw); the result is `build-win64/p3pc.exe` (64-bit) and `build-win32/p3pc.exe` (32-bit), and the DLLs it loads are the prefix's `bin/`
+(`SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll`):
 
 ```sh
-git -C <Persona4-Decompilation> archive 18016afe60c6c73bdc5d0c72177a29c6f25878c6 | tar -x -C ~/p4pin    # the pinned Persona 4 decompilation
-cmake ... -DP3_P4RW_DECOMP=$HOME/p4pin -DP3_P4RW_IZANAGI=<Izanagi checkout>
+cmake -S orpheus -B build-win64 -G Ninja -DCMAKE_TOOLCHAIN_FILE=$PWD/orpheus/cmake/toolchain-win64.cmake -DP4_WIN64_PREFIX=/opt/p4win64 \
+      -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot
+ninja -C build-win64 p3pc            # about 25 minutes cold at -j2: the x64 model rewrites every unit of the mirror
+
+cmake -S orpheus -B build-win32 -G Ninja -DCMAKE_TOOLCHAIN_FILE=$PWD/orpheus/cmake/toolchain-win32.cmake -DP4_WIN32_PREFIX=/opt/p4win32 \
+      -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot
+ninja -C build-win32 p3pc
 ```
 
-- `P3_P4RW_DECOMP`: [Raikaru/Persona4-Decompilation](https://github.com/Raikaru/Persona4-Decompilation) at the commit above.
-- `P3_P4RW_IZANAGI`: a checkout of [Raikaru/Izanagi](https://github.com/Raikaru/Izanagi) (its mirror tools, configuration, overrides and headers build the library;
-  the build uses commit `eedf6b8f750dabc7435e74cb846d1788c84c8c37`).
-- `P3_RWCLEAN_IZANAGI` (optional): an Izanagi checkout at the commit in `config/rwclean_pin.txt`, for the clean-room RenderWare layer (math and the
-  `plcore` subsystems; [docs/p3/RWCLEAN.md](docs/p3/RWCLEAN.md)). `-DP3_RW_CLEAN=none` builds without it.
+Run the result under Wine (`wine p3pc.exe` beside the four DLLs, `P4PC_GL_API=gl`, see [docs/p3/REMOTE.md](docs/p3/REMOTE.md) "Windows exes under Wine"), or copy the folder to Windows.
+Building natively on Windows (Git Bash, MSYS2, llvm-mingw) is in [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) (`tools/p3/win/setup.sh`, `build.sh`).
 
-Without the first two the build links, but the RenderWare functions that Persona 3 has no body for stay logged traps and the game cannot draw.
+## Release builds
+
+A release package is built from a clean clone of the commit that is tagged, the same way, with the release named at configure time: `P4PC_BUILD_VERSION=v0.1.0 cmake ...` (the other
+builds say `v0.1.0`-less: the version is the newest `vX.Y.Z` tag that is reachable, else this variable, else empty; the update check compares it with the newest release,
+[docs/platform/diagnostics.md](docs/platform/diagnostics.md)). `-DCMAKE_BUILD_TYPE` is not used: the flags are the port's own and are the same for every build, and there are
+no debug or trace options in a build unless one of the options below is given. [docs/RELEASING.md](docs/RELEASING.md) has the rest (packaging, tests, the GitHub release).
 
 ## Options
 
@@ -58,7 +96,7 @@ Without the first two the build links, but the RenderWare functions that Persona
   bug hunt, not a supported way to play.
 - `-DP4_RETAIL=/path/to/SLUS_216.21` additionally checks your executable against `config/retail_fnptr_words.txt` (SHA-256 `d1b163eb...`; only addresses are in
   that file).
-- `-DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-win32.cmake` or `cmake/toolchain-win64.cmake`: the Windows builds.
+- `-DP3_RW_CLEAN=none` builds without Izanagi's clean RenderWare layer (the Persona 4 library keeps the math).
 
 ## Regenerating inputs
 

@@ -2,7 +2,7 @@
 
 Izanagi supports Windows x64, Linux x86_64 and aarch64, macOS arm64 and x86_64,
 and Android arm64. See [BUILDING.md](../BUILDING.md) for the supported build
-paths and [README.md](../README.md#building-and-running) for available packages. i386 builds
+paths and [README.md](../README.md#download-and-play) for the release packages. i386 builds
 are retained for development and testing; they are not the default player.
 
 The game uses 32-bit guest addresses even on 64-bit hosts. Guest records and
