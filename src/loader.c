@@ -25,6 +25,7 @@ static int usage(const char *argv0)
         {"", "play; the first run asks for your disc image"},
         {"<" P4_GAME_ELF ">", "start from an extracted game executable instead"},
         {"--import-save FILE_OR_FOLDER [--slot N]", "copy a PS2 save into the game's memory card"},
+        {"--version", "print the release and the commit this build came from"},
         {"--help", "this text"},
     };
     const char *program = argv0 != NULL && *argv0 ? argv0 : "p3pc";
@@ -36,16 +37,14 @@ static int usage(const char *argv0)
     for (size_t i = 0; i < sizeof rows / sizeof rows[0]; i++) {
         fprintf(stdout, "  %s %-40s %s\n", program, rows[i][0], rows[i][1]);
     }
-    fprintf(stdout, "\nThe disc image is `iso` under [game] in p4pc.ini (or the P4PC_ISO environment variable).\n");
+    fprintf(stdout, "\nThe disc image is `iso` under [game] in orpheus.ini (or the P4PC_ISO environment variable).\n");
     return 0;
 }
 
-/* argv[1] is a help spelling. A byte loop: the game's own strcmp is the retail one, not for port startup. */
-static int is_help(const char *arg)
+/* arg is one of the spellings. A byte loop: the game's own strcmp is the retail one, not for port startup. */
+static int arg_is(const char *arg, const char *const *spellings, size_t count)
 {
-    static const char *const spellings[] = {"--help", "-h", "/?"};
-
-    for (size_t i = 0; i < sizeof spellings / sizeof spellings[0]; i++) {
+    for (size_t i = 0; i < count; i++) {
         const char *a = arg, *b = spellings[i];
         while (*a != '\0' && *a == *b) {
             a++;
@@ -56,8 +55,32 @@ static int is_help(const char *arg)
     return 0;
 }
 
+static int is_help(const char *arg)
+{
+    static const char *const spellings[] = {"--help", "-h", "/?"};
+
+    return arg_is(arg, spellings, sizeof spellings / sizeof spellings[0]);
+}
+
+static int is_version(const char *arg)
+{
+    static const char *const spellings[] = {"--version", "-V"};
+
+    return arg_is(arg, spellings, sizeof spellings / sizeof spellings[0]);
+}
+
+/* The release and the commit this build came from (the same words as the first line of orpheus.log and a bug report need). */
+static int print_version(void)
+{
+    const char *release = p4_build_version();
+
+    fprintf(stdout, "Orpheus %s (commit %s)\n", release != NULL && release[0] != '\0' ? release : "(a build between releases)", p4_build_id());
+    return 0;
+}
+
 int main(int argc, char **argv) {
     if (argc > 1 && is_help(argv[1])) return usage(argv[0]);
+    if (argc > 1 && is_version(argv[1])) return print_version();
     if (p4_os_restart_init(argc, argv) != 0) return 1;
     p4_os_crash_build_set(p4_build_id()); /* the native crash report names the build */
     int import_status = p4save_import_cli(argc, argv);

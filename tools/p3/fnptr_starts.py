@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 CANDIDATES = [
     os.environ.get("P3_ELF", ""),
+    str(Path.home() / ".local/share/Orpheus/Persona3FES/SLUS_216.21"),
     str(Path.home() / ".local/share/p3pc/Persona3FES/SLUS_216.21"),
 ]
 

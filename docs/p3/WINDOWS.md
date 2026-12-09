@@ -8,13 +8,13 @@ walks on the NVIDIA GPU of the PC it was written on (M4 start: [status](#status)
 
 Unzip `p3pc-win32-<version>.zip` (`<dist>/` for the zip made here; never part of the repository) and double-click `p3pc.exe`. The first run asks for
 the disc image (`Shin Megami Tensei - Persona 3 FES (USA).iso`, serial SLUS-21621, 4,594,302,976 bytes), checks it, remembers the path in
-`%APPDATA%\p3pc\Persona3FES\p4pc.ini` and extracts `SLUS_216.21` beside it. `README.txt` in the zip lists the controls (keyboard defaults and controller:
-[input](../platform/input.md)); settings, saves and logs are under `%APPDATA%\p3pc\Persona3FES\`:
+`%APPDATA%\Orpheus\Persona3FES\orpheus.ini` and extracts `SLUS_216.21` beside it. `README.txt` in the zip lists the controls (keyboard defaults and controller:
+[input](../platform/input.md)); settings, saves and logs are under `%APPDATA%\Orpheus\Persona3FES\`:
 
 | File | What |
 | --- | --- |
-| `p4pc.ini` | settings ([settings](../platform/settings.md)); `[game] iso` is the disc |
-| `p4pc.log`, `p4pc.prev.log`, `p4pc.unclean.log` | the log of this run and the last, and of a last one that did not end by itself |
+| `orpheus.ini` | settings ([settings](../platform/settings.md)); `[game] iso` is the disc |
+| `orpheus.log`, `orpheus.prev.log`, `orpheus.unclean.log` | the log of this run and the last, and of a last one that did not end by itself |
 | `save\mc0\BASLUS-21621Save0\` | the memory card the game writes (a fixture tar of this folder is how the tests start from a save) |
 | `shadercache\` | the GL driver's program binaries |
 

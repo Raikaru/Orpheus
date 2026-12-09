@@ -9,21 +9,21 @@ is for a player run (no test, capture or headless switch); a test or a gate sees
 
 | | Folder | Files |
 |---|---|---|
-| Windows | `%APPDATA%\p4pc\Persona4\` | `p4pc.log`, `p4pc.prev.log`, `p4pc.unclean.log`, `p4pc.ini` |
-| Linux | `~/.local/share/p4pc/Persona4/` | the same, and `p4pc-crash.log` |
-| macOS | `~/Library/Application Support/p4pc/Persona4/` | the same, and `p4pc-crash.log` |
+| Windows | `%APPDATA%\Orpheus\Persona3FES\` | `orpheus.log`, `orpheus.prev.log`, `orpheus.unclean.log`, `orpheus.ini` |
+| Linux | `~/.local/share/Orpheus/Persona3FES/` | the same, and `p4pc-crash.log` |
+| macOS | `~/Library/Application Support/Orpheus/Persona3FES/` | the same, and `p4pc-crash.log` |
 | Android | the app's private files folder, reached by **Export logs** (below) | `boot.log`, `boot.prev.log`, `boot.unclean.log`, `p4pc-crash.log` |
 
-- `p4pc.log` (Android: `boot.log`) is the current or last run. It is **not** truncated by the next start any more: the run before it is kept as
-  `p4pc.prev.log`, and a run that did not end with the `p4diag: clean exit` line (a crash, a kill, a power cut) is also copied to
-  `p4pc.unclean.log`, which the next clean run does not replace. A crash followed by a restart therefore does not lose the crash's log.
-- A native crash report is in `p4pc-crash.log` on Linux, macOS and Android; on Windows the report is in `p4pc.log` (the last lines before the end).
+- `orpheus.log` (Android: `boot.log`) is the current or last run. It is **not** truncated by the next start any more: the run before it is kept as
+  `orpheus.prev.log`, and a run that did not end with the `p4diag: clean exit` line (a crash, a kill, a power cut) is also copied to
+  `orpheus.unclean.log`, which the next clean run does not replace. A crash followed by a restart therefore does not lose the crash's log.
+- A native crash report is in `p4pc-crash.log` on Linux, macOS and Android; on Windows the report is in `orpheus.log` (the last lines before the end).
   Every report starts with the `p4pc: context:` line: the build, the area and the time of the run it is from.
 - The logs never include a path of yours in the lines the game adds for diagnostics (the profile folder and the user name are replaced). Lines
   from before (such as the one naming the settings file) can still hold your user name: look before you post a log in public.
 
-**Windows, Linux, macOS:** open the folder (Windows: press Win+R, paste `%APPDATA%\p4pc\Persona4\`), and attach `p4pc.log`, and
-`p4pc.prev.log` or `p4pc.unclean.log` or `p4pc-crash.log` if the problem was in an earlier run. `p4pc --help` prints the folder.
+**Windows, Linux, macOS:** open the folder (Windows: press Win+R, paste `%APPDATA%\Orpheus\Persona3FES\`), and attach `orpheus.log`, and
+`orpheus.prev.log` or `orpheus.unclean.log` or `p4pc-crash.log` if the problem was in an earlier run. `p4pc --help` prints the folder.
 
 **Android:** open the app (the first screen) and tap **Export logs (for a bug report)**. The system's file dialog asks where to save one zip
 (for example Downloads); attach that zip. After a crash the app offers it directly. The zip holds the logs, the settings without any path, and
@@ -100,10 +100,10 @@ nothing opens while you play, and nothing is sent anywhere.
 
 | | Where the notice is | Where the zip goes |
 |---|---|---|
-| Windows, Linux, macOS | the in-game **Config** has a **SUPPORT** row that reads **NEW** while a crash report is waiting (and while a newer release exists); the log's first lines say so too | `crash-reports/` inside the profile folder in the table above, e.g. `%APPDATA%\p4pc\Persona4\crash-reports\` |
+| Windows, Linux, macOS | the in-game **Config** has a **SUPPORT** row that reads **NEW** while a crash report is waiting (and while a newer release exists); the log's first lines say so too | `crash-reports/` inside the profile folder in the table above, e.g. `%APPDATA%\Orpheus\Persona3FES\crash-reports\` |
 | Android | a banner at the top of the launcher (not a dialog): **Save crash report** / **Dismiss**; it appears after a native crash (`p4pc-crash.log`) | wherever you choose in the system file dialog (Downloads, for example); **Export logs** is the same zip at any time |
 
-On the desktop open **Config > SUPPORT**: **Save crash report** writes `p4pc-report-YYYYMMDD-HHMMSS.zip`, the page then names the file, **Open report folder** shows the
+On the desktop open **Config > SUPPORT**: **Save crash report** writes `orpheus-report-YYYYMMDD-HHMMSS.zip`, the page then names the file, **Open report folder** shows the
 folder in your file manager, and **Dismiss crash notice** hides the mark until the next crash. Saving a report also clears the notice. Attach the zip to a new issue
 at <https://github.com/Raikaru/Izanagi/issues> and say what you were doing.
 
@@ -111,32 +111,32 @@ The zip holds (the same as Android's **Export logs**, with the desktop's own log
 
 - `report.txt`: when it was made, the release version and build id, and the facts from the log's header, so nobody has to open a log: the operating system, the CPU,
   the graphics card, its driver and the GL version, the display, the effective settings.
-- `p4pc.log`, `p4pc.prev.log`, `p4pc.unclean.log` and, on Linux and macOS, `p4pc-crash.log` (Android: `boot.log`, `boot.prev.log`, `boot.unclean.log`, `p4pc-crash.log`
+- `orpheus.log`, `orpheus.prev.log`, `orpheus.unclean.log` and, on Linux and macOS, `p4pc-crash.log` (Android: `boot.log`, `boot.prev.log`, `boot.unclean.log`, `p4pc-crash.log`
   and `device.txt`), the end of each (at most 2 MiB; a note says when the start is left out). Your home folder and user name are replaced by `~` and `<user>`.
-- `p4pc.ini`, the settings, without the value of any key that names a path (the disc image, folders) and without the private Golden key (`hca_key`).
-- `mods.txt`: the names of the installed mods and packs (names only; which are enabled is in `p4pc.ini`).
+- `orpheus.ini`, the settings, without the value of any key that names a path (the disc image, folders) and without the private Golden key (`hca_key`).
+- `mods.txt`: the names of the installed mods and packs (names only; which are enabled is in `orpheus.ini`).
 - `dumps/*.dmp`, any crash dump found in the profile folder. The game writes none today: the native report is the text in `p4pc-crash.log` (Linux, macOS, Android) or
-  at the end of `p4pc.log` (Windows).
+  at the end of `orpheus.log` (Windows).
 
 It **never** holds the disc image, the game executable or extracted game files. **Saves** are left out unless you turn on **Include my saves** (the page's toggle,
 off every time you start the game); then the memory card files are added under `saves/`, and `report.txt` says so.
 
-How the notice works: a run that does not end with the `p4diag: clean exit` line leaves `p4pc.unclean.log` (the previous section); the newest crash file's time is
-compared with the one saved in `p4pc.report.ack` (written when you save or dismiss). A newer crash makes the notice appear again. The code is
+How the notice works: a run that does not end with the `p4diag: clean exit` line leaves `orpheus.unclean.log` (the previous section); the newest crash file's time is
+compared with the one saved in `orpheus.report.ack` (written when you save or dismiss). A newer crash makes the notice appear again. The code is
 `src/platform/diag/p4report.c` (the zip, the redaction, the notice), `src/platform/config/support_page.c` (the page) and, for Android, `P4Launcher.java` with `LogExport.java`.
 
 ## Update check
 
 The game can tell you when a newer release is out; there is no store that would. It is **opt-in: off by default**, and while it is off the game never connects.
 
-- **Turn it on:** the **Check for updates** toggle in **Config > SUPPORT**, or `[updates] check = 1` in `p4pc.ini`, or `P4PC_UPDATE_CHECK=1`. (An `p4pc.ini` written by an
+- **Turn it on:** the **Check for updates** toggle in **Config > SUPPORT**, or `[updates] check = 1` in `orpheus.ini`, or `P4PC_UPDATE_CHECK=1`. (An `orpheus.ini` written by an
   earlier build that says `check = 1` keeps checking; set it to `0` to stop.)
 - **What it does once on:** one HTTPS request to `https://api.github.com/repos/Raikaru/Orpheus/releases/latest`, at most once a day (an attempt that got no answer, such
   as being offline, is tried again after three hours). The newest release tag is compared with this build's release (`p4_build_version`: the newest `vX.Y.Z` tag below the
   build's commit). A newer one shows as **v0.1.x is available** with the release address; nothing is downloaded or installed. A prerelease or a draft is never offered. A
   build with no release number (a build made outside git) never asks.
 - **Where it shows:** **Config > SUPPORT** (the root row reads **NEW**), with **Open release page**, **Check for updates now** and the **Check for updates** toggle. The last answer is
-  remembered in `p4pc.update`, and with no network nothing is shown and nothing is reported.
+  remembered in `orpheus.update`, and with no network nothing is shown and nothing is reported.
 - **Check for updates now** is yours to press whatever the setting says; it is the only request a player who left the check off ever makes, and only when pressed.
 - **How:** it never blocks the game: a background thread, cancelled when the game exits. Windows asks through WinHTTP (loaded from the system folder when the check runs, so the
   program links no network library); Linux starts the system `curl` (a fixed command line, no shell; with no `curl` the check is silently skipped). Only a player run of the game
@@ -149,8 +149,8 @@ The game can tell you when a newer release is out; there is no store that would.
 - **The only network request** is the opt-in update check above: a `GET` to `api.github.com` carrying a fixed `User-Agent` (`Orpheus-update-check`), the GitHub API's version and
   accept headers, and what any HTTPS request shows a server, your network address, which GitHub sees for every visitor. No cookie (the Windows request disables them), no
   identifier, no build or version of yours, no settings. The answer is read and kept as three lines (time, whether it answered, the release tag).
-- **Local files** (all in the profile folder): `p4pc.log` and its siblings (with your user name and home folder already replaced in the lines the game adds, see above),
-  `p4pc.report.ack` (the time of the crash you have dealt with), `p4pc.update` (the last answer) and `crash-reports/` (the zips you saved). Delete any of them whenever you like.
+- **Local files** (all in the profile folder): `orpheus.log` and its siblings (with your user name and home folder already replaced in the lines the game adds, see above),
+  `orpheus.report.ack` (the time of the crash you have dealt with), `orpheus.update` (the last answer) and `crash-reports/` (the zips you saved). Delete any of them whenever you like.
 
 ## Reporting a problem
 

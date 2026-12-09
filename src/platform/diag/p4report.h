@@ -1,8 +1,8 @@
 /* Crash reports (docs/platform/diagnostics.md): after a run that did not end by itself, the player can save one zip with everything a bug report needs.
  *
- * A run that ends without the clean-exit line leaves p4pc.unclean.log (src/platform/config/p4iso.c); a native crash also leaves p4pc-crash.log (Linux, macOS)
+ * A run that ends without the clean-exit line leaves orpheus.unclean.log (src/platform/config/p4iso.c); a native crash also leaves p4pc-crash.log (Linux, macOS)
  * and, where a dump was written, a *.dmp. The newest of those is the "crash stamp"; the notice is pending until the player saves a report or dismisses it
- * (the acknowledged stamp is kept in p4pc.report.ack beside the settings). Nothing is sent anywhere and no window opens: the in-game Config offers it
+ * (the acknowledged stamp is kept in orpheus.report.ack beside the settings). Nothing is sent anywhere and no window opens: the in-game Config offers it
  * (src/platform/config/support_page.c) and the zip goes to <profile>/crash-reports/. The zip holds report.txt (version, build, system, graphics card and
  * driver, as the log's own header says), the logs (the end of each, redacted of the user's folder and name), the settings without the lines that name a
  * path or hold a private key, the mod list, and any dump. Never the disc image; the saves only when the caller asks (include_saves).
@@ -15,11 +15,11 @@
 #include <stdint.h>
 
 #define P4REPORT_FOLDER "crash-reports"
-#define P4REPORT_ACK "p4pc.report.ack"
+#define P4REPORT_ACK "orpheus.report.ack"
 #define P4REPORT_LOG_TAIL (2u << 20) /* a log longer than this is cut to its end */
 
 typedef struct P4ReportOptions {
-    const char *profile_dir;          /* the folder of p4pc.ini and the logs (required) */
+    const char *profile_dir;          /* the folder of orpheus.ini and the logs (required) */
     const char *mods_dir, *packs_dir; /* listed by name when set */
     const char *save_dir;             /* the memory card folder: read only when include_saves is set */
     int include_saves;                /* 0 by default: saves are the player's own and are never in a report unless they ask */

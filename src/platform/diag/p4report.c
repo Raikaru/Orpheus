@@ -12,7 +12,7 @@
 
 /* ---- the crash stamp and the acknowledgement ---- */
 
-static const char *const kCrashFiles[] = {"p4pc.unclean.log", "p4pc-crash.log"};
+static const char *const kCrashFiles[] = {"orpheus.unclean.log", "p4pc-crash.log"};
 
 static int join(char *out, size_t cap, const char *dir, const char *name)
 {
@@ -631,7 +631,7 @@ static int fail(char *error, size_t cap, const char *why)
 
 int p4report_create(const P4ReportOptions *o, char *zip_path, size_t cap, char *error, size_t error_cap)
 {
-    static const char *const logs[] = {"p4pc.log", "p4pc.prev.log", "p4pc.unclean.log", "p4pc-crash.log"};
+    static const char *const logs[] = {"orpheus.log", "orpheus.prev.log", "orpheus.unclean.log", "p4pc-crash.log"};
     char dir[1200], path[1300], part[1320], when[64], stamp[32], logpath[1300], facts[16384], mods[16384];
     char *report, *red;
     const size_t tail = o != NULL && o->log_tail > 0 ? o->log_tail : P4REPORT_LOG_TAIL;
@@ -659,8 +659,8 @@ int p4report_create(const P4ReportOptions *o, char *zip_path, size_t cap, char *
     clock_text(now, when, sizeof when, &tm);
     strftime(stamp, sizeof stamp, "%Y%m%d-%H%M%S", &tm);
     for (attempt = 1;; attempt++) {
-        int n = attempt == 1 ? snprintf(path, sizeof path, "%s/p4pc-report-%s.zip", dir, stamp)
-                             : snprintf(path, sizeof path, "%s/p4pc-report-%s-%d.zip", dir, stamp, attempt);
+        int n = attempt == 1 ? snprintf(path, sizeof path, "%s/orpheus-report-%s.zip", dir, stamp)
+                             : snprintf(path, sizeof path, "%s/orpheus-report-%s-%d.zip", dir, stamp, attempt);
 
         if (n <= 0 || (size_t)n >= sizeof path || attempt > 99) {
             return fail(error, error_cap, "cannot name the report");
@@ -678,7 +678,7 @@ int p4report_create(const P4ReportOptions *o, char *zip_path, size_t cap, char *
     for (int k = 0; k < 2; k++) {
         char *head;
 
-        if (join(logpath, sizeof logpath, o->profile_dir, k == 0 ? "p4pc.unclean.log" : "p4pc.log") == 0 && (head = read_head(logpath, 64u << 10, &len)) != NULL) {
+        if (join(logpath, sizeof logpath, o->profile_dir, k == 0 ? "orpheus.unclean.log" : "orpheus.log") == 0 && (head = read_head(logpath, 64u << 10, &len)) != NULL) {
             if (len > 0) {
                 header_facts(head, len, facts, sizeof facts);
             }
@@ -732,7 +732,7 @@ int p4report_create(const P4ReportOptions *o, char *zip_path, size_t cap, char *
     for (size_t i = 0; i < sizeof logs / sizeof logs[0]; i++) {
         add_text_file(z, logs[i], o->profile_dir, logs[i], tail, 0);
     }
-    add_text_file(z, "p4pc.ini", o->profile_dir, "p4pc.ini", 1u << 20, 1);
+    add_text_file(z, "orpheus.ini", o->profile_dir, "orpheus.ini", 1u << 20, 1);
 
     mods[0] = '\0';
     list_folder(mods, sizeof mods, "mods folder:", o->mods_dir);

@@ -1,6 +1,6 @@
 /* The player's settings (docs/platform/settings.md).
  *
- * A plain INI file, `p4pc.ini`, in the platform's per-user data folder (SDL_GetPrefPath("p4pc", "Persona4"): %APPDATA% on Windows, ~/.local/share on
+ * A plain INI file, `orpheus.ini`, in the platform's per-user data folder (SDL_GetPrefPath("Orpheus", "Persona3FES"): %APPDATA% on Windows, ~/.local/share on
  * Linux, ~/Library/Application Support on macOS, the app's files directory on Android and iOS), or the file named by P4PC_CONFIG (P4PC_CONFIG=none: no file at all,
  * which is how the tests run). Every setting has a built-in default that keeps the renderer gates exact (a 640x448 window drawn directly, scale 1, no
  * file), and an environment variable that overrides the file, so a test or a launch script never depends on what a player saved.

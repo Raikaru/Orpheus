@@ -37,6 +37,7 @@ ROOT = HERE.parent.parent
 WIDE_SHIFTS = {"dsll", "dsrl", "dsra", "dsll32", "dsrl32", "dsra32", "dsllv", "dsrlv", "dsrav"}
 WIDE_ARITH = {"daddu", "dadd", "dsubu", "dsub"}
 DEFAULT_ELF = [os.environ.get("P3_ELF", ""),
+               str(Path.home() / ".local/share/Orpheus/Persona3FES/SLUS_216.21"),
                str(Path.home() / ".local/share/p3pc/Persona3FES/SLUS_216.21")]
 
 

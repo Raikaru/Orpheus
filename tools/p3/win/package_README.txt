@@ -18,9 +18,9 @@ Controls (keyboard; a game controller works too, the first one found)
     F11 or Alt+Enter: fullscreen          Closing the window quits.
 The window can be resized. Keys, video and audio settings are in the settings file (below).
 
-Where things are (open %APPDATA%\p3pc\Persona3FES in Explorer)
-    p4pc.ini     settings (the disc path, window size, key bindings, vsync, resolution ...)
-    p4pc.log     the log of the last run (p4pc.prev.log: the one before); send it with a bug report
+Where things are (open %APPDATA%\Orpheus\Persona3FES in Explorer)
+    orpheus.ini     settings (the disc path, window size, key bindings, vsync, resolution ...)
+    orpheus.log     the log of the last run (orpheus.prev.log: the one before); send it with a bug report
     save\mc0\    the PS2 memory card the game saves to
     SLUS_216.21  the game executable read from your disc (do not share it)
 

@@ -269,7 +269,7 @@ static SDL_Window *createHiddenWindow(int width, int height, SDL_WindowFlags fla
     SDL_Window *window = NULL;
 
     if (!props) return NULL;
-    if (SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "Persona 4 PC") &&
+    if (SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "Orpheus") &&
         SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, width) &&
         SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, height) &&
         SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, -32000) &&
@@ -345,10 +345,10 @@ int p4pc_pad_sdl_init(void)
         if (hidden != NULL && hidden[0] == '1') {
             sWindow = createHiddenWindow(video->width, video->height, flags);
         } else {
-            sWindow = p4gl_api_create_window("Persona 4 PC", video->width, video->height, flags);
+            sWindow = p4gl_api_create_window("Orpheus", video->width, video->height, flags);
         }
 #else
-        sWindow = p4gl_api_create_window("Persona 4 PC", video->width, video->height, flags);
+        sWindow = p4gl_api_create_window("Orpheus", video->width, video->height, flags);
 #endif
         if (sWindow != NULL && video->fullscreen && !(hidden != NULL && hidden[0] == '1')) {
             SDL_HideCursor();

@@ -68,9 +68,9 @@ static void settings_path(char *out, size_t cap)
         return;
     }
     {
-        char *pref = SDL_GetPrefPath("p3pc", "Persona3FES");
+        char *pref = SDL_GetPrefPath("Orpheus", "Persona3FES");
 
-        snprintf(out, cap, "%sp4pc.ini", pref != NULL ? pref : "");
+        snprintf(out, cap, "%sorpheus.ini", pref != NULL ? pref : "");
         SDL_free(pref);
     }
 }
@@ -108,7 +108,7 @@ static int ask(char *out, size_t cap)
     static const SDL_DialogFileFilter filters[] = {{"Disc images (*.iso)", "iso;ISO"}, {"All files", "*"}};
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-        show_problem("There is no disc image set and no dialog can be shown. Set the P4PC_ISO environment variable, or `iso` under [game] in p4pc.ini, to the path of your Persona 3 FES (USA) disc image.");
+        show_problem("There is no disc image set and no dialog can be shown. Set the P4PC_ISO environment variable, or `iso` under [game] in orpheus.ini, to the path of your Persona 3 FES (USA) disc image.");
         return -1;
     }
     for (;;) {
@@ -206,7 +206,7 @@ static int extract_elf(const char *iso, char *elf, size_t cap)
     return 0;
 }
 
-/* "<dir>/p4pc.log" with `tag` before the extension: "<dir>/p4pc.prev.log". 0, or -1 when it does not fit. */
+/* "<dir>/orpheus.log" with `tag` before the extension: "<dir>/orpheus.prev.log". 0, or -1 when it does not fit. */
 static int sibling_log(const char *path, const char *tag, char *out, size_t cap)
 {
     const char *slash = strrchr(path, '/'), *back = strrchr(path, '\\'), *dot = strrchr(path, '.');
@@ -303,11 +303,11 @@ void p4iso_player_log(void)
     if (slash == NULL) {
         return;
     }
-    snprintf(slash + 1, sizeof path - (size_t)(slash + 1 - path), "p4pc.log");
+    snprintf(slash + 1, sizeof path - (size_t)(slash + 1 - path), "orpheus.log");
 #ifndef _WIN32
     p4_os_setenv("P4PC_LOG_FILE", path, 1);
 #endif
-    /* The previous run's log is kept as p4pc.prev.log (and p4pc.unclean.log when it did not end by itself); when that fails the log is truncated as before. */
+    /* The previous run's log is kept as orpheus.prev.log (and orpheus.unclean.log when it did not end by itself); when that fails the log is truncated as before. */
     (void)p4iso_rotate_log(path);
     if (p4_host_freopen(path, "w", stdout) == NULL) {
         return;

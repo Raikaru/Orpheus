@@ -3,7 +3,7 @@
  * One HTTPS GET of https://api.github.com/repos/Raikaru/Orpheus/releases/latest, at most once a day (a failed attempt, such as being offline, is tried again
  * after three hours), on a background thread the game never waits for, cancelled when the game exits. The request carries no identifier of the player, the
  * machine or the settings (a fixed User-Agent, the GitHub API's accept header); the answer's tag is compared with this build's release version
- * (p4_build_version) and the result is cached in p4pc.update beside the settings, so a run that does not ask still knows. No telemetry. On with
+ * (p4_build_version) and the result is cached in orpheus.update beside the settings, so a run that does not ask still knows. No telemetry. On with
  * `[updates] check = 1` (the in-game Config row, P4PC_UPDATE_CHECK=1); off (the default) it never connects. Offline, or with no curl (Linux, macOS), it is silent: no message, no dialog.
  * The Config page "SUPPORT" (src/platform/config/support_page.c) shows "vX.Y.Z is available" with the release address. Android does the same in the
  * launcher (UpdateCheck.java), because the app has no desktop shell; there is no store to update it.
@@ -17,7 +17,7 @@
 
 #define P4UPDATE_API_URL "https://api.github.com/repos/Raikaru/Orpheus/releases/latest"
 #define P4UPDATE_PAGE_URL "https://github.com/Raikaru/Orpheus/releases/tag/"
-#define P4UPDATE_CACHE "p4pc.update"
+#define P4UPDATE_CACHE "orpheus.update"
 #define P4UPDATE_INTERVAL 86400 /* seconds between two answered checks */
 #define P4UPDATE_RETRY 10800    /* seconds before a failed attempt is made again */
 #define P4UPDATE_BODY_CAP (256 * 1024)

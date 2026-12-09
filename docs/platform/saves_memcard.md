@@ -5,7 +5,7 @@
 ## libmc2 folder-card contract
 
 `src/platform/memcard/ps2_memcard.c` maps port N to `$P4PC_SAVE_DIR/mc<N>`.
-Player launches default to `save/` beside `p4pc.ini`; the shim's standalone default is
+Player launches default to `save/` beside `orpheus.ini`; the shim's standalone default is
 `p4pc_save`. Sockets are opened by CreateSocket. Supported entries are Init, CreateSocket,
 Format, GetInfo, SearchFile, ReadFile, WriteFile, CreateFile, Mkdir, Chdir, CheckAsync,
 Sync and Sync2. Delete, Rename, GetDir and other unsupported entries remain traps.

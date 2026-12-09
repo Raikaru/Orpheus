@@ -363,12 +363,12 @@ void p4cfg_load(void)
         snprintf(sPath, sizeof sPath, "%s", over);
     } else {
 #ifndef P4CFG_CONSOLE
-        char *pref = SDL_GetPrefPath("p3pc", "Persona3FES");
+        char *pref = SDL_GetPrefPath("Orpheus", "Persona3FES");
 
         if (pref == NULL) {
             return;
         }
-        snprintf(sPath, sizeof sPath, "%sp4pc.ini", pref);
+        snprintf(sPath, sizeof sPath, "%sorpheus.ini", pref);
         SDL_free(pref);
 #else
         return; /* The console entry point owns explicit configuration selection. */

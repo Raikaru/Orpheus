@@ -41,18 +41,18 @@ A different hash means a different release or a damaged dump.
 Start `p3pc` with no arguments. It looks for the disc image in this order:
 
 1. the `P4PC_ISO` environment variable,
-2. `iso` under `[game]` in `p4pc.ini`,
+2. `iso` under `[game]` in `orpheus.ini`,
 3. a file picker.
 
-A file that is not the USA disc shows an error and asks again; cancelling quits. Once accepted, the path is saved in `p4pc.ini` and the executable is extracted
+A file that is not the USA disc shows an error and asks again; cancelling quits. Once accepted, the path is saved in `orpheus.ini` and the executable is extracted
 once beside it. **Keep the ISO where it is**: the port reads game files from it on every run.
 
-`p4pc.ini`, the extracted executable, saves (`save/`) and logs (`p4pc.log`) live in the per-user data folder:
+`orpheus.ini`, the extracted executable, saves (`save/`) and logs (`orpheus.log`) live in the per-user data folder:
 
 | Platform | Folder |
 |---|---|
-| Windows | `%APPDATA%\p3pc\Persona3FES\` |
-| Linux | `~/.local/share/p3pc/Persona3FES/` |
+| Windows | `%APPDATA%\Orpheus\Persona3FES\` |
+| Linux | `~/.local/share/Orpheus/Persona3FES/` |
 
 ## Existing PS2 saves
 

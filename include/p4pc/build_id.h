@@ -3,7 +3,7 @@
  * tools/build_id.py writes the one translation unit that defines these (a generated p4_build_id.c in the build's generated directory, listed
  * with the port sources by CMake and by the zig build). The id comes from the source tree and nothing else, never the time or the build
  * directory, so one commit built twice is byte-identical; a dirty tree is reported as such because the commit alone would not reproduce it.
- * It is printed in the first lines of p4pc.log and in every native crash report, so a log or a crash says which build it came from.
+ * It is printed in the first lines of orpheus.log and in every native crash report, so a log or a crash says which build it came from.
  * Outside a git tree (a CI container's checkout, which has no .git) the commit comes from P4PC_BUILD_ID or P4PC_CHECK_SHA, else "unknown". */
 #ifndef P4PC_BUILD_ID_H
 #define P4PC_BUILD_ID_H

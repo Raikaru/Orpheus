@@ -876,7 +876,7 @@ static int progcache_usable(void)
         sProgCache = 0;
         if (p4gl_gl_feature("P4PC_PROGCACHE") && sBinaryFns && (sCaps & P4GL_CAP_PROGRAM_BINARY) != 0) {
             p4gl_glGetIntegerv(GL_NUM_PROGRAM_BINARY_FORMATS, &formats);
-            pref = formats > 0 ? SDL_GetPrefPath("p3pc", "Persona3FES") : NULL;
+            pref = formats > 0 ? SDL_GetPrefPath("Orpheus", "Persona3FES") : NULL;
             if (pref != NULL) {
                 unsigned own = 0;
 
@@ -1583,7 +1583,7 @@ __attribute__((noinline)) static void probe_cache_begin(void)
             return;
         }
     }
-    pref = SDL_GetPrefPath("p3pc", "Persona3FES");
+    pref = SDL_GetPrefPath("Orpheus", "Persona3FES");
     if (pref == NULL) {
         return;
     }

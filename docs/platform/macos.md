@@ -87,8 +87,8 @@ the module list comes from dyld instead of `/proc`, and a restart re-executes `_
 dialogs and paths are SDL3's. Headless runs (`p4_os_headless_env`) use a hidden window, as on Windows: SDL's offscreen driver
 makes GL contexts only on EGL devices, which ANGLE's Metal back end does not offer.
 
-Settings, saves and logs are in `~/Library/Application Support/p4pc/Persona4/` (`SDL_GetPrefPath("p4pc", "Persona4")`):
-`p4pc.ini`, `save/`, `p4pc.log`, `p4pc-crash.log` and the `SLUS_217.82` read from the disc. A no-argument launch (Finder) is the
+Settings, saves and logs are in `~/Library/Application Support/Orpheus/Persona3FES/` (`SDL_GetPrefPath("Orpheus", "Persona3FES")`):
+`orpheus.ini`, `save/`, `orpheus.log`, `p4pc-crash.log` and the `SLUS_217.82` read from the disc. A no-argument launch (Finder) is the
 player path: the disc image is asked for once with the system file dialog ([playing.md](playing.md)).
 
 ## Renderer: OpenGL ES 3.0 on ANGLE's Metal back end

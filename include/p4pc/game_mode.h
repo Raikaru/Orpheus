@@ -1,7 +1,7 @@
 /* Which game the port plays: the PS2 game from the player's disc (the default and primary mode) or Golden mode,
  * built at run time from the player's own Persona 4 Golden (Steam) install (docs/golden_mode/README.md).
  *
- * The mode is `[game] mode` in p4pc.ini (`ps2` or `golden`), overridden by P4PC_MODE. It is read once, on the
+ * The mode is `[game] mode` in orpheus.ini (`ps2` or `golden`), overridden by P4PC_MODE. It is read once, on the
  * first query, and never changes for the process: everything Golden-specific asks this switch, and PS2 code
  * paths are not edited for Golden behaviour. An unknown value is refused, never read as PS2. */
 #ifndef P4PC_GAME_MODE_H

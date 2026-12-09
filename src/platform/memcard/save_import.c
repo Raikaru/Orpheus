@@ -57,7 +57,7 @@ static int same_name(const char *a,const char *b) {
  * file+4, size-4 by mc.c; the summary check is h_memcard.c's LOAD GAME check.
  * Unlike the original, every record header/length is bounded before reading. */
 static int verify(P4SaveArchive *s,P4SavePairBinding *binding,char *e,size_t cap) {
-    if(p4_save_slot_index(s->name)<0 || !s->count) return fail(e,cap,"Not an NTSC-U Persona 4 save directory");
+    if(p4_save_slot_index(s->name)<0 || !s->count) return fail(e,cap,"Not an NTSC-U Persona 3 FES save directory");
     P4SaveFile *game=NULL; int icon=0,sys=0; size_t total=0;
     for(size_t i=0;i<s->count;i++) {
         P4SaveFile *f=&s->files[i]; total+=f->size;
@@ -221,10 +221,10 @@ static int folder(const char *p,const char *name,P4SaveArchive *s,char *e,size_t
 typedef struct { P4SaveArchive saves[16];P4SavePairBinding bindings[16];size_t count;char *error;size_t cap; } Collection;
 static int collect(P4SaveArchive *s,void *user) {
     Collection *c=user;
-    if(c->count==16) return fail(c->error,c->cap,"Too many Persona 4 save directories");
+    if(c->count==16) return fail(c->error,c->cap,"Too many Persona 3 FES save directories");
     if(verify(s,&c->bindings[c->count],c->error,c->cap)) return -1;
     for(size_t i=0;i<c->count;i++) if(!strcmp(s->name,c->saves[i].name))
-        return fail(c->error,c->cap,"Duplicate Persona 4 save directory");
+        return fail(c->error,c->cap,"Duplicate Persona 3 FES save directory");
     c->saves[c->count++]=*s; memset(s,0,sizeof *s); return 0;
 }
 typedef struct { Collection *c; const char *dir; int failed; } CardFolder;
@@ -267,8 +267,8 @@ static int import_source(const char *source,const char *card,int requested,char 
         if(n>=28 && !memcmp(blob,"Sony PS2 Memory Card Format ",28)) { if(p4save_card(blob,n,collect,c,message,cap)) goto done; }
         else { P4SaveArchive s={0}; int bad=p4save_decode(blob,n,&s,message,cap) || collect(&s,c); p4save_archive_free(&s); if(bad) goto done; }
     }
-    if(!c->count) { fail(message,cap,"No Persona 4 saves found"); goto done; }
-    if(requested>=0 && c->count!=1) { fail(message,cap,"--slot requires a container with exactly one Persona 4 save"); goto done; }
+    if(!c->count) { fail(message,cap,"No Persona 3 FES saves found"); goto done; }
+    if(requested>=0 && c->count!=1) { fail(message,cap,"--slot requires a container with exactly one Persona 3 FES save"); goto done; }
     int inherited=p4_save_witness_input(source,p4_os_is_dir_nofollow(source),message,cap);
     if(inherited<0)goto done;
     if(inherited||witness_mode)for(size_t i=0;i<c->count;i++)c->saves[i].witness=1;

@@ -7,18 +7,18 @@
 A no-argument launch is the player path (`src/loader.c`, `src/platform/config/p4iso.c`).
 Developer/gate invocations supply the ELF explicitly and do not run first-start dialogs.
 
-Disc selection order is `P4PC_ISO`, then `[game] iso` in `p4pc.ini`, then SDL's system
+Disc selection order is `P4PC_ISO`, then `[game] iso` in `orpheus.ini`, then SDL's system
 file picker. `p4iso_locate_elf` requires an ISO 9660 disc with `SLUS_217.82` in its root.
 A wrong file shows an error and asks again; cancel quits with a message. The validated
 choice is persisted. The executable is extracted to `SLUS_217.82` beside the INI once,
 with its size checked on subsequent launches; players need not extract it manually.
 
 The [settings file](settings.md#file-and-precedence) lives in SDL's per-user data folder:
-`~/.local/share/p4pc/Persona4/` on Linux, `%APPDATA%\p4pc\Persona4\` on Windows and
-`~/Library/Application Support/p4pc/Persona4/` on macOS.
+`~/.local/share/Orpheus/Persona3FES/` on Linux, `%APPDATA%\Orpheus\Persona3FES\` on Windows and
+`~/Library/Application Support/Orpheus/Persona3FES/` on macOS.
 Player saves default to its sibling `save/`, overridden by `P4PC_SAVE_DIR`.
-On Windows, Linux and macOS, player startup redirects stdout/stderr to sibling `p4pc.log`. The previous run's log is kept
-as `p4pc.prev.log` (and as `p4pc.unclean.log` when that run did not end by itself) instead of being truncated. Android
+On Windows, Linux and macOS, player startup redirects stdout/stderr to sibling `orpheus.log`. The previous run's log is kept
+as `orpheus.prev.log` (and as `orpheus.unclean.log` when that run did not end by itself) instead of being truncated. Android
 uses internal `boot.log` (with `boot.prev.log` and `boot.unclean.log`) plus logcat; its launcher has **Export logs**. Fatal native
 signals on Linux, macOS and Android also retain `p4pc-crash.log` beside it; attach it too. What the logs hold, and how a player
 sends them: [diagnostics](diagnostics.md). After a run that did not end by itself, **Config > SUPPORT** offers a crash report zip (desktop; the Android launcher has a banner) and

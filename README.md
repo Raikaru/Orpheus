@@ -81,7 +81,7 @@ Windows builds, and the two public build inputs that supply the RenderWare libra
 
 ## Configuration
 
-Settings come from `p4pc.ini` (in `~/.local/share/p3pc/Persona3FES/` on Linux, `%APPDATA%\p3pc\Persona3FES\` on Windows) and from environment
+Settings come from `orpheus.ini` (in `~/.local/share/Orpheus/Persona3FES/` on Linux, `%APPDATA%\Orpheus\Persona3FES\` on Windows) and from environment
 variables, which win over the file. [docs/platform/settings.md](docs/platform/settings.md) and
 [docs/platform/video_presentation.md](docs/platform/video_presentation.md) list every key; the ones a player needs:
 
@@ -89,7 +89,7 @@ variables, which win over the file. [docs/platform/settings.md](docs/platform/se
 |---|---|
 | `P4PC_ISO` / `[game] iso` | the disc image (asked once and remembered when neither is set) |
 | `P4PC_SAVE_DIR` | the memory-card folder (`mc0` under it) |
-| `P4PC_CONFIG` | another `p4pc.ini`; `none` reads and writes no file |
+| `P4PC_CONFIG` | another `orpheus.ini`; `none` reads and writes no file |
 | `video.fullscreen`, `video.width`, `video.height`, `video.vsync` / `P4PC_FULLSCREEN`, `P4PC_WINDOW_W`, `P4PC_WINDOW_H`, `P4PC_VSYNC` | window and presentation |
 | `video.resolution` / `P4PC_RESOLUTION` | render resolution: `native`, `native:N`, `scale:N` or `WxH` (**experimental** above the native 640x448) |
 | `video.aspect` / `P4PC_ASPECT` | `4:3` (default); `16:9` and `auto` are **experimental** (the interface layouts were made for Persona 4 and not checked for this game) |

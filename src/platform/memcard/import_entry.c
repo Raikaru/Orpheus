@@ -21,7 +21,7 @@ int p4save_default_card(char *card,size_t cap) {
             strcpy(root,cfg); char *a=strrchr(root,'/'),*b=strrchr(root,'\\'); if(!a || (b && b>a)) a=b;
             if(a) a[1]=0; else root[0]=0;
         } else {
-            char *pref=SDL_GetPrefPath("p3pc","Persona3FES"); if(!pref) return -1;
+            char *pref=SDL_GetPrefPath("Orpheus","Persona3FES"); if(!pref) return -1;
             int n=snprintf(root,sizeof root,"%s",pref); SDL_free(pref); if(n<0 || (size_t)n>=sizeof root) return -1;
         }
         if(strlen(root)+5>=sizeof root) return -1;

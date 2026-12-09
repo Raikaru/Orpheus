@@ -3,7 +3,7 @@
 
     python tools/p3/regen_ee_overrides.py [--elf SLUS_216.21]
 
-The retail executable is a runtime input, never committed: --elf, $P3_ELF, the copy the loader keeps (~/.local/share/p3pc/Persona3FES/SLUS_216.21) or the
+The retail executable is a runtime input, never committed: --elf, $P3_ELF, the copy the loader keeps (~/.local/share/Orpheus/Persona3FES/SLUS_216.21) or the
 decomp's build/SLUS_216.21 next to the submodule's private working copy. The generated files carry the LicenseRef-reconstructed header and are not edited by hand.
 """
 import argparse
@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 CANDIDATES = [
     os.environ.get("P3_ELF", ""),
+    str(Path.home() / ".local/share/Orpheus/Persona3FES/SLUS_216.21"),
     str(Path.home() / ".local/share/p3pc/Persona3FES/SLUS_216.21"),
 ]
 

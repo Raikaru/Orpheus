@@ -53,7 +53,7 @@ recipe are in `usr/share/p4pc/source`; notices and licences are in the AppDir.
 `usr/bin/p4mod` and its two data files sit beside the game; `AppRun p4mod ...` (the AppImage with
 `p4mod` as its first argument) runs it instead of the game.
 The launcher does not override XDG paths: settings, saves and logs remain under
-`$XDG_DATA_HOME/p4pc/Persona4/` (default `~/.local/share/p4pc/Persona4/`).
+`$XDG_DATA_HOME/p4pc/Persona4/` (default `~/.local/share/Orpheus/Persona3FES/`).
 
 An arm64 Linux package needs the AArch64 run environment (`ci/Dockerfile.a64`); the
 packager builds x86_64 only.
@@ -130,12 +130,12 @@ ANGLE in `Contents/Frameworks`, found through the run path `@executable_path/../
 `THIRD_PARTY_NOTICES.txt`, `licenses/` (with Chromium's notice file for ANGLE), the Luau source and the FFmpeg source tarball and build recipe in `source/`. It checks
 every Mach-O's load commands, runs the FFmpeg licence check against the bundled dylibs, signs ad hoc and verifies
 the signature. ANGLE/Electron licence texts are fetched at packaging time from the SHA-pinned Electron zip and shipped in the macOS package; they are not committed to this repository. There is no Developer ID: the README tells players how to get past Gatekeeper the first time.
-Settings, saves and logs are in `~/Library/Application Support/p4pc/Persona4/`. Details: [macOS](macos.md).
+Settings, saves and logs are in `~/Library/Application Support/Orpheus/Persona3FES/`. Details: [macOS](macos.md).
 
 ## Native crash logs
 
 Linux, macOS and Android handle SIGSEGV, SIGBUS, SIGILL, SIGFPE and SIGABRT. A crash writes
-`p4pc-crash.log` beside the existing log: Linux's and macOS's `p4pc.log`, Android's `boot.log`
+`p4pc-crash.log` beside the existing log: Linux's and macOS's `orpheus.log`, Android's `boot.log`
 in the app's internal files directory. It records signal/code, fault address,
 registers, instruction/module offset, a native stack and the same guest address /
 coroutine guard-page note as Windows. Android additionally writes tag `p4pc` to

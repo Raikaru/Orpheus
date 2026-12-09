@@ -4,12 +4,12 @@
 
 ## File and precedence
 
-`src/platform/config/p4cfg.c` reads `p4pc.ini` in
-`SDL_GetPrefPath("p4pc", "Persona4")`:
+`src/platform/config/p4cfg.c` reads `orpheus.ini` in
+`SDL_GetPrefPath("Orpheus", "Persona3FES")`:
 
-- Windows: `%APPDATA%\p4pc\Persona4\`;
-- Linux: `~/.local/share/p4pc/Persona4/`;
-- macOS: `~/Library/Application Support/p4pc/Persona4/`;
+- Windows: `%APPDATA%\Orpheus\Persona3FES\`;
+- Linux: `~/.local/share/Orpheus/Persona3FES/`;
+- macOS: `~/Library/Application Support/Orpheus/Persona3FES/`;
 - Android/iOS: the app's files directory.
 
 `P4PC_CONFIG=<path>` selects another file; `P4PC_CONFIG=none` disables file access and
@@ -180,7 +180,7 @@ arrow clears a slot, and Reset all bindings restores every shipped mapping.
 ## Persistence invariants
 
 Each edit writes a sibling temporary file, checks writes/flush/close, then
-atomically renames it over `p4pc.ini`. Binding conflict resolution and reset
+atomically renames it over `orpheus.ini`. Binding conflict resolution and reset
 write all affected keys in one transaction. Unknown sections/keys, comments
 (including inline comments), and untouched bytes are retained. Failed writes
 are not applied to any live binding.

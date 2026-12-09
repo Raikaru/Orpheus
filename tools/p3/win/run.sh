@@ -7,7 +7,7 @@
 # The run is hidden and silent (P4PC_HIDDEN_WINDOW=1, SDL_AUDIODRIVER=dummy): no window, no sound. tools/p3/win/check_hidden.py proves it for a build.
 #
 # Every P4PC_* variable of the caller reaches the game (P4PC_AUTOPRESS, P4PC_CAPTURE_FRAMES, P4PC_TURBO, P4PC_MC_NO_CARD ...). The disc image is
-# P4PC_ISO, --iso, or the one the game remembers in %APPDATA%\p3pc\Persona3FES\p4pc.ini. The run directory is $P3W_RUN/<tag> (default
+# P4PC_ISO, --iso, or the one the game remembers in %APPDATA%\Orpheus\Persona3FES\orpheus.ini. The run directory is $P3W_RUN/<tag> (default
 # <repo>/../orpheus-win-run/<tag>); it holds run.out (the game's whole output), save/ (the card) and shot_<flip>.png (the captures).
 set -u
 here=$(cd "$(dirname "$0")" && pwd)

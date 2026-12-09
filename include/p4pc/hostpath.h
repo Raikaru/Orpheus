@@ -2,7 +2,7 @@
  *
  * Every path the port builds is UTF-8: the settings folder from SDL_GetPrefPath, the ISO the player picked, the saves, mods, caches and
  * Golden folders under them, the log. The Windows C library's fopen/stat/remove/mkdir/getenv take the ANSI codepage, so a player whose
- * profile folder has a non-ASCII name (C:\Users\<name with non-ASCII letters>\AppData\...) silently read and wrote nothing: p4pc.ini was never found and every launch
+ * profile folder has a non-ASCII name (C:\Users\<name with non-ASCII letters>\AppData\...) silently read and wrote nothing: orpheus.ini was never found and every launch
  * ran on defaults. Port code therefore opens, removes, stats and creates through the p4_host_* functions below, and reads path-bearing
  * environment variables with p4_host_getenv; on Windows they convert to the wide CRT calls, elsewhere they are the plain POSIX calls.
  * Renames, directory listing and removal, atomic replace and locks are in include/p4pc/os.h (p4_os_rename, p4_os_list_dir, ...), which
