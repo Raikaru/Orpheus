@@ -12,7 +12,7 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 - The commit: the head of the public `main`, which is the verified tree (the maintainers' sync notes). Nothing is built from a working branch.
 - The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
   played, the known gaps); fix them first and sync, because the zips carry QUICKSTART.txt and the notes are written from the status.
-- The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `18016afe`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
+- The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.
 
 ## 1. Build the three targets from a clean clone

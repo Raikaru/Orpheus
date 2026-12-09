@@ -2,7 +2,7 @@
 # Persona 3 mirror (never spliced into a P3 unit) and bound to Persona 3 through the identical-twin map (tools/p3/p4rw_bind.py, docs/p3/M2-REPORT.md).
 #
 # Two build inputs, both read-only checkouts that are never committed here:
-#   P3_P4RW_DECOMP    the Persona 4 decomposition at Izanagi's pin (18016afe: `git archive 18016afe | tar -x`)
+#   P3_P4RW_DECOMP    the Persona 4 decomposition at Izanagi's pin (public commit 3a2814000d, the tree of 18016afe: `git archive 3a2814000d | tar -x`)
 #   P3_P4RW_IZANAGI   an Izanagi checkout (tools/, config/, overrides/, include/): its gen_port.py mirrors the P4 decomp
 # Unset: no library, and the RenderWare functions Persona 3 has no body for stay traps.
 set(P3_P4RW_DECOMP "" CACHE PATH "Persona 4 decomp checkout (Izanagi's pin) whose RenderWare units are built as a library (optional)")

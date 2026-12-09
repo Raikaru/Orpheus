@@ -33,12 +33,12 @@ The decompilation has no clean bodies for the RenderWare graphics library. Orphe
 
 | Input | Repository | Commit |
 |---|---|---|
-| `P3_P4RW_DECOMP`: the Persona 4 decompilation (the library's units) | [Raikaru/Persona4-Decompilation](https://github.com/Raikaru/Persona4-Decompilation) | `18016afe60c6c73bdc5d0c72177a29c6f25878c6` |
+| `P3_P4RW_DECOMP`: the Persona 4 decompilation (the library's units) | [Raikaru/Persona4-Decompilation](https://github.com/Raikaru/Persona4-Decompilation) | `3a2814000d25d16a1aba5ece57d9a098814b0ccc` ("Curate canonical RenderWare callable names and kinds"; its tree is the one Izanagi's earlier pin `18016afe` has, a commit a plain clone does not contain) |
 | `P3_P4RW_IZANAGI`: Izanagi (its mirror tools, configuration, overrides and headers build the library) | [Raikaru/Izanagi](https://github.com/Raikaru/Izanagi) | `5aea509f6fc47167f1119f420d34b235dd32b802` ("Update to upstream c070edcb0fa7") |
 
 ```sh
 git clone https://github.com/Raikaru/Persona4-Decompilation.git p4decomp
-mkdir p4pin && git -C p4decomp archive 18016afe60c6c73bdc5d0c72177a29c6f25878c6 | tar -x -C p4pin
+mkdir p4pin && git -C p4decomp archive 3a2814000d25d16a1aba5ece57d9a098814b0ccc | tar -x -C p4pin
 git clone https://github.com/Raikaru/Izanagi.git izanagi
 mkdir izroot && git -C izanagi archive 5aea509f6fc47167f1119f420d34b235dd32b802 | tar -x -C izroot
 ```

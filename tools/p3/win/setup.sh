@@ -17,8 +17,9 @@ tools=${P3W_TOOLS:-$HOME/p3win-tools}
 msys=${MSYS2:-C:/msys64}
 LLVM_MINGW_RELEASE=20261006
 LLVM_MINGW_SHA256=317492c456aa27ee607a5919f1d2d38dcdc1112516a24d0bf4b00d078f52d17a   # the ucrt-x86_64 zip
-P4_PIN=18016afe60c6c73bdc5d0c72177a29c6f25878c6
-IZANAGI_PIN=eedf6b8f750dabc7435e74cb846d1788c84c8c37
+# the public commits of Raikaru/Persona4-Decompilation (the tree of Izanagi's old pin 18016afe, which a clone does not hold) and Raikaru/Izanagi (BUILDING.md)
+P4_PIN=3a2814000d25d16a1aba5ece57d9a098814b0ccc
+IZANAGI_PIN=5aea509f6fc47167f1119f420d34b235dd32b802
 p4git=; izgit=; rwgit=; x64=0
 while [ $# -gt 0 ]; do
   case $1 in --p4) p4git=$2; shift 2 ;; --izanagi) izgit=$2; shift 2 ;; --izrwc) rwgit=$2; shift 2 ;; --x64) x64=1; shift ;; *) echo "setup.sh: unknown argument $1" >&2; exit 2 ;; esac
