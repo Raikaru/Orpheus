@@ -35,8 +35,7 @@ What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3
 
 Known gaps, stated plainly:
 
-- **Not everything has been played.** No single run goes from New Game to the ending (the continuous run stops at 6/9; the July full moon
-  needs a stronger party than the routes build). Many story events, most Social Link scenes, Elizabeth's requests and the later full-moon bosses
+- **Not everything has been played.** No single run goes from New Game to the ending. Many story events, most Social Link scenes, Elizabeth's requests and the later full-moon bosses
   have not been played. Expect crashes and logged "trap" lines where code the port has not translated is reached.
 - **RenderWare.** The decompilation has no clean bodies for the RenderWare graphics library. The working build takes them from two build inputs that are
   not in this repository (the Persona 4 decompilation's RenderWare units and a pinned Izanagi checkout; see [BUILDING.md](BUILDING.md)). 32 library
