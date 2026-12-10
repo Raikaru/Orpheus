@@ -63,7 +63,8 @@ package.sh --target linux-i386   --version v0.1.0 --exe build-lx/p3pc           
 ```
 
 Each zip is one folder `Orpheus-<version>-<target>/`: the executable (debug info stripped; the unstripped one is kept in `dist/symbols/` under the build id, to resolve the addresses of a crash
-log; not published), the DLLs (Windows), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt` and, for Windows,
+log; not published), the DLLs (Windows), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt`, `recomplauncher.json` (from the repository root: RecompLauncher reads it next to
+the program, and only the copy in the release reaches players) and, for Windows,
 `source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL).
 **No game data**: the package holds nothing from the disc, and `package.sh` copies nothing outside the repository and the build.
 
@@ -106,6 +107,10 @@ On a machine or container without the build setup: unzip each package into an em
   screen buffer back (`ReadConsoleOutputCharacter`); then again with stdout and stderr redirected to a file, where nothing may reach the console. v0.1.0 prints nothing in the first case, v0.2.0 prints the text.
 - A visible window is **not** part of the routine test: it opens on a person's desktop. If one is wanted, ask the machine's owner first, use the same soft stop as `lrun.sh`, and keep it short. The first-run
   flow (the file dialog for the disc image) cannot be scripted; a maintainer does it once by hand on a Windows PC they own.
+- **RecompLauncher** (`recomplauncher.json`): check it against the schema (`https://recomplauncher.com/schema/recomplauncher.json`, any JSON-schema validator) and that every key it
+  writes still exists in `orpheus.ini`; then run the unzipped program the way the launcher starts it, `RECOMPLAUNCHER=1 RECOMPLAUNCHER_DATA=<empty folder> P4PC_ISO=<disc image>`: the
+  memory card (`save/`), the settings, the logs and the shader cache (`cache/shadercache/`) must appear in that folder and nowhere else, and no update check may run. The same package
+  without those variables must behave as before (the smoke routes above).
 - Read QUICKSTART.txt against what you saw: the data folder, the log, importing a save (`--import-save`), the settings keys.
 
 Anything missing or crashing is fixed in the packaging (`package.sh`, QUICKSTART.txt) or in the tree (a new sync, and a new build: the tested packages must be the published ones), and the test is repeated.

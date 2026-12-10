@@ -9,6 +9,7 @@
 # The zip holds one folder, Orpheus-<version>-<target>/:
 #   p3pc[.exe]  (+ SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll)    the port and the libraries it loads; the executable has its debug info stripped
 #   QUICKSTART.txt LICENSE NOTICE THIRD_PARTY.md VERSION.txt
+#   recomplauncher.json                                                     RecompLauncher's setup file, next to the program (https://recomplauncher.com)
 #   LICENSES/ third_party/licenses/ third_party/miniz/LICENSE               the licence texts that THIRD_PARTY.md and NOTICE point at
 #   source/  (Windows)                                                      the recipe and patch of the FFmpeg DLLs (LGPL: how to rebuild and replace them)
 # No game data. --symbols DIR also keeps the unstripped executable there, named for the build id, so that a crash log's addresses can be resolved later.
@@ -73,6 +74,7 @@ fi
 # --- the texts
 cp "$repo/docs/QUICKSTART.txt" "$stage/QUICKSTART.txt"
 cp "$repo/LICENSE" "$repo/NOTICE" "$repo/THIRD_PARTY.md" "$stage/"
+cp "$repo/recomplauncher.json" "$stage/recomplauncher.json"
 cp "$repo"/LICENSES/* "$stage/LICENSES/"
 cp "$repo"/third_party/licenses/* "$stage/third_party/licenses/"
 cp "$repo/third_party/miniz/LICENSE" "$stage/third_party/miniz/LICENSE"

@@ -68,7 +68,7 @@ static void settings_path(char *out, size_t cap)
         return;
     }
     {
-        char *pref = SDL_GetPrefPath("Orpheus", "Persona3FES");
+        char *pref = p4cfg_pref_dir();
 
         snprintf(out, cap, "%sorpheus.ini", pref != NULL ? pref : "");
         SDL_free(pref);

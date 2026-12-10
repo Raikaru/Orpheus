@@ -12,6 +12,11 @@
 - macOS: `~/Library/Application Support/Orpheus/Persona3FES/`;
 - Android/iOS: the app's files directory.
 
+Started by [RecompLauncher](https://recomplauncher.com) (`RECOMPLAUNCHER_DATA` set), the same files, the logs, the memory card
+folder and the disc's boot file go in that `{data}` folder instead, and the shader cache in `{data}/cache/shadercache/`
+(`p4cfg_pref_dir`); the update check is off there (`RECOMPLAUNCHER=1`): the launcher installs updates. See
+[recomplauncher.json](../../recomplauncher.json).
+
 `P4PC_CONFIG=<path>` selects another file; `P4PC_CONFIG=none` disables file access and
 refuses writes. Precedence is **built-in default < INI < environment**. Sections and key
 names together identify a setting. A player first run writes the commented template

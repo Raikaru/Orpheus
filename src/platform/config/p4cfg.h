@@ -1,6 +1,7 @@
 /* The player's settings (docs/platform/settings.md).
  *
- * A plain INI file, `orpheus.ini`, in the platform's per-user data folder (SDL_GetPrefPath("Orpheus", "Persona3FES"): %APPDATA% on Windows, ~/.local/share on
+ * A plain INI file, `orpheus.ini`, in RecompLauncher's {data} folder when it started the game (RECOMPLAUNCHER_DATA, p4cfg_pref_dir), else in the
+ * platform's per-user data folder (SDL_GetPrefPath("Orpheus", "Persona3FES"): %APPDATA% on Windows, ~/.local/share on
  * Linux, ~/Library/Application Support on macOS, the app's files directory on Android and iOS), or the file named by P4PC_CONFIG (P4PC_CONFIG=none: no file at all,
  * which is how the tests run). Every setting has a built-in default that keeps the renderer gates exact (a 640x448 window drawn directly, scale 1, no
  * file), and an environment variable that overrides the file, so a test or a launch script never depends on what a player saved.
@@ -19,6 +20,13 @@
 
 #include <stddef.h>
 #include <stdint.h>
+
+#ifndef P4CFG_CONSOLE
+/* The folder for everything the game writes for the player (orpheus.ini, the logs, the memory card, the disc's boot file), with a trailing
+ * separator, to be freed with SDL_free: RECOMPLAUNCHER_DATA when RecompLauncher started the game (its {data} folder, made if missing), else the
+ * per-user folder SDL_GetPrefPath("Orpheus", "Persona3FES"). NULL when neither is available. */
+char *p4cfg_pref_dir(void);
+#endif
 
 /* Finds and parses the file (once; later calls do nothing). Safe to call from any thread before the game starts. */
 void p4cfg_load(void);

@@ -867,6 +867,24 @@ static void progcache_driver_prefix(char out[9])
     out[8] = '\0';
 }
 
+/* The folder that holds shadercache/: {data}/cache/ when RecompLauncher started the game (RECOMPLAUNCHER_DATA: caches go under {data}/cache), else
+ * the player's per-user folder. Freed with SDL_free; NULL when neither is available. */
+static char *shader_cache_root(void)
+{
+    const char *data = SDL_getenv("RECOMPLAUNCHER_DATA");
+
+    if (data != NULL && data[0] != '\0') {
+        size_t n = strlen(data);
+        char *out = NULL;
+
+        if (SDL_asprintf(&out, "%s%scache/", data, data[n - 1] == '/' || data[n - 1] == '\\' ? "" : "/") < 0) {
+            return NULL;
+        }
+        return out;
+    }
+    return SDL_GetPrefPath("Orpheus", "Persona3FES");
+}
+
 static int progcache_usable(void)
 {
     if (sProgCache < 0) {
@@ -876,7 +894,7 @@ static int progcache_usable(void)
         sProgCache = 0;
         if (p4gl_gl_feature("P4PC_PROGCACHE") && sBinaryFns && (sCaps & P4GL_CAP_PROGRAM_BINARY) != 0) {
             p4gl_glGetIntegerv(GL_NUM_PROGRAM_BINARY_FORMATS, &formats);
-            pref = formats > 0 ? SDL_GetPrefPath("Orpheus", "Persona3FES") : NULL;
+            pref = formats > 0 ? shader_cache_root() : NULL;
             if (pref != NULL) {
                 unsigned own = 0;
 
@@ -1583,7 +1601,7 @@ __attribute__((noinline)) static void probe_cache_begin(void)
             return;
         }
     }
-    pref = SDL_GetPrefPath("Orpheus", "Persona3FES");
+    pref = shader_cache_root();
     if (pref == NULL) {
         return;
     }

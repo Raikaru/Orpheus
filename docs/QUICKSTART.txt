@@ -43,6 +43,7 @@ Everything the port writes is in one folder per user (plain files):
 
     Windows   %APPDATA%\Orpheus\Persona3FES\       (paste that into the Explorer address bar)
     Linux     ~/.local/share/Orpheus/Persona3FES/
+    RecompLauncher   recompdata\ in the game's own folder (the launcher sets it up; shader cache in recompdata\cache\)
 
     orpheus.ini                   settings (below)
     orpheus.log, orpheus.prev.log the log of this run and of the one before: send it with a bug report

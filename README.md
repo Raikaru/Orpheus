@@ -1,5 +1,7 @@
 # Orpheus
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Orpheus is an unofficial native port of **Shin Megami Tensei: Persona 3 FES** (PlayStation 2, USA, `SLUS-21621`). It runs the game's own code, recompiled
 from the matching decompilation, [Megami-Decomps/p3fes-decomp](https://github.com/Megami-Decomps/p3fes-decomp), on a native platform layer: a loader, a
 kernel and thread layer, a file layer for the disc's containers, pad input, sound (including CRI ADX), a movie player and an OpenGL renderer that stands
@@ -31,6 +33,10 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 2. **Run `p3pc.exe`** (Linux: `./p3pc`). The first time it asks for your disc image, a plain `.iso` of your own Persona 3 FES (USA) disc, checks it and remembers where it is
    ([docs/bring_your_own_iso.md](docs/bring_your_own_iso.md) says how to make one). Keep the `.iso` where it is: the game reads its files from it on every run.
 3. **Play.** Keyboard: arrow keys or WASD, `Z` `X` `C` `V` for Cross, Circle, Triangle and Square, `Enter` for Start; a game controller works as well; `F11` toggles fullscreen.
+
+**With [RecompLauncher](https://recomplauncher.com):** the releases carry a `recomplauncher.json`, so the launcher installs and updates Orpheus, checks your disc image
+(Easy Setup), shows the main settings on the game's page, and keeps the settings, saves and logs in its own data folder for the game (`recompdata`). The game's own
+update check is off there.
 
 [docs/QUICKSTART.txt](docs/QUICKSTART.txt) (it is in the zip as `QUICKSTART.txt`) says more: where your saves are, how to import a PlayStation 2 save, the settings file and its main options, and how to report a bug.
 Releases are marked **pre-release** while the status below says early and incomplete.

@@ -277,8 +277,14 @@ int p4update_cancelled(void)
     return SDL_GetAtomicInt(&U.cancel) != 0;
 }
 
+/* Never under RecompLauncher (RECOMPLAUNCHER=1): the launcher installs and updates the game itself. */
 int p4update_enabled(void)
 {
+    const char *launcher = p4_host_getenv("RECOMPLAUNCHER");
+
+    if (launcher != NULL && strcmp(launcher, "1") == 0) {
+        return 0;
+    }
     return p4cfg_int("updates.check", 0) != 0;   /* opt-in: off unless the player turns it on */
 }
 

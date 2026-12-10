@@ -45,6 +45,31 @@ static const struct {
 };
 
 #ifndef P4CFG_CONSOLE
+char *p4cfg_pref_dir(void)
+{
+    const char *data = p4_host_getenv("RECOMPLAUNCHER_DATA");
+
+    if (data != NULL && data[0] != '\0') {
+        size_t n = strlen(data);
+        int sep = data[n - 1] == '/' || data[n - 1] == '\\';
+        char *out = (char *)SDL_malloc(n + 2);
+
+        if (out == NULL) {
+            return NULL;
+        }
+        memcpy(out, data, n);
+        if (!sep) {
+            out[n++] = '/';
+        }
+        out[n] = '\0';
+        SDL_CreateDirectory(out);
+        return out;
+    }
+    return SDL_GetPrefPath("Orpheus", "Persona3FES");
+}
+#endif
+
+#ifndef P4CFG_CONSOLE
 const char *p4cfg_template(void)
 {
     return "# Persona 3 FES PC settings. Delete a line to get its default; P4PC_* environment variables override this file (docs/platform/settings.md).\n"
@@ -366,7 +391,7 @@ void p4cfg_load(void)
         snprintf(sPath, sizeof sPath, "%s", over);
     } else {
 #ifndef P4CFG_CONSOLE
-        char *pref = SDL_GetPrefPath("Orpheus", "Persona3FES");
+        char *pref = p4cfg_pref_dir();
 
         if (pref == NULL) {
             return;
