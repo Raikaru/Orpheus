@@ -19,7 +19,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 
 ## Download and play
 
-**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.2.0`):
+**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.2.1`):
 
 | File | For |
 |---|---|
@@ -39,7 +39,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 update check is off there.
 
 [docs/QUICKSTART.txt](docs/QUICKSTART.txt) (it is in the zip as `QUICKSTART.txt`) says more: where your saves are, how to import a PlayStation 2 save, the settings file and its main options, and how to report a bug.
-Releases are marked **pre-release** while the status below says early and incomplete.
+Releases are full GitHub releases (from v0.2.1; v0.1.0 and v0.2.0 were marked pre-release), so that launchers such as RecompLauncher can install and update them. The port itself is still early and incomplete, as the status below says.
 
 **Android.** Copy `Orpheus-<version>-android-arm64.apk` to the phone and open it (the phone asks once to allow "install unknown apps" for the app you opened it from; or `adb install` it). Put the `.iso` of your own disc anywhere the phone's file picker
 reaches (internal storage, an SD card, a USB drive), start **Orpheus** and pick it: the game reads it where it is and nothing is copied. Play with the on-screen pad (its **LAYOUT** button moves and resizes the buttons) or a controller. Saves and settings are in the
@@ -48,7 +48,7 @@ app's private folder; the app asks for no permission. It needs Android 7.0 (API 
 
 ## Status
 
-**Early and incomplete: this is a work in progress, not a finished port.** The first releases are pre-releases.
+**Early and incomplete: this is a work in progress, not a finished port.** The releases are full GitHub releases so that launchers can install them; that says nothing about how finished the port is.
 
 What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3/M2-REPORT.md), [M3](docs/p3/M3-REPORT.md)):
 

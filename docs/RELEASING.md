@@ -1,8 +1,8 @@
 # Releasing Orpheus
 
-How a release is cut, written from the first two (v0.1.0 and v0.2.0). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
+How a release is cut, written from the first three (v0.1.0, v0.2.0 and v0.2.1). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
 `SHA256SUMS.txt` and release notes, attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
-Every release before 1.0 is marked **pre-release**.
+v0.1.0 and v0.2.0 were marked **pre-release**; from v0.2.1 a release is a full GitHub release, so that launchers such as RecompLauncher can install it and the update check offers it, and the README, QUICKSTART and the notes say plainly that the port is still early and incomplete.
 
 The rule that makes a release trustworthy: **the binaries are built from the public tree** (a clean clone of the commit that gets the tag, the two public inputs of
 [BUILDING.md](../BUILDING.md), nothing of the maintainers' setup), **the packages that are tested are the packages that are published**, and nothing from the game disc is in them.
@@ -10,7 +10,7 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 ## 0. Decide
 
 - The commit: the head of the public `main`, which is the verified tree (the maintainers' sync notes). Nothing is built from a working branch.
-- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
+- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
   played, the known gaps); fix them first and sync, because the zips carry QUICKSTART.txt and the notes are written from the status.
 - The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.
@@ -122,18 +122,20 @@ The release notes say what the README's status says and no more: what works, wha
 paragraph (commits, image, compiler). Keep the file in the maintainers' work area; it is not part of the repository.
 
 ```sh
-gh release create v0.1.0 --repo Raikaru/Orpheus --draft --prerelease --target <the public main commit that was built> \
-   --title "Orpheus v0.1.0 (pre-release)" --notes-file notes.md \
-   dist/Orpheus-v0.1.0-windows-x64.zip dist/Orpheus-v0.1.0-windows-i386.zip dist/Orpheus-v0.1.0-linux-i386.zip dist/SHA256SUMS.txt
+gh release create v0.2.1 --repo Raikaru/Orpheus --draft --target <the public main commit that was built> \
+   --title "Orpheus v0.2.1" --notes-file notes.md \
+   dist/Orpheus-v0.2.1-windows-x64.zip dist/Orpheus-v0.2.1-windows-i386.zip dist/Orpheus-v0.2.1-linux-i386.zip dist/Orpheus-v0.2.1-android-arm64.apk dist/SHA256SUMS.txt
 ```
 
-A draft has no tag yet: GitHub makes the tag `v0.1.0` on `--target` when the draft is published. (`--target` is the public `main` commit the maintainers publish from: the commit the binaries were built from, or a
+(v0.1.0 and v0.2.0 were created with `--prerelease` and a title ending in "(pre-release)".)
+
+A draft has no tag yet: GitHub makes the tag `v0.2.1` on `--target` when the draft is published. (`--target` is the public `main` commit the maintainers publish from: the commit the binaries were built from, or a
 later one that differs from it in documentation only; the notes say which. Every zip's `VERSION.txt` and `--version` name the commit it was built from.) **Publishing is the maintainer's act** (a draft is private to the repository's writers): check the draft's
-files against `SHA256SUMS.txt` (download them again), read the notes once more, then `gh release edit v0.1.0 --draft=false` (or the web page). After publishing, `git fetch --tags` and check that the tag is on
-the commit the binaries were built from (`git rev-parse v0.1.0^{commit}`; it is also in each zip's `VERSION.txt`).
+files against `SHA256SUMS.txt` (download them again), read the notes once more, then `gh release edit v0.2.1 --draft=false` (or the web page). After publishing, `git fetch --tags` and check that the tag is on
+the commit the binaries were built from (`git rev-parse v0.2.1^{commit}`; it is also in each zip's `VERSION.txt`).
 
 **The update check** ([docs/platform/diagnostics.md](platform/diagnostics.md)): off by default; when a player turns it on it reads `releases/latest`, which GitHub answers with the newest release that is
-neither a draft nor a pre-release. So while every release is a pre-release the check finds nothing, and it starts to say "a newer release exists" with the first release that is not marked pre-release.
+neither a draft nor a pre-release. v0.1.0 and v0.2.0 were pre-releases, so the check found nothing; v0.2.1 is the first full release, so from its publication a player on v0.2.0 who turned the check on is told that a newer release exists.
 
 ## 5. Could GitHub Actions do the building? (assessment, nothing added)
 
@@ -152,5 +154,5 @@ Feasible, and cheap, but not added: a workflow can only be shown to pass by runn
 - **Identity.** An executable built there is not byte-identical to one built on the maintainers' hosts unless the image is the same (a rebuilt image gets newer Debian packages); the game state is the same
   (the proof matrix, docs/p3/REMOTE.md), but the published packages must be the tested ones, so the packages of one run are tested and published as they are.
 - **Shape of a workflow to add:** `release.yml`, `workflow_dispatch` with the version and the commit as inputs; job `image` (build or pull the image for the hash of `ci/`); jobs `lx`, `w64`, `w32` that clone the two
-  inputs, build as in section 1 and run `package.sh`; job `draft` that downloads the three zips, writes `SHA256SUMS.txt` and runs `gh release create --draft --prerelease --target $commit`. Needs
+  inputs, build as in section 1 and run `package.sh`; job `draft` that downloads the three zips, writes `SHA256SUMS.txt` and runs `gh release create --draft --target $commit` (add `--prerelease` for a pre-release). Needs
   `permissions: contents: write` for that job and Actions enabled for the repository. Try it on a branch first; it counts as shipped when a run passes, and then the maintainers test its draft as in section 3.

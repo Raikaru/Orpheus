@@ -86,7 +86,7 @@ cp "$repo/third_party/miniz/LICENSE" "$stage/third_party/miniz/LICENSE"
     windows-i386) echo 'compiler: llvm-mingw i686-w64-mingw32 (UCRT), clang 23.1.3' ;;
     linux-i386) echo 'compiler: clang 19.1.7 (Debian 13 trixie), i386' ;;
   esac
-  printf 'pre-release: no game data is included; you need your own disc image of Persona 3 FES (USA), see QUICKSTART.txt\n'
+  printf 'early and incomplete: no game data is included; you need your own disc image of Persona 3 FES (USA), see QUICKSTART.txt\n'
 } > "$stage/VERSION.txt"
 
 # --- the zip: one folder, fixed order and times (so the same files make the same zip), Unix modes kept

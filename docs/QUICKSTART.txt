@@ -2,7 +2,7 @@ Orpheus: QUICKSTART
 ===================
 
 Orpheus is an unofficial native port of Shin Megami Tensei: Persona 3 FES (PlayStation 2, USA, SLUS-21621). This package holds the port and the
-libraries it loads, and NONE of the game: you need your own disc image. It is a pre-release: early and incomplete (see README.md of the project).
+libraries it loads, and NONE of the game: you need your own disc image. It is early and incomplete (see README.md of the project).
 Not affiliated with or endorsed by Atlus or SEGA.
 
 1. What you need
