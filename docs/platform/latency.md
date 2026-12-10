@@ -74,3 +74,14 @@ the blank is under 10 ms; the 16.7 ms mean wait for the next pad read (E, 30 Hz 
 everything the trace sees. The swap's block (B) is longer than a 240 Hz refresh (4.2 ms): it is the
 driver waiting for the GPU to finish the frame, not for a blank (V is spread evenly over the refresh, as
 it would not be if the swap returned at a blank). Only 5% of the swaps return within 1 ms.
+
+## Where the rest of it is: the 30 Hz update (the EXPERIMENTAL 60 Hz field mode)
+
+The trace sees 6-9 ms. What it cannot see is larger: **E**, the wait for the next pad read, is half the update period (16.7 ms mean, 33.3 ms worst) at 30 updates a second, and for the **hero** there is
+one more update in the way: the walking task sets the hero's velocity in update u and the collision controller, which runs before it in the task list, applies it in update u + 1 (33.3 ms). A stick pushed
+at a random moment shows as walking after about **16.7 + 33.3 + 6.2 = 56 ms** at 30 Hz. A menu cursor, a dialogue advance and a battle command-wheel cursor answer in the update that reads the pad
+(16.7 + 6.2 = about 23 ms): the hero is the case with the large gain.
+
+`P4PC_FRAMERATE=60` (`video.framerate`, EXPERIMENTAL, off by default; docs/p3/FRAMERATE.md) runs the update loop at 60 Hz while the hero is free in the field: the pad is read every 16.7 ms (E 8.3 ms mean), and the
+hero's step is applied in the update that decides it, where the 30 Hz game applies it one update later: **8.3 + 0 + 7 = about 15 ms** (measured: the first changed picture is the update that reads the pad, instead of the one after it;
+the trace's pad-to-blank is unchanged by the mode: 5.5 / 5.5 / 10.0 ms in the mode on the development PC). Menus, events and battles are the 30 Hz game.

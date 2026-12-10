@@ -36,7 +36,7 @@ static const struct {
     {"video.cutscene_fov", "P4PC_CUTSCENE_FOV"},
     {"input.deadzone", "P4PC_STICK_DEADZONE"},
     {"video.aspect", "P4PC_ASPECT"},
-    {"video.movie_fit", "P4PC_MOVIE_FIT"}, {"video.dynamic", "P4PC_DYNRES"}, {"video.feedback", "P4PC_FEEDBACK"},
+    {"video.movie_fit", "P4PC_MOVIE_FIT"}, {"video.dynamic", "P4PC_DYNRES"}, {"video.feedback", "P4PC_FEEDBACK"}, {"video.framerate", "P4PC_FRAMERATE"},
     {"lockstep.directory", "P4PC_LOCKSTEP_DIR"}, {"lockstep.hotkey", "P4PC_LOCKSTEP_HOTKEY"}, {"lockstep.interval", "P4PC_LOCKSTEP_INTERVAL"},
     {"game.mode", "P4PC_MODE"},
     {"movie.hwdecode", "P4PC_MOVIE_HWDECODE"}, {"movie.hwverify", "P4PC_MOVIE_HWVERIFY"}, {"movie.gpuscale", "P4PC_MOVIE_GPUSCALE"},
@@ -73,6 +73,9 @@ const char *p4cfg_template(void)
            "movie_fit = bars\n"
            "# Enhanced resolutions only: native keeps the previous-frame copy that the afterimage and haze effects blend in at the original 640x448 sample grid (as the PS2 drew it, and cheaper); full copies it at the render resolution.\n"
            "feedback = native\n"
+           "# EXPERIMENTAL, off by default (30 is the game's own update rate): 60 runs the update loop at 60 Hz while the hero is free in the field and keeps the game at 30 everywhere else (menus, events, battles);\n"
+           "# lower input latency, but NPCs and enemies still move in 30 Hz steps and some HUD may be wrong (docs/p3/FRAMERATE.md). Needs a swap that waits for the display (vsync auto/on).\n"
+           "# framerate = 30\n"
            "# How the picture fills the window: 4:3 (bars), integer (4:3 at a whole multiple of 640x480 that fits, bars), stretch (the whole window).\n"
            "fit = 4:3\n"
            "# blit: draw offscreen and fit to the window (needed for scale, resizing, fit); direct: draw into the window as is; auto: blit when this file asks for it.\n"

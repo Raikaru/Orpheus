@@ -1528,10 +1528,10 @@ float p4gl_layout_model_scale(void)
  * are separate: widening a mask must not enlarge the face painted inside it. */
 int p4gl_layout_model_material(const void *material)
 {
-    extern void *mdlGetFrameNameUserData(void *);
+    extern void *mdlGetMaterialNameUserData(void *);
     if (!sModelFit || material == NULL || p4gl_aspect_width() <= 1.0f)
         return P4GL_MODEL_FIT;
-    const uint32_t nameAddress = P4_H2G(mdlGetFrameNameUserData((void *)material));
+    const uint32_t nameAddress = P4_H2G(mdlGetMaterialNameUserData((void *)material));
     if (nameAddress == 0) return P4GL_MODEL_FIT;
     const char *name = (const char *)P4_G2H(nameAddress);
     /* These common node names belong to battle cut-ins only. Generic circular
@@ -2412,13 +2412,20 @@ static unsigned im2d_pass_cull(int32_t func, float ref, int line, int cells, con
  * (source alpha) and 0x68 / 0x62 (FIX, when it is neither 0 nor 128) compute Cd + ((Cs * A) >> 7) and Cd - ((Cs * A + 127) >> 7) in whole steps as the GS does; the GL blend rounds
  * the product (and weighs it in float), so the pictures move by a level in the blended pixels. ON by default (as in Izanagi) because retail's own pixels say so: in the lounge
  * (HUD gradient, the calendar widget), the changed pixels are +1.3 levels above retail's PCSX2 software-GS frame with the GL blend and +0.3 with this, and in the smooth
- * part of that layer 94% (was 43%) are within one level of retail (docs/platform/performance.md "an earlier batch"). P4PC_GS_BLEND_IM2D_ZF=0 restores the GL blend. Read once. */
+ * part of that layer 94% (was 43%) are within one level of retail (docs/platform/performance.md "an earlier batch"). P4PC_GS_BLEND_IM2D_ZF=0 restores the GL blend. Read once.
+ * On Android it is OFF unless P4PC_GS_BLEND_IM2D_ZF=1 (Izanagi 977552b97c: v0.1.6 drew a faint grid of rectangular tiles in the Persona birth background and some battle effects on an
+ * Adreno 619, public issue 38; the Adreno 650 of the S20+ draws none, and no other phone GPU has been checked here either). The exactness proof assumes the GPU turns the shader's output
+ * to 8 bits by rounding to nearest before the blend adds it; a phone GPU is not required to. Re-enable per GPU once proven. */
 static int im2d_zf_on(void)
 {
     static int v = -1;
 
     if (v < 0) {
+#ifdef __ANDROID__
+        v = p4gl_gl_opt_in("P4PC_GS_BLEND_IM2D_ZF");
+#else
         v = p4gl_gl_feature("P4PC_GS_BLEND_IM2D_ZF");
+#endif
     }
     return v;
 }

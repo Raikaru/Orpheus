@@ -19,6 +19,11 @@
 #define P4PC_PLAYER_DISC 1
 #endif
 
+#ifdef __ANDROID__
+/* SDL's activity starts SDL_main (src/platform/android/android_main.c), which runs the loader on a thread with a large stack; the launcher picked the disc image. */
+#define main p4pc_main
+#endif
+
 static int usage(const char *argv0)
 {
     static const char *const rows[][2] = {
@@ -78,7 +83,16 @@ static int print_version(void)
     return 0;
 }
 
+static int is_import_save(const char *arg)
+{
+    static const char *const spellings[] = {"--import-save"};
+
+    return arg_is(arg, spellings, sizeof spellings / sizeof spellings[0]);
+}
+
 int main(int argc, char **argv) {
+    /* The options that print (the Windows executable has no console of its own): show it in the terminal that started it */
+    if (argc > 1 && (is_help(argv[1]) || is_version(argv[1]) || is_import_save(argv[1]))) p4_os_console_attach();
     if (argc > 1 && is_help(argv[1])) return usage(argv[0]);
     if (argc > 1 && is_version(argv[1])) return print_version();
     if (p4_os_restart_init(argc, argv) != 0) return 1;

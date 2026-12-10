@@ -14,7 +14,8 @@ The comment names the address in one of four spellings: `007ce160` / `0x007ce160
 (gp + (0xb5f0 - 0x10000)), or **another symbol that the decomp's lists place** (`static BrpParamWork* sBrpParam; // gBrpParamWork`: the same word as the
 extern `gBrpParamWork`; the battle result's draw read the static, which nothing wrote, and drew a panel that its setup had not built).
 
-    python tools/p3/commented_statics.py [--decomp decomp]
+    python tools/p3/commented_statics.py [--decomp decomp]          regenerate the file
+    python tools/p3/commented_statics.py --check [--decomp decomp]  exit 1 when the file is stale (gen_port.py mirror runs it: a stale file fails the build)
 """
 import argparse
 import re
@@ -40,11 +41,8 @@ def comment_address(comment, symbols):
     return None
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--decomp", default=str(ROOT / "decomp"))
-    a = ap.parse_args()
-    decomp = Path(a.decomp)
+def compute(decomp):
+    """(the lines of config/port_symbols_statics.txt for this decomp, the number of statics found, the number placed)"""
     symbols = {}
     for f in SYMBOL_LISTS:
         p = decomp / "config" / f
@@ -67,10 +65,36 @@ def main():
         rows.append("%s 0x%08X data  # %s" % (name, sites[0][0], sites[0][1]))
     out = ["# File-local retail variables the decomp places by a trailing address comment, made one object at that address (tools/p3/commented_statics.py; addresses only).",
            "# `name 0xADDR data  # decomp file`"] + rows
-    with open(ROOT / "config" / "port_symbols_statics.txt", "w", newline="\n") as f:
+    return out, len(found), len(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--decomp", default=str(ROOT / "decomp"))
+    ap.add_argument("--check", action="store_true", help="write nothing: exit 1 when config/port_symbols_statics.txt is not what this decomp gives (a stale file leaves a placed static in host storage)")
+    a = ap.parse_args()
+    out, nfound, nrows = compute(Path(a.decomp))
+    path = ROOT / "config" / "port_symbols_statics.txt"
+    if a.check:
+        have = path.read_text(encoding="utf-8").split("\n") if path.is_file() else []
+        if have and have[-1] == "":
+            have.pop()
+        if have == out:
+            print("commented_statics: config/port_symbols_statics.txt is current (%d placed)" % nrows)
+            return 0
+        old, new = set(have), set(out)
+        for l in sorted(old - new):
+            print("commented_statics: stale row:   %s" % l)
+        for l in sorted(new - old):
+            print("commented_statics: missing row: %s" % l)
+        print("commented_statics: config/port_symbols_statics.txt is stale for this decomp (a static the decomp places by its address comment gets host storage, a second object for one retail word): "
+              "run `python tools/p3/commented_statics.py` and commit the file")
+        return 1
+    with open(path, "w", newline="\n") as f:
         f.write("\n".join(out) + "\n")
-    print("commented_statics: %d placed, %d skipped (duplicate or already placed)" % (len(rows), len(found) - len(rows)))
+    print("commented_statics: %d placed, %d skipped (duplicate or already placed)" % (nrows, nfound - nrows))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

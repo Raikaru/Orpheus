@@ -41,7 +41,7 @@ def lines(path):
 
 def digest(args, object_lists):
     h = hashlib.sha256()
-    h.update(repr((args.census, args.ub, args.nofma, args.crt, args.clang)).encode())
+    h.update(repr((args.census, args.ub, args.nofma, args.crt, args.clang, args.census_baseline)).encode())
     for f in INPUTS + [Path(p) for lst in object_lists for p in lst]:
         try:
             st = f.stat()
@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--host-lib", action="append", default=[])
     ap.add_argument("--host-name", action="append", default=[])
     ap.add_argument("--census", default="report", choices=("off", "report", "fail"))
+    ap.add_argument("--census-baseline", default=str(CFG / "port64w_census.txt"), help="the reviewed rule counts of this target (win64: config/port64w_census.txt, Android: config/port64android_census.txt)")
     ap.add_argument("--ub", default="fail", choices=("fail", "warn"))
     ap.add_argument("--nofma", default="fail", choices=("fail", "warn"))
     ap.add_argument("--crt", default="report", choices=("off", "report", "fail"))
@@ -100,7 +101,7 @@ def main():
             print(f"x64 guards: {name} ({mode} mode):\n" + "\n".join(("  " + l) for l in text.splitlines()[:40]), file=sys.stderr)
 
     if a.census != "off":
-        cmd = [py, "-W", "ignore", TOOLS / "port64/unit64.py", "report", "--dir", a.units_dir, "--census-baseline", CFG / "port64w_census.txt",
+        cmd = [py, "-W", "ignore", TOOLS / "port64/unit64.py", "report", "--dir", a.units_dir, "--census-baseline", a.census_baseline,
                "--baseline", CFG / "port64_unsupported.txt", "--clang", a.clang]
         rwc = gen / "rw_clean_units.txt"
         if rwc.is_file():

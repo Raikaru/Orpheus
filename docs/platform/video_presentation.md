@@ -44,6 +44,10 @@ Environment overrides take precedence over the INI file.
   the drawable; `direct` draws into the window; `auto` selects the required path.
 - `video.vsync` / `P4PC_VSYNC`: `on`, `off`, or default `auto` (on unless the display is
   known to run below 59 Hz). See pacing below.
+- `video.framerate` / `P4PC_FRAMERATE`: **EXPERIMENTAL**, default `30` (the game's own update rate, byte-identical to a build without the option). `60` runs the game's update loop at
+  60 Hz while the hero is free in the field (walking in the dorm, school, town and a Tartarus floor) and at 30 Hz everywhere else (menus, events, battles, loading, any scene it does not know), for about
+  40 ms less input-to-picture latency on the hero's walking and camera (about 56 ms to about 15 ms). It is not interpolation: every update is a real update of the converted tasks. Known limits (hit boxes and prompts,
+  NPC/enemy decisions and particle effects stay 30 Hz; footsteps shift by about a tick; a route tuned to one tick's phase can miss a thin trigger box): docs/p3/FRAMERATE.md. Needs a swap that waits for the display (vsync `auto`/`on`) on a 60 Hz or faster display.
 
 A test or harness run with no file/environment override leaves the 640x448 window and
 target drawn directly at `scale:1`, the baseline the gates measure. Native/exact resolution,

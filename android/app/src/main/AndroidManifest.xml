@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+
+    <!-- No permissions: the disc image comes through the document picker (a persisted URI), saves and settings live in the app's storage, and the game uses no network. -->
+
+    <application
+        android:label="${oAppLabel}"
+        android:icon="@drawable/ic_launcher"
+        android:allowBackup="false"
+        android:hasFragileUserData="true"
+        android:isGame="true"
+        android:extractNativeLibs="false">
+
+        <activity
+            android:name=".OrpheusLauncher"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Never shares a task/process with SDL. -->
+        <activity
+            android:name=".OrpheusRestartActivity"
+            android:process=":restart"
+            android:taskAffinity="${applicationId}.restart"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
+
+        <activity
+            android:name=".OrpheusActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="layoutDirection|locale|fontScale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation" />
+    </application>
+</manifest>

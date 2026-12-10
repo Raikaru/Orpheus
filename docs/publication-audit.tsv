@@ -14,6 +14,21 @@ README.md	izanagi-modified	b2	public	2	user=1,owner-word=1	Izanagi (MIT), import
 REUSE.toml	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 THIRD_PARTY.md	izanagi-modified	b2	public	2	user=2	Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub user=2
 UPSTREAM.md	izanagi-modified	b2	neither	305	host=98,evidence-ref=61,agent-id=36,path-drive=31,agent-name=31,remote-tool=26,lane-word=9,path-posix=4,user=3,agent-orpheus-lane=3,owner-word=3	Izanagi (MIT), imported at the first commit and modified for Orpheus	keep with credit (MIT, Izanagi contributors); scrub host=98,evidence-ref=61,agent-id=36,path-drive=31,agent-name=31,remote-tool=26,lane-word=9,path-posix=4,user=3,agent-orpheus-lane=3,owner-word=3
+android/app/build.gradle	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/proguard-rules.pro	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/AndroidManifest.xml	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/LogBundle.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/LogExport.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/OrpheusActivity.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/OrpheusLauncher.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/OrpheusRestartActivity.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/PadCustomization.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/PadLayout.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/java/io/github/raikaru/orpheus/PadOverlay.java	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/app/src/main/res/drawable/ic_launcher.xml	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/build.gradle	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/gradle.properties	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+android/settings.gradle	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
 ci/Dockerfile	izanagi	b2	public	1	host=1	Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub host=1
 ci/Dockerfile.a64	izanagi	b2	public	3	host=3	Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
 ci/Dockerfile.arm64	izanagi	b2	public	1	host=1	Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
@@ -91,6 +106,7 @@ config/passthrough_calls.txt	izanagi-modified	b2	public	0		Izanagi (MIT), import
 config/passthrough_calls_manual.txt	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 config/port0_views.tsv	orpheus	a	neither	7	path-drive=3,evidence-ref=3,owner-word=1	written for Orpheus	keep; scrub path-drive=3,evidence-ref=3,owner-word=1
 config/port64_unsupported.txt	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
+config/port64android_census.txt	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
 config/port64w_census.txt	izanagi-modified	b2	public	1	host=1	Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub host=1
 config/port_owned.txt	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 config/port_symbols.txt	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
@@ -115,6 +131,8 @@ config/units.txt	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the fi
 config/unity_parts.txt	orpheus	a	neither	0		written for Orpheus	keep
 config/vendor_decls.txt	orpheus	a	neither	0		written for Orpheus	keep
 config/vendor_drafts.txt	orpheus	a	neither	0		written for Orpheus	keep
+docs/QUICKSTART.txt	orpheus	a	neither	0		written for Orpheus (the release packages' QUICKSTART.txt)	keep
+docs/RELEASING.md	orpheus	a	neither	0		written for Orpheus	keep
 docs/asm_worklist.md	izanagi	c	private	0		Izanagi-internal (its own export lists keep it private): infrastructure, notes or tooling of that project	remove
 docs/asm_worklist_retail.md	izanagi	c	private	0		Izanagi-internal (its own export lists keep it private): infrastructure, notes or tooling of that project	remove
 docs/audio.md	izanagi-modified	b2	public	18	evidence-ref=7,path-drive=4,agent-orpheus-lane=4,agent-name=2,agent-id=1	Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub evidence-ref=7,path-drive=4,agent-orpheus-lane=4,agent-name=2,agent-id=1
@@ -125,6 +143,7 @@ docs/divergences.md	izanagi	b2	public	0		Izanagi (MIT), imported at the first co
 docs/movie_player.md	izanagi	b2	public	1	owner-word=1	Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub owner-word=1
 docs/override_diff.md	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 docs/p3/AUDIO-NATIVE.md	orpheus	a	neither	10	agent-orpheus-lane=5,host=2,path-drive=1,remote-tool=1,evidence-ref=1	written for Orpheus	keep; scrub agent-orpheus-lane=5,host=2,path-drive=1,remote-tool=1,evidence-ref=1
+docs/p3/FRAMERATE.md	izanagi	b2	neither	14	owner-word=5,path-drive=3,host=3,evidence-ref=3	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub owner-word=5,path-drive=3,host=3,evidence-ref=3
 docs/p3/INPUT-SCRIPTS.md	orpheus	a	neither	17	agent-id=6,evidence-ref=4,path-drive=3,remote-tool=3,agent-name=1	written for Orpheus	keep; scrub agent-id=6,evidence-ref=4,path-drive=3,remote-tool=3,agent-name=1
 docs/p3/LOCAL-RUN.md	orpheus	a	neither	200	evidence-ref=68,path-drive=53,remote-tool=48,agent-id=13,agent-name=10,owner-word=7,agent-orpheus-lane=1	written for Orpheus	keep; scrub evidence-ref=68,path-drive=53,remote-tool=48,agent-id=13,agent-name=10,owner-word=7,agent-orpheus-lane=1
 docs/p3/M1-REPORT.md	orpheus	a	neither	7	user=2,agent-name=2,evidence-ref=2,path-drive=1	written for Orpheus	keep; scrub user=2,agent-name=2,evidence-ref=2,path-drive=1
@@ -149,6 +168,7 @@ docs/p3/rt2d_functions.tsv	orpheus	a	neither	0		written for Orpheus	keep
 docs/p3/twin-audit.md	orpheus	a	neither	1	agent-id=1	written for Orpheus	keep; scrub agent-id=1
 docs/pc_port.md	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 docs/platform.md	izanagi	b2	public	1	owner-word=1	Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub owner-word=1
+docs/platform/android.md	izanagi	b2	neither	14	path-drive=5,evidence-ref=5,host=2,agent-id=1,agent-name=1	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub path-drive=5,evidence-ref=5,host=2,agent-id=1,agent-name=1
 docs/platform/battle_action_exec.md	izanagi	b2	public	2	host=1,owner-word=1	Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub host=1,owner-word=1
 docs/platform/battle_sim.md	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 docs/platform/content_packs.md	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
@@ -193,6 +213,7 @@ include/p4pc/content.h	izanagi	b2	public	0		Izanagi (MIT), imported at the first
 include/p4pc/content_digest.h	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 include/p4pc/content_source.h	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 include/p4pc/crt.h	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
+include/p4pc/dt.h	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
 include/p4pc/ee_dfloat.h	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 include/p4pc/ee_dlibm.h	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 include/p4pc/ee_game.h	orpheus	a	public	0		written for Orpheus	keep
@@ -4834,6 +4855,7 @@ src/platform/diag/p4report.h	izanagi	b2	public	0		Izanagi (MIT), imported at the
 src/platform/diag/p4update.c	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 src/platform/diag/p4update.h	izanagi-modified	b2	public	3	user=3	Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub user=3
 src/platform/diag/p4update_net.c	izanagi	b2	public	0		Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors)
+src/platform/dt.c	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
 src/platform/ee_bytes.c	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
 src/platform/ee_decimal.c	izanagi	b3	public	0		translation of the retail newlib decimal conversion (AT&T notice)	keep with the notice
 src/platform/ee_decimal.h	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first commit and modified for Orpheus: published by Izanagi	keep with credit (MIT, Izanagi contributors)
@@ -5014,6 +5036,26 @@ src/vu0.c	izanagi-modified	b2	public	0		Izanagi (MIT), imported at the first com
 third_party/README.md	izanagi	b2	public	1	user=1	Izanagi (MIT), imported at the first commit: published by Izanagi	keep with credit (MIT, Izanagi contributors); scrub user=1
 third_party/bcdec/bcdec.h	izanagi	b3	public	0		bcdec, MIT	remove: not built by Orpheus
 third_party/cgltf/cgltf.h	izanagi	b3	public	0		cgltf, MIT (bundled jsmn)	remove: not built by Orpheus
+third_party/izanagi-rwclean/README.md	orpheus	a	neither	0		written for Orpheus	keep
+third_party/izanagi-rwclean/config/rw_clean.json	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/bind/p4.h	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc.h	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_bastream.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_bbox.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_color.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_error.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_list.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_matrix.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_matrix_stream.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_mem.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_quat.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_registry.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_res.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_resmem.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_stream.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_vector.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/src/rwclean/rwc_vu0.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
+third_party/izanagi-rwclean/tools/rw_clean_bind.py	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
 third_party/licenses/FFmpeg-LGPL-2.1.txt	izanagi	b3	public	0		licence texts of third-party components	remove: keep those of kept components
 third_party/licenses/GCC-GPL-3.0.txt	izanagi	b3	public	0		licence texts of third-party components	keep those of kept components
 third_party/licenses/GCC-runtime-exception.txt	izanagi	b3	public	0		licence texts of third-party components	keep those of kept components
@@ -5593,6 +5635,11 @@ tools/nightly_hook.py	izanagi	c	private	1	path-drive=1	Izanagi-internal (its own
 tools/nightly_windows_state.py	izanagi	c	private	0		Izanagi-internal (its own export lists keep it private): infrastructure, notes or tooling of that project	remove
 tools/p3/abi_facts.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/abi_lib.py	orpheus	a	neither	0		written for Orpheus	keep
+tools/p3/android_apk.sh	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/android_compare.py	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/android_matrix.py	izanagi	b2	neither	2	path-drive=1,evidence-ref=1	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub path-drive=1,evidence-ref=1
+tools/p3/android_run.py	izanagi	b2	neither	2	path-drive=1,evidence-ref=1	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub path-drive=1,evidence-ref=1
+tools/p3/android_sign.py	izanagi	b2	neither	1	owner-word=1	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub owner-word=1
 tools/p3/asm_vu.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/audio_cmp.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/audit_arity.py	orpheus	a	neither	0		written for Orpheus	keep
@@ -5648,6 +5695,10 @@ tools/p3/diffbuild/run.sh	orpheus	a	neither	14	evidence-ref=6,path-drive=3,remot
 tools/p3/diffbuild/runset.sh	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/diffbuild/ubsan_bounds.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/diffbuild/ubsan_report.py	orpheus	a	neither	0		written for Orpheus	keep
+tools/p3/dt_hitch.py	izanagi	b2	neither	6	path-drive=3,evidence-ref=3	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub path-drive=3,evidence-ref=3
+tools/p3/dt_scan.py	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/dt_smallint.py	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/dt_trans.py	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
 tools/p3/flw_dis.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/fnptr_starts.py	orpheus	a	neither	3	path-drive=1,path-posix=1,user=1	written for Orpheus	keep; scrub path-drive=1,path-posix=1,user=1
 tools/p3/gen_callee_arity.py	orpheus	a	neither	0		written for Orpheus	keep
@@ -5729,6 +5780,7 @@ tools/p3/perf/turbotable.py	orpheus	a	neither	1	agent-name=1	written for Orpheus
 tools/p3/prepush.sh	orpheus	a	neither	7	evidence-ref=4,path-drive=2,host=1	written for Orpheus	keep; scrub evidence-ref=4,path-drive=2,host=1
 tools/p3/prune_config.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/regen_ee_overrides.py	orpheus	a	neither	3	path-drive=1,path-posix=1,user=1	written for Orpheus	keep; scrub path-drive=1,path-posix=1,user=1
+tools/p3/release/package.sh	orpheus	a	neither	0		written for Orpheus (release packaging)	keep
 tools/p3/remote/osync.py	orpheus	a	neither	6	remote-tool=2,path-drive=1,path-posix=1,user=1,host=1	written for Orpheus	keep; scrub remote-tool=2,path-drive=1,path-posix=1,user=1,host=1
 tools/p3/remote/rbuild-probe.sh	orpheus	a	neither	23	path-posix=12,host=9,remote-tool=2	written for Orpheus	keep; scrub path-posix=12,host=9,remote-tool=2
 tools/p3/remote/rbuild-remote.sh	orpheus	a	neither	38	path-posix=21,host=10,remote-tool=7	written for Orpheus	keep; scrub path-posix=21,host=10,remote-tool=7
@@ -5768,6 +5820,13 @@ tools/p3/routes/fight1-probe.route	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/routes/fight_emperor_base.route	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/routes/flatten.py	orpheus	a	neither	5	remote-tool=3,agent-id=1,lane-word=1	written for Orpheus	keep; scrub remote-tool=3,agent-id=1,lane-word=1
 tools/p3/routes/forced-night-4-30-exit.route	orpheus	a	neither	0		written for Orpheus	keep
+tools/p3/routes/fps-audit-early.route	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/routes/fps-audit.route	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/routes/fps-census.route	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/routes/fps-door2.route	izanagi	b2	neither	2	path-drive=1,evidence-ref=1	Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors); scrub path-drive=1,evidence-ref=1
+tools/p3/routes/fps-toggle.route	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/routes/fps-walk.route	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
+tools/p3/routes/fps-walk2.route	izanagi	b2	neither	0		Izanagi (MIT), imported at the first commit	keep with credit (MIT, Izanagi contributors)
 tools/p3/routes/genend_emperor.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/routes/genexplore.py	orpheus	a	neither	0		written for Orpheus	keep
 tools/p3/routes/genpages.py	orpheus	a	neither	0		written for Orpheus	keep
@@ -6468,26 +6527,3 @@ tools/zig_build_step.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product cod
 tools/zig_link_map.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
 tools/zig_runtime_gates.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
 tools/zig_tool_tests.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
-docs/QUICKSTART.txt	orpheus	a	neither	0		written for Orpheus (the release packages' QUICKSTART.txt)	keep
-docs/RELEASING.md	orpheus	a	neither	0		written for Orpheus	keep
-tools/p3/release/package.sh	orpheus	a	neither	0		written for Orpheus (release packaging)	keep
-third_party/izanagi-rwclean/README.md	orpheus	a	neither	0		written for Orpheus	keep
-third_party/izanagi-rwclean/config/rw_clean.json	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/bind/p4.h	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc.h	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_bastream.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_bbox.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_color.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_error.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_list.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_matrix.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_matrix_stream.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_mem.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_quat.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_registry.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_res.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_resmem.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_stream.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_vector.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/src/rwclean/rwc_vu0.c	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)
-third_party/izanagi-rwclean/tools/rw_clean_bind.py	izanagi	b2	neither	0		Izanagi (MIT) RenderWare clean layer, the 19 files of the pin 11f56303d0 copied unchanged (that commit is not in the public Izanagi history)	keep with credit (MIT, Izanagi contributors)

@@ -1,7 +1,7 @@
 # Releasing Orpheus
 
-How a release is cut, written from the first one (v0.1.0). A release is three zip packages (Windows x64, Windows i386, Linux i386), `SHA256SUMS.txt` and release notes,
-attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
+How a release is cut, written from the first two (v0.1.0 and v0.2.0). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
+`SHA256SUMS.txt` and release notes, attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
 Every release before 1.0 is marked **pre-release**.
 
 The rule that makes a release trustworthy: **the binaries are built from the public tree** (a clean clone of the commit that gets the tag, the two public inputs of
@@ -10,7 +10,7 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 ## 0. Decide
 
 - The commit: the head of the public `main`, which is the verified tree (the maintainers' sync notes). Nothing is built from a working branch.
-- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
+- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
   played, the known gaps); fix them first and sync, because the zips carry QUICKSTART.txt and the notes are written from the status.
 - The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.
@@ -57,6 +57,23 @@ log; not published), the DLLs (Windows), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, 
 `source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL).
 **No game data**: the package holds nothing from the disc, and `package.sh` copies nothing outside the repository and the build.
 
+## 2b. The Android package
+
+The fourth package of a release, built in the `p4pc-android` image (SDK 34, NDK 27.2.12479018, Gradle 8.7; [BUILDING.md](../BUILDING.md) "Android (arm64-v8a)") from the same clean clone and the same two inputs. Its steps, from the maintainers' notes
+([docs/platform/android.md](platform/android.md) "Releasing"):
+
+1. **Build** the unsigned release APK with the release's name and a version code that grows with every release (Android refuses to update to a lower one): `ORPHEUS_VERSION_NAME=v0.2.0 ORPHEUS_VERSION_CODE=2 APK_VARIANT=release sh tools/p3/android_apk.sh ...`
+   after the native build (BUILDING.md). It leaves `orpheus-release.apk` (R8-shrunk, zip-aligned, 16 KiB page aligned), the unstripped `libmain-arm64-v8a.so`, `symbols-arm64-v8a.tar.gz` and R8's `mapping-arm64-v8a.txt`.
+   Keep the last three with the release (an `llvm-addr2line` of a crash log needs the exact library); **do not publish them**. Record the NDK, the SDK and the image id like the other targets.
+2. **Sign** on the PC that holds the key, never on a build host: `python tools/p3/android_sign.py orpheus-release.apk --out Orpheus-v0.2.0-android-arm64.apk` (apksigner v2 and v3 schemes, then `apksigner verify`, which also checks
+   the native libraries' alignment). The key is `~/.orpheus-android/orpheus-release.jks` with its password file beside it (`android_sign.py --create-key` made them: alias `orpheus`, RSA 4096, 100 years); `ORPHEUS_ANDROID_KEYSTORE`,
+   `ORPHEUS_ANDROID_KEYPASS_FILE` and `ORPHEUS_APKSIGNER` (the image's `apksigner.jar`, copied out with `podman cp`) name the inputs. **Back the key and its password up outside the PC**: a release signed with another key cannot update
+   an installed one and the key cannot be recovered. Record the signer certificate's SHA-256 in the notes.
+3. **Test the signed APK as a player would**, on a phone (nothing is tested in an emulator): `adb install` it (application id `io.github.raikaru.orpheus`, separate from the debug build's `.debug`), and run the two smoke routes from it
+   (`tools/p3/android_run.py install` and `run --route ...`, [android.md](platform/android.md) "Testing"): they must give the desktop packages' numbers. The release build has no `.debug` suffix and no debuggable flag. The phone is a shared lab
+   phone: `android_run.py` holds its lock for one command at a time; remove the disc image and the release app from it when done.
+4. **Publish** the APK next to the zips with its SHA-256 in `SHA256SUMS.txt`. The notes say arm64-v8a, Android 7.0 (API 24) or newer, and which devices it has run on (one: a Galaxy S20+).
+
 ## 3. Test the packages as a player would
 
 On a machine or container without the build setup: unzip each package into an empty directory, point the program at the disc image, and run it from there.
@@ -68,7 +85,10 @@ On a machine or container without the build setup: unzip each package into an em
   to the lounge on 4/18 with the first battle: **74 steps, 53,529 flips, 0 `TRAP` lines, exit 0, audio PCM sha256 `e261520cc756...`**) and `tartarus-4-22-visit-exit.route` from the fixture
   `tartarus-entrance-4-22` (28 steps, 5,410 flips, audio `e09594fbdab7...`). They must be the same on all three targets, and equal to the proof matrix's numbers
   ([docs/p3/REMOTE.md](p3/REMOTE.md)). A change of game behaviour moves these numbers: then they are updated here, from the matrix, in the commit that moved them.
-- The command line of the Windows executable (`--version`, `--help`, `--import-save` with `P4PC_SAVE_DIR` pointing at a scratch folder; its text goes to a file: `> out.txt 2>&1`): it has no console.
+- The command line of the Windows executable (`--version`, `--help`, `--import-save` with `P4PC_SAVE_DIR` pointing at a scratch folder). Since v0.2.0 its text goes to the terminal that started it (the executable joins the parent's console
+  with `AttachConsole` unless stdout / stderr are redirected; started from Explorer it stays silent), and into a file with `> out.txt 2>&1` as before: test both.
+- **The experimental 60 Hz field mode** (from v0.2.0): the same package with `P4PC_FRAMERATE=60` runs `fps-walk2.route` (the 1F lounge, 15 continuous holds; fixture `gf-p3v-15538-Save7-11-1` of the maintainers' saves, `lib/load_slot1_any.route`) and must end as at 30 (both
+  end at flip 1,718 in the maintainers' runs, the final hero position within a unit of the 30 Hz run's), with `p4pc dt: on` lines in the log. At the default the two smoke routes' numbers above are the check.
 - A visible window is **not** part of the routine test: it opens on a person's desktop. If one is wanted, ask the machine's owner first, use the same soft stop as `lrun.sh`, and keep it short. The first-run
   flow (the file dialog for the disc image) cannot be scripted; a maintainer does it once by hand on a Windows PC they own.
 - Read QUICKSTART.txt against what you saw: the data folder, the log, importing a save (`--import-save`), the settings keys.
@@ -77,8 +97,8 @@ Anything missing or crashing is fixed in the packaging (`package.sh`, QUICKSTART
 
 ## 4. The notes, the tag, the draft
 
-The release notes say what the README's status says and no more: what works, what has been played (and how: scripted routes, imported saves), the known gaps, the experimental options (`video.aspect` 16:9 and
-`video.resolution` above native are experimental; a 60 fps mode does not exist yet), that you bring your own disc image and that no game data is included, the SHA-256 sums, and the "Built from"
+The release notes say what the README's status says and no more: what works, what has been played (and how: scripted routes, imported saves), the known gaps, the experimental options (`video.aspect` 16:9,
+`video.resolution` above native and, from v0.2.0, the 60 Hz field mode `video.framerate = 60` are experimental), that you bring your own disc image and that no game data is included, the SHA-256 sums, and the "Built from"
 paragraph (commits, image, compiler). Keep the file in the maintainers' work area; it is not part of the repository.
 
 ```sh

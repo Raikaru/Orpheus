@@ -1,0 +1,42 @@
+# Walking in the 1F Lounge (fixture gf-p3v-15538-Save7-11-1: Sun 11/1 afternoon), then the COMMAND menu paging: moving 3D under the HUD and the camp's sliding lists, for the pictures
+# of docs/p3/FRAMERATE.md (P4PC_FRAMERATE=60 P4PC_INTERP_CAPTURE=1 P4PC_CAPTURE_FRAMES=<flips of the holds> P4PC_CAPTURE_BURST=8). The holds are long on purpose: the hero walks the whole time.
+# Ends with `exit 0`.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+hold up 12
+sleep 40
+log FPS walk-up
+hold up 100
+log FPS walk-right
+hold right 100
+log FPS walk-down
+hold down 80
+log FPS walk-left
+hold left 120
+log FPS walk-upleft
+hold up+left 90
+sleep 30
+log FPS camp
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 90
+log FPS camp-root
+press down
+sleep 30
+press down
+sleep 30
+press up
+sleep 30
+press cross
+sleep 150
+log FPS camp-page
+press down
+sleep 20
+press down
+sleep 20
+press circle
+sleep 60
+press circle
+sleep 90
+log FPS camp-closed
+exit 0

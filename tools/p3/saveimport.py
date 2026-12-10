@@ -7,7 +7,7 @@
 
 A fixture is the tar `./mc0/BASLUS-21621Save0/{BASLUS-21621Save0,icon.sys,icon.ico}` that rrun.sh / lrun.sh --save-in take
 (<saves>/README.txt; tools/p3/oracle/runhook.py stages the same tar as a PCSX2 folder card). Fixtures and the
-downloaded saves are game data: they stay under <saves> and <<community-saves>>, never in a repo.
+downloaded saves are game data: they stay under <saves> and <<<community-saves>>>, never in a repo.
 
 Containers (detected by content, not by name; zips, folders, fixture tars and a stack of them are unwrapped):
   .psv  PS3 / Apollo PS2 export          .psu  uLaunchELF / mymc EMS export      .max  Action Replay MAX (LZARI)
@@ -18,7 +18,7 @@ Containers (detected by content, not by name; zips, folders, fixture tars and a 
 
 What is checked (the game's own checks, decomp src/Main/g_data_2.c datBuildSaveImage writer / datVerifySaveImage verify, src/mc.c):
   * the file starts with the u32 save type (3), then the 0x34-byte slot header whose u16 at +0x32 is the byte sum of the first 0x32 bytes
-    (the LOAD GAME list zeroes a record whose sum is wrong: h_memcard.c func_00190cd0),
+    (the LOAD GAME list zeroes a record whose sum is wrong: h_memcard.c H_Memcard_StepSlotScan),
   * then (id u32, size u32, data) records up to id 0x2000 (1 byte: the byte sum of everything between the header and that record), then id -1,
   * size >= 0x1000 + 4.
 Pure standard library except the optional AES for .vme. Format sources (all re-implemented here, small):

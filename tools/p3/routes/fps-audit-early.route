@@ -1,0 +1,8 @@
+# 60 Hz mode audit (docs/p3/FRAMERATE.md): load the fixture, stand with control for 150 flips (the mode is on if the scene's tasks are on the roster), dump the RAM. Run at 30 and at 60 with the same
+# P4PC_DUMP_RAM / and diff the two dumps with tools/ram_diff.py: an integer that differs is a counter stepped on every update of a task that runs at 60.
+include lib/load_slot1_any.route
+wait control timeout=6000
+sleep 12
+dump b
+sleep 2
+exit 0

@@ -102,6 +102,7 @@ add_library(p3port OBJECT
   # the CRI middleware functions with no decomp C
   src/movie/sfmpvp.c src/movie/mpeg2_dec.c src/movie/movie_upload.c src/movie/mwply.c src/movie/sfd_demux.c src/movie/adx_dec.c
   src/platform/sfd_condition_guard.c
+  src/platform/dt.c
   # renderer
   src/viewer/p4png.c third_party/miniz/miniz.c third_party/miniz/miniz_tdef.c
   src/render/p4gl_atomic.c src/render/p4gl_camera.c src/render/p4gl_context.c src/render/p4gl_device.c src/render/p4gl_gl.c

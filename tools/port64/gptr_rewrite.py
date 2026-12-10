@@ -138,6 +138,14 @@ PRINTF_FAMILY = {
 # compiler with the arguments it sees (none: it zeroes rcx and rdx before the jump, so `ACSSND_SetOutVol(handle, volume)` through its thunk got (0, 0)), and the thunk
 # must forward the argument registers untouched. Other targets keep the call (the register files of AArch64 are not touched by a tail call either, but its jump is `b`).
 THUNK_ASM = "x86_64" in os.environ.get("P4_PORT64_TARGET", "--target=x86_64-linux-gnu")
+# A by-value struct of two floats is one integer register on Windows x64 and two floating-point registers on System V x86-64 and AAPCS64 (a homogeneous float aggregate).
+# The definitions take it as an integer on every target (v_FunctionDecl); a call through a function pointer TYPE that still says `struct` (a typedef, a member) leaves the
+# struct to the target's convention, which is the integer register only on Windows x64: indirect_float_struct_args packs those arguments everywhere else.
+STRUCT_IN_FPR = not any(w in os.environ.get("P4_PORT64_TARGET", "--target=x86_64-linux-gnu") for w in ("mingw", "windows", "msvc"))
+# A float converted to an unsigned type is undefined when the value is out of range, and the targets differ in what they do: x86 (and MIPS's trunc.w.s followed by the low bits) convert
+# through a signed integer and keep the low bits, so -68.0f becomes 0xFFFFFFBC and 510.0f as u8 is 254; AArch64's fcvtzu saturates (0 for a negative value). The decomp relies on the
+# wrap (btlUnit.c:3943 converts negative floats to u32: docs/p3/bug-classes.md class 22). On AArch64 the conversion goes through a signed 64-bit integer, which is what x86-64 does.
+FLOAT_TO_UNSIGNED_VIA_S64 = "aarch64" in os.environ.get("P4_PORT64_TARGET", "--target=x86_64-linux-gnu")
 PRINTF_FAMILY_64 = dict(PRINTF_FAMILY, func_00523ac8="sprintf", func_005225a8="printf", func_00505e48="printf")
 
 def letter_class(ch):
@@ -202,6 +210,8 @@ class Types:
         base = s
         if base in PTRSIZE_TYPEDEFS:
             return dict(levels=stars, fn=False, dims=dims, ok=True, base=PTRSIZE_TYPEDEFS[base])
+        if base in WIDE_TYPEDEFS:
+            return dict(levels=stars, fn=False, dims=dims, ok=True, base=WIDE_TYPEDEFS[base])
         if depth < 8 and re.fullmatch(r"[A-Za-z_]\w*", base) and base in self.typedefs:
             und = self.typedefs[base]
             if re.fullmatch(r"[^()]*\(.*\)", und.strip()) and not re.search(r"\(\s*\*", und):
@@ -332,6 +342,10 @@ def ret_text(fn_qt):
 
 WORD_BASES = {"unsigned long": "u32", "long": "s32", "long unsigned int": "u32", "long int": "s32"}
 # the pointer-sized typedefs are 32-bit words in the i386 original whatever the host makes of them (`unsigned long long` for size_t on Windows x64)
+# <stdint.h>'s 64-bit types are `unsigned long` / `long` on an LP64 host (Linux, Android) and `unsigned long long` / `long long` on Windows x64 and in the i386 original. `long` is a
+# 32-bit word in the decomp (WORD_BASES), so a `uint64_t *` cast of the generated EE code (include/p4pc/ee_game.h EE_LD / EE_SD / ...) was rewritten to a `u32 *` one on LP64 and
+# every 64-bit load and store lost its upper half (the Android arm64 run of the forced night: a float pair copied with `ld` / `sd` kept only x). They stay 64-bit.
+WIDE_TYPEDEFS = {"uint64_t": "unsigned long long", "__uint64_t": "unsigned long long", "u_int64_t": "unsigned long long", "int64_t": "long long", "__int64_t": "long long"}
 PTRSIZE_TYPEDEFS = {"size_t": "unsigned long", "__size_t": "unsigned long", "uintptr_t": "unsigned long", "__uintptr_t": "unsigned long",
                     "ssize_t": "long", "__ssize_t": "long", "ptrdiff_t": "long", "intptr_t": "long", "__intptr_t": "long"}
 
@@ -1181,6 +1195,9 @@ class Rewriter:
                 if self.cur_parent_kind != "callee":
                     self.fn_addr_taken.add(tgt["referencedDecl"]["name"])
             return
+        if FLOAT_TO_UNSIGNED_VIA_S64 and ck == "FloatingToIntegral" and self.builtin_text(t) in ("unsigned char", "unsigned short", "unsigned int", "unsigned"):
+            if self.wrap_node(inner, "(long long)(", ")", depth + 1):
+                self.census["float-to-unsigned-via-s64"] += 1
         if not implicit and ck in ("BitCast", "NoOp") and c["ok"] and c["fn"] and c["levels"] == 1:
             # A data-pointer word cast to a function pointer is a code address, including a word declared with multiple data-pointer levels.
             # Do not project it into the guest data window before resolving the callback.
@@ -1621,6 +1638,9 @@ class Rewriter:
         """a spelling of an integer or float type that is valid anywhere: typedef names resolved, enums as int"""
         s = re.sub(r"\b(const|volatile|restrict|__restrict|_Nonnull|_Nullable|_Null_unspecified)\b", "", qt).strip()
         for _ in range(8):
+            if s in WIDE_TYPEDEFS:
+                s = WIDE_TYPEDEFS[s]
+                break
             if re.fullmatch(r"[A-Za-z_]\w*", s) and s in self.types.typedefs:
                 s = re.sub(r"\b(const|volatile)\b", "", self.types.typedefs[s]).strip()
             else:
@@ -2053,6 +2073,7 @@ class Rewriter:
                 callee = probe
                 self.census["call-through-casts"] += 1
         if callee.get("kind") != "DeclRefExpr" or callee.get("referencedDecl", {}).get("kind") != "FunctionDecl":
+            self.indirect_float_struct_args(x, depth)
             sig = self.call_sig(x)
             if sig is not None:
                 for n in chain:
@@ -2153,6 +2174,55 @@ class Rewriter:
                 self.edits.wrap(sp[0], sp[1], sp[2], "({ __auto_type p4sx_v = (",
                                 "); unsigned long long p4sx_r = 0; __builtin_memcpy(&p4sx_r, &p4sx_v, sizeof p4sx_v); p4sx_r; })", depth + 1)
                 self.census["struct-arg-packed"] += 1
+
+    def fn_type_params(self, qt):
+        """(result, [parameter types]) of a function pointer type, typedef names resolved; None for an unprototyped, variadic or unparsable one"""
+        s = qt.strip()
+        for _ in range(8):
+            s2 = re.sub(r"\b(const|volatile)\b", "", s).strip()
+            if re.fullmatch(r"[A-Za-z_]\w*", s2) and s2 in self.types.typedefs:
+                s = self.types.typedefs[s2]
+            else:
+                s = s2
+                break
+        m = re.match(r"^(.*?)\s*\(\s*\*\s*\)\s*\((.*)\)$", s)
+        if not m or "..." in m[2]:
+            return None
+        ps = self.split_params(f"{m[1].strip()} ({m[2]})")
+        return None if ps is None else (m[1].strip(), ps)
+
+    def indirect_float_struct_args(self, x, depth):
+        """An indirect call (the callee is no named function: a function pointer parameter, member or variable) that passes a by-value struct of floats (at most 8
+        bytes): see STRUCT_IN_FPR. The arguments are packed into integers as a direct call's are (pack_struct_args) and the callee is cast to its own function type with
+        `unsigned long long` for them, which is what the definitions take. (The Android arm64 run of the New Game route died in the first fight on a persona pointer of
+        0xff: FclMiscCampStatusDraw, `draw(position, depth, &preview, &persona, fade)`, passed `position` in s0 and s1 to a function that read it from x0.)"""
+        if not STRUCT_IN_FPR:
+            return
+        callee = x["inner"][0]
+        args = x["inner"][1:]
+        hit = []
+        for i, a in enumerate(args):
+            n = a
+            while n.get("kind") in ("ParenExpr", "ImplicitCastExpr") and n.get("inner"):
+                n = n["inner"][0]
+            if self.pclass(self.qt(n)) == "other" and self.float_record(n) is not None:
+                hit.append(i)
+        if not hit:
+            return
+        ft = self.fn_type_params(self.qt(callee))
+        csp = span(callee)
+        if ft is None or len(ft[1]) != len(args) or not csp or not self.mine(csp[0], csp[1]):
+            self.census["indirect-call-float-struct-unhandled"] += 1
+            return
+        for i in hit:
+            a = args[i]
+            sp = span(a)
+            if sp and self.mine(sp[0], sp[1]):
+                self.edits.wrap(sp[0], sp[1], sp[2], "({ __auto_type p4sx_v = (",
+                                "); unsigned long long p4sx_r = 0; __builtin_memcpy(&p4sx_r, &p4sx_v, sizeof p4sx_v); p4sx_r; })", depth + 1)
+        cast = "%s (*)(%s)" % (ft[0], ", ".join("unsigned long long" if i in hit else p_ for i, p_ in enumerate(ft[1])))
+        self.edits.wrap(csp[0], csp[1], csp[2], f"(({cast})(", "))", depth + 1)
+        self.census["indirect-call-float-struct-packed"] += 1
 
     def printf_arguments(self, args, depth):
         """One EE GP word per masked integer, independent of host int/long width.

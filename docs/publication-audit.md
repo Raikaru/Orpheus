@@ -1,6 +1,6 @@
 # Publication audit
 
-The tree of `origin/main` at the time of the audit (81a4c30: 6,469 tracked files, not counting the `decomp` submodule; the public branch was brought up to ea37ff0 afterwards, the gate 562 bump, which changes 24 files that all stay and were re-scrubbed), classified file by file for the public release. The full table is [publication-audit.tsv](publication-audit.tsv) (path, origin, class, what Izanagi's own export lists say, number and kind of private-pattern hits, evidence, action).
+The tree of `origin/main` at the time of the audit (81a4c30: 6,469 tracked files, not counting the `decomp` submodule; the public branch was brought up to ea37ff0 afterwards, the gate 562 bump, which changes 24 files that all stay and were re-scrubbed; the v0.2.0 sync, from the private main of 2026-12-10, adds the 36 files listed below, 128 files change in all, and every one of them was scanned and scrubbed like the rest), classified file by file for the public release. The full table is [publication-audit.tsv](publication-audit.tsv) (path, origin, class, what Izanagi's own export lists say, number and kind of private-pattern hits, evidence, action).
 
 ## Method
 
@@ -239,3 +239,11 @@ Files added to the public tree after the audit above (their rows are at the end 
 (written for Orpheus, for the release packages); `ci/ffmpeg-7.1.1-hca-window-alignment.patch`, which the first import had removed by mistake although `ci/win32/build_deps.sh` and `ci/Dockerfile` need it (an FFmpeg
 patch under the LGPL, stated in its header); and `third_party/izanagi-rwclean/`, the 19 files of Izanagi's clean RenderWare layer that `config/rwclean_pin.txt` pins, copied unchanged (MIT, Izanagi contributors), because the Izanagi
 commit they come from is not in the public Izanagi history. None contains a private pattern; the scan of the tree after these additions finds only the two e-mail-shaped false positives.
+
+## Added by the v0.2.0 sync (2026-12-10)
+
+36 files are new in the public tree since the first import's audit; all are MIT (Orpheus's own work or derived from Izanagi, Copyright Izanagi contributors), none holds retail data, and each has a row in [publication-audit.tsv](publication-audit.tsv):
+
+- **the Android app and its build:** `android/` (the Gradle project and the Java of the launcher, activity, touch pad and log export: adapted from Izanagi's Android app), `tools/p3/android_{apk.sh,sign.py,run.py,matrix.py,compare.py}`, `config/port64android_census.txt`, `docs/platform/android.md`;
+  with `ci/android/Dockerfile` and `ci/android/build_deps.sh` (Izanagi's, used unchanged by the APK build) restored to the tree. The signing key is never in the repository.
+- **the experimental 60 Hz field mode:** `src/platform/dt.c`, `include/p4pc/dt.h`, `tools/p3/dt_{hitch,scan,smallint,trans}.py`, the `tools/p3/routes/fps-*.route` scripts and `docs/p3/FRAMERATE.md`. The structure follows Izanagi's delta-time design for Persona 4; the code is new.

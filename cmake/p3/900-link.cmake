@@ -1,7 +1,7 @@
 # The tables (tools/gen_port.py tables): the function-pointer patch table, a logged trap stub for every function with no native body,
 # the absolute definitions of retail data symbols, and the game entry. Then the executable.
-if(P4_WIN64)
-  # The 64-bit tables (--ptr64 --coff64): the function table, the traps, the retail data that is reached through p4_g2h instead of by absolute symbols; the objects
+if(P4_PORT64)
+  # The 64-bit tables (--ptr64 --coff64 for win64, --ptr64 --arm64 --pic for Android: 060-libraries.cmake): the function table, the traps, the retail data that is reached through p4_g2h instead of by absolute symbols; the objects
   # are the rewritten mirror (150-port64.cmake) and the port sources compiled for x64.
   file(GENERATE OUTPUT "${P4_GEN}/objects64.txt"
     CONTENT "$<JOIN:${P4_PORT64_OBJS};$<TARGET_OBJECTS:p3port>;$<TARGET_OBJECTS:p3portee>;${P4RW_OBJECTS},\n>\n")
@@ -27,6 +27,29 @@ if(P4_WIN64)
     DEPENDS "${P4_TABLES}" "${P4_G64}/abi.json" "${CMAKE_SOURCE_DIR}/config/alias_row_ledger.tsv" "${CMAKE_SOURCE_DIR}/tools/p3/check_alias_rows.py"
     VERBATIM COMMENT "Checking the rows of the linker aliases (config/alias_row_ledger.tsv)")
   add_custom_target(p3_alias_rows ALL DEPENDS "${P4_G64}/alias_rows.ok")
+  if(P4_ANDROID64)
+    # The game as SDL's `main` library (docs/platform/android.md): the activity loads libmain.so and calls SDL_main (src/platform/android/android_main.c), which runs the loader's p4pc_main on a
+    # thread whose stack is the guest arena. The target keeps the name p3pc (the guards below hang on it); its file is libmain.so. libmain.so is the whole product: no p3pc executable.
+    add_library(p3pc SHARED src/loader.c src/platform/android/android_main.c "${P4_TABLES}" ${P4_PORT64_OBJS} $<TARGET_OBJECTS:p3port> $<TARGET_OBJECTS:p3portee> ${P4RW_OBJECTS})
+    set_target_properties(p3pc PROPERTIES OUTPUT_NAME main)
+    add_dependencies(p3pc p3decomp64 p3_alias_rows)
+    if(TARGET p3_seam64)
+      add_dependencies(p3pc p3_seam64)
+    endif()
+    target_link_libraries(p3pc m dl log android ${P4_SDL3_LIB} ${P4_FFMPEG_LIBS})
+    target_compile_options(p3pc PRIVATE -fno-builtin)
+    target_include_directories(p3pc PRIVATE src/platform/files)
+    target_compile_definitions(p3pc PRIVATE ${P4_PORT_DEFINES})
+    # 16 KiB pages (Android 15 devices), no build id (the same bytes from any host), exit() wrapped so that the status reaches the log (android_main.c). Every call between the game's own
+    # translation units went through a PLT stub and a GOT load (a global function of a shared library can be interposed): nothing is interposed (libmain.so exports no name that libc, libm,
+    # SDL3 or FFmpeg also define), so -Bsymbolic-functions binds them directly (JNI, SDL_main and dlsym still find the exported names). P4_ANDROID_BIND_SYMBOLIC=OFF restores the PLT.
+    option(P4_ANDROID_BIND_SYMBOLIC "Link libmain.so with -Bsymbolic-functions (OFF restores the PLT for the game's own calls)" ON)
+    set(P4_ANDROID_MAIN_BIND "")
+    if(P4_ANDROID_BIND_SYMBOLIC)
+      set(P4_ANDROID_MAIN_BIND -Wl,-Bsymbolic-functions)
+    endif()
+    target_link_options(p3pc PRIVATE -Wl,-z,max-page-size=16384 -Wl,--build-id=none -Wl,--wrap=exit ${P4_ANDROID_MAIN_BIND})
+  else()
   add_executable(p3pc src/loader.c "${P4_TABLES}" ${P4_PORT64_OBJS} $<TARGET_OBJECTS:p3port> $<TARGET_OBJECTS:p3portee> ${P4RW_OBJECTS})
   add_dependencies(p3pc p3decomp64 p3_alias_rows)
   if(TARGET p3_seam64)
@@ -37,6 +60,7 @@ if(P4_WIN64)
   target_compile_definitions(p3pc PRIVATE ${P4_PORT_DEFINES})
   target_link_options(p3pc PRIVATE -Wl,--subsystem,windows -Wl,-e,mainCRTStartup)
   p4_ps2_exe(p3pc)
+  endif()
 else()
   file(GENERATE OUTPUT "${P4_GEN}/objects.txt"
     CONTENT "$<JOIN:$<TARGET_OBJECTS:p3decomp>;$<TARGET_OBJECTS:p3port>;$<TARGET_OBJECTS:p3portee>;${P4RW_OBJECTS},\n>\n")
@@ -115,7 +139,7 @@ option(P3_CHECK_BOUNDS "Fail the build on an unreviewed compiler-visible out-of-
 # The check always compiles for Linux i386 (the tool's default target flags) with the clang the build finds, whatever the build's target, and one ledger serves every build. What the optimiser proves out of
 # bounds depends on the clang VERSION: the image's 19.1.7 sees 21 sites, a local Windows build's msys2 clang 21 or llvm-mingw's 23 see 3 more (bcmCreateSupportList, K_FldFrame_UpdateCollisMoverTask: count-bounded
 # loops the newer unroller leaves behind the sanitizer's trap); the ledger rows for those say `clang>=21`, and its IR rows are keyed by the function's retail address (a decomp rename keeps them).
-if(P3_CHECK_BOUNDS AND NOT P4_WIN64)
+if(P3_CHECK_BOUNDS AND NOT P4_PORT64)
   find_program(P3_BOUNDS_CLANG NAMES clang clang-19)
   if(NOT P3_BOUNDS_CLANG)
     message(STATUS "p3_check_bounds: no clang on the PATH, the out-of-bounds check is skipped (tools/p3/audit_bounds.py)")
@@ -161,9 +185,9 @@ if(P3_CHECK_RWCLEAN_SEAM AND P3_RWCLEAN_ACTIVE AND P4RW_BINDINGS)
     endforeach()
   endforeach()
   list(APPEND _seam_deps ${_seam_port_headers} ${_seam_port_srcs})
-  if(P4_WIN64)
-    list(APPEND _seam_args --abi "${P4_G64}/abi.json" --lib-abi "${P4RW_GEN}/obj64w/abi_final.json")
-    list(APPEND _seam_deps "${P4_G64}/abi.json" "${P4RW_GEN}/obj64w/abi_final.json")
+  if(P4_PORT64)
+    list(APPEND _seam_args --abi "${P4_G64}/abi.json" --lib-abi "${P4RW_GEN}/${P4_OBJ64}/abi_final.json")
+    list(APPEND _seam_deps "${P4_G64}/abi.json" "${P4RW_GEN}/${P4_OBJ64}/abi_final.json")
   endif()
   add_custom_command(
     OUTPUT "${CMAKE_BINARY_DIR}/p3_rwclean_seam.stamp"

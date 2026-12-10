@@ -1,6 +1,6 @@
 {
  "generator": "tools/p3/oracle/gen_fields.py",
- "decomp": "f4496d0c63661e04690b71504161c2d324f3f299 Sync with the working branch (gate 562)",
+ "decomp": "28c6d91d692a5e9f9658cabac57dc22e6b3dc1f6 Sync with the working branch (gate 569)",
  "headers": [
   "Main/g_data.h",
   "Kernel/Kwln/kwlnTask.h",
@@ -139,6 +139,7 @@
   "3086": "FLG_ROOM_HELP_SEEN",
   "3105": "FLG_FIELD_REVIVE_DEAD_PC",
   "3125": "FLG_HERO_HANDS_IN_POCKET",
+  "3173": "FLG_FIELD_ENEMY_ENGAGE_ANY_LEVEL",
   "3574": "FLG_TARTARUS_TUTORIAL_SHADOW_1",
   "3575": "FLG_TARTARUS_TUTORIAL_SHADOW_2",
   "3576": "FLG_TARTARUS_TUTORIAL_SHADOW_3",
@@ -182,8 +183,11 @@
   "5126": "FLG_CLND_CONDITION_UPDATE_DONE",
   "5127": "FLG_HIDE_DATE_HUD",
   "5136": "FLG_CLND_ACTION_RUNNING",
+  "5137": "FLG_FIELD_SHORTEN_REAPER_LIMIT",
+  "5139": "FLG_EVENT_GAMEOVER_CHOICE",
   "5141": "FLG_FIELD_ENEMY_SPAWN_OFF",
   "5143": "FLG_CAMP_PORTAL_ITEM_USED",
+  "5145": "FLG_EVENT_PLAYING",
   "5146": "FLG_SFD_ALLOC_MAY_FAIL",
   "5147": "FLG_BATTLE_MC",
   "5148": "FLG_CLND_CONDITION_UPDATED",
@@ -7106,7 +7110,7 @@
      "size": 4
     },
     {
-     "name": "unk_08",
+     "name": "helperId",
      "off": 8,
      "ctype": "s32",
      "count": 1,
@@ -7751,7 +7755,7 @@
      "size": 4
     },
     {
-     "name": "unk_360",
+     "name": "trackCurrent",
      "off": 864,
      "ctype": "u32",
      "count": 1,
@@ -7771,7 +7775,7 @@
      "size": 36
     },
     {
-     "name": "unk_388",
+     "name": "shadowFlags",
      "off": 904,
      "ctype": "u8",
      "count": 1,
@@ -7791,7 +7795,7 @@
      "size": 3
     },
     {
-     "name": "lookAtRotation",
+     "name": "shadowLightRotation",
      "off": 908,
      "ctype": "struct RtQuat",
      "count": 1,
@@ -7801,7 +7805,7 @@
      "size": 16
     },
     {
-     "name": "unk_39c",
+     "name": "shadowMinDirY",
      "off": 924,
      "ctype": "f32",
      "count": 1,
@@ -7811,7 +7815,7 @@
      "size": 4
     },
     {
-     "name": "unk_3a0",
+     "name": "shadowMinDirYTarget",
      "off": 928,
      "ctype": "f32",
      "count": 1,
@@ -7821,7 +7825,7 @@
      "size": 4
     },
     {
-     "name": "unk_3a4",
+     "name": "shadowMinDirYBlend",
      "off": 932,
      "ctype": "f32",
      "count": 1,
@@ -7871,7 +7875,7 @@
      "size": 1
     },
     {
-     "name": "lookAtParamA",
+     "name": "shadowLightBlend",
      "off": 940,
      "ctype": "f32",
      "count": 1,
@@ -7881,7 +7885,7 @@
      "size": 4
     },
     {
-     "name": "lookAtParamB",
+     "name": "shadowLightMaxAngle",
      "off": 944,
      "ctype": "f32",
      "count": 1,

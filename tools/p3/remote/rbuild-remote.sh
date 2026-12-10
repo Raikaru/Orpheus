@@ -22,6 +22,11 @@ dg_check() {   # dg_check [short]: 0 = under the limit; else prints why (and, un
   return 1
 }
 IMAGE=${ORPHEUS_IMAGE:-localhost/p4pc-ci}
+# The Android build (docs/platform/android.md; rbuild.sh --android): the arm64-v8a libmain.so (and the APK) in Izanagi's p4pc-android image (SDK, NDK r27, Gradle, JDK), SDL3 and FFmpeg for the ABI cached
+# in ~/orpheus/android-cache (ci/android/build_deps.sh). ANDROID_APK=1 also runs tools/p3/android_apk.sh (Gradle) after the native build.
+ANDROID=${ANDROID:-0}
+ANDROID_APK=${ANDROID_APK:-0}
+[ "$ANDROID" = 1 ] && IMAGE=${ORPHEUS_IMAGE:-localhost/p4pc-android-z1-20261113}
 P4_REV=${P4_PIN_REV:-18016afe60c6c73bdc5d0c72177a29c6f25878c6}          # Izanagi's pin of the P4 decomp (BUILDING.md)
 IZ_REV=${IZANAGI_REV:-eedf6b8f750dabc7435e74cb846d1788c84c8c37}         # the Izanagi checkout whose tools/config/overrides/include the P4 library uses
 P4_GIT=${P4_GIT:-}                                 # optional, read-only: bare repos on the host that hold those commits (else another home's copy, else rbuild.sh ships them)
@@ -99,7 +104,7 @@ IMAGE_ID=$(podman image inspect "$IMAGE" --format '{{.Id}}')
 cc_mb() { du -sxm "$CC_ROOT${1:+/$1}" 2> /dev/null | awk '{ n = $1 } END { print n + 0 }'; }
 GEN_ON=1; { [ $CC_ON = 0 ] || [ "$GEN_MB" = 0 ] || [ "${RBUILD_NOGEN:-0}" = 1 ]; } && GEN_ON=0
 # only the x64 build uses it: its rewrite / ABI passes run on every build, whatever ccache says; in the i386 and win32 builds ccache hits skip the passes that use it (and its entries are 730 MB per build)
-case "${CMAKE_ARGS:-}" in *toolchain-win64*) ;; *) GEN_ON=0 ;; esac
+case "${CMAKE_ARGS:-}" in *toolchain-win64*) ;; *) [ "$ANDROID" = 1 ] || GEN_ON=0 ;; esac
 [ $CC_ON = 1 ] && mkdir -p "$CC_ROOT/cc"
 [ $GEN_ON = 1 ] && mkdir -p "$CC_ROOT/gen"
 
@@ -113,7 +118,8 @@ if [ "$CC_ON" = 1 ]; then
   export CCACHE_DIR=/ccache/cc CCACHE_MAXSIZE=${CC_GB}G CCACHE_COMPILERCHECK="string:$IMAGE_ID"   # no base_dir: with it ccache hands the compiler relative paths and the objects (debug info) differ from an uncached build's
   export P3W_CCACHE=$(command -v ccache) P4PC_BUILD_TRACE_DIR=/tmp/p4pc-trace
   if [ "$GEN_ON" = 1 ]; then export P4PC_BUILD_CACHE_DIR=/ccache/gen P4PC_BUILD_TOOLCHAIN_ID="sha256:$IMAGE_ID"; fi
-  case "$CMAKE_ARGS" in *toolchain-win64*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w64 ;; *toolchain-win32*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w32 ;; *) export P4PC_BUILD_PROFILE=orpheus-rbuild-lx ;; esac
+  case "$CMAKE_ARGS" in *toolchain-win64*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w64 ;;  *toolchain-win32*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w32 ;; *) export P4PC_BUILD_PROFILE=orpheus-rbuild-lx ;; esac
+  [ "$ANDROID" = 1 ] && export P4PC_BUILD_PROFILE=orpheus-rbuild-android
   mkdir -p "$P4PC_BUILD_TRACE_DIR"
   LAUNCH=ccache
   ccache --zero-stats > /dev/null
@@ -127,13 +133,25 @@ if [ -f CMakeCache.txt ]; then
   fi
 fi
 have=$(sed -n 's/^CMAKE_C_COMPILER_LAUNCHER:[A-Z]*=//p' CMakeCache.txt 2> /dev/null | head -1 || true)
-if [ ! -f CMakeCache.txt ] || [ -n "$CMAKE_ARGS" ] || [ "$have" != "$LAUNCH" ]; then
-  cmake -S /orpheus/src -B /orpheus/build -G Ninja -DCMAKE_C_COMPILER=clang -DP3_P4RW_DECOMP=/orpheus/p4pin -DP3_P4RW_IZANAGI=/orpheus/izroot $EXTRA_CMAKE \
+if [ "$ANDROID" = 1 ]; then
+  # SDL3 and FFmpeg for the ABI (a no-op when /android-cache/deps/arm64-v8a has them), and the NDK's toolchain file instead of a compiler
+  export P4PC_DL_CACHE=/android-cache/dl
+  sh /orpheus/src/ci/android/build_deps.sh /android-cache/deps arm64-v8a > /orpheus/build/deps-arm64-v8a.log 2>&1 || { tail -n 40 /orpheus/build/deps-arm64-v8a.log; exit 1; }
+  CMAKE_COMPILER="-DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DANDROID_STL=c++_static -DP4_ANDROID_PREFIX=/android-cache/deps"
+else
+  CMAKE_COMPILER="-DCMAKE_C_COMPILER=clang"
+fi
+if [ ! -f CMakeCache.txt ] || [ ! -f build.ninja ] || [ -n "$CMAKE_ARGS" ] || [ "$have" != "$LAUNCH" ]; then
+  cmake -S /orpheus/src -B /orpheus/build -G Ninja $CMAKE_COMPILER -DP3_P4RW_DECOMP=/orpheus/p4pin -DP3_P4RW_IZANAGI=/orpheus/izroot $EXTRA_CMAKE \
     "-DCMAKE_C_COMPILER_LAUNCHER=$LAUNCH" "-DCMAKE_CXX_COMPILER_LAUNCHER=$LAUNCH" $CMAKE_ARGS
 fi
 echo "rbuild-remote: configured $(date +%s.%N)"
 rc=0
-ninja -C /orpheus/build -j"$JOBS" p3pc || rc=$?
+KEEPARG=; [ "${NINJA_KEEP:-0}" = 1 ] && KEEPARG="-k 0"
+ninja -C /orpheus/build -j"$JOBS" $KEEPARG ${NINJA_TARGET:-p3pc} || rc=$?
+if [ "$ANDROID" = 1 ] && [ "$ANDROID_APK" = 1 ] && [ $rc = 0 ]; then
+  sh /orpheus/src/tools/p3/android_apk.sh /orpheus/src /orpheus/build /android-cache /orpheus/out-apk || rc=$?
+fi
 if [ "$CC_ON" = 1 ]; then
   ccache --print-stats | awk -F'\t' '
     NF == 2 { d[$1] = $2 }
@@ -164,10 +182,14 @@ IOPFX=""; [ "$IONICE" = 1 ] && IOPFX="ionice -c3"
 MOUNTS=(-v "$O":/orpheus)
 [ "$BUILD" = build ] || MOUNTS+=(-v "$O/$BUILD":/orpheus/build)          # the canonical build directory, whatever the host directory is called
 [ $CC_ON = 1 ] && MOUNTS+=(-v "$CC_ROOT":/ccache)
+if [ "$ANDROID" = 1 ]; then
+  mkdir -p "$HOME/orpheus/android-cache" "$O/out-apk"
+  MOUNTS+=(-v "$HOME/orpheus/android-cache":/android-cache)
+fi
 echo "rbuild-remote: image $IMAGE $(echo "$IMAGE_ID" | cut -c1-12), -j$JOBS, nice $NICE, compiler cache $([ $CC_ON = 1 ] && echo "on ($CC_ROOT, $(cc_mb) MB now)" || echo off)"
 set +e
 nice -n "$NICE" podman run --rm --name "$NAME" --security-opt label=disable --cpus="$JOBS" \
-  "${MOUNTS[@]}" -w /orpheus/build -e JOBS="$JOBS" -e NICE="$NICE" -e BUILD="$BUILD" -e CMAKE_ARGS="${CMAKE_ARGS:-}" -e EXTRA_CMAKE="$EXTRA_CMAKE" -e CC_ON=$CC_ON -e CC_GB="$CC_GB" -e GEN_ON=$GEN_ON -e IMAGE_ID="$IMAGE_ID" \
+  "${MOUNTS[@]}" -w /orpheus/build -e JOBS="$JOBS" -e NICE="$NICE" -e BUILD="$BUILD" -e CMAKE_ARGS="${CMAKE_ARGS:-}" -e EXTRA_CMAKE="$EXTRA_CMAKE" -e CC_ON=$CC_ON -e CC_GB="$CC_GB" -e GEN_ON=$GEN_ON -e IMAGE_ID="$IMAGE_ID" -e ANDROID="$ANDROID" -e ORPHEUS_VERSION_NAME="${ORPHEUS_VERSION_NAME:-}" -e ORPHEUS_VERSION_CODE="${ORPHEUS_VERSION_CODE:-}" -e NINJA_TARGET="${NINJA_TARGET:-p3pc}" -e NINJA_KEEP="${NINJA_KEEP:-0}" -e ANDROID_APK="$ANDROID_APK" -e APK_VARIANT="${APK_VARIANT:-debug}" \
   "$IMAGE" $IOPFX nice -n "$NICE" bash -c "$BUILD_SCRIPT" </dev/null
 RC=$?
 set -e
@@ -184,6 +206,7 @@ if [ $RC -ne 0 ]; then echo "rbuild-remote: BUILD FAILED rc=$RC"; exit $RC; fi
 cd "$O/$BUILD"
 echo "${ORPHEUS_SRC_INFO:-unknown source}; built $(date -u +%FT%TZ); image $(podman image inspect "$IMAGE" --format '{{.Id}}' | cut -c1-12)" > p3pc.info
 EXE=p3pc; [ -f p3pc.exe ] && EXE=p3pc.exe   # a Windows cross build (toolchain-win64.cmake / toolchain-win32.cmake) makes p3pc.exe
+[ "$ANDROID" = 1 ] && EXE=libmain.so        # the Android build makes the shared library SDL's activity loads
 echo "rbuild-remote: $EXE $(stat -c %s $EXE) bytes sha256 $(sha256sum $EXE | cut -c1-64)"
 awk -v a="$T0" -v b="$T1" -v c="$T2" 'BEGIN { printf "rbuild-remote: timings inputs %.1fs build %.1fs\n", b - a, c - b }'
 echo "rbuild-remote: disk: ~/orpheus $(dg_gb "$(dg_mb)") GB, this home ($(basename "$O")) $(dg_gb "$(du -sxm "$O" 2> /dev/null | awk '{ n = $1 } END { print n + 0 }')") GB (the rule: ~/orpheus under 30 GB; no run or build starts over ${ORPHEUS_DISK_LIMIT_GB:-25})"

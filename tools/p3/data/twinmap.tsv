@@ -10,7 +10,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00100dd0	48	game	kwlnPrintStreamError	decomp-C	00197f80	48	kwlnPrintStreamError	norm-exact	high
 00100e00	48	game	kwlnLogStreamError	decomp-C	00197fb0	48	kwln00197fb0	norm-exact	high
 00100e30	48	game	kwlnEnableInterrupts	override	00197fe0	48		near	medium
-00100e60	1040	game	kwlnInitSubsystems	decomp-C	00198010	912	kwln00198010	near	medium
+00100e60	1040	game	kwlnInitSubsystems	decomp-C	00198010	912	kwlnInitSubsystems	near	medium
 00101270	224	game	kwlnRunFrame	decomp-C	001983a0	288	kwlnUpdate	edited	low
 00101350	80	game	kwlnMainLoop	override	001984c0	128	kwlnMain	edited	low
 001013a0	272	game	kwlnApplyRenderStateConfig	decomp-C	001995f0	208	K_SPipe_Update3DDrwEndTask	edited	low
@@ -38,10 +38,10 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00102c50	48	game	SeqMemcardBootCheck_Start	decomp-C	002e4290	48		near	medium
 00102c80	48	game	SeqMemcardBootCheck_IsRunning	decomp-C				none	none
 00102cb0	96	game	SeqMemcardBootCheck_End	decomp-C	003964c0	112		edited	low
-00102d10	32	game	SeqDebugMenu_Start	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00102d10	32	game	SeqDebugMenu_Start	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00102d30	48	game	SeqDebugMenu_IsRunning	decomp-C				none	none
 00102d60	96	game	SeqDebugMenu_End	decomp-C				none	none
-00102dc0	32	game	SeqSample_Start	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00102dc0	32	game	SeqSample_Start	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00102de0	48	game	SeqSample_IsRunning	decomp-C	003d8230	48	fclCombineIsResultOwned	near	medium
 00102e10	96	game	SeqSample_End	decomp-C	0027c330	128	adminiGetNextSeqId	edited	low
 00102e70	48	game	K_Fldrc_DestroyArchives	decomp-C	001b0840	48	K_Fldrc_DestroyArchives	norm-exact	high
@@ -53,10 +53,10 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00102fe0	48	game	SeqEvent_Start	decomp-C				none	none
 00103010	48	game	SeqEvent_IsRunning	decomp-C	001c2690	48	K_Cmd_FADE_OUT_SYNC	norm-exact-ambiguous	low
 00103040	96	game	SeqEvent_End	decomp-C	003cdc80	80		edited	low
-001030a0	32	game	SeqYaji_Start	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001030a0	32	game	SeqYaji_Start	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001030c0	48	game	SeqYaji_IsRunning	decomp-C				none	none
 001030f0	96	game	SeqYaji_End	decomp-C				none	none
-00103150	32	game	SeqNowatari_Start	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00103150	32	game	SeqNowatari_Start	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00103170	48	game	SeqNowatari_IsRunning	decomp-C				none	none
 001031a0	96	game	SeqNowatari_End	decomp-C				none	none
 00103200	48	game	SeqWeaponStore_Start	decomp-C	003f3970	48		near	medium
@@ -73,8 +73,8 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001034b0	96	game	SeqMovie_End	decomp-C	003c9ab0	80	psStatusIsLoaded	edited	low
 00103510	48	game	timeLimitStart	decomp-C				none	none
 00103540	48	game	timeLimitIsActive	decomp-C	001c2690	48	K_Cmd_FADE_OUT_SYNC	norm-exact-ambiguous	low
-00103570	32	game	timeLimitStop	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-00103590	16	game	fclBankNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00103570	32	game	timeLimitStop	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+00103590	16	game	fclBankNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001035a0	96	game	fclBankRenderStateBase	decomp-C				none	none
 00103600	208	game	fclBankRenderStateFull	decomp-C				none	none
 001036d0	688	game	fclBankTaskUpdate	decomp-C				none	none
@@ -293,7 +293,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0010d660	112	game	datPersonaNamePart0	decomp-C	001775a0	208		weak	very-low
 0010d6d0	112	game	datPersonaNamePart1	decomp-C				none	none
 0010d740	112	game	datPersonaNamePart1Alt	decomp-C				none	none
-0010d7b0	16	game	datKernelInitNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0010d7b0	16	game	datKernelInitNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0010d7c0	3920	game	datSaveBuildImage	decomp-C	00177db0	4736		edited	low
 0010e710	368	game	datSaveRestoreImage	override	00179030	416		edited	low
 0010e880	352	game	datSaveVerifyChecksum	decomp-C	001791d0	400		near	medium
@@ -304,7 +304,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0010f460	96	game	datGetCollectionEntryBits	decomp-C				none	none
 0010f4c0	48	game	datResetBattleUnitSaveTable	decomp-C	001028d0	48		norm-exact-ambiguous	low
 0010f4f0	80	game	datPersonaGetRosterSlot	decomp-C				none	none
-0010f540	32	game	datIsSkillAvailable	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0010f540	32	game	datIsSkillAvailable	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0010f560	160	game	datCalcThresholdKindById	decomp-C	0017b5b0	176		near	medium
 0010f600	160	game	datCalcSkillCostById	decomp-C	0017b500	176		near	medium
 0010f6a0	208	game	datCalcThresholdTriggerById	decomp-C				none	none
@@ -388,7 +388,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00115670	224	game	ShdSkill_RemovePoolEntry	decomp-C				none	none
 00115750	16	game	ShdSkill_GetPendingSkill	decomp-C	00321130	16	kwlnGetDrawLayer	near	medium
 00115760	208	game	ShdSkill_PopPoolEntry	decomp-C				none	none
-00115830	96	game	datPanelReset	decomp-C	00273c00	112	brpSeq00273c00	edited	low
+00115830	96	game	datPanelReset	decomp-C	00273c00	112	brpSeqStartSkillLearn	edited	low
 00115890	176	game	shdPersonaCalcExpRemaining	decomp-C	00181c20	160		weak	very-low
 00115940	704	game	shdPersonaFillStatusBlock	decomp-C				none	none
 00115c00	64	game	shdPersonaCopyStatBytes	decomp-C	0017adf0	64		edited	low
@@ -489,12 +489,12 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0011f3c0	80	game	shdPersonaLevelUpDestroy	decomp-C	0018ef60	80	h_permixefcDestroyBtlEscEfectDrawTask	near	medium
 0011f410	336	game	shdPersonaLevelUpCreate	decomp-C				none	none
 0011f560	32	game	shdPersonaLevelUpIsDone	decomp-C	00184d90	32	clndDayPartsIsIdle	edited	low
-0011f580	32	game	shdPersonaDestroyTask	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0011f580	32	game	shdPersonaDestroyTask	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0011f5a0	1520	game	shdPersonaSkillReplaceStep	decomp-C				none	none
 0011fb90	48	game	shdPersonaSkillReplaceDestroy	decomp-C	001cd6e0	48	K_FldEvent_DestroyDrawCmdTask	near	medium
 0011fbc0	304	game	shdPersonaSkillReplaceCreate	decomp-C	0018e390	256	h_permixefcCreatePartyPnlSubDrawTask	edited	low
 0011fcf0	32	game	datBlockStageIsEight	decomp-C				none	none
-0011fd10	32	game	kwlnTaskDestroyHierarchyAlt	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0011fd10	32	game	kwlnTaskDestroyHierarchyAlt	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0011fd30	32	game	datPanelResetCursor	decomp-C	002be5d0	32		edited	low
 0011fd50	160	game	datPanelDrawByKind	decomp-C	0018b700	176		weak	very-low
 0011fdf0	1456	game	datPanelDrawCompareIcon	decomp-C				none	none
@@ -554,7 +554,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00123b40	48	game	calendarStatePeriod	decomp-C	002d8680	64		weak	very-low
 00123b70	480	game	clndPromptUpdate	decomp-C	00188900	544		edited	low
 00123d50	48	game	clndPromptDestroy	decomp-C	001cd570	48	K_FldEvent_DestroyFldEventTask	near	medium
-00123d80	176	game	clndPromptStart	decomp-C	001933d0	144	hmallocStartController	edited	low
+00123d80	176	game	clndPromptStart	decomp-C	001933d0	144	hmallocCmdStartCarryOverImport	edited	low
 00123e30	80	game	clndPromptFinished	decomp-C	001681d0	80		norm-exact-ambiguous	low
 00123e80	912	game	clndSceneUpdate	decomp-C				none	none
 00124210	48	game	taskReleaseSlotModel	decomp-C	0041bee0	48		near	medium
@@ -590,7 +590,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0012d000	320	game	cmpMainTaskCreate	override				none	none
 0012d140	32	game	cmpMainSetDefaultTableIndex	decomp-C				none	none
 0012d160	48	game	cmpAssetLoaderDestroy	decomp-C	001b8000	48		near	medium
-0012d190	400	game	cmpAssetLoaderStep	decomp-C	001202b0	352	h_campUpdateItemEighthAnimation	weak	very-low
+0012d190	400	game	cmpAssetLoaderStep	decomp-C	001202b0	352	h_campUpdateEquipmentToItemsAnimation	weak	very-low
 0012d320	240	game	cmpAssetLoaderTaskCreate	decomp-C	001b80c0	160		edited	low
 0012d410	544	game	titleSlotTableInit	decomp-C				none	none
 0012d630	1360	game	titleSlotUpdateAndDraw	decomp-C				none	none
@@ -710,18 +710,18 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00142d80	416	game	radarDrawEdge	decomp-C				none	none
 00142f20	2192	game	radarUpdateState	decomp-C				none	none
 001437b0	960	game	radarAnimateValue	decomp-C				none	none
-00143b70	16	game	niidaSequenceStartNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-00143b80	16	game	niidaSequencePollNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-00143b90	16	game	niidaSequenceStopNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-00143ba0	240	game	gsUploadRasterTiles	override	00191d70	240	hmallocPrepareTilePacket	norm-exact	high
-00143c90	96	game	gsBuildTextureUploadFixedStride	decomp-C	00191e60	96	hmallocInitTilePacket	norm-exact	high
-00143cf0	672	game	gsBuildTextureUploadPacket	decomp-C	00191ec0	672	hmallocEmitCommands	norm-exact	high
-00143f90	112	game	gsPackDmaTag	decomp-C	00192160	112	hmallocPackHeader	norm-exact	high
-00144000	96	game	gsPackGifTag	decomp-C	001921d0	96	hmallocPackDescriptor	norm-exact	high
-00144060	112	game	gsPackBitbltBuf	decomp-C	00192230	112	hmallocWriteImage	norm-exact	high
-001440d0	112	game	gsPackTrxPos	decomp-C	001922a0	112	hmallocWriteTile	norm-exact	high
-00144140	96	game	gsPackTrxReg	decomp-C	00192310	96	hmallocWriteScale	norm-exact	high
-001441a0	64	game	gsPackTrxDir	decomp-C	00192370	64	hmallocWriteSolid	norm-exact	high
+00143b70	16	game	niidaSequenceStartNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+00143b80	16	game	niidaSequencePollNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+00143b90	16	game	niidaSequenceStopNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+00143ba0	240	game	gsUploadRasterTiles	override	00191d70	240	gsUploadRasterTiles	norm-exact	high
+00143c90	96	game	gsBuildTextureUploadFixedStride	decomp-C	00191e60	96	gsBuildTextureUploadFixedStride	norm-exact	high
+00143cf0	672	game	gsBuildTextureUploadPacket	decomp-C	00191ec0	672	gsBuildTextureUploadPacket	norm-exact	high
+00143f90	112	game	gsPackDmaTag	decomp-C	00192160	112	gsPackDmaTag	norm-exact	high
+00144000	96	game	gsPackGifTag	decomp-C	001921d0	96	gsPackGifTag	norm-exact	high
+00144060	112	game	gsPackBitbltBuf	decomp-C	00192230	112	gsPackBitbltBuf	norm-exact	high
+001440d0	112	game	gsPackTrxPos	decomp-C	001922a0	112	gsPackTrxPos	norm-exact	high
+00144140	96	game	gsPackTrxReg	decomp-C	00192310	96	gsPackTrxReg	norm-exact	high
+001441a0	64	game	gsPackTrxDir	decomp-C	00192370	64	gsPackTrxDir	norm-exact	high
 001441e0	2272	game	calendarTaskUpdate	decomp-C				none	none
 00144ac0	48	game	calendarTaskDestroy	decomp-C				none	none
 00144af0	144	game	calendarTaskCreate	decomp-C				none	none
@@ -947,7 +947,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00156180	16	game	FldLoadTaskRoomId	decomp-C	001bab50	16		near	medium
 00156190	16	game	FldLoadTaskMapState	decomp-C	0019c300	16		edited	low
 001561a0	1168	game	FldLoadTaskUpdate	decomp-C				none	none
-00156630	16	game	fldLoadTaskOnDestroy	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00156630	16	game	fldLoadTaskOnDestroy	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00156640	272	game	FldLoadTaskCreate	decomp-C				none	none
 00156750	176	game	FldLoadTaskUnloadScene	decomp-C				none	none
 00156800	1264	game	FldTileRotateAttributes	decomp-C				none	none
@@ -1222,7 +1222,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001761d0	32	game	FldEvent_IsHeadingTurning	decomp-C	001e1820	32	K_VPad_IsRotating	near	medium
 001761f0	48	game	K_Cmd_CAL_CAPTURE_STATE	decomp-C	001c2550	48	K_Cmd_REQ_CLND_SKIP	norm-exact-ambiguous	low
 00176220	96	game	K_Cmd_CAL_RESTORE_STATE	decomp-C	001f2f80	80	brRootUpdateShuffleRootDraw1Task	edited	low
-00176280	32	game	K_Cmd_RES_LIST_PREPARE	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00176280	32	game	K_Cmd_RES_LIST_PREPARE	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001762a0	64	game	K_Cmd_AREA_TRACK_PLAY	decomp-C	001c2580	48	K_Cmd_ADVANCE_DUNGEON_FLOOR	edited	low
 001762e0	64	game	K_Cmd_CALL_TITLE	decomp-C	00425320	64		edited	low
 00176320	80	game	K_Cmd_CALL_TV	decomp-C	001a42f0	64		edited	low
@@ -1308,7 +1308,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0017cc90	48	game	FldShadow_CasterDestroy	decomp-C				none	none
 0017ccc0	160	game	FldShadow_SpawnCasterTask	decomp-C	001ae3f0	128	K_FldFrame_CreateCollisSphereTask	edited	low
 0017cd60	768	game	FldPlayerIconUpdate	decomp-C				none	none
-0017d060	16	game	FldPlayerIconDestroy	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0017d060	16	game	FldPlayerIconDestroy	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0017d070	128	game	FldPlayerIconTaskCreate	decomp-C				none	none
 0017d0f0	16	game	FldPlayerIconSetActive	decomp-C	001a23d0	16		near	medium
 0017d100	240	game	FldPlayerIconUpdatePos	decomp-C	001dd530	176		weak	very-low
@@ -1341,10 +1341,10 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00185370	112	game	FldNoiseEmitPlain	override	00329550	112	mdlFileRestoreFrame1Packet	norm-exact	high
 001853e0	272	game	FldNoiseRenderStateA	decomp-C	0027b880	368		edited	low
 001854f0	272	game	FldNoiseRenderStateB	decomp-C	002720c0	272		edited	low
-00185600	32	game	FldNoiseFlush	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00185600	32	game	FldNoiseFlush	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00185620	272	game	FldNoiseOverlayDraw	decomp-C	001f07a0	288		edited	low
 00185730	256	game	FldNoiseRenderStateSetup	decomp-C				none	none
-00185830	32	game	FldNoiseEmitRings	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00185830	32	game	FldNoiseEmitRings	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00185850	3520	game	FldNoiseUpdate	decomp-C				none	none
 00186610	48	game	FldNoiseDestroy	decomp-C				none	none
 00186640	144	game	FldNoiseTaskCreate	decomp-C				none	none
@@ -1670,7 +1670,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0019f8a0	416	game	btlUnitIdleAnimTick	decomp-C	00289860	384	btlActionIdleWeaponAnim	near	medium
 0019fa40	176	game	btlUnitTickIdleAnims	decomp-C	002ef5a0	208		weak	very-low
 0019faf0	368	game	btlUnitRequestLookAtOthers	decomp-C	002899e0	368		near	medium
-0019fc60	16	game	btlUnitNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0019fc60	16	game	btlUnitNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0019fc70	496	game	btlActionSkillReachesTargets	decomp-C	00289f40	432		edited	low
 0019fe60	256	game	btlUnitIsUnavailable	decomp-C	0028a0f0	272		edited	low
 0019ff60	480	game	btlActionCanFollowUpAfterEnemiesDown	decomp-C	0028a200	480		near	medium
@@ -1678,9 +1678,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001a0290	288	game	btlActionGetEffectIndices	decomp-C				none	none
 001a03b0	576	game	btlActionFinishPresentation	decomp-C	0028a780	528	btlActionFlushPendingResets	near	medium
 001a05f0	80	game	btlActionLinkedUnitIsActive	decomp-C	003d3010	64	fclCombine003d3010	weak	very-low
-001a0640	16	game	btlActionNonInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-001a0650	16	game	btlActionNonUpdate	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-001a0660	16	game	btlActionStandbyInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001a0640	16	game	btlActionNonInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+001a0650	16	game	btlActionNonUpdate	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+001a0660	16	game	btlActionStandbyInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001a0670	96	game	btlActionStandbyUpdate	decomp-C	0028a9c0	96	btlActionUpdateStateStandBy	near	medium
 001a06d0	1072	game	btlActionStartInit	override				none	none
 001a0b00	1088	game	btlActionStartUpdate	decomp-C	0028b230	1488	btlActionUpdateStateStart	edited	low
@@ -1698,7 +1698,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001a2b50	192	game	btlActionAiUpdate	override	0028ce50	208	btlActionUpdateStateAI	near	medium
 001a2c10	96	game	btlActionAutoInit	decomp-C	0028cf20	96	btlActionInitStateAuto	near	medium
 001a2c70	240	game	btlActionAutoUpdate	decomp-C	0028cf80	240	btlActionUpdateStateAuto	near	medium
-001a2d60	16	game	btlActionSupportInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001a2d60	16	game	btlActionSupportInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001a2d70	1072	game	btlActionSupportUpdate	decomp-C	0028d080	1248	btlActionUpdateStateSupport	edited	low
 001a31a0	64	game	btlActionBadInit	decomp-C	0028d560	64	btlActionInitStateBad	near	medium
 001a31e0	1632	game	btlActionBadUpdate	decomp-C	0028d5a0	1600	btlActionUpdateStateBad	edited	low
@@ -1707,25 +1707,25 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001a3de0	16	game	btlActionGetCounter420	decomp-C	0017d800	16	datGetScenarioMode	near	medium
 001a3df0	416	game	btlActionPursuitMesInit	decomp-C				none	none
 001a3f90	1024	game	btlActionPursuitMesUpdate	decomp-C	0028ca00	928	btlActionUpdateStateAnalyze	weak	very-low
-001a4390	16	game	btlActionPursuitInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001a4390	16	game	btlActionPursuitInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001a43a0	1104	game	btlActionPursuitUpdate	decomp-C				none	none
-001a47f0	16	game	btlActionReadyInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001a47f0	16	game	btlActionReadyInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001a4800	1152	game	btlActionReadyUpdate	override	0028dbf0	784	btlActionUpdateStateReady	edited	low
 001a4c80	2336	game		decomp-C	0028df00	2112	btlActionInitStateMoveTarget	edited	low
 001a55a0	176	game	btlActionMoveTargetUpdate	decomp-C	0028ea90	176	btlActionUpdateStateMoveHome	near	medium
 001a5650	656	game	btlActionMoveHomeInit	decomp-C	0028e7f0	672	btlActionInitStateMoveHome	near	medium
 001a58e0	176	game	btlActionMoveHomeUpdate	decomp-C	0028e740	176	btlActionUpdateStateMoveTarget	near	medium
-001a5990	16	game	btlActionAttackInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001a5990	16	game	btlActionAttackInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001a59a0	7536	game	btlActionAttackUpdate	decomp-C	0028eb50	8320	btlActionUpdateStateAttack	weak	very-low
-001a7710	16	game	btlActionSkillInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001a7710	16	game	btlActionSkillInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001a7720	17536	game	btlActionSkillUpdate	decomp-C	00290be0	16688	btlActionUpdateStateSkill	edited	low
-001abba0	16	game	btlActionSummonInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001abba0	16	game	btlActionSummonInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001abbb0	2384	game	btlActionSummonUpdate	decomp-C	00295160	2224	btlActionUpdateStateSummon	near	medium
 001ac500	176	game	btlActionAssistInit	decomp-C	00295a10	272	btlActionInitStateAssist	edited	low
 001ac5b0	112	game	btlActionAssistUpdate	decomp-C	00295b20	112	btlActionUpdateStateAssist	near	medium
 001ac620	128	game	btlActionEventInit	decomp-C				none	none
 001ac6a0	80	game	btlActionEventUpdate	decomp-C	00295ba0	80	btlActionUpdateStateEvent	near	medium
-001ac6f0	16	game	btlActionErrorInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001ac6f0	16	game	btlActionErrorInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001ac700	1040	game	btlActionErrorUpdate	decomp-C	00295c00	768	btlActionUpdateStateError	edited	low
 001acb10	160	game	btlActionEndureInit	decomp-C	00295f00	160	btlActionInitStateEndure	edited	low
 001acbb0	912	game	btlActionEndureUpdate	decomp-C	00295fa0	880	btlActionUpdateStateEndure	edited	low
@@ -1733,7 +1733,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001acf50	816	game	btlActionWaitUpdate	decomp-C	00296320	464	btlActionUpdateStateWait	weak	very-low
 001ad280	352	game	btlActionEscapeMesInit	decomp-C	002964f0	368	btlActionInitStateEscapeMes	edited	low
 001ad3e0	352	game	btlActionEscapeMesUpdate	decomp-C	002f5870	272		weak	very-low
-001ad540	16	game	btlActionEscapeInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001ad540	16	game	btlActionEscapeInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001ad550	1584	game	btlActionEscapeUpdate	decomp-C	00296890	3056	btlActionUpdateStateEscape	weak	very-low
 001adb80	656	game	btlActionPersonaInit	decomp-C	00297480	592	btlActionInitStatePersona	edited	low
 001ade10	128	game	btlActionPersonaUpdate	decomp-C	002976d0	128	btlActionUpdateStatePersona	norm-exact	high
@@ -1788,13 +1788,13 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001b1830	32	game	btlActionDisableQueue	decomp-C	0029b070	32		near	medium
 001b1850	48	game	btlActionResetQueueState	decomp-C	0029b090	48	btlOrderInit	near	medium
 001b1880	64	game	btlActionResetActiveState	decomp-C				none	none
-001b18c0	16	game	btlMainNonInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001b18c0	16	game	btlMainNonInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001b18d0	16	game	btlMainNonUpdate	decomp-C	00109170	16		norm-exact-ambiguous	low
 001b18e0	96	game	btlMainInitInit	decomp-C	0029b100	96	btlMainInitStateInit	near	medium
 001b1940	96	game	btlMainInitUpdate	decomp-C	002d12a0	64		weak	very-low
-001b19a0	32	game	btlMainSceneSetInit	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001b19a0	32	game	btlMainSceneSetInit	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001b19c0	352	game	btlMainSceneSetUpdate	decomp-C	0029b190	240	btlMainUpdateStateSceneSet	edited	low
-001b1b20	16	game	btlMainContinuousInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001b1b20	16	game	btlMainContinuousInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001b1b30	576	game	btlMainContinuousUpdate	decomp-C				none	none
 001b1d70	1552	game	btlMainUnitCreateInit	override	0029b280	1248	btlMainInitStateUnitCreate	edited	low
 001b2380	4160	game	btlMainUnitCreateUpdate	decomp-C				none	none
@@ -1802,7 +1802,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001b36b0	224	game	btlMainUnitLoadUpdate	decomp-C	0029c110	320	btlMainUpdateStateUnitLoad	edited	low
 001b3790	224	game	btlMainStartInit	decomp-C				none	none
 001b3870	384	game	btlMainStartUpdate	decomp-C				none	none
-001b39f0	16	game	btlMainActionInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001b39f0	16	game	btlMainActionInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001b3a00	1280	game	btlMainActionUpdate	decomp-C	0029c340	656	btlMainUpdateStateAction	weak	very-low
 001b3f00	176	game	btlMainRevivalMesInit	decomp-C	0029c5d0	176	btlMainInitStateRevivalMes	near	medium
 001b3fb0	176	game	btlMainRevivalMesUpdate	decomp-C	0029c680	128	btlMainUpdateStateRevivalMes	edited	low
@@ -1819,9 +1819,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001b57f0	384	game	btlMainFadeOutUpdate	decomp-C				none	none
 001b5970	960	game	btlMainEndInit	decomp-C	0029d870	752	btlMainInitStateEnd	weak	very-low
 001b5d30	112	game	btlMainEndUpdate	decomp-C	0029db60	144	btlMainUpdateStateEnd	edited	low
-001b5da0	16	game	btlMainResultInit	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001b5da0	16	game	btlMainResultInit	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001b5db0	144	game	btlMainResultUpdate	decomp-C	0029dc20	208	btlMainUpdateStateResult	edited	low
-001b5e40	32	game	btlMainExitInit	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001b5e40	32	game	btlMainExitInit	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001b5e60	96	game	btlMainExitUpdate	decomp-C	0029dd50	96	btlMainUpdateStateExit	norm-exact	high
 001b5ec0	16	game	btlMainTestInit	decomp-C	0029ddb0	16	btlMainInitStateTest	norm-exact-ambig-resolved	medium
 001b5ed0	48	game	btlMainTestUpdate	decomp-C				none	none
@@ -1831,12 +1831,12 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001b5fd0	16	game	btlMainGetPhase	decomp-C	002f5320	16		near	medium
 001b5fe0	192	game	btlMainUpdate	decomp-C	0029de80	192	btlMainUpdateState	near	medium
 001b60a0	112	game	btlMainReset	decomp-C	0029df40	112	btlMainSetStateNon	near	medium
-001b6110	16	game	btlMainRelease	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001b6110	16	game	btlMainRelease	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001b6120	1968	game	btlMainSetupCameraAndEffects	decomp-C				none	none
 001b68d0	192	game	btlMainSaveFieldSnapshotAndUnload	decomp-C				none	none
 001b6990	48	game	btlMainLoadBattleFieldScene	decomp-C	002e2c70	64		edited	low
 001b69c0	64	game	btlMainUnloadFieldScene	decomp-C	0029e3c0	64		edited	low
-001b6a00	32	game	btlMainStepFieldSceneLoad	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001b6a00	32	game	btlMainStepFieldSceneLoad	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001b6a20	144	game	btlMainSyncSceneDrawColors	decomp-C	0029e420	144	btlMainUpdateSceneLights	near	medium
 001b6ab0	1392	game	btlMainDrawSkyOverlay	decomp-C	0029e4b0	1392	btlMainDrawColorOverlay	near	medium
 001b7020	16	game	btlMainGetSceneColorBlock	decomp-C	0029ea20	16		near	medium
@@ -1949,18 +1949,18 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001c6b10	64	game	btlCameraFrameOrbitTight	decomp-C	002adc30	64	btlCameraInitStateSkillExecOne	norm-exact	high
 001c6b50	16	game	btlCameraOrbitTightUpdateNoop	decomp-C	002adc70	16	btlCameraUpdateStateSkillExecOne	norm-exact-ambig-resolved	medium
 001c6b60	64	game	btlAct_SKILL_EXEC_ONE	decomp-C	002adc80	64	btlCameraInitStateSkillExecRec	norm-exact	high
-001c6ba0	16	game	btlCameraSkillExecOneUpdateNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001c6ba0	16	game	btlCameraSkillExecOneUpdateNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001c6bb0	48	game	btlCameraResetToDefault	decomp-C	002adcd0	48	btlCameraInitStateSkillExecPs	norm-exact-ambiguous	low
-001c6be0	16	game	btlCameraResetToDefaultUpdateNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001c6be0	16	game	btlCameraResetToDefaultUpdateNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001c6bf0	832	game	btlCameraFrameOrbitUnit	decomp-C				none	none
-001c6f30	16	game	btlCameraOrbitUnitUpdateNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001c6f30	16	game	btlCameraOrbitUnitUpdateNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001c6f40	1184	game	btlCameraBuildFramePair	decomp-C	002add10	1088		edited	low
 001c73e0	288	game	btlCameraApplyFrameTransition	decomp-C	002ae150	256	btlCameraInitStateCommand	edited	low
 001c7500	16	game	btlCameraFrameTransitionUpdateNoop	decomp-C	002ae250	16	btlCameraUpdateStateCommand	norm-exact-ambig-resolved	medium
 001c7510	608	game	btlCameraFrameActionUnitPose	decomp-C	002ae260	608	btlCameraInitStatePersona	norm-exact	high
 001c7770	16	game	btlCameraActionUnitPoseUpdateNoop	decomp-C	002ae4c0	16	btlCameraUpdateStatePersona	norm-exact-ambig-resolved	medium
 001c7780	608	game	btlCameraFrameActionUnitPoseMirror	decomp-C	002ae4d0	608	btlCameraInitStateOverlimit	norm-exact	high
-001c79e0	16	game	btlCameraOverlimitUpdate	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001c79e0	16	game	btlCameraOverlimitUpdate	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001c79f0	1792	game	btlCameraFrameStatus	decomp-C				none	none
 001c80f0	2016	game	btlCameraFrameSideView	decomp-C	002ae740	2112		weak	very-low
 001c88d0	560	game	btlCameraFindOccluder	decomp-C				none	none
@@ -1978,13 +1978,13 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001cb0f0	272	game	btlCameraUpdateSweepFrame	decomp-C	002b1bc0	304	btlCameraInitStateAttackComb	near	medium
 001cb200	224	game	btlCameraHoldFrame	decomp-C	002b1cf0	272	btlCameraUpdateStateAttackComb	edited	low
 001cb2e0	160	game	btlCameraSpawnRandomWork	decomp-C				none	none
-001cb380	32	game	btlCameraEffectListTick	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001cb380	32	game	btlCameraEffectListTick	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001cb3a0	160	game	btlCameraSpawnEffectB	decomp-C				none	none
-001cb440	32	game	btlCameraEffectListTickAlt	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001cb440	32	game	btlCameraEffectListTickAlt	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001cb460	224	game	btlCameraFrameRandomCut	decomp-C				none	none
 001cb540	208	game	btlCameraFrameAnimWait	decomp-C	002e7710	176		weak	very-low
 001cb610	848	game	btlCameraFrameRotateView	decomp-C				none	none
-001cb960	16	game	btlCameraAttackScfUpdate	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001cb960	16	game	btlCameraAttackScfUpdate	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001cb970	1552	game	btlCameraApplyPreset	decomp-C	002b21f0	1552		near	medium
 001cbf80	96	game	btlCameraWaitMotionFrames	decomp-C	002b2800	128	btlCameraInitStateAttackDownE	edited	low
 001cbfe0	192	game	btlCameraSelectPreset	decomp-C	002b2880	192	btlCameraUpdateStateAttackDownE	norm-exact	high
@@ -1992,19 +1992,19 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001cc5c0	16	game	btlCameraFreshPoseUpdateNoop	decomp-C	002b2ea0	16	btlCameraUpdateStateAttackSlip	norm-exact-ambig-resolved	medium
 001cc5d0	1040	game	btlCameraFrameSlerpTarget	decomp-C	002b2eb0	1040	btlCameraFrameSlerpTarget	norm-exact	high
 001cc9e0	112	game	btlAct_TARGET	decomp-C	002b32c0	112	btlCameraInitStateFree	norm-exact	high
-001cca50	16	game	btlCameraTargetUpdateNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001cca50	16	game	btlCameraTargetUpdateNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001cca60	832	game	btlCameraFrameClampedDistance	decomp-C	002b3340	832	btlCameraInitStateReset	near	medium
 001ccda0	16	game	btlCameraClampedDistanceUpdateNoop	decomp-C	002b3680	16	btlCameraUpdateStateReset	norm-exact-ambig-resolved	medium
 001ccdb0	2128	game	btlAct_NOP	decomp-C				none	none
 001cd600	160	game	btlCameraSpawnRandomEffect	decomp-C				none	none
-001cd6a0	32	game	btlCameraStopEffects	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001cd6a0	32	game	btlCameraStopEffects	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001cd6c0	240	game	btlCameraCountLiveUnits	decomp-C				none	none
-001cd7b0	32	game	btlCameraStopEffectsAlt	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001cd7b0	32	game	btlCameraStopEffectsAlt	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001cd7d0	800	game	btlAct_WIN_P	decomp-C	002b3c60	800	btlCameraInitStateCondition	norm-exact	high
 001cdaf0	864	game	btlAct_CONDITION	decomp-C				none	none
 001cde50	1344	game	btlCameraFrameActionFocus	decomp-C	002b41e0	1344	btlCameraInitStateReinforce	norm-exact	high
 001ce390	144	game	btlCameraFrameTrackUnitScaled	decomp-C	002a5f40	144	btlCameraUpdateStateSkillReciteP	near	medium
-001ce420	16	game	btlAct_ENCOUNT	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+001ce420	16	game	btlAct_ENCOUNT	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 001ce430	64	game	btlCameraSetVisibility	decomp-C	002b4bc0	64	btlCameraInitStateAssist	norm-exact	high
 001ce470	432	game	btlCameraFrameFixed	decomp-C	002b4c00	432	btlCameraUpdateStateAssist	near	medium
 001ce620	464	game	btlCameraFrameRotated	decomp-C	002b4db0	400		edited	low
@@ -2019,7 +2019,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 001ceff0	48	game	btlCameraFrameEnd	decomp-C	0027ca70	48	adminiSeqCallBtl	near	medium
 001cf020	80	game	btlCameraFrameBuildPair	decomp-C	0034fdb0	64		edited	low
 001cf070	208	game	btlCameraFrameSpawn	decomp-C				none	none
-001cf140	32	game	btlCameraEffectListTickC	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+001cf140	32	game	btlCameraEffectListTickC	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 001cf160	144	game	btlCameraFrameRandomHoldAlt	decomp-C	002b5650	144	btlCameraInitStateNyxFeather	near	medium
 001cf1f0	352	game	btlCameraFrameMatrixOffset	decomp-C	002b56e0	528	btlCameraUpdateStateNyxFeather	edited	low
 001cf350	992	game	btlCameraFrameClampedRotate	decomp-C	002b58f0	992	btlCameraInitStateAll	near	medium
@@ -2915,7 +2915,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002037e0	48	game	btlPanelGetState	decomp-C				none	none
 00203810	64	game	btlPanelIsCommandSelectionActive	decomp-C	002ecbe0	64		weak	very-low
 00203850	48	game	btlPanelIsReady	decomp-C	003d7180	80	fclCombineRollWildCard	weak	very-low
-00203880	16	game	btlPanelOnTargetAction	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00203880	16	game	btlPanelOnTargetAction	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00203890	48	game	btlPanelSetClosing	decomp-C	00503960	40		edited	low
 002038c0	112	game	btlPanelReset	decomp-C				none	none
 00203930	3424	game	btlPanelDrawOutlineFill	decomp-C				none	none
@@ -2923,7 +2923,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00204a30	336	game	btlPanelDrawBackdrop	decomp-C				none	none
 00204b80	464	game	btlPanelDrawSpriteGrid	decomp-C				none	none
 00204d50	64	game	btlPanelClearFlag	decomp-C	00260bd0	80	sflPsel00260bd0	edited	low
-00204d90	48	game	btlPanelSetFlag	decomp-C	0026ec50	80	opWait0026ec50	weak	very-low
+00204d90	48	game	btlPanelSetFlag	decomp-C	0026ec50	80	opWaitBeginIntroTimer	weak	very-low
 00204dc0	944	game	btlPanelDrawStrip	decomp-C				none	none
 00205170	1120	game	btlPanelDrawSkillEntry	decomp-C				none	none
 002055d0	896	game	btlPanelDrawEntry	decomp-C				none	none
@@ -2954,19 +2954,19 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00209cd0	112	game	btlSelectionSaveCursorFourth	decomp-C				none	none
 00209d40	128	game	btlSelectionResetSubList	decomp-C				none	none
 00209dc0	464	game	btlSelectionConfirmSubList	decomp-C				none	none
-00209f90	16	game	btlSelectionDrawSubList	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00209f90	16	game	btlSelectionDrawSubList	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00209fa0	1568	game	btlSelectionDrawCurrentLabel	decomp-C				none	none
-0020a5c0	16	game	btlSelectionEndSubList	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0020a5c0	16	game	btlSelectionEndSubList	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0020a5d0	112	game	btlSelectionResetCursorState	decomp-C	002e35d0	128		weak	very-low
 0020a640	1072	game	btlSelectionHandleSwapInput	decomp-C				none	none
 0020aa70	512	game	btlSelectionDrawSwapPanel	decomp-C				none	none
 0020ac70	256	game	btlSelectionDrawLevelList	decomp-C				none	none
-0020ad70	16	game	btlSelectionEndSwapList	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0020ad70	16	game	btlSelectionEndSwapList	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0020ad80	80	game	btlPanelInitWork	decomp-C				none	none
 0020add0	976	game	btlPanelUpdate	decomp-C				none	none
 0020b1a0	512	game	btlPanelDrawFrame	decomp-C	003d58c0	384		weak	very-low
 0020b3a0	512	game	btlPanelDrawBackdropGrid	decomp-C				none	none
-0020b5a0	16	game	btlPanelDrawDetail	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0020b5a0	16	game	btlPanelDrawDetail	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0020b5b0	288	game	btlPanelDrawSkyFrame	decomp-C				none	none
 0020b6d0	816	game	btlSelectionMarkTargets	decomp-C				none	none
 0020ba00	48	game	btlSelectionGetTargetMark	decomp-C				none	none
@@ -3034,7 +3034,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00213c10	48	game	btlEncounterEntrySetEmphasis	decomp-C				none	none
 00213c40	48	game	btlEncounterEntryClearEmphasis	decomp-C	002768c0	80	brLvpnlEnableDrawing	edited	low
 00213c70	48	game	btlEncounterEntrySetActive	decomp-C				none	none
-00213ca0	48	game	btlEncounterEntryClearActive	decomp-C	0026dc20	80	opMenu0026dc20	edited	low
+00213ca0	48	game	btlEncounterEntryClearActive	decomp-C	0026dc20	80	opMenuShowGameList	edited	low
 00213cd0	80	game	btlEncounterInitEntry	decomp-C	0020cd50	80		near	medium
 00213d20	256	game	btlEncounterUpdateEntries	decomp-C				none	none
 00213e20	1168	game	btlEncounterBuildStatusIcon	decomp-C				none	none
@@ -3051,7 +3051,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00216d70	48	game	btlPanelSetTarget	decomp-C				none	none
 00216da0	80	game	btlPanelSetValueText	decomp-C				none	none
 00216df0	96	game	btlPanelInitRecord	decomp-C	0011ba50	80	h_campBeginRootClose	edited	low
-00216e50	16	game	btlPanelInitNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00216e50	16	game	btlPanelInitNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00216e60	4864	game	btlMessageDrawTimed	decomp-C				none	none
 00218160	160	game	btlMessageStartShort	decomp-C				none	none
 00218200	48	game	btlMessageIsActive	decomp-C				none	none
@@ -3085,7 +3085,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0021afa0	256	game	btlGaugeRefreshAll	decomp-C				none	none
 0021b0a0	240	game	btlGaugeHpRatio	decomp-C	001d9310	448		weak	very-low
 0021b190	80	game	btlGaugeInitValue	decomp-C	001baa50	80		near	medium
-0021b1e0	16	game	btlGaugeInitNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0021b1e0	16	game	btlGaugeInitNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0021b1f0	288	game	btlGaugeStepAll	decomp-C				none	none
 0021b310	32	game	btlGaugeSetActive	decomp-C	00276d10	32		weak	very-low
 0021b330	464	game	btlGaugeDrawSegment	decomp-C				none	none
@@ -3094,7 +3094,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0021bbb0	608	game	btlEffectDrawSkyPulse	decomp-C				none	none
 0021be10	80	game	btlEffectInit	decomp-C				none	none
 0021be60	16	game	btlAdvantageGetRaster	decomp-C	0017d800	16	datGetScenarioMode	norm-exact-ambiguous	low
-0021be70	16	game	btlAdvantageInitNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0021be70	16	game	btlAdvantageInitNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0021be80	5568	game	btlAdvantageDrawPanel	decomp-C				none	none
 0021d440	48	game	btlShuffleStart	decomp-C				none	none
 0021d470	48	game	btlShuffleIsIdle	decomp-C				none	none
@@ -3185,7 +3185,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00228800	144	game	btlCameraApplyTablePose	decomp-C	002e8c90	144		near	medium
 00228890	288	game	btlCameraSetRecordedPose	decomp-C				none	none
 002289b0	176	game	btlCameraStartRandomEffect	decomp-C				none	none
-00228a60	32	game	btlCameraTickEffects	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00228a60	32	game	btlCameraTickEffects	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00228a80	640	game	btlCameraSetRandomPartyPose	decomp-C				none	none
 00228d00	80	game	btlCameraTickEffectsIfActive	decomp-C	003efe60	112		edited	low
 00228d50	528	game	btlCameraSetActorPose	decomp-C				none	none
@@ -3361,7 +3361,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00243d80	176	game	datCalcEnemyHasExtendedFlag	decomp-C				none	none
 00243e30	32	game	datCalcIsGuarding	decomp-C	003191d0	32	mdlLookAtIsActive	near	medium
 00243e50	32	game	datCalcSetStatusBlocked	decomp-C	003191b0	32	mdl003191b0	near	medium
-00243e70	32	game	datCalcClearStatusBlocked	decomp-C	00319070	32	mdl00319070	edited	low
+00243e70	32	game	datCalcClearStatusBlocked	decomp-C	00319070	32	mdlClearSpecialTransparency	edited	low
 00243e90	48	game	datCalcUnitClass	decomp-C				none	none
 00243ec0	16	game	datCalcSetUnitClass	decomp-C	00434f60	16		near	medium
 00243ed0	80	game	datCalcInitializeCharacters	decomp-C	0030c440	80	datCalcInitializeCharacters	norm-exact	high
@@ -3385,14 +3385,14 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002464e0	112	game	datScriptCmdFlag2Set	decomp-C	00311250	112	datScript00311250	near	medium
 00246550	48	game	datCalcInitializeCharactersCommand	decomp-C	003112e0	48	datScriptRestorePartyCommand	norm-exact-ambig-resolved	medium
 00246580	16	game	mdlNeckTestUpdateNoop	decomp-C	00109170	16		norm-exact-ambiguous	low
-00246590	16	game	mdlNeckTestDestroyNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00246590	16	game	mdlNeckTestDestroyNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 002465a0	128	game	mdlNeckTestCreate	decomp-C				none	none
-00246620	32	game	mdlNeckTestStart	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00246620	32	game	mdlNeckTestStart	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00246640	48	game	mdlNeckTestExists	decomp-C				none	none
 00246670	96	game	mdlNeckTestDestroy	decomp-C				none	none
-002466d0	16	game	imanishiStaffStartNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-002466e0	16	game	imanishiStaffPollNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-002466f0	16	game	imanishiStaffStopNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+002466d0	16	game	imanishiStaffStartNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+002466e0	16	game	imanishiStaffPollNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+002466f0	16	game	imanishiStaffStopNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00246700	176	game	cmmLoadTables	decomp-C	0018bc80	272		weak	very-low
 002467b0	128	game	cmmKindRecord	decomp-C				none	none
 00246830	112	game	cmmNameRecord	decomp-C				none	none
@@ -3628,7 +3628,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0025ff60	48	game	cmmScriptTaskGetWorkValue	decomp-C	00239140	48		near	medium
 0025ff90	144	game	cldSchedulerInit	decomp-C				none	none
 00260020	1056	game	cldSchedulerTaskUpdate	decomp-C				none	none
-00260440	16	game	cldSchedulerTaskDestroy	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00260440	16	game	cldSchedulerTaskDestroy	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00260450	192	game	cldSchedulerStart	decomp-C				none	none
 00260510	80	game	sdlSchedulerEnable	decomp-C	00205700	96		edited	low
 00260560	64	game	sdlSchedulerDestroy	decomp-C	003c7270	48		edited	low
@@ -3808,9 +3808,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002728c0	144	game	frFontSetListSlot	decomp-C	003b0ce0	144		near	medium
 00272950	192	game	frFontMoveListTo	decomp-C				none	none
 00272a10	240	game	frFontMoveListToFloat	decomp-C				none	none
-00272b00	80	game	frFontSetGlyphAux	decomp-C	003b0dd0	80	thunk_FUN_003b0e04	norm-exact	high
-00272b50	80	game	frFontReplaceGlyphAux	decomp-C	003a6310	64	thunk_FUN_003a6334	weak	very-low
-00272ba0	80	game	frFontSetGlyphColor	decomp-C	003b0e20	80	thunk_FUN_003b0e54	norm-exact	high
+00272b00	80	game	frFontSetGlyphAux	decomp-C	003b0dd0	80	frFontSetListPalette	norm-exact	high
+00272b50	80	game	frFontReplaceGlyphAux	decomp-C	003a6310	64	itfMesListMove	weak	very-low
+00272ba0	80	game	frFontSetGlyphColor	decomp-C	003b0e20	80	frFontSetListColor	norm-exact	high
 00272bf0	112	game	frFontListTail	decomp-C	00401cf0	160		edited	low
 00272c60	32	game	frFontSetFlagBits	decomp-C	003b0e70	32	frFontSetFlagBits	norm-exact	high
 00272c80	48	game	frFontClearFlagBits	decomp-C	003b0e90	48	frFontClearFlagBits	norm-exact	high
@@ -3844,9 +3844,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002746e0	512	game	frFontRunScript	decomp-C	003b2a30	448		edited	low
 002748e0	144	game	frFontRunCommand	decomp-C	003bf180	128		edited	low
 00274970	176	game	frFontStartup	decomp-C	003b4ee0	224		edited	low
-00274a20	112	game	frFontExSetScale	decomp-C	003b2c60	80	frFontSetTextScale	edited	low
+00274a20	112	game	frFontExSetScale	decomp-C	003b2c60	80	frFontSetListDepth	edited	low
 00274a90	576	game	frFontExLayoutText	decomp-C				none	none
-00274cd0	512	game	frFontExCreateText	decomp-C	003b32d0	752	frFontDrawTextEffect	weak	very-low
+00274cd0	512	game	frFontExCreateText	decomp-C	003b32d0	752	frFontDrawTextWidthScaled	weak	very-low
 00274ed0	336	game	frFontExDrawText	decomp-C				none	none
 00275020	384	game	frFontExDrawTextWithCharWidth	decomp-C				none	none
 002751a0	400	game	frFontExDrawTextOutA	decomp-C				none	none
@@ -3874,15 +3874,15 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00276e10	96	game	itfMesWindowState	decomp-C	003a2580	112		near	medium
 00276e70	96	game	itfMesWindowSetState	decomp-C	003a25f0	112		edited	low
 00276ed0	224	game	itfMesCmdWindowResult	decomp-C	003a2660	240		near	medium
-00276fb0	96	game	itfMesWindowGetAnim	decomp-C	003a3f20	112	itfMesMng003a3f20	near	medium
+00276fb0	96	game	itfMesWindowGetAnim	decomp-C	003a3f20	112	itfMesMngGetChoiceCursorAlt	near	medium
 00277010	96	game	itfMesWindowSetAnim	decomp-C	003a27c0	112		edited	low
 00277070	96	game	itfMesWindowGetAnimAux	decomp-C	003a2830	112		near	medium
-002770d0	96	game	itfMesCmdWindowSetHandle	decomp-C	003a28a0	96	itfMesCmdWindowSetHandle	norm-exact	high
+002770d0	96	game	itfMesCmdWindowSetHandle	decomp-C	003a28a0	96	itfMesCmdWindowSetHiddenMask	norm-exact	high
 00277130	112	game	itfMesCmdWindowReset	decomp-C	003a2900	112		near	medium
 002771a0	176	game	itfMesCmdWindowIsIdle	decomp-C	003a2970	192		near	medium
 00277250	288	game	itfMesWindowRelease	decomp-C	003a2a30	256		edited	low
 00277370	224	game	itfMesCmdWindowSetValue	decomp-C	003a2b30	224	itfMesCmdWindowSetValue	norm-exact	high
-00277450	128	game	itfMesCmdWindowSetParam	decomp-C	003a2c10	128	itfMesCmdWindowSetParam	norm-exact	high
+00277450	128	game	itfMesCmdWindowSetParam	decomp-C	003a2c10	128	itfMesCmdWindowBindChoiceButton	norm-exact	high
 002774d0	464	game	itfMesWindowInstall	decomp-C	003a2d80	368	itfMesMngInitialize	edited	low
 002776a0	256	game	itfMesObjectCreate	decomp-C	003a2ef0	288		edited	low
 002777a0	80	game	itfMesRecordCount	decomp-C	003a3010	80		near	medium
@@ -3894,12 +3894,12 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00277be0	672	game	itfMesWindowLayout	decomp-C	003a37c0	752		edited	low
 00277e80	64	game	itfMesWindowEnd	decomp-C	003a4270	80		edited	low
 00277ec0	176	game	itfMesWindowResetObject	decomp-C	003a3b00	160		near	medium
-00277f70	96	game	itfMesWindowSetHandle	decomp-C	003a3ba0	112	itfMesMng003a3ba0	edited	low
+00277f70	96	game	itfMesWindowSetHandle	decomp-C	003a3ba0	112	itfMesMngSetChoiceHiddenMask	edited	low
 00277fd0	192	game	itfMesWindowSetCursor	decomp-C	003a3c10	208		near	medium
 00278090	128	game	itfMesWindowMove	decomp-C	001e7aa0	112		edited	low
-00278110	96	game	itfMesWindowGetFlags	decomp-C	003a3da0	112	itfMesMng003a3da0	near	medium
-00278170	112	game	itfMesWindowSetFlagBits	decomp-C	003a3e10	128	itfMesMng003a3e10	edited	low
-002781e0	128	game	itfMesWindowClearFlagBits	decomp-C	003a3e90	144	itfMesMng003a3e90	near	medium
+00278110	96	game	itfMesWindowGetFlags	decomp-C	003a3da0	112	itfMesMngGetFlags	near	medium
+00278170	112	game	itfMesWindowSetFlagBits	decomp-C	003a3e10	128	itfMesMngSetFlagBits	edited	low
+002781e0	128	game	itfMesWindowClearFlagBits	decomp-C	003a3e90	144	itfMesMngClearFlagBits	near	medium
 00278260	96	game	itfMesWindowGetCursor	decomp-C	003a2750	112		near	medium
 002782c0	400	game	itfMesWindowFormatValue	decomp-C	003a4010	528		edited	low
 00278450	144	game	itfMesWindowSetString	decomp-C	0017c860	96		edited	low
@@ -3947,8 +3947,8 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0027a340	48	game	itfMesListSetValue	decomp-C	003a6350	48	thunk_FUN_003a6360	norm-exact	high
 0027a370	144	game	itfMesListSetColor	decomp-C	003a6380	144		norm-exact	high
 0027a400	144	game	itfMesListSetRangeFlag	decomp-C				none	none
-0027a490	32	game	itfMesListSetColorEntry	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-0027a4b0	32	game	itfMesListSetRangeFlagEntry	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0027a490	32	game	itfMesListSetColorEntry	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+0027a4b0	32	game	itfMesListSetRangeFlagEntry	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0027a4d0	80	game	itfMesListSetAlpha	decomp-C	003a6410	80	itfMesListSetAlpha	norm-exact	high
 0027a520	96	game	itfMesListWidth	decomp-C	003a6460	96	itfMesListWidth	norm-exact	high
 0027a580	96	game	itfMesListEnableVisible	decomp-C	003a64c0	96	itfMesListEnableVisible	norm-exact	high
@@ -3971,7 +3971,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0027b500	160	game	itfMesWindowTaskUpdate	decomp-C	003a8440	128		edited	low
 0027b5a0	48	game	itfMesFlushPendingCallback	decomp-C	00197fb0	48	kwln00197fb0	norm-exact	high
 0027b5d0	80	game	itfMesWindowQueueCallback	decomp-C				none	none
-0027b620	112	game	itfMesFlushPending	decomp-C	003a84c0	112	itfMesFlushPending	norm-exact	high
+0027b620	112	game	itfMesFlushPending	decomp-C	003a84c0	112	itfMesMngDrawTask	norm-exact	high
 0027b690	80	game	itfMesWindowFreeAll	decomp-C	003a8530	96		near	medium
 0027b6e0	112	game	itfMesWindowGetProcedureParam	decomp-C	00233d70	128	brRes00233d70	edited	low
 0027b750	112	game	itfMesWindowSetProcedureParam	decomp-C	002503f0	144	gcPose002503f0	edited	low
@@ -4121,7 +4121,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0028f360	64	game	evtTintTaskDestroy	decomp-C	003c1a70	64	comuTimerDestroyProcessTask	norm-exact	high
 0028f3a0	336	game	evtCreateTintTask	decomp-C				none	none
 0028f4f0	64	game	evtTintTaskKill	decomp-C	002449d0	48		edited	low
-0028f530	16	game	evtNpcResourceHook	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0028f530	16	game	evtNpcResourceHook	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0028f540	384	game	evtScriptLoadStep	decomp-C				none	none
 0028f6c0	176	game	evtScriptLoadDestroy	decomp-C	003ca6b0	208		edited	low
 0028f770	144	game	evtStartScriptLoad	decomp-C				none	none
@@ -4336,9 +4336,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0029e8d0	144	game	scrCreateScriptChildTask	decomp-C				none	none
 0029e960	16	game	scrProcessInitNoop	decomp-C	00109170	16		norm-exact-ambiguous	low
 0029e970	16	game	scrProcessGetHandleNoop	decomp-C	00109170	16		norm-exact-ambiguous	low
-0029e980	16	game	scrProcessReleaseNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-0029e990	16	game	scrCommandFiveOperandNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-0029e9a0	16	game	scrCommandAlternateFiveOperandNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0029e980	16	game	scrProcessReleaseNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+0029e990	16	game	scrCommandFiveOperandNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+0029e9a0	16	game	scrCommandAlternateFiveOperandNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0029e9b0	48	game	scrDiscardArgs	decomp-C				none	none
 0029e9e0	528	game	mtMiscDrawSpriteAt	decomp-C	0045b620	528		near	medium
 0029ebf0	192	game	yTimeLimitStartRowTransition	decomp-C	0045b830	192	yTimeLimitStartRowTransition	near	medium
@@ -4355,7 +4355,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002a1bd0	176	game	yTimeNameRevealOrigin	decomp-C	0045e0c0	176	yTimeNameRevealOrigin	near	medium
 002a1c80	624	game	yTimeNameRevealRows	decomp-C	0045e170	624	yTimeNameRevealRows	near	medium
 002a1ef0	48	game	yTimeLimitDrawCallback	decomp-C	00197fb0	48	kwln00197fb0	norm-exact	high
-002a1f20	128	game	yTimeLimitTaskUpdate	decomp-C	00265e30	192	opRoot00265e30	weak	very-low
+002a1f20	128	game	yTimeLimitTaskUpdate	decomp-C	00265e30	192	opRootUpdateDrawTask	weak	very-low
 002a1fa0	880	game	yTimeLimitDraw	decomp-C	0045e3e0	976	Y_TimeLimit_UpdateMNameKeyProcTask	edited	low
 002a2310	48	game	yTimeLimitTaskDestroy	decomp-C				none	none
 002a2340	224	game	yTimeLimitReset	decomp-C	0045e7e0	224	yTimeLimitReset	norm-exact	high
@@ -4407,7 +4407,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002aa3f0	96	game	mcIconTaskPoll	decomp-C				none	none
 002aa450	1088	game	loadingSpinnerDraw	decomp-C				none	none
 002aa890	368	game	loadingSpinnerTaskUpdate	decomp-C				none	none
-002aaa00	16	game	loadingSpinnerTaskDestroy	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+002aaa00	16	game	loadingSpinnerTaskDestroy	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 002aaa10	112	game	loadingSpinnerTaskCreate	decomp-C	00396bf0	128	mtMiscCreateKomaManagerTask	edited	low
 002aaa80	32	game	loadingSpinnerRequestShow	decomp-C	0017b180	32	datAddBattleCount	edited	low
 002aaaa0	32	game	loadingSpinnerRequestHide	decomp-C	0017d820	16		edited	low
@@ -4543,7 +4543,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002b6c30	304	game	fclSpriteCreate	decomp-C				none	none
 002b6d60	64	game	fclSpriteResetScale	decomp-C				none	none
 002b6da0	256	game	fclSpriteApplyMaskedPreset	decomp-C				none	none
-002b6ea0	32	game	fclSpriteEmitTagPair	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+002b6ea0	32	game	fclSpriteEmitTagPair	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 002b6ec0	1536	game	fclSpritePoolUpdate	decomp-C				none	none
 002b74c0	48	game	fclSpritePoolDestroy	decomp-C				none	none
 002b74f0	608	game	fclSpritePoolCreate	decomp-C				none	none
@@ -4580,10 +4580,10 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002bae80	192	game	nmMesWindowShowSlotRecordStyle1	decomp-C				none	none
 002baf40	128	game	nmMesWindowSetCurrentParam	decomp-C	003c74e0	128		near	medium
 002bafc0	144	game	nmMesWindowSetSlotParam	decomp-C				none	none
-002bb050	80	game	nmMesWindowSetCurrentFlag	decomp-C	003c7560	80	nmMesWindowSetCurrentFlag	norm-exact	high
+002bb050	80	game	nmMesWindowSetCurrentFlag	decomp-C	003c7560	80	nmMesWindowSetCurrentDefaultChoice	norm-exact	high
 002bb0a0	64	game	nmMesWindowSetSlotFlag	decomp-C	0011a840	48	h_camp_getCharmLevelString	edited	low
-002bb0e0	96	game	nmMesWindowCurrentAnim	decomp-C	003c75b0	96	nmMesWindowCurrentAnim	norm-exact	high
-002bb140	64	game	nmMesWindowCurrentAnimFlag	decomp-C	003c7610	64	nmMesWindowCurrentAnimFlag	norm-exact	high
+002bb0e0	96	game	nmMesWindowCurrentAnim	decomp-C	003c75b0	96	nmMesWindowGetCurrentCursor	norm-exact	high
+002bb140	64	game	nmMesWindowCurrentAnimFlag	decomp-C	003c7610	64	nmMesWindowGetCurrentChoice	norm-exact	high
 002bb180	64	game	nmMesWindowSlotResult	decomp-C				none	none
 002bb1c0	32	game	nmMesWindowGetSlotState	decomp-C	003b35c0	32	frFontGetHeight	norm-exact	high
 002bb1e0	176	game	nmMesWindowCloseCurrent	decomp-C	003c7650	176	nmMesWindowCloseCurrent	norm-exact	high
@@ -4594,7 +4594,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002bb550	176	game	nmMesWindowDestroySlot	decomp-C				none	none
 002bb600	128	game	nmMesWindowCurrentOpenState	decomp-C	003c7850	128	nmMesWindowCurrentOpenState	norm-exact	high
 002bb680	128	game	nmMesWindowSlotStatus	decomp-C				none	none
-002bb700	192	game	nmMesWindowLatchAnimAux	decomp-C	003c78d0	192	nmMesWindowLatchAnimAux	norm-exact	high
+002bb700	192	game	nmMesWindowLatchAnimAux	decomp-C	003c78d0	192	nmMesWindowLatchChoice	norm-exact	high
 002bb7c0	544	game	nmMesWindowStepCurrent	decomp-C	003c7990	512		near	medium
 002bb9e0	736	game	nmMesWindowStepSlot	decomp-C				none	none
 002bbcc0	48	game	nmMesWindowStepCurrentRelease	decomp-C	003c7b90	48		norm-exact-ambig-resolved	medium
@@ -4782,7 +4782,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 002e78a0	64	game	fclCalendarMonth	decomp-C	003af520	64		edited	low
 002e78e0	64	game	fclCalendarDay	decomp-C	003ae930	64		edited	low
 002e7920	320	game	fclCalGetNextDate	decomp-C				none	none
-002e7a60	32	game	fclGetMoney	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+002e7a60	32	game	fclGetMoney	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 002e7a80	64	game	fclAddMoney	decomp-C	001b60d0	48		edited	low
 002e7ac0	2032	game	fclCombineMenuUpdate	override				none	none
 002e82b0	352	game	fclCombineMenuDestroy	decomp-C				none	none
@@ -5048,9 +5048,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0034b810	16	game	fclCombineGetWorkAlt	decomp-C				none	none
 0034b820	96	game	fclCombineSetSprite	decomp-C				none	none
 0034b880	64	game	fclCombineSetTint	decomp-C				none	none
-0034b8c0	16	game	fclCombineSpriteNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0034b8c0	16	game	fclCombineSpriteNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0034b8d0	128	game	nLineRefreshTask	decomp-C				none	none
-0034b950	32	game	nLineDrawOriginCallback	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0034b950	32	game	nLineDrawOriginCallback	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0034b970	176	game	nLineInit	decomp-C	00394270	128		edited	low
 0034ba20	16	game	nLineSetDefaultDuration	decomp-C	002be610	16		edited	low
 0034ba30	224	game	nLineInitRecords	decomp-C				none	none
@@ -5098,7 +5098,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00353f50	96	game	datMemberNoticeTryBegin	decomp-C				none	none
 00353fb0	48	game	resrcMngUnsuppressRender	decomp-C				none	none
 00353fe0	48	game	resrcMngSuppressRender	decomp-C	002bf850	48		norm-exact-ambiguous	low
-00354010	32	game	FldStepNotAtBoundaryQuery	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+00354010	32	game	FldStepNotAtBoundaryQuery	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 00354030	80	game	datCommunityRequestExit	decomp-C				none	none
 00354080	112	game	datCommunityCursorFeedback	decomp-C				none	none
 003540f0	320	game	datMemberNoticeStep	decomp-C				none	none
@@ -5292,7 +5292,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0036d3e0	1152	game	pscResDecodeImage	decomp-C	0021ec40	1152	bpTexCreateTmxRaster	near	medium
 0036d860	80	game	pscResInitScene	decomp-C	00104280	96	H_ChkMem_RwFree	edited	low
 0036d8b0	144	game	pscCameraReset	decomp-C	003bff40	96		edited	low
-0036d940	32	game	pscResTeardown	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0036d940	32	game	pscResTeardown	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0036d960	48	game	pscResIsIdle	decomp-C	001f0940	48		edited	low
 0036d990	176	game	btlShuffleCardInit	decomp-C				none	none
 0036da40	96	game	btlShuffleCardSetupLayout	decomp-C				none	none
@@ -5302,11 +5302,11 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0036dba0	192	game	btlShuffleCardUpdateCards	decomp-C				none	none
 0036dc60	176	game	btlShuffleCardScaleVec	decomp-C	003a8710	192		weak	very-low
 0036dd10	144	game	btlShuffleCardApplyScale	decomp-C	001a4f40	192	K_Draw_RotatePosition	weak	very-low
-0036dda0	32	game	btlShuffleCardAttachSprite	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-0036ddc0	32	game	btlShuffleCardDetachSprite	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0036dda0	32	game	btlShuffleCardAttachSprite	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+0036ddc0	32	game	btlShuffleCardDetachSprite	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0036dde0	64	game	btlShuffleCardSetTint	decomp-C				none	none
-0036de20	32	game	btlShuffleCardBindPacket	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-0036de40	32	game	btlShuffleCardBindSlot	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+0036de20	32	game	btlShuffleCardBindPacket	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+0036de40	32	game	btlShuffleCardBindSlot	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 0036de60	16	game	btlShuffleCardGetKind	decomp-C	00279b20	16	brpParamReadWord1	norm-exact	high
 0036de70	64	game	btlShuffleCardWidth	decomp-C	002bf8b0	48		edited	low
 0036deb0	48	game	btlShuffleCardHeight	decomp-C				none	none
@@ -5567,9 +5567,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0038d9f0	256	game	btlShuffleEffUpdate	decomp-C				none	none
 0038daf0	464	game	btlShuffleEffInitTrail	decomp-C				none	none
 0038dcc0	160	game	btlShuffleEffSetup	decomp-C	001718b0	176		weak	very-low
-0038dd60	16	game	edScrollStartNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-0038dd70	16	game	edScrollPollNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-0038dd80	16	game	edScrollStopNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0038dd60	16	game	edScrollStartNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+0038dd70	16	game	edScrollPollNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+0038dd80	16	game	edScrollStopNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0038dd90	96	game	edScrollWorkInit	decomp-C				none	none
 0038ddf0	160	game	edScrollRelease	decomp-C	00279bf0	160		near	medium
 0038de90	128	game	edScrollStart	decomp-C	00279c90	128		near	medium
@@ -6324,8 +6324,8 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 003d6c50	256	rw		override	004b82d0	256		norm-exact	high
 003d6d50	304	rw		override	004b83d0	304		norm-exact	high
 003d6e80	272	rw		override	004b8500	272		norm-exact	high
-003d6f90	16	rw		decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-003d6fa0	16	rw		decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+003d6f90	16	rw		decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+003d6fa0	16	rw		decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 003d6fb0	272	rw		override	004b8630	272		norm-exact	high
 003d70c0	144	rw	UVAnimOpen	decomp-C	004b8740	144		norm-exact	high
 003d7150	96	rw	UVAnimClose	decomp-C	004b87d0	96	UVAnimClose	norm-exact	high
@@ -6875,7 +6875,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0040d720	880	rw		asm/trap	004ef1d0	880		norm-exact	high
 0040da90	560	rw		asm/trap	004ef540	560		near	medium
 0040dcc0	640	rw		asm/trap	004ef770	656		near	medium
-0040df40	16	rw		decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0040df40	16	rw		decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0040df50	2272	rw		asm/trap	004efa00	2272		norm-exact	high
 0040e830	1712	rw		asm/trap	004f02e0	1712		near	medium
 0040eee0	320	rw		asm/trap	004f0990	320		near	medium
@@ -6953,9 +6953,9 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00415340	576	rw		asm/trap	004f6ce0	576		norm-exact	high
 00415580	352	rw		asm/trap	004f6f20	352		norm-exact	high
 004156e0	576	rw		asm/trap	004f7080	576		norm-exact	high
-00415920	16	rw		decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00415920	16	rw		decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00415930	16	rw		decomp-C	00469a90	16		norm-exact-ambiguous	low
-00415940	16	rw		decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00415940	16	rw		decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00415950	16	rw		decomp-C	00469a90	16		norm-exact-ambiguous	low
 00415960	368	rw		asm/trap	004f7300	608		edited	low
 00415ad0	240	rw		override				none	none
@@ -7976,7 +7976,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0044e8d0	80	game	chkmemPoolAppend	decomp-C				none	none
 0044e920	192	game	chkmemPoolUnlink	decomp-C				none	none
 0044e9e0	176	game	chkmemUntrackBlock	decomp-C				none	none
-0044ea90	16	game	chkmemAllocSiteTag	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0044ea90	16	game	chkmemAllocSiteTag	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0044eaa0	400	game	chkmemRegisterBlock	decomp-C				none	none
 0044ec30	16	game	chkmemGetBytes	decomp-C	00127af0	16	h_campStatusGetResult	near	medium
 0044ec40	16	game	chkmemGetClasses	decomp-C	001bab20	16	K_Field_GetMajorId	edited	low
@@ -8152,11 +8152,11 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004599a0	48	game	hsndQueueSound	decomp-C	00109040	48	hsndQueueSound	norm-exact	high
 004599d0	144	game	sdkSndStopChannelSlot	decomp-C	00109070	256		edited	low
 00459a60	112	game	sdkSndFadeMainChannel	decomp-C				none	none
-00459ad0	2320	game	sdkSndStartRequest	decomp-C	00109180	2080	H_Snd_00109180	near	medium
+00459ad0	2320	game	sdkSndStartRequest	decomp-C	00109180	2080	H_Snd_StartChannel	near	medium
 0045a3e0	400	game	sdkSndPlayCue	decomp-C	001099d0	272	H_Snd_PlayBgm	edited	low
-0045a570	448	game	sdkSndQueueSlotRequest	decomp-C	00109ae0	448	H_Snd_FUN_00109ae0	near	medium
-0045a730	352	game	sdkSndSetSlotTrack	decomp-C	00109ca0	336	H_Snd_FUN_00109ca0	near	medium
-0045a890	64	game	hsndSlotIsStarting	decomp-C	00109df0	64	H_Snd_FUN_00109df0	norm-exact	high
+0045a570	448	game	sdkSndQueueSlotRequest	decomp-C	00109ae0	448	H_Snd_LoadBankFromMemory	near	medium
+0045a730	352	game	sdkSndSetSlotTrack	decomp-C	00109ca0	336	H_Snd_LoadBankFile	near	medium
+0045a890	64	game	hsndSlotIsStarting	decomp-C	00109df0	64	H_Snd_IsBankSlotReady	norm-exact	high
 0045a8d0	208	game	sdkSndFadeOutChannel	decomp-C	00109e30	304		edited	low
 0045a9a0	240	game	sdkSndResetChannel	decomp-C	00109f60	384		edited	low
 0045aa90	48	game	sdkSndStopStream	decomp-C	001c2550	48	K_Cmd_REQ_CLND_SKIP	norm-exact-ambiguous	low
@@ -8283,7 +8283,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00467bd0	1264	game	sdkFilerTaskUpdate	decomp-C				none	none
 004680c0	48	game	sdkFilerFreeTaskWork	decomp-C				none	none
 004680f0	128	game	sdkFilerPollResult	decomp-C				none	none
-00468170	240	game	sdkFilerTaskCreate	decomp-C	001617d0	208	h_campSystemCreateNewCampSkillDrawTask	edited	low
+00468170	240	game	sdkFilerTaskCreate	decomp-C	001617d0	208	h_campSkillCreateSkillDrawTask	edited	low
 00468260	864	game	sdkFilerSelectorUpdate	decomp-C				none	none
 004685c0	736	game	sdkFilerSelectorDraw	decomp-C				none	none
 004688a0	48	game	sdkFilerSelectorDestroy	decomp-C				none	none
@@ -8324,11 +8324,11 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0046d3b0	272	game	sdkSpriteDrawOnceAux	decomp-C	00115de0	288		weak	very-low
 0046d4c0	304	game	sdkSpriteDrawOnceTinted	decomp-C	00115bc0	272		edited	low
 0046d5f0	176	game	sdkSpriteSlotHandle	decomp-C				none	none
-0046d6a0	16	game	sdkSpriteNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0046d6a0	16	game	sdkSpriteNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0046d6b0	80	game	sdkSetActiveHandle	decomp-C				none	none
 0046d700	48	game	kAssertFailMsg	decomp-C				none	none
-0046d730	16	game	kAssertFail	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-0046d740	16	game	kAssertFailAt	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+0046d730	16	game	kAssertFail	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+0046d740	16	game	kAssertFailAt	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 0046d750	4256	game	sdkWindowUpdate	decomp-C				none	none
 0046e7f0	96	game	sdkWindowDestroy	decomp-C	00421d70	112		edited	low
 0046e850	448	game	sdkWindowCreate	decomp-C	001a2200	400	K_SceneDraw_CreateKskWindowTask	edited	low
@@ -8380,12 +8380,12 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00474a10	64	game	mdlForEachAtomicListEntry	decomp-C	00313fe0	64	mdlForEachAtomicListEntry	norm-exact	high
 00474a50	64	game	mdlKeyFrameBlendCopy	decomp-C	00314020	64	mdlKeyFrameBlendCopy	norm-exact-ambig-resolved	medium
 00474a90	64	game	mdlKeyFrameInterpolateCopy	decomp-C	00314020	64	mdlKeyFrameBlendCopy	norm-exact-ambiguous	low
-00474ad0	16	game	mdlKeyFrameBlendNoOp	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-00474ae0	16	game	mdlKeyFrameInterpolateNoOp	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00474ad0	16	game	mdlKeyFrameBlendNoOp	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+00474ae0	16	game	mdlKeyFrameInterpolateNoOp	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00474af0	176	game	mdlAnimLoopRewind	decomp-C	003140c0	176	mdlAnimLoopRewind	norm-exact	high
 00474ba0	320	game	mdlAnimLoopCallback	decomp-C	00314170	320	mdlAnimLoopCallback	norm-exact	high
-00474ce0	272	game	mdlGetFrameNameUserData	decomp-C	003142b0	272	mdlGetFrameNameUserData	norm-exact	high
-00474df0	336	game	mdlSetupNamedFrameAnims	decomp-C	003143c0	336	mdlSetupNamedFrameAnims	norm-exact	high
+00474ce0	272	game	mdlGetFrameNameUserData	decomp-C	003142b0	272	mdlGetMaterialNameUserData	norm-exact	high
+00474df0	336	game	mdlSetupNamedFrameAnims	decomp-C	003143c0	336	mdlSetupUvAnims	norm-exact	high
 00474f40	336	game	mdlSyncAtomicMatFx	decomp-C	00314510	320		edited	low
 00475090	224	game	mdlSetupMatFXMaterials	decomp-C	00314650	224	mdlSetupMatFXMaterials	norm-exact	high
 00475170	480	game	mdlSetAnimControlTime	decomp-C	00314730	288		edited	low
@@ -8421,7 +8421,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00478750	144	game	mdlCloneModelObject	decomp-C	00317450	144	mdlClone	edited	low
 004787e0	480	game	mdlDestroyModelObject	decomp-C	003174e0	480	mdlDestroy	near	medium
 004789c0	112	game	mdlUpdateModelMatrix	decomp-C	003176c0	112	mdlUpdateModelMatrix	norm-exact	high
-00478a30	1088	game	mdlAdvanceModel	decomp-C	00317730	752	mdl00317730	edited	low
+00478a30	1088	game	mdlAdvanceModel	decomp-C	00317730	752	mdlUpdate	edited	low
 00478e70	48	game	mdlAdvanceModelFromFlags	decomp-C				none	none
 00478ea0	16	game	mdlSetDrawCallback	decomp-C	00248490	16	bpmInit	edited	low
 00478eb0	16	game	mdlSetResetCallback	decomp-C	00249240	16	bpeInit	edited	low
@@ -8445,7 +8445,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0047a150	48	game	mdlClearLayerHandleFlag	decomp-C				none	none
 0047a180	32	game	mdlTranslateMatrix	decomp-C	00318a30	32	mdlTranslate	norm-exact-ambig-resolved	medium
 0047a1a0	32	game	mdlRotateMatrix	decomp-C	00318a50	32	mdlRotate	norm-exact-ambig-resolved	medium
-0047a1c0	32	game	mdlApplyModelMatrix	decomp-C	00318a70	32	mdl00318a70	norm-exact-ambig-resolved	medium
+0047a1c0	32	game	mdlApplyModelMatrix	decomp-C	00318a70	32	mdlTransform	norm-exact-ambig-resolved	medium
 0047a1e0	64	game	mdlScale	decomp-C	00318a90	64	mdlScale	norm-exact	high
 0047a220	48	game	mdlSetColor	decomp-C	00318ad0	48	mdlSetColor	norm-exact	high
 0047a250	16	game	mdlGetColor	decomp-C	00318b00	16	mdlGetColor	norm-exact	high
@@ -8471,7 +8471,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0047a950	48	game	mdlSetTrackScaleRange	decomp-C	00319150	64	mdlLookAtSetTargetPosXY	edited	low
 0047a980	16	game	mdlGetLookAtSubobject	decomp-C	001193c0	16		near	medium
 0047a990	32	game	mdlSetLookAtRequested	decomp-C	00319190	32	mdlLookAtDisableTarget	near	medium
-0047a9b0	32	game	mdlSetLookAtActive	decomp-C	00319050	32	mdl00319050	edited	low
+0047a9b0	32	game	mdlSetLookAtActive	decomp-C	00319050	32	mdlSetSpecialTransparency	edited	low
 0047a9d0	32	game	mdlHasActiveMode	decomp-C				none	none
 0047a9f0	16	game	mdlSetLookStateWord	decomp-C	003191f0	16	mdlLookAtSetFlags	near	medium
 0047aa00	16	game	mdlGetLookStateWord	decomp-C				none	none
@@ -8587,7 +8587,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00481660	112	game	TnDispatchBlurCopied	decomp-C				none	none
 004816d0	112	game	TnDispatchBlurDirect	decomp-C				none	none
 00481740	352	game	TnDispatchSkyDraw	decomp-C				none	none
-004818a0	32	game	TnDispatchBillboards	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+004818a0	32	game	TnDispatchBillboards	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 004818c0	192	game	TnDispatchPairedDraw	decomp-C				none	none
 00481980	160	game	TnTaskUpdate	decomp-C	00321a60	160	mdlEffectUpdateProgramTask	norm-exact	high
 00481a20	864	game	TnInitModule	decomp-C	00322010	1312		edited	low
@@ -8631,11 +8631,11 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004843f0	160	game	mdlEffectUploadGeometryTexture	decomp-C	00324510	160	mdlEffectUploadGeometryTexture	near	medium
 00484490	64	game	mdlEffectResolveRelPtrA	decomp-C	003245b0	64	mdlEffectResolveRelPtrA	norm-exact	high
 004844d0	64	game	mdlEffectResolveRelPtrB	decomp-C	003245f0	64	mdlEffectResolveRelPtrB	norm-exact	high
-00484510	16	game	mdlEffectPrimitiveLifecycleNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-00484520	16	game	mdlEffectPrimitiveDataNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00484510	16	game	mdlEffectPrimitiveLifecycleNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+00484520	16	game	mdlEffectPrimitiveDataNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00484530	16	game	mdlEffectPrimitiveCreateNull	decomp-C	00324650	16		norm-exact-ambig-resolved	medium
-00484540	16	game	mdlEffectPrimitiveScaleNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
-00484550	16	game	mdlEffectPrimitiveColorNoop	decomp-C	001007f0	16	H_Cdvd_001007f0	norm-exact-ambiguous	low
+00484540	16	game	mdlEffectPrimitiveScaleNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
+00484550	16	game	mdlEffectPrimitiveColorNoop	decomp-C	001007f0	16	H_Cdvd_Noop	norm-exact-ambiguous	low
 00484560	16	game	mdlEffectPrimitiveQueryTrue	decomp-C	0027f2e0	16	btlPacket0027f2e0	norm-exact-ambiguous	low
 00484570	352	game	mdlEffectCreatePrimitiveRecord	decomp-C	00324680	192		edited	low
 004846d0	192	game	mdlEffectDestroyPrimitiveRecord	decomp-C	00324740	144		edited	low
@@ -8685,12 +8685,12 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004878c0	368	game	ParticleRebuildSubtypeChain	decomp-C	00326f60	304		near	medium
 00487a30	368	game	ParticleRebuildSubtypeChainAlt	decomp-C	00327090	304		near	medium
 00487ba0	96	game	ParticleSetAuxResource	decomp-C	003271c0	96	ParticleSetAuxResource	norm-exact	high
-00487c00	48	game	ParticleReleaseRecords	decomp-C	00327220	48	ParticleReleaseRecords	norm-exact	high
+00487c00	48	game	ParticleReleaseRecords	decomp-C	00327220	48	ParticleResetEmitterTicks	norm-exact	high
 00487c30	896	game	ParticleUpdateScaled	override	00327250	896	ParticleUpdateScaled	norm-exact	high
 00487fb0	3520	game	ParticleProjectVertices	override	003275d0	3344		near	medium
 00488d70	4240	game	ParticleDrawBillboards	override	003282e0	4208		near	medium
 00489e00	80	game	ParticleReleaseEmitterAndUpdate	decomp-C	00329350	80	ParticleAdvanceEmitterAndUpdate	norm-exact	high
-00489e50	48	game	mdlEffectSetUnitWeight	decomp-C	003293a0	48	mdlEffectSetUnitWeight	norm-exact	high
+00489e50	48	game	mdlEffectSetUnitWeight	decomp-C	003293a0	48	ParticleProjectVerticesUnitScale	norm-exact	high
 00489e80	96	game	ParticleReleaseEmitterAndProject	decomp-C	003293d0	96	ParticleAdvanceEmitterAndProject	norm-exact	high
 00489ee0	48	game	ParticleSetEmitterPosition	decomp-C	00329430	48	ParticleSetEmitterPosition	norm-exact-ambig-resolved	medium
 00489f10	48	game	ParticleSetEmitterRotation	decomp-C	00329460	48		norm-exact-ambig-resolved	medium
@@ -8779,7 +8779,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 00495620	144	game	ThunderGeometryDestroy	decomp-C	00334820	144	ThunderGeometryDestroy	norm-exact	high
 004956b0	2256	game	ThunderBoltUpdateStrip	override	003348b0	2256	ThunderBoltUpdateStrip	norm-exact	high
 00495f80	624	game	ThunderBoltWriteRows	override	00335180	624	ThunderBoltWriteRows	norm-exact	high
-004961f0	336	game	ThunderBoltInitFade	decomp-C	003353f0	336	ThunderBoltInitFade	norm-exact	high
+004961f0	336	game	ThunderBoltInitFade	decomp-C	003353f0	336	ThunderOrbitBoltInit	norm-exact	high
 00496340	1232	game	ThunderGeometryCreatePadded	decomp-C	00335540	1184		near	medium
 00496810	144	game	ThunderPaddedGeometryDestroy	decomp-C	003359e0	144	ThunderPaddedGeometryDestroy	norm-exact	high
 004968a0	3008	game	ThunderOrbitBoltUpdateStrip	override	00335a70	3008	ThunderOrbitBoltUpdateStrip	norm-exact	high
@@ -8792,7 +8792,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004988c0	368	game	ThunderTextureForIndex	override	00337a60	272		edited	low
 00498a30	144	game	ThunderTextureForObject	decomp-C	003c9ba0	112	psStatusSetPreviewPersona	edited	low
 00498ac0	96	game	ThunderInstanceDestroy	decomp-C	00337bb0	96	ThunderInstanceDestroy	norm-exact	high
-00498b20	48	game	ThunderTextureForRecord	decomp-C	00337c10	48	ThunderTextureForRecord	norm-exact	high
+00498b20	48	game	ThunderTextureForRecord	decomp-C	00337c10	48	ThunderCreateInstanceForRecord	norm-exact	high
 00498b50	80	game	ThunderInstanceStop	decomp-C	00337c40	80	ThunderInstanceStop	norm-exact	high
 00498ba0	96	game	ThunderInstanceAdvance	decomp-C	00337c90	96	ThunderInstanceAdvance	norm-exact	high
 00498c00	80	game	ThunderInstanceUpdateIfActive	decomp-C	00337cf0	80	ThunderInstanceUpdateIfActive	norm-exact	high
@@ -8834,7 +8834,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0049a9e0	80	game	FlashRotatingFreeBlock	decomp-C	00339950	80		norm-exact-ambig-resolved	medium
 0049aa30	2176	game	FlashRotatingEmitQuads	override	003399a0	2176	FlashRotatingEmitQuads	norm-exact	high
 0049b2b0	448	game	FlashRotatingPackColors	override	0033a220	448		norm-exact-ambig-resolved	medium
-0049b470	240	game	FlashRotatingUpdateGeometry	decomp-C	0033a3e0	240	FlashRotatingUpdateGeometry	norm-exact	high
+0049b470	240	game	FlashRotatingUpdateGeometry	decomp-C	0033a3e0	240	FlashRadialResetGeometry	norm-exact	high
 0049b560	224	game	FlashRadialAllocBlock	decomp-C	0033a4d0	144		edited	low
 0049b640	80	game	FlashRadialFreeBlock	decomp-C	0033a560	80		norm-exact-ambig-resolved	medium
 0049b690	2400	game	FlashRadialEmitQuads	override	0033a5b0	2400		norm-exact	high
@@ -8849,7 +8849,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0049d100	304	game	FlashEvolvingRadialAllocBlock	decomp-C	0033bfa0	256		near	medium
 0049d230	224	game	FlashEvolvingRadialAllocFromParent	decomp-C	0033c0a0	176		edited	low
 0049d310	80	game	FlashEvolvingRadialFreeBlock	decomp-C	0033c150	80		norm-exact-ambig-resolved	medium
-0049d360	1984	game	FlashEvolvingRadialEmitDirectionalQuads	override	0033c1a0	1984	FlashEvolvingRadialEmitDirectionalQuads	norm-exact	high
+0049d360	1984	game	FlashEvolvingRadialEmitDirectionalQuads	override	0033c1a0	1984	FlashDirectionalEmitQuads	norm-exact	high
 0049db20	448	game	FlashTexturedPackColors	override	0033c960	448		norm-exact-ambig-resolved	medium
 0049dce0	240	game	FlashTexturedUpdateGeometry	decomp-C	0033cb20	240		norm-exact-ambig-resolved	medium
 0049ddd0	320	game	FlashTexturedInitEntries	decomp-C	0033d980	272		edited	low
@@ -8870,7 +8870,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 0049fba0	80	game	FlashBoxFreeBlock	decomp-C	0033e890	80		norm-exact-ambig-resolved	medium
 0049fbf0	2560	game	FlashBoxEmitQuads	override	0033e8e0	2560	FlashBoxEmitQuads	norm-exact	high
 004a05f0	448	game	FlashAgedBoxPackColors	override	0033f2e0	448		norm-exact-ambig-resolved	medium
-004a07b0	240	game	FlashAgedBoxUpdateGeometry	decomp-C	0033f4a0	240	FlashAgedBoxUpdateGeometry	norm-exact	high
+004a07b0	240	game	FlashAgedBoxUpdateGeometry	decomp-C	0033f4a0	240	FlashAgedBoxResetGeometry	norm-exact	high
 004a08a0	320	game	FlashAgedBoxInitEntries	decomp-C	0033be90	272		edited	low
 004a09e0	272	game	FlashAgedBoxAllocBlock	decomp-C	0033f6a0	224		near	medium
 004a0af0	192	game	FlashAgedBoxAllocFromParent	decomp-C	0033db80	160		edited	low
@@ -9072,7 +9072,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004ae880	176	game	ObjectParticleShareClump	decomp-C	0034d810	144		near	medium
 004ae930	320	game	ObjectParticleRebuildRecords	decomp-C	0034d8a0	240		edited	low
 004aea70	480	game	ObjectParticleLoadClump	decomp-C	0034d990	368		edited	low
-004aec50	48	game	ObjectParticleReleaseSource	decomp-C	0034db00	48	ObjectParticleReleaseSource	norm-exact	high
+004aec50	48	game	ObjectParticleReleaseSource	decomp-C	0034db00	48	ObjectParticleResetEmitterTicks	norm-exact	high
 004aec80	240	game	ObjectParticleUpdateRecords	decomp-C	0034db30	208		near	medium
 004aed70	1968	game	ObjectParticleDraw	override	0034dc00	1936	ObjectParticleDraw	near	medium
 004af520	96	game	ObjectParticleAppendNode	decomp-C	00272330	80	brpSeqInit	edited	low
@@ -9088,7 +9088,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004afa60	64	game	DistortParticleUploadTexture	decomp-C	0034e7c0	64	DistortParticleUploadTexture	norm-exact	high
 004afaa0	112	game	DistortParticleShareTexture	decomp-C	00279890	96		edited	low
 004afb10	320	game	DistortParticleRebuildRecords	decomp-C	0034e820	240		edited	low
-004afc50	48	game	DistortParticleReleaseSource	decomp-C	0034e910	48	DistortParticleReleaseSource	norm-exact	high
+004afc50	48	game	DistortParticleReleaseSource	decomp-C	0034e910	48	DistortParticleResetEmitterTicks	norm-exact	high
 004afc80	416	game	DistortParticleSeedRecord	decomp-C	0034e940	416	DistortParticleSeedRecord	norm-exact	high
 004afe20	3168	game	DistortParticleDrawSky	override	0034eae0	3024	DistortParticleDrawSky	near	medium
 004b0a80	608	game	DistortParticleUpdateRecords	decomp-C	0034f6b0	608	DistortParticleUpdateRecords	norm-exact	high
@@ -9101,11 +9101,11 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004b10c0	48	game	DistortParticleStoreRotation	decomp-C	0034fc60	48		norm-exact-ambig-resolved	medium
 004b10f0	16	game	DistortParticleSetPackedColor	decomp-C	0034fc90	16		norm-exact-ambig-resolved	medium
 004b1100	48	game	DistortParticleSetScale	decomp-C	0034fca0	48	DistortParticleSetScale	norm-exact	high
-004b1130	32	game	mdlEffectCreateFromResource	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-004b1150	32	game	mdlEffectDestroy	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-004b1170	32	game	mdlEffectStart	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-004b1190	32	game	mdlEffectCommitAndAdvance	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
-004b11b0	32	game	mdlEffectClone	decomp-C	0010a0e0	32	H_Snd_FUN_0010a0e0	norm-exact-ambiguous	low
+004b1130	32	game	mdlEffectCreateFromResource	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+004b1150	32	game	mdlEffectDestroy	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+004b1170	32	game	mdlEffectStart	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+004b1190	32	game	mdlEffectCommitAndAdvance	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
+004b11b0	32	game	mdlEffectClone	decomp-C	0010a0e0	32	H_Snd_StopSeCue	norm-exact-ambiguous	low
 004b11d0	64	game	mdlEffectFlushWithTable	decomp-C				none	none
 004b1210	64	game	mdlEffectAdvanceAndFlushWithTable	decomp-C				none	none
 004b1250	64	game	mdlEffectSetChildPositionVec	decomp-C	0034fdf0	64	mdlEffectSetChildPositionVec	norm-exact	high
@@ -9119,7 +9119,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004b1520	32	game	mdlEffectIsFinished	decomp-C	00350080	32		norm-exact-ambig-resolved	medium
 004b1540	32	game	mdlEffectIsActive	decomp-C	00350080	32		norm-exact-ambig-resolved	medium
 004b1560	32	game	mdlEffectUpdate	decomp-C	00350080	32		norm-exact-ambig-resolved	medium
-004b1580	16	game	mdlEffectGetWord84	decomp-C	00350070	16	mdlEffectGetWord84	norm-exact	high
+004b1580	16	game	mdlEffectGetWord84	decomp-C	00350070	16	mdlEffectGetFrameCount	norm-exact	high
 004b1590	64	game	mdlEffectSeqStart	decomp-C	003500a0	64	mdlEffectSeqStart	norm-exact	high
 004b15d0	48	game	mdlEffectSeqStop	decomp-C	003500e0	48		norm-exact-ambig-resolved	medium
 004b1600	128	game	mdlEffectSeqStep	decomp-C	00350110	128	mdlEffectSeqStep	norm-exact	high
@@ -9161,7 +9161,7 @@ p4addr	p4size	p4block	p4name	p4_izanagi_c	p3addr	p3size	p3name	method	confidence
 004b4f90	96	game	LineNovaInstanceAdvance	decomp-C	00352ad0	96	LineNovaInstanceAdvance	norm-exact	high
 004b4ff0	80	game	LineNovaInstanceUpdateIfActive	decomp-C	00352b30	80	LineNovaInstanceUpdateIfActive	norm-exact	high
 004b5040	144	game	LineNovaInstanceAdvanceAndUpdate	decomp-C	00352b80	144	LineNovaInstanceAdvanceAndUpdate	norm-exact	high
-004b50d0	16	game	mdlEffectStoreLineNovaPosition	decomp-C	00352c10	16	ThunderSetFirstQuad	norm-exact-ambig-resolved	medium
+004b50d0	16	game	mdlEffectStoreLineNovaPosition	decomp-C	00352c10	16	LineNovaInstanceStorePosition	norm-exact-ambig-resolved	medium
 004b50e0	16	game	mdlEffectSetLineNovaColor	decomp-C	00352c20	16		norm-exact-ambig-resolved	medium
 004b50f0	272	game	EffBattleAllocWork	override	00357770	192		edited	low
 004b5200	320	game	EffBattleCreate	decomp-C	00357830	256		edited	low

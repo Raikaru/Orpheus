@@ -3942,6 +3942,18 @@ def task_create_returns(mirror):
     return len(changed), nfiles
 
 
+def check_commented_statics(decomp):
+    """config/port_symbols_statics.txt is generated from the decomp's `static T sName; // 007ce160` lines (tools/p3/commented_statics.py) and nothing else reads
+    the decomp's own comments: a static the decomp renames or adds (a gate's renames, a new file-local variable with its retail address) that the file does not
+    follow gets host storage while the retail code and the translated functions reach the same word by address (two objects for one word; gate 561's five
+    statics were unplaced until the file was regenerated, gate 568 renamed three). A stale file fails the mirror: run the script and commit the file."""
+    script = ROOT / "tools" / "p3" / "commented_statics.py"
+    r = subprocess.run([sys.executable, str(script), "--check", "--decomp", str(decomp)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        die("config/port_symbols_statics.txt does not match the decomp:\n" + (r.stdout + r.stderr).rstrip())
+    print("gen_port: mirror: " + r.stdout.strip())
+
+
 def check_decomp_targets(decomp):
     """Claims and unbindings must still identify real decomp addresses, not inert rows."""
     syms = read_symbols(decomp)
@@ -4193,6 +4205,7 @@ def generate_mirror(a):
     decomp, build = Path(a.decomp), Path(a.build)
     units, _ = read_units(ROOT)
     check_decomp_targets(decomp)
+    check_commented_statics(decomp)
     # Every pass edits build/decomp.stage. Only the final publish touches build/decomp, so files
     # the passes leave unchanged keep their mtime and their objects are not rebuilt.
     stage = build / "decomp.stage"
@@ -4857,7 +4870,7 @@ def cmd_tables(a):
         # identical-twin set); the rest are traps until a native body or a stand-in exists. Reported, not fatal (docs/p3/M1-REPORT.md).
         print("gen_port: tables: libc renames whose target is a trap (no native body yet): " +
               ", ".join(f"{name} -> {target}" for name, target in missing_libc))
-    decomp_objs = [o for o in objs if (("obj64w/units" if a.coff64 else "obj64/units") if a.ptr64 else "p3decomp.dir") in o.as_posix()]
+    decomp_objs = [o for o in objs if (("obj64w/units" if a.coff64 else "obj64a/units" if a.arm64 and a.pic else "obj64/units") if a.ptr64 else "p3decomp.dir") in o.as_posix()]
     if not decomp_objs:
         die("no p4decomp objects in the objects file")
     _, decomp_undefined, _ = nm_symbols(decomp_objs)

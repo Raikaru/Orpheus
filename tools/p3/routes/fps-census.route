@@ -1,0 +1,5 @@
+# Which scenes the 60 Hz mode covers (docs/p3/FRAMERATE.md): load the fixture, stand with control for 120 flips, exit 0. Run with P4PC_FRAMERATE=60 P4PC_DT_LOG=1: the log names the tasks that keep the mode off.
+include lib/load_slot1_any.route
+wait control timeout=6000
+sleep 120
+exit 0

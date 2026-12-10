@@ -60,26 +60,18 @@ packager builds x86_64 only.
 
 ## Android
 
-`P4PC_ANDROID_BUILD=release` with `tools/android_ci_run.sh` ([Android](https://github.com/Raikaru/Izanagi/blob/main/docs/android.md)) builds
-the unsigned arm64-v8a release APK and AAB. Align and sign them with your own release key:
-`zipalign -f -p 4`, then `apksigner sign` / `apksigner verify` for the APK and `jarsigner`
-for the AAB. Keep the keystore and its password outside the repository and back them up:
-a later release must be signed with the same key to update an installed one.
-The build workflow builds the unsigned APK for every push and keeps it as a workflow artifact, so Android
-breakage shows up publicly; the signed APK is attached to releases by hand from the local signer. The AAB is
-a Play Store upload format and is not attached to GitHub releases.
+`tools/p3/remote/rbuild.sh --apk --release` ([Android](android.md)) builds the unsigned arm64-v8a release APK (R8-shrunk, JNI callback names kept) on a build host and fetches it to
+`<remote>/out/<home>/orpheus-release.apk`. The APK Gradle writes is already zip-aligned; sign it with your own release key (`apksigner sign` then `apksigner verify`, from the
+SDK's build-tools) with `tools/p3/android_sign.py`, which takes the key's location from `ORPHEUS_ANDROID_KEYSTORE` / `ORPHEUS_ANDROID_KEYPASS_FILE` and `apksigner.jar` from
+`ORPHEUS_APKSIGNER`. Keep the keystore and its password outside the repository and back them up: a later release must be signed with the same key to update an installed one (the maintainer's key:
+docs/platform/android.md "Releasing"). A debug APK (`--apk`, `io.github.raikaru.orpheus.debug`) is signed with Gradle's debug key and is for testing.
 
-Set `P4PC_ANDROID_VERSION_NAME` to `git describe --tags --always --long` and
-`P4PC_ANDROID_VERSION_CODE` to the commit count of that revision, so it increases along the release branch.
-Release Java uses R8 shrinking/optimization; JNI callback names are kept.
-Native libraries are stripped. Retain the exact per-release `symbols-*.tar.gz`,
-unstripped `libmain` and R8 mapping; never symbolicate a crash against a newer build.
-Use NDK `llvm-addr2line -f -C -e libmain.so.debug <module-offset>` or `ndk-stack`;
-R8's `retrace` uses the matching `mapping.txt`.
+The version is `git describe --tags --always` and the commit count (`ORPHEUS_VERSION_NAME` / `ORPHEUS_VERSION_CODE` override), so it increases along the release branch. Native libraries are
+stripped in the APK; keep the exact per-release `libmain-arm64-v8a.so` (unstripped) and `symbols-arm64-v8a.tar.gz` the build writes beside it, and never symbolicate a crash against a newer
+build: `llvm-addr2line -f -C -e libmain-arm64-v8a.so <offset>` or `ndk-stack`.
 
-The APK/AAB contains notices, licence files, complete unmodified SDL/FFmpeg
-source archives and the Android build recipe. FFmpeg remains dynamically linked;
-modified libraries can be repacked and signed with the player's own key.
+The APK contains notices, licence files, the complete unmodified SDL3 and FFmpeg source archives and the recipe that built them (`ci/android/build_deps.sh`). FFmpeg is linked dynamically:
+the libraries are separate ELF objects in `lib/arm64-v8a`, and modified ones can be repacked and signed with the player's own key.
 
 Windows, Linux and Android packaging also stages Luau and inherited Lua MIT
 notices, plus the exact vendored Luau sources and local patches. The notices
@@ -92,34 +84,11 @@ libstdc++/libgcc; Windows records llvm-mingw/LLVM; Android records the NDK
 revision and Android LLVM source/cherry-pick information. GCC runtime-exception
 and LLVM libc++ notices accompany the corresponding platform packages.
 
-### Isolated automated phone tests
+### Automated phone tests
 
-The ordinary debug build installs as **P4PC Debug**, `org.p4pc.game.debug`, using
-the persistent debug key. Its UID, files, settings, saves, picker grants and media
-inbox (`Android/media/org.p4pc.game.debug/files/import`) are separate from the
-player's release app, `org.p4pc.game`. Install the `*-debug.apk` from an
-`arm64-v8a` debug build with `android_prog.py setup`; all settings/import/package
-smokes and `android_bin` gates must use this variant.
-
-`setup --apk` checks the manifest with SDK `aapt2` **before any adb command** and
-rejects the release ID or a non-debuggable APK. Put `aapt2` on PATH or supply
-`ANDROID_AAPT2` / `setup --aapt2 <build-tools>/aapt2.exe`. The runner has no
-production-package override; never uninstall/update the real app to run a test.
-
-### Migrating a legacy same-ID debug install
-
-A release key cannot replace an old debug signature installed as `org.p4pc.game`
-with `adb install -r`. This is a deliberate one-time migration, not a test path.
-Before migration, force-stop that legacy app and back up
-everything `run-as` can read, including saves, INI, imported cards and preferences.
-Verify the backup's complete file list and SHA-256 values before uninstalling.
-Preserve external media too. The release build also writes a migration APK (`app-migration`): a private
-debuggable bridge you sign with the release key and never distribute. Install that bridge
-after removing the old debug app, restore and hash-check the complete sandbox,
-then `adb install -r` the true non-debuggable release; its data remains intact.
-Reselect the ISO through the picker if Android revoked its old URI permission.
-Verify restored saves and settings in the release. Future same-key release updates
-retain data without the bridge. Never silently uninstall on a signature mismatch.
+The debug build installs as **Orpheus Debug**, `io.github.raikaru.orpheus.debug`: its files, settings, saves and picker grants are separate from a release install, which no test touches.
+`tools/p3/android_run.py` installs it, puts the disc image and a route in the app's own media directory (`/sdcard/Android/media/<package>/files`, reachable by adb and the app without a
+storage permission), runs the route with the same environment as `tools/p3/remote/rrun.sh` and brings the log back; `tools/p3/android_compare.py` compares it with a desktop run.
 
 ## macOS
 

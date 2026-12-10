@@ -1,6 +1,6 @@
-# Regression route of docs/p3/bug-classes.md class 29: the lounge message with the hero's-name tag (FUN_003ac820, `char text[8]` against an 8-byte + NUL first name), which crashed the
-# Linux i386 build (SIGSEGV at NULL in FUN_003b0620, the glyph pool exhausted by the message dispatcher re-reading its text stream) at flip ~1380 and passed on win64.
-# Fixture: gf-24308-Save7-1-6 (a community save, 1/6 evening, 1F lounge; docs/p3/SAVE-IMPORT.md): rrun.sh --save-in <<<community-saves>>>/fix/gf-24308-Save7-1-6.save.tar, ROUTE_PARAMS="LOAD=any".
+# Regression route of docs/p3/bug-classes.md class 29: the lounge message with the hero's-name tag (itfMesCmdInsertHeroFamilyName, `char text[8]` against an 8-byte + NUL first name), which crashed the
+# Linux i386 build (SIGSEGV at NULL in frFontCreateGlyphNode, the glyph pool exhausted by the message dispatcher re-reading its text stream) at flip ~1380 and passed on win64.
+# Fixture: gf-24308-Save7-1-6 (a community save, 1/6 evening, 1F lounge; docs/p3/SAVE-IMPORT.md): rrun.sh --save-in <<community-saves>>/fix/gf-24308-Save7-1-6.save.tar, ROUTE_PARAMS="LOAD=any".
 # Ends with `exit 0` after the message (flip ~1760); a crash is exit 139, a script timeout a FAIL line. The game's own lines (the TTY) are the same on every target.
 include lib/load_slot1_any.route
 log LOUNGE loaded

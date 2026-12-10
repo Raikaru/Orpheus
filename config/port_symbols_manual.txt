@@ -29,7 +29,7 @@ sjrmt_init_cnt 0x007B1AB4 data  # libadxe/sjr_clt.c func_00564320; the translate
 sUnk_007ce514 0x007CE514 data  # Main/Battle/Data/datScript.c datScriptIsCurrent
 # The ADXSJD object table (16 x 0xA8 bytes): the retail ADXSJD_Create (0x00541e28, translated) takes its objects from 0x0078FF98 and the decomp C of ADXSJD_ExecServer (0x00542f00) walks adxsjd_obj: one array, as for the SVM and CVFS tables above (M3 audio: the decoder step never ran).
 adxsjd_obj 0x0078FF98 data  # ADXSJD_Create 0x00541e28, ADXSJD_ExecServer 0x00542f00
-# the Camp sprite setup task / its owner pool / its 14 resource pointers: h_camp.c keeps them in file-local statics (sCampSpriteSetupTask, sCampSpriteSetupOwner, sCampSpriteResources) while h_perefect2.c, _h_camp_fr_status.c and _h_camp_system.c use the decomp's global names for the same retail words (gp-4DA8 = 0x007CDF48, 0x007CDF4C, 0x00833B70); two objects left the status screen (FUN_001675e0) seeing a NULL setup task and crash at once after the first Persona-changing menu (M3 Tartarus)
+# the Camp sprite setup task / its owner pool / its 14 resource pointers: h_camp.c keeps them in file-local statics (sCampSpriteSetupTask, sCampSpriteSetupOwner, sCampSpriteResources) while h_perefect2.c, _h_camp_fr_status.c and _h_camp_system.c use the decomp's global names for the same retail words (gp-4DA8 = 0x007CDF48, 0x007CDF4C, 0x00833B70); two objects left the status screen (h_campFrStatusUpdateFrStatusDispTask) seeing a NULL setup task and crash at once after the first Persona-changing menu (M3 Tartarus)
 sCampSpriteSetupTask 0x007CDF48 data  # Camp/h_camp.c / gCampSpriteSetupTask
 sCampSpriteSetupOwner 0x007CDF4C data  # Camp/h_camp.c / gCampTransitions
 sCampSpriteResources 0x00833B70 data  # Camp/h_camp.c / gCampResources
@@ -54,14 +54,15 @@ sfadxt_para 0x009A6ED0 data  # re4/sfd_adxt.c (28 bytes); the translated 0x00587
 utytmr_unit 0x007B5060 data  # re4/uty_tmr.c (0x005A1B80); the translated 0x005A1B58/90/D0 use it
 mpvlib_libwork 0x0099B2C0 data  # re4/mpv_lib.c (92 bytes, 0x0057B760); the translated 0x0057B230.. take its address
 # the sound-bank decode slots (6 x 0x44 bytes) and the cue table: h_sfdply.c's func_0010cac0 (init: states, indexes, the 0x96000/0xAF000/0x19000 intermediate buffers)
-# and h_sndcom.c's state machine (func_0010cdd0 ...) each declared their own file-local copy, so the machine ran on slots whose buffers were never allocated (audit_statics_xunit.py class SS)
-sSfdDecodeSlots 0x00833710 data  # h_sfdply.c func_0010cac0 / h_sndcom.c func_0010cdd0
-# The cue table is h_sndcom.c's: 16 cues of 12 bytes at 0x00833650 (retail's func_0010da70 / func_0010db60 read it at 0x0010dae0 and 0x0010dbf4: `lui 0x83; addiu 0x3650`), 0xC0 bytes before the decode slots.
-# h_sfdply.c's static of the same name is another object: its one use is `FUN_0051d5b0(D_008338B0, 0x20, 0)` (a work area handed to a library; 0x008338B0 is read by that one instruction pair, at 0x0010cae8).
+# and h_sndcom.c's state machine (H_SndCom_UpdateBankSlots ...) each declared their own file-local copy, so the machine ran on slots whose buffers were never allocated (audit_statics_xunit.py class SS)
+sSfdDecodeSlots 0x00833710 data  # h_sfdply.c func_0010cac0 / h_sndcom.c H_SndCom_UpdateBankSlots
+# The cue table is h_sndcom.c's: 16 cues of 12 bytes at 0x00833650 (retail's H_SndCom_StopCue / H_SndCom_PlayCue read it at 0x0010dae0 and 0x0010dbf4: `lui 0x83; addiu 0x3650`), 0xC0 bytes before the decode slots.
+# h_sfdply.c's static of the same name was another object: its one use is `FUN_0051d5b0((u32)sSfdCueTable, 0x20, 0)` (a work area handed to a library; 0x008338B0 is read by that one instruction pair, at 0x0010cae8).
 # Both were placed at 0x008338B0 (one name = one address), so cue indices 8..15 wrote 0x00833910..0x00833970 and the library's work area was the first 8 cues (decomp a work branch note; docs/p3/bug-classes.md class 24).
-# The mirror renames h_sfdply.c's static `sSfdLibWork` (config/mirror_fixes_late.txt); the decomp's `sSfdCueTable` names the real table now.
-sSfdCueTable 0x00833650 data  # h_sndcom.c (16 x 12 bytes, ends at sSfdDecodeSlots)
-sSfdLibWork 0x008338B0 data  # h_sfdply.c's second static of that name (the work area FUN_0051d5b0 registers), see above
+# Until gate 568 the mirror renamed h_sfdply.c's static to `sSfdLibWork` (two rows of config/mirror_fixes_late.txt) and `sSfdCueTable` was h_sndcom.c's table; the decomp names h_sndcom.c's table `sSndCueTable` now,
+# so each name is one object and each is placed here: nothing is renamed by the mirror any more.
+sSndCueTable 0x00833650 data  # h_sndcom.c (16 x 12 bytes, ends at sSfdDecodeSlots)
+sSfdCueTable 0x008338B0 data  # h_sfdply.c (8 x 12 bytes: the work area FUN_0051d5b0 registers), see above
 # The SJ object tables and counters that libadxe's SJ{MEM,UNI,RBF}_Init/Finish (C) and the translated Create functions share (0x005618a0/0x005619b8, 0x00562ec0/0x00562fe8, 0x005622b8/0x005623e0): the decomp declares them extern and the port defined
 # them as zero storage (config/port_owned.txt), so the C counters and the memsets never saw the retail tables
 sjrbf_obj 0x007ACCA0 data  # 256 x 0x40 (SJRBF_Init memset 0x4000, translated SJRBF_Create 0x005623e0)

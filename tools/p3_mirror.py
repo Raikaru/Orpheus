@@ -171,7 +171,7 @@ def _asm_statements(text):
 
 # ---- asm macros whose template takes a macro PARAMETER (`tail`, `operation`): expanded at the call sites, then translated -------------------------------------------------
 # `#define EFFECT_VU_PACK_COLOR_RELOAD_V0(slot, out, tail) __asm__ volatile("lui ..." tail : "=r"(out), "=m"(slot) ...)` pastes the caller's string literals into the template, so the
-# statement of the header is not a template the VU0 translator can read (it saw the identifier `tail`) and every function using the macro (`FUN_003275d0`, the particle strips
+# statement of the header is not a template the VU0 translator can read (it saw the identifier `tail`) and every function using the macro (`ParticleProjectVertices`, the particle strips
 # of mdlEffect.c: the field's effect system) was cut down to a trap. At each call the arguments are substituted, which gives a plain asm statement.
 
 _DEFINE_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)]*)\)((?:[^\n]*\\\n)*[^\n]*)", re.M)

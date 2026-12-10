@@ -12,6 +12,7 @@ typedef void *P4GlContext;
 #define P4GL_WIN_FLAG SDL_WINDOW_METAL
 #define p4gl_win_create_context(w) p4gl_egl_create_context(w)
 #define p4gl_win_make_current(w, c) p4gl_egl_make_current(w, c)
+#define p4gl_win_release(w) p4gl_egl_make_current(w, NULL)
 #define p4gl_win_destroy_context(c) p4gl_egl_destroy_context(c)
 #define p4gl_win_current_context() p4gl_egl_current_context()
 #define p4gl_win_swap(w) p4gl_egl_swap(w)
@@ -23,6 +24,9 @@ typedef SDL_GLContext P4GlContext;
 #define P4GL_WIN_FLAG SDL_WINDOW_OPENGL
 #define p4gl_win_create_context(w) SDL_GL_CreateContext(w)
 #define p4gl_win_make_current(w, c) SDL_GL_MakeCurrent(w, c)
+/* Lets go of the calling thread's context (and of the surface it was bound to). SDL_GL_MakeCurrent(window, context) returns at once, touching nothing, when this thread
+ * already has that window and context current, so a bind that must find the window's present surface releases first (p4gl_surface.h). */
+#define p4gl_win_release(w) SDL_GL_MakeCurrent(NULL, NULL)
 #define p4gl_win_destroy_context(c) SDL_GL_DestroyContext(c)
 #define p4gl_win_current_context() SDL_GL_GetCurrentContext()
 #define p4gl_win_swap(w) SDL_GL_SwapWindow(w)

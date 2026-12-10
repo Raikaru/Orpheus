@@ -36,10 +36,11 @@ def write(path, lines):
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def census(build, llvm):
+def census(build, llvm, android_clang=None):
+    """android_clang: the NDK's clang of an Android build tree (gen/obj64a): the census baseline of that target, config/port64android_census.txt"""
     gen = build / "gen"
-    cmd = [sys.executable, "-W", "ignore", ROOT / "tools/port64/unit64.py", "report", "--dir", gen / "obj64w/units", "--census-refresh", CFG / "port64w_census.txt",
-           "--clang", llvm / "bin/clang.exe"]
+    cmd = [sys.executable, "-W", "ignore", ROOT / "tools/port64/unit64.py", "report", "--dir", gen / ("obj64a" if android_clang else "obj64w") / "units",
+           "--census-refresh", CFG / ("port64android_census.txt" if android_clang else "port64w_census.txt"), "--clang", android_clang or llvm / "bin/clang.exe"]
     if (gen / "rw_clean_units.txt").is_file():
         cmd += ["--rw-clean-units", gen / "rw_clean_units.txt"]
     p = run(cmd)
@@ -115,7 +116,11 @@ def main():
     ap.add_argument("--build", required=True, type=Path)
     ap.add_argument("--llvm", type=Path, default=Path(os.environ.get("P4PC_LLVM_MINGW", os.path.join(os.environ.get("ORPHEUS_WORK", os.path.expanduser("~/orpheus-work")), "toolchains", "llvm-mingw-20261006-ucrt-x86_64"))))
     ap.add_argument("--only", choices=("census", "uninit", "fall-off"))
+    ap.add_argument("--android-clang", type=Path, help="the NDK's clang: the build dir is an Android build (rbuild.sh --android): only the census is written, to config/port64android_census.txt")
     a = ap.parse_args()
+    if a.android_clang:
+        census(a.build, a.llvm, a.android_clang)
+        return
     for name, fn in (("census", census), ("uninit", uninit), ("fall-off", fall_off)):
         if a.only in (None, name):
             fn(a.build, a.llvm)

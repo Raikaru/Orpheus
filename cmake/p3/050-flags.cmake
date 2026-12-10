@@ -45,6 +45,28 @@ if(P4_WIN32 OR P4_WIN64)
   endif()
   # pthread_mutex_* (src/movie/adx_dec.c): llvm-mingw's winpthreads linked statically, so there is no libwinpthread-1.dll to ship.
   link_libraries(-Wl,-Bstatic winpthread -Wl,-Bdynamic)
+elseif(P4_ANDROID64)
+  # Android arm64-v8a: the NDK's clang, bionic, position independent code (libmain.so is a shared library and Android refuses text relocations: the PS2 RAM and the retail data are not at
+  # fixed addresses here, as in win64: the 64-bit guest-memory model). -fsigned-char: char is unsigned on AArch64 and MIPS's is signed, and the decomp is written for that.
+  # -mno-outline-atomics: the libgcc helpers the outlined atomics call (__aarch64_ldadd4_rel) are not host functions the tables step knows. NDK r27's clang 18 makes `return;` in a non-void
+  # function an error (-Wreturn-type); the decomp's flag files turn off the clang 20 spelling (-Wno-return-mismatch), which this clang does not know.
+  set(P4_TARGET_FLAGS -DP4_PC=1 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -DP4_GUEST_CHECK=1 -fPIC -fsigned-char -mno-outline-atomics -Wno-error=return-type -Wno-return-type)
+  # The 64-bit mirror and library steps (150-port64.cmake, 065-p4rw.cmake): the options and tools they share with win64.
+  set(P4_PORT64_OPT "O2" CACHE STRING "optimisation level of the rewritten mirror: O0 (a quick compile check), O1, O2, O3")
+  set(P4_PORT64_JOBS "2" CACHE STRING "parallel rewrites/compiles of the mirror (the build keeps at most two compiles at once)")
+  set_property(GLOBAL APPEND PROPERTY JOB_POOLS port64=${P4_PORT64_JOBS})
+  # The target of the rewritten units and of the layout oracle: the NDK's own triple (aarch64-none-linux-android<api>), whose i686 twin keeps the vendor, OS and API suffix and replaces
+  # only the architecture (the NDK has i686 headers, no glibc ones). Match the whole triple: older CMake regex engines re-anchor ^ at each remaining suffix.
+  set(P4_X64_TRIPLE "${CMAKE_C_COMPILER_TARGET}")
+  string(REGEX REPLACE "^[a-z0-9_]+-(.+)$" "i686-\\1" P4_X32_TRIPLE "${P4_X64_TRIPLE}")
+  set(P4_X64_TARGET "--target=${P4_X64_TRIPLE} -fsigned-char -ffp-contract=off")
+  set(P4_X32_TARGET "--target=${P4_X32_TRIPLE}")
+  set(P4_PORT64_ENV "${CMAKE_COMMAND}" -E env "PYTHONUTF8=1" "P4_PORT64_TARGET=${P4_X64_TARGET}" "P4_PORT64_PIC=1" "P4_PORT32_TARGET=${P4_X32_TARGET}")
+  set(P4_TARGET_LINK_FLAGS)
+  set(P4_PORT_DEFINES _FILE_OFFSET_BITS=64)
+  set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_posix.c")
+  set(P4_PS2RAM_LINK_FLAGS)
+  set(P4_PS2RAM_SRC)
 else()
   # Linux i386 (clang -m32).
   set(P4_TARGET_FLAGS --target=i386-linux-gnu -m32 -DP4_PC=1 -mfpmath=sse -msse2 -ffp-contract=off -D_FILE_OFFSET_BITS=64)
@@ -69,7 +91,9 @@ endif()
 include_directories("${CMAKE_SOURCE_DIR}/include")
 # The forced include is C-only: the Windows build also assembles win32_ps2ram.S.
 add_compile_options("$<$<COMPILE_LANGUAGE:C>:SHELL:-include p4pc/compat.h>")
-add_compile_options(-fno-pic)
+if(NOT P4_ANDROID64)
+  add_compile_options(-fno-pic)
+endif()
 add_link_options(${P4_TARGET_LINK_FLAGS})
 set(P4_AUTO_INIT_ARGS)
 # Deterministic memory (docs/p3/bug-classes.md classes 25 and 26; the default since 2026-12-07): every local of the mirror starts as zero, so a read of a stack variable that the

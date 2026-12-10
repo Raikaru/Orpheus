@@ -30,7 +30,7 @@ ANYHOST=0
 P4_REV=${P4_PIN_REV:-18016afe60c6c73bdc5d0c72177a29c6f25878c6}   # the pins of rbuild-remote.sh (change both): Izanagi's P4 decomp and the Izanagi checkout the P4 library uses
 IZ_REV=${IZANAGI_REV:-eedf6b8f750dabc7435e74cb846d1788c84c8c37}
 IZRWC_REPO=${IZRWC_REPO:-}   # an Izanagi checkout that has the commit of config/rwclean_pin.txt (only needed when the pin is not cached next to this script)
-HEAD_ARGS=(); CLEAN=0; FETCH=1; JOBS=2; REV=HEAD; BUILD=build; CMAKE_ARGS=""
+HEAD_ARGS=(); CLEAN=0; FETCH=1; JOBS=2; REV=HEAD; BUILD=build; CMAKE_ARGS=""; ANDROID=0; ANDROID_APK=0; APK_VARIANT=debug; BUILD_SET=0; NTARGET=p3pc; NKEEP=0; APK_VNAME=""; APK_VCODE=""
 while [ $# -gt 0 ]; do
   case $1 in
     --head) HEAD_ARGS=(--head) ;;
@@ -38,7 +38,14 @@ while [ $# -gt 0 ]; do
     --clean) CLEAN=1 ;;
     --no-fetch) FETCH=0 ;;
     --no-cache) export RBUILD_NOCACHE=1 ;;
-    --build) BUILD=$2; shift ;;
+    --build) BUILD=$2; BUILD_SET=1; shift ;;
+    --target) NTARGET=$2; shift ;;     # the ninja target(s) to build (default p3pc; "p3port p3portee" compiles the native sources only), nothing is fetched unless it is p3pc
+    -k) NKEEP=1 ;;                     # ninja -k 0: keep going after a failure (all the compile errors of a bring-up at once)
+    --android) ANDROID=1 ;;           # the arm64-v8a libmain.so (docs/platform/android.md), built in the p4pc-android image; build directory "android" unless --build says otherwise
+    --apk) ANDROID=1; ANDROID_APK=1 ;;  # ... and the APK (tools/p3/android_apk.sh: Gradle), fetched too: out/<home>/orpheus-<variant>.apk
+    --version) APK_VNAME=$2; shift ;;    # (with --apk) the APK's versionName: the tree on the host has no .git, so a release names its version (e.g. v0.1.0)
+    --version-code) APK_VCODE=$2; shift ;;   # (with --apk) the APK's versionCode: an integer that grows with every release (default: 1)
+    --release) APK_VARIANT=release ;;   # (with --apk) the unsigned release APK, to be signed outside the repo (docs/platform/android.md "Releasing")
     --cmake) CMAKE_ARGS=$2; shift ;;
     --host) HOST=$2; ANYHOST=0; [ "$HOST" = auto ] && { ANYHOST=1; HOST=""; }; shift ;;
     --any-host) ANYHOST=1 ;;
@@ -49,7 +56,9 @@ while [ $# -gt 0 ]; do
   shift
 done
 mkdir -p "$OUT"
-if [ "$BUILD" = build ]; then PRODUCT=p3pc; LOGNAME=rbuild.log; else PRODUCT=p3pc-$BUILD; LOGNAME=rbuild-$BUILD.log; fi
+[ $ANDROID = 1 ] && [ $BUILD_SET = 0 ] && BUILD=android
+if [ $ANDROID = 1 ]; then PRODUCT=libmain-$BUILD.so; LOGNAME=rbuild-$BUILD.log
+elif [ "$BUILD" = build ]; then PRODUCT=p3pc; LOGNAME=rbuild.log; else PRODUCT=p3pc-$BUILD; LOGNAME=rbuild-$BUILD.log; fi
 exec > >(tee "$OUT/$LOGNAME") 2>&1
 now() { date +%s.%N; }
 el() { awk -v a="$1" -v b="$2" 'BEGIN { printf "%.1f", b - a }'; }
@@ -157,7 +166,7 @@ ship_input() {   # NAME REV: `git archive REV` of the local checkout that has it
   echo "rbuild.sh: shipping $name ${rev:0:8} to $HOST:$RHOME ($(stat -c %s "$tar") bytes)"
   ssh -o BatchMode=yes "$HOST" "mkdir -p $RHOME && rm -rf $RHOME/$name.tmp && mkdir $RHOME/$name.tmp && tar -xz -C $RHOME/$name.tmp && rm -rf $RHOME/$name && mv $RHOME/$name.tmp $RHOME/$name && echo $rev > $RHOME/$name.rev" < "$tar"
 }
-RENV="ORPHEUS_LOCK_HELD=1 ORPHEUS_SRC_INFO='$SRC' JOBS=$JOBS CLEAN=$CLEAN BUILD='$BUILD' CMAKE_ARGS='$CMAKE_ARGS' ORPHEUS_HOME_DIR=$RHOME P4_PIN_REV=$P4_REV IZANAGI_REV=$IZ_REV${P4_GIT:+ P4_GIT=$P4_GIT}${IZ_GIT:+ IZ_GIT=$IZ_GIT} NICE=$H_NICE IONICE=$H_IONICE RBUILD_NOCACHE=${RBUILD_NOCACHE:-0}${RBUILD_NOGEN:+ RBUILD_NOGEN=$RBUILD_NOGEN}${ORPHEUS_CCACHE_GB:+ ORPHEUS_CCACHE_GB=$ORPHEUS_CCACHE_GB}${ORPHEUS_CCACHE_GEN_MB:+ ORPHEUS_CCACHE_GEN_MB=$ORPHEUS_CCACHE_GEN_MB}${ORPHEUS_DISK_LIMIT_GB:+ ORPHEUS_DISK_LIMIT_GB=$ORPHEUS_DISK_LIMIT_GB}"
+RENV="${APK_VNAME:+ORPHEUS_VERSION_NAME='$APK_VNAME'} ${APK_VCODE:+ORPHEUS_VERSION_CODE='$APK_VCODE'} NINJA_TARGET='$NTARGET' NINJA_KEEP=$NKEEP ANDROID=$ANDROID ANDROID_APK=$ANDROID_APK APK_VARIANT=$APK_VARIANT ORPHEUS_LOCK_HELD=1 ORPHEUS_SRC_INFO='$SRC' JOBS=$JOBS CLEAN=$CLEAN BUILD='$BUILD' CMAKE_ARGS='$CMAKE_ARGS' ORPHEUS_HOME_DIR=$RHOME P4_PIN_REV=$P4_REV IZANAGI_REV=$IZ_REV${P4_GIT:+ P4_GIT=$P4_GIT}${IZ_GIT:+ IZ_GIT=$IZ_GIT} NICE=$H_NICE IONICE=$H_IONICE RBUILD_NOCACHE=${RBUILD_NOCACHE:-0}${RBUILD_NOGEN:+ RBUILD_NOGEN=$RBUILD_NOGEN}${ORPHEUS_CCACHE_GB:+ ORPHEUS_CCACHE_GB=$ORPHEUS_CCACHE_GB}${ORPHEUS_CCACHE_GEN_MB:+ ORPHEUS_CCACHE_GEN_MB=$ORPHEUS_CCACHE_GEN_MB}${ORPHEUS_DISK_LIMIT_GB:+ ORPHEUS_DISK_LIMIT_GB=$ORPHEUS_DISK_LIMIT_GB}"
 set +e
 ssh -o BatchMode=yes "$HOST" "mkdir -p $RHOME/bin && cat > $RHOME/bin/rbuild-remote.sh" < "$HERE/rbuild-remote.sh"
 RC=$?
@@ -177,16 +186,21 @@ T2=$(now)
 [ $RC = 76 ] && echo "rbuild.sh: $HOST: the disk guard refused the build (exit 76): ~/orpheus on the host is over the limit (Izanagi's rule: under 30 GB); see the message above, clean up there (rrun.sh / matrix.py remove their own run directories; ssh $HOST rm -rf orpheus/run/<tag>)"
 if [ $RC -ne 0 ]; then echo "rbuild.sh: build failed (rc=$RC); sync $(el "$T0" "$T1")s build $(el "$T1" "$T2")s"; exit $RC; fi
 
+if [ "$NTARGET" != p3pc ]; then FETCH=0; echo "rbuild.sh: target $NTARGET built on $HOST (nothing fetched)"; fi
 if [ "$FETCH" = 1 ]; then
   cd "$OUT"
   # a Windows cross build (-DCMAKE_TOOLCHAIN_FILE=.../toolchain-win64.cmake) produces p3pc.exe: fetched as <product>.exe, run with rrun.sh --win64 / --win32 (under Wine)
   REXE=$(ssh -o BatchMode=yes "$HOST" "[ -f $RHOME/$BUILD/p3pc.exe ] && echo p3pc.exe || echo p3pc")
   [ "$REXE" = p3pc.exe ] && PRODUCT=$PRODUCT.exe
+  [ $ANDROID = 1 ] && REXE=libmain.so
   RSHA=$(ssh -o BatchMode=yes "$HOST" "sha256sum $RHOME/$BUILD/$REXE" | cut -c1-64)
   if [ -f $PRODUCT ] && [ "$(sha256sum $PRODUCT | cut -c1-64)" = "$RSHA" ]; then echo "rbuild.sh: $PRODUCT unchanged (same sha256), not fetched"
   else scp -q "$HOST:$RHOME/$BUILD/$REXE" $PRODUCT.new && mv -f $PRODUCT.new $PRODUCT; fi
   scp -q "$HOST:$RHOME/$BUILD/p3pc.info" $PRODUCT.info
   chmod +x $PRODUCT
+  if [ $ANDROID = 1 ] && [ $ANDROID_APK = 1 ]; then   # the APK, the unstripped library and the symbols Gradle's packaging step left in out-apk
+    for f in $(ssh -o BatchMode=yes "$HOST" "ls $RHOME/out-apk/ 2>/dev/null"); do scp -q "$HOST:$RHOME/out-apk/$f" "$f"; echo "rbuild.sh: fetched $OUT/$f ($(stat -c %s "$f") bytes)"; done
+  fi
   [ "$(sha256sum $PRODUCT | cut -c1-64)" = "$RSHA" ] || { echo "rbuild.sh: fetched p3pc differs from the host's"; exit 1; }
 fi
 T3=$(now)

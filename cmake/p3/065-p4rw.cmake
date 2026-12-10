@@ -61,10 +61,10 @@ if(P3_P4RW_DECOMP AND P3_P4RW_IZANAGI)
     VERBATIM
     COMMENT "Mirroring the P4 decomp for the RenderWare library (Izanagi gen_port mirror)")
 
-  if(P4_WIN64)
+  if(P4_PORT64)
     # The 64-bit model: Izanagi's own unit64.py (its rewriter and layout oracle, run against its include/ and the P4 pin) rewrites and compiles the library's units
     # for x86_64; the ABI table is the library's own (its units and Izanagi's signature rows). Persona 3's native and decomp ABIs meet it at the bindings.
-    set(P4RW_G64 "${P4RW_GEN}/obj64w")
+    set(P4RW_G64 "${P4RW_GEN}/${P4_OBJ64}")
     set(_rw_unit64 "${P3_P4RW_IZANAGI}/tools/port64/unit64.py")
     set(_rw_tools "${_rw_unit64}" "${P3_P4RW_IZANAGI}/tools/port64/gptr_rewrite.py" "${P3_P4RW_IZANAGI}/tools/gen_port.py")
     set(_rw_abis)
@@ -184,7 +184,7 @@ if(P3_P4RW_DECOMP AND P3_P4RW_IZANAGI)
   # ABI table are made from; the second recompiles the library with the Persona 3 ABI rows of its imports (tools/p3/p4rw_abi.py --rw-out) and is what links.
   set(P4RW_BIND1_OUTS ${P4RW_OBJECTS})
   set(P4RW_BIND1_DIR "${P4RW_GEN}/obj")
-  if(P4_WIN64)
+  if(P4_PORT64)
     set(P4RW_BIND1_OUTS)
     set(P4RW_BIND1_DIR "${P4RW_GEN}/obj1")
   endif()
@@ -197,7 +197,7 @@ if(P3_P4RW_DECOMP AND P3_P4RW_IZANAGI)
       "${CMAKE_SOURCE_DIR}/tools/p3/data/datamap2.tsv" "${CMAKE_SOURCE_DIR}/tools/p3/data/p4rw_manual.tsv"
     VERBATIM
     COMMENT "Binding the P4 RenderWare library to Persona 3 (p4rw_bind)")
-  if(P4_WIN64)
+  if(P4_PORT64)
     # pass 2: the same units against the ABI table that has the Persona 3 callee rows of the library's imports
     set(P4RW_RAW_OBJS2)
     foreach(unit IN LISTS P4RW_SRCS)

@@ -1,0 +1,25 @@
+# A long free walk in the 1F Lounge and then the 2F hallway (fixture gf-p3v-15538-Save7-11-1): continuous holds in all directions, no prompts or scripts, so that a run at 60 Hz (P4PC_FRAMERATE=60) can be
+# compared with a run at 30 on the hero's position at every state line (docs/p3/FRAMERATE.md). Ends with `exit 0`.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+hold up 12
+sleep 40
+log FPS2 start
+hold up 60
+hold right 60
+hold down 40
+hold left 80
+hold up+left 50
+hold up 40
+hold right 90
+hold down 90
+hold left 60
+hold down+right 50
+hold up 60
+hold left 40
+hold right 40
+hold up+right 30
+hold down 30
+sleep 30
+log FPS2 end
+exit 0

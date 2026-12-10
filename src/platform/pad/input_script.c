@@ -1495,13 +1495,13 @@ static void readState(State *s, unsigned flip)
             s->op_mode = (int)rd32(o + 4);
             s->op_sel = (int)rd32(o + 0x4520);
             s->op_stage = (int)rd32(o + 0x4528);
-            /* mode 8 takes the title's button only when the wait and title parts are done (opRoot00265030: opWait0026ee80, opTitleIsReady, opWait0026ee30) */
+            /* mode 8 takes the title's button only when the wait and title parts are done (opRootUpdateMode: opWaitIsIntroRunning, opTitleIsReady, opWaitIsTimerRunning) */
             if (s->op_mode == 8) {
                 const uint32_t w = rd32(A_OPWAIT), t = rd32(A_OPTITLE);
 
                 s->op_ready = w != 0 && t != 0 && (rd32(w) & 8u) != 0 && (rd32(t) & 4u) != 0 && (rd32(w) & 4u) != 0;
             } else if (s->op_mode == 9 || s->op_mode == 17) {
-                const uint32_t m = rd32(A_OPMENU);   /* opMenu0026dcc0: flags & 8 = busy */
+                const uint32_t m = rd32(A_OPMENU);   /* opMenuIsIntroPlaying: flags & 8 = busy */
 
                 s->op_ready = m != 0 && (rd32(m) & 8u) == 0;
             }
@@ -1600,7 +1600,7 @@ static void readState(State *s, unsigned flip)
                 s->bw_itemid = isel >= 0 && isel < 0xe0 ? rd16s(bw + 0x9cu + 2u * (uint32_t)isel) & 0xffff : -1;   /* itemIds[] */
                 s->bw_pers = psel;
                 s->bw_persid = psel >= 0 && psel < 12 ? rd16s(bw + 0x268u + 8u * (uint32_t)psel) & 0xffff : -1;   /* personaRows[] (BcmPersonaRow 8 bytes: id, level) */
-                /* when a press is taken (bcmUpdate): the wheel and the lists look at justPressed / justReleased only while no flag says the panel is busy: FUN_00201AF0 = flags 1 | 0x20000000, flags 0x40 (set for
+                /* when a press is taken (bcmUpdate): the wheel and the lists look at justPressed / justPressedRepeat (justReleased until gate 568) only while no flag says the panel is busy: FUN_00201AF0 = flags 1 | 0x20000000, flags 0x40 (set for
                  * the frame a refresh ran), and for the wheel (state 0) and the tactics list (4) unk_0004 == 0 (a list is still being torn down: that is where presses were lost); flag 0x20: the command is decided */
                 if (s->bw_root_flags & 4) {
                     switch (s->bw_state) {
@@ -2222,6 +2222,21 @@ void p4pc_input_script_hero(unsigned id, float *pos)
         sHero[2] = pos[2];
         sHeroFlip = p4pc_flip_count();
         sHeroSeen = 1;
+        {
+            /* P4PC_DT_HERO=-1: the hero's position at every update (a tick and, in the 60 Hz mode, its sub-tick), when the hero's task reports it (docs/p3/FRAMERATE.md) */
+            static int each = -1;
+
+            if (each < 0) {
+                const char *v = getenv("P4PC_DT_HERO");
+
+                each = v != NULL && atoi(v) < 0;
+            }
+            if (each) {
+                extern int p4dt_sub_update(void);
+
+                fprintf(stderr, "[dthu flip=%u %s %.2f %.2f %.2f]\n", sHeroFlip, p4dt_sub_update() ? "sub" : "tick", (double)pos[0], (double)pos[1], (double)pos[2]);
+            }
+        }
     }
 }
 
@@ -2846,6 +2861,19 @@ uint16_t p4pc_input_script_buttons(uint32_t flip)
         stateLog(&s);
     }
     rngAuto(&s, flip);
+    {
+        /* P4PC_DT_HERO=N: the hero's position every Nth flip (a tick), to compare a run of the 60 Hz mode with one at 30 (docs/p3/FRAMERATE.md) */
+        static int every = -1;
+
+        if (every < 0) {
+            const char *v = getenv("P4PC_DT_HERO");
+
+            every = v != NULL && atoi(v) > 0 ? atoi(v) : 0;
+        }
+        if (every > 0 && flip % (unsigned)every == 0) {
+            fprintf(stderr, "[dthero flip=%u %.2f %.2f %.2f]\n", flip, (double)sHero[0], (double)sHero[1], (double)sHero[2]);
+        }
+    }
     if (sSteps != NULL && !sDone) {
         run(&s);
     }

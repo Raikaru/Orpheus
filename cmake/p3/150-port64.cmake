@@ -3,8 +3,8 @@
 # 4-byte guest address, loads and stores translate, retail data is reached through p4_g2h) and compiled for x86_64-w64-mingw32; the port sources are compiled
 # for it as they are. The steps are Izanagi's (cmake/sources/080, 340, 350, 360 in its tree): tools/port64/unit64.py abi (what each unit and each port source
 # defines, as pointer/integer classes), merge (one table), build (preprocess, layout oracle, rewrite, compile; a pointer/integer conversion is an error).
-if(P4_WIN64)
-  set(P4_G64 "${P4_GEN}/obj64w")
+if(P4_PORT64)
+  set(P4_G64 "${P4_GEN}/${P4_OBJ64}")
   set(P4_PORT64_TOOLS "${CMAKE_SOURCE_DIR}/tools/port64/unit64.py" "${CMAKE_SOURCE_DIR}/tools/port64/gptr_rewrite.py" "${CMAKE_SOURCE_DIR}/tools/gen_port.py")
 
   # The ABI of every unit (the non-static functions it defines) ...
@@ -87,8 +87,8 @@ if(P4_WIN64)
   set(P4_RW_ABI_ARGS)
   set(P4_RW_ABI_DEPS)
   if(P4RW_BINDINGS)
-    set(P4_RW_ABI_ARGS --rw-abi "${P4RW_GEN}/obj64w/abi.json" --bindings "${P4RW_BINDINGS}")
-    set(P4_RW_ABI_DEPS "${P4RW_GEN}/obj64w/abi.json" "${P4RW_BINDINGS}")
+    set(P4_RW_ABI_ARGS --rw-abi "${P4RW_GEN}/${P4_OBJ64}/abi.json" --bindings "${P4RW_BINDINGS}")
+    set(P4_RW_ABI_DEPS "${P4RW_GEN}/${P4_OBJ64}/abi.json" "${P4RW_BINDINGS}")
   endif()
   add_custom_command(OUTPUT "${P4_G64}/abi.json"
     COMMAND "${P4_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/p3/p4rw_abi.py" --abi "${P4_G64}/abi_merged.json" ${P4_RW_ABI_ARGS}
@@ -104,10 +104,10 @@ if(P4_WIN64)
 
   if(P4RW_BINDINGS)
     # The library's own table with the Persona 3 rows of what it imports (`F` bindings): the second pass of the library (065-p4rw.cmake) is compiled against it.
-    add_custom_command(OUTPUT "${P4RW_GEN}/obj64w/abi_final.json"
-      COMMAND "${P4_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/p3/p4rw_abi.py" --abi "${P4_G64}/abi.json" --rw-abi "${P4RW_GEN}/obj64w/abi.json" --bindings "${P4RW_BINDINGS}"
-              --decomp "${P4_DECOMP}" --gen "${P4_GEN}" --out "${P4_G64}/abi_after_rw.json" --rw-out "${P4RW_GEN}/obj64w/abi_final.json"
-      DEPENDS "${P4_G64}/abi.json" "${P4RW_GEN}/obj64w/abi.json" "${P4RW_BINDINGS}" "${CMAKE_SOURCE_DIR}/tools/p3/p4rw_abi.py" VERBATIM)
+    add_custom_command(OUTPUT "${P4RW_GEN}/${P4_OBJ64}/abi_final.json"
+      COMMAND "${P4_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/p3/p4rw_abi.py" --abi "${P4_G64}/abi.json" --rw-abi "${P4RW_GEN}/${P4_OBJ64}/abi.json" --bindings "${P4RW_BINDINGS}"
+              --decomp "${P4_DECOMP}" --gen "${P4_GEN}" --out "${P4_G64}/abi_after_rw.json" --rw-out "${P4RW_GEN}/${P4_OBJ64}/abi_final.json"
+      DEPENDS "${P4_G64}/abi.json" "${P4RW_GEN}/${P4_OBJ64}/abi.json" "${P4RW_BINDINGS}" "${CMAKE_SOURCE_DIR}/tools/p3/p4rw_abi.py" VERBATIM)
   endif()
 
   # The rewritten mirror: one object per unit (the EE arithmetic launcher as the i386 mirror has).

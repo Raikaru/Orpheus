@@ -4,7 +4,7 @@
   python tools/p3/audit_smallbuf.py --decomp decomp [--max 64] [--all]
 
 The decomp sizes a local `char text[8]` to retail's frame (the compiled function must match), and retail's frame has room for the bytes a longer string writes past it: the next
-slot is a dead register save of the caller (class 29, the hero-name message tags `FUN_003ac820` / `FUN_003ac890` / `FUN_003ac900`: `sprintf(text, "%s", name)` with a 9-byte name into
+slot is a dead register save of the caller (class 29, the hero-name message tags `itfMesCmdInsertHeroFamilyName` / `itfMesCmdInsertHeroGivenName` / `itfMesCmdInsertHeroFullName`: `sprintf(text, "%s", name)` with a 9-byte name into
 `char text[8]`). The i386 frame puts a live word there (the caller's saved %esi: the text pointer of the message dispatcher). A regex over the decomp's C: every `char NAME[N]` (N <= --max)
 whose uses in the rest of its function are `sprintf(NAME, fmt, ...)`, `strcpy(NAME, ...)`, `strcat(NAME, ...)` or `memcpy(NAME, ...)`, listed with the call. A row is a FINDING when a `%s` conversion
 (or a strcpy / strcat) takes something that is not a string literal and the buffer is smaller than 0x30 (the largest name in the game's name tables: `DatNameWork.fullName`); `--all` lists every write.

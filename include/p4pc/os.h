@@ -48,6 +48,11 @@ int p4_os_setenv(const char *name, const char *value, int overwrite);
  * library Windows does not have). Existing SDL_VIDEODRIVER / P4PC_HIDDEN_WINDOW values win. */
 void p4_os_headless_env(void);
 
+/* The command-line options (--help, --version, --import-save) print to stdout / stderr. The Windows executable is a GUI-subsystem program (no console window for a player),
+ * so started from a terminal its standard handles are not the terminal: this joins the parent's console and points the standard streams that are not already redirected to
+ * a file or a pipe at it. Nothing happens elsewhere, nor when there is no parent console (a double-click). Call it before the first print. */
+void p4_os_console_attach(void);
+
 /* 1 if path names a directory (a symbolic link to one does not count where links exist). */
 int p4_os_is_dir_nofollow(const char *path);
 /* 1 for an ordinary file, excluding links/reparse points and directories. */

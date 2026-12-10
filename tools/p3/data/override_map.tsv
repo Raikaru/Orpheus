@@ -3,7 +3,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 00100230	kwlnProbeHeapBudget	kernel:kwln			none	none	kind=platform; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0035c1a0 shape 0.70 word 0.63
 00100310	kwlnHandleTimerInterrupt	kernel:kwln	00196fe0	kwlnT0OverflowHandler	edited	low	kind=platform; opcode-shape 0.89, masked-word 0.78, size 64->80
 00100350	kwlnInitIop	kernel:kwln	00197030	kwlnInitPS2Systems	near	medium	kind=port-feature-hook; opcode-shape 0.99, masked-word 0.99, size 800->800
-00100e30	kwlnEnableInterrupts	kernel:kwln	00197fe0	func_00197fe0	near	medium	kind=platform; opcode-shape 0.92, masked-word 0.92, size 48->48
+00100e30	kwlnEnableInterrupts	kernel:kwln	00197fe0	kwlnVblankHandler	near	medium	kind=platform; opcode-shape 0.92, masked-word 0.92, size 48->48
 00101350	kwlnMainLoop	kernel:kwln	001984c0	kwlnMain	edited	low	kind=port-feature-hook; opcode-shape 0.77, masked-word 0.73, size 80->128
 001026b0	FldShadow_PollIntcBit13	game:Kosaka/Field	0019d320	FldShadow_PollIntcBit13	norm-exact	high	kind=platform; bytes identical after address masking (raw bytes equal); same name in both decomps
 00104c50	datEntryTableUseBuiltin	game:g_data	00361050	evtWorkSetJumpFrame	edited	low	kind=port-feature-hook; opcode-shape 0.75, masked-word 0.50, size 32->32
@@ -18,7 +18,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 0010e710	datSaveRestoreImage	game:g_data	00179030	datApplySaveImage	edited	low	kind=port-feature-hook; opcode-shape 0.89, masked-word 0.73, size 368->416
 00110810	datSetStateTableEntry	game:datCalendar	00106e90	H_Chrdsp_SetAlpha	edited	low	kind=port-feature-hook; opcode-shape 0.80, masked-word 0.80, size 32->48
 00110830	clndGetMoonPhase	game:datCalendar	00181b50	clndGetMoonPhase	norm-exact	high	kind=port-feature-hook; bytes identical after address masking; same name in both decomps
-001113b0	datInitDefaultGameState	game:datCalendar.c(unplaced)	001967d0	func_001967d0	weak	very-low	kind=port-feature-hook; opcode-shape 0.59, masked-word 0.48, size 1040->2064
+001113b0	datInitDefaultGameState	game:datCalendar.c(unplaced)	001967d0	kwlnResetGameDataForNewCycle	weak	very-low	kind=port-feature-hook; opcode-shape 0.59, masked-word 0.48, size 1040->2064
 001117c0	initDataReadStep	game:Main/init.c	001923b0	hmallocUpdateHonpenItemTblDataReadTask	near	medium	kind=port-feature-hook; opcode-shape 0.94, masked-word 0.89, size 224->208
 00116820	shdPersonaDrawAffinityPanel	game:shdPersona			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0012b300 shape 0.51 word 0.25
 00124830	titleSelectMenu	game:Main(unplaced)			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003715b0 shape 0.61 word 0.30
@@ -26,7 +26,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 0012d000	cmpMainTaskCreate	game:Camp			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00194750 shape 0.60 word 0.39
 0012e7c0	titleCollectFlaggedIds	game:Camp(unplaced)			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003d5cd0 shape 0.67 word 0.40
 00131730	cmpEquipBuildItemList	game:Camp			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 002bea80 shape 0.52 word 0.27
-00143ba0	gsUploadRasterTiles	kernel:h_malloc	00191d70	hmallocPrepareTilePacket	norm-exact	high	kind=platform; bytes identical after address masking
+00143ba0	gsUploadRasterTiles	kernel:h_malloc	00191d70	gsUploadRasterTiles	norm-exact	high	kind=platform; bytes identical after address masking
 00170b50	FldCampTriggerTest	game:Kosaka(unplaced)			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin
 00174680	FldEvent_BeginEncounter	game:Kosaka/Field			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00194c50 shape 0.49 word 0.32
 001747d0	FldEvent_TriggerUpdate	game:Kosaka/Field			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0045e3e0 shape 0.56 word 0.39
@@ -84,10 +84,10 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 00244f60	datScriptRunCalc	game:Main/Battle	0030fc40	datScriptRunFormula	edited	low	kind=port-feature-hook; opcode-shape 0.68, masked-word 0.64, size 208->384
 00245030	datScriptCalcFloat	game:Main/Battle	0030fdf0	datScriptEvalTerm	near	medium	kind=port-feature-hook; opcode-shape 0.96, masked-word 0.88, size 5152->5008
 0026c310	MT_Scene_UpdateCameraResource	sce:mt_sceneFunc	003bb7a0	MT_Scene_ApplyCameraResource	edited	low	kind=platform; opcode-shape 0.74, masked-word 0.50, size 880->528
-00276420	frFontRasterUploadGlyph	game:frFontRaster	003b3f90	func_003b3f90	near	medium	kind=port-feature-hook; opcode-shape 1.00, masked-word 0.98, size 528->528
+00276420	frFontRasterUploadGlyph	game:frFontRaster	003b3f90	frFontRasterUploadGlyph	near	medium	kind=port-feature-hook; opcode-shape 1.00, masked-word 0.98, size 528->528
 0029ad40	scrOpCallCommand	game:Script	0035cf20	CodeFunc_Comm	edited	low	kind=port-feature-hook; opcode-shape 0.90, masked-word 0.55, size 336->288
 002b32d0	fclExpandNameTags	game:Yajima			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0010cac0 shape 0.46 word 0.28
-002bc0e0	fclMesWindowDrawItemEntry	game:Event	003c7e50	func_003c7e50	edited	low	kind=port-feature-hook; opcode-shape 0.90, masked-word 0.58, size 976->992
+002bc0e0	fclMesWindowDrawItemEntry	game:Event	003c7e50	nmHelpMessageDrawWithFlags	edited	low	kind=port-feature-hook; opcode-shape 0.90, masked-word 0.58, size 976->992
 002bc4b0	fclMesWindowDrawItemCategory	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003ca780 shape 0.47 word 0.32
 002bdb50	fclShopCreate	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00108bc0 shape 0.53 word 0.34
 002bdea0	fclClearMoonFlagEntries	game:Event	003bec50	func_003bec50	edited	low	kind=port-feature-hook; opcode-shape 0.73, masked-word 0.62, size 128->80
@@ -516,12 +516,12 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 00455230	H_Cdvd_SelectDirectory	platform:h_cdvd	00101520	H_Cdvd_SelectDirectory	norm-exact	high	kind=platform; bytes identical after address masking; same name in both decomps
 00456150	H_Cdvd_ReadSync	platform:h_cdvd	001023a0	H_Cdvd_ReadSync	norm-exact	high	kind=platform; bytes identical after address masking; same name in both decomps
 004561a0	H_Cdvd_StartPlayback	platform:h_cdvd	001023f0	H_Cdvd_StartPlayback	norm-exact	high	kind=platform; bytes identical after address masking; same name in both decomps
-00460a80	PrimClearNodes	game:Graphics	003a8600	func_003a8600	edited	low	kind=port-feature-hook; opcode-shape 0.78, masked-word 0.50, size 64->80
+00460a80	PrimClearNodes	game:Graphics	003a8600	itfMesMngSetAssistSlot	edited	low	kind=port-feature-hook; opcode-shape 0.78, masked-word 0.50, size 64->80
 00463930	tmxDecodeStream	kernel:sdkUttmx	0010e0d0	tmxDecodeStream	norm-exact	high	kind=port-feature-hook; bytes identical after address masking; same name in both decomps
 00463ea0	tmxDmaCopy	kernel:sdkUttmx	0010e630	func_0010e630	near	medium	kind=platform; opcode-shape 0.99, masked-word 0.99, size 608->592
-00464650	H_Memcard_BeginLoad	kernel:h_memcard	0018f170	func_0018f170	norm-exact	high	kind=port-feature-hook; bytes identical after address masking
-00465570	H_Memcard_BeginSave	kernel:h_memcard	0018f170	func_0018f170	norm-exact	high	kind=port-feature-hook; bytes identical after address masking
-0047b0c0	mdlReadAuxChunks	game:Graphics	00319970	func_00319970	edited	low	kind=retail-transliteration; opcode-shape 0.86, masked-word 0.68, size 5536->4448
+00464650	H_Memcard_BeginLoad	kernel:h_memcard	0018f170	H_Memcard_BeginSave	norm-exact	high	kind=port-feature-hook; bytes identical after address masking
+00465570	H_Memcard_BeginSave	kernel:h_memcard	0018f170	H_Memcard_BeginSave	norm-exact	high	kind=port-feature-hook; bytes identical after address masking
+0047b0c0	mdlReadAuxChunks	game:Graphics	00319970	mdlStreamParseChunks	edited	low	kind=retail-transliteration; opcode-shape 0.86, masked-word 0.68, size 5536->4448
 00484b30	write	game:Graphics	00324b50	mdlEffectInitParticleState	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
 00484bb0	mdlEffectBuildFromResource	game:Graphics	00324bd0	func_00324bd0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.75, masked-word 0.64, size 2688->1744
 00485630	mdlEffectCommitTreeFrame	game:Graphics	003252a0	func_003252a0	near	medium	kind=vu0/mmi-compute; opcode-shape 0.95, masked-word 0.86, size 576->608
@@ -529,13 +529,13 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 00485c80	mdlEffectCloneWithNodes	game:Graphics	00325920	func_00325920	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.45, size 864->608
 004861f0	mdlEffectSetChildPositions	game:Graphics	00325c10	func_00325c10	near	medium	kind=vu0/mmi-compute; opcode-shape 0.98, masked-word 0.93, size 320->336
 00486330	mdlEffectSetChildRotations	game:Graphics	00325d60	func_00325d60	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.89, size 208->224
-00486400	mdlEffectSetChildScales	game:Graphics	00325e40	func_00325e40	near	medium	kind=vu0/mmi-compute; opcode-shape 0.95, masked-word 0.85, size 448->496
-004865c0	mdlEffectApplyPackedColor	game:Graphics	00326030	func_00326030	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.91, size 288->304
+00486400	mdlEffectSetChildScales	game:Graphics	00325e40	mdlEffectSetChildScales	near	medium	kind=vu0/mmi-compute; opcode-shape 0.95, masked-word 0.85, size 448->496
+004865c0	mdlEffectApplyPackedColor	game:Graphics	00326030	mdlEffectApplyPackedColor	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.91, size 288->304
 00486840	mdlEffectResolveChildOffset	game:Graphics	00326280	mdlEffectResolveChildOffset	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00486970	mdlEffectResolveChildOrientation	game:Graphics	003263b0	mdlEffectResolveChildOrientation	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00487c30	ParticleUpdateScaled	game:Graphics	00327250	ParticleUpdateScaled	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-00487fb0	ParticleProjectVertices	game:Graphics	003275d0	func_003275d0	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.95, size 3520->3344
-00488d70	ParticleDrawBillboards	game:Graphics	003282e0	func_003282e0	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 0.99, size 4240->4208
+00487fb0	ParticleProjectVertices	game:Graphics	003275d0	ParticleProjectVertices	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.95, size 3520->3344
+00488d70	ParticleDrawBillboards	game:Graphics	003282e0	ParticleDrawBillboards	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 0.99, size 4240->4208
 00489f80	mdlEffectEmitMaskedTagPair	game:Graphics	003294d0	mdlFileEmitMaskedFrame1Packet	norm-exact	high	kind=retail-transliteration; bytes identical after address masking
 0048a000	mdlEffectEmitTagPair	game:Graphics	00329550	mdlFileRestoreFrame1Packet	norm-exact	high	kind=retail-transliteration; bytes identical after address masking
 0048a070	mdlEffectEmitValuePacket	game:Graphics	003295c0	mdlFileEmitClamp1Packet	norm-exact	high	kind=retail-transliteration; bytes identical after address masking
@@ -562,77 +562,77 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 00492b20	mdlEffectAllocateTrackPath	game:Graphics	00332070	func_00332070	edited	low	kind=vu0/mmi-compute; opcode-shape 0.87, masked-word 0.62, size 432->352
 004938e0	TrackUpdateSlots	game:Graphics	00332b60	TrackUpdateSlots	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
 004941f0	mdlEffectInterpolateRibbonColors	game:Graphics	00333420	mdlEffectInterpolateRibbonColors	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 1.00, size 1168->1168; same name in both decomps
-00494740	mdlEffectAdvanceRibbon	game:Graphics	00333970	func_00333970	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
+00494740	mdlEffectAdvanceRibbon	game:Graphics	00333970	mdlEffectAdvanceRibbon	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
 004956b0	ThunderBoltUpdateStrip	game:Graphics	003348b0	ThunderBoltUpdateStrip	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00495f80	ThunderBoltWriteRows	game:Graphics	00335180	ThunderBoltWriteRows	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004968a0	ThunderOrbitBoltUpdateStrip	game:Graphics	00335a70	ThunderOrbitBoltUpdateStrip	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00497460	ThunderOrbitBoltWriteRows	game:Graphics	00336630	ThunderOrbitBoltWriteRows	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00497ce0	ThunderPairedUpdateStrip	game:Graphics	00336e80	ThunderPairedUpdateStrip	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00498650	ThunderPairedWriteRows	game:Graphics	003377f0	ThunderPairedWriteRows	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-004988c0	ThunderTextureForIndex	game:Graphics	00337a60	func_00337a60	edited	low	kind=vu0/mmi-compute; opcode-shape 0.84, masked-word 0.72, size 368->272
+004988c0	ThunderTextureForIndex	game:Graphics	00337a60	ThunderInstanceCreate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.84, masked-word 0.72, size 368->272
 00498f10	RingRebuildCircle	game:Graphics	00337fd0	RingRebuildCircle	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-004992a0	RingUpdateRowColour	game:Graphics	00338360	func_00338360	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 2 candidates, resolved by calls+1,neighbor; alts 00339200
+004992a0	RingUpdateRowColour	game:Graphics	00338360	RingCircleUpdateColor	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 2 candidates, resolved by calls+1,neighbor; alts 00339200
 00499730	RingRebuildStrip	game:Graphics	003387c0	func_003387c0	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
 00499a30	RingUpdateLineSegment	game:Graphics	00338ac0	RingUpdateLineSegment	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
 00499e40	RingRebuildCircleScaled	game:Graphics	00338ea0	RingRebuildCircleScaled	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-0049a1a0	RingUpdateRowColourAlt	game:Graphics	00339200	func_00339200	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 2 candidates, resolved by calls+1,neighbor; alts 00338360
-0049a370	RingCreateKindInstance	game:Graphics	003393d0	func_003393d0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.85, masked-word 0.78, size 368->288
+0049a1a0	RingUpdateRowColourAlt	game:Graphics	00339200	RingScaledCircleUpdateColor	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 2 candidates, resolved by calls+1,neighbor; alts 00338360
+0049a370	RingCreateKindInstance	game:Graphics	003393d0	RingCreateInstance	edited	low	kind=vu0/mmi-compute; opcode-shape 0.85, masked-word 0.78, size 368->288
 0049aa30	FlashRotatingEmitQuads	game:Graphics	003399a0	FlashRotatingEmitQuads	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-0049b2b0	FlashRotatingPackColors	game:Graphics	0033a220	func_0033a220	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033af10,0033bbe0,0033c960,0033d6d0
-0049b690	FlashRadialEmitQuads	game:Graphics	0033a5b0	func_0033a5b0	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
-0049bff0	FlashRadialPackColors	game:Graphics	0033af10	func_0033af10	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033bbe0,0033c960,0033d6d0
-0049c3d0	FlashEvolvingRadialEmitQuads	game:Graphics	0033b2a0	func_0033b2a0	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
-0049cd10	FlashEvolvingRadialPackColors	game:Graphics	0033bbe0	func_0033bbe0	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033c960,0033d6d0
-0049d360	FlashEvolvingRadialEmitDirectionalQuads	game:Graphics	0033c1a0	FlashEvolvingRadialEmitDirectionalQuads	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-0049db20	FlashTexturedPackColors	game:Graphics	0033c960	func_0033c960	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033d6d0
+0049b2b0	FlashRotatingPackColors	game:Graphics	0033a220	FlashRotatingQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033af10,0033bbe0,0033c960,0033d6d0
+0049b690	FlashRadialEmitQuads	game:Graphics	0033a5b0	FlashRadialEmitQuads	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
+0049bff0	FlashRadialPackColors	game:Graphics	0033af10	FlashRadialQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033bbe0,0033c960,0033d6d0
+0049c3d0	FlashEvolvingRadialEmitQuads	game:Graphics	0033b2a0	FlashEvolvingRadialEmitQuads	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
+0049cd10	FlashEvolvingRadialPackColors	game:Graphics	0033bbe0	FlashEvolvingRadialQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033c960,0033d6d0
+0049d360	FlashEvolvingRadialEmitDirectionalQuads	game:Graphics	0033c1a0	FlashDirectionalEmitQuads	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
+0049db20	FlashTexturedPackColors	game:Graphics	0033c960	FlashDirectionalQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033d6d0
 0049e150	FlashTexturedEmitDirectionalQuads	game:Graphics	0033cf00	FlashTexturedEmitDirectionalQuads	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-0049e920	FlashCenteredStripPackColors	game:Graphics	0033d6d0	func_0033d6d0	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
+0049e920	FlashCenteredStripPackColors	game:Graphics	0033d6d0	FlashTexturedQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
 0049ef50	FlashCenteredStripEmitQuads	game:Graphics	0033dc70	FlashCenteredStripEmitQuads	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-0049f820	FlashBoxPackColors	game:Graphics	0033e540	func_0033e540	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
+0049f820	FlashBoxPackColors	game:Graphics	0033e540	FlashCenteredStripQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
 0049fbf0	FlashBoxEmitQuads	game:Graphics	0033e8e0	FlashBoxEmitQuads	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-004a05f0	FlashAgedBoxPackColors	game:Graphics	0033f2e0	func_0033f2e0	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
+004a05f0	FlashAgedBoxPackColors	game:Graphics	0033f2e0	FlashBoxQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
 004a0c00	FlashAgedBoxEmitQuads	game:Graphics	0033f860	FlashAgedBoxEmitQuads	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-004a14a0	FlashQuadCopyPackColors	game:Graphics	00340100	func_00340100	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
+004a14a0	FlashQuadCopyPackColors	game:Graphics	00340100	FlashAgedBoxQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
 004a1660	FlashQuadCopyAlloc	game:Graphics	00345cf0	func_00345cf0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.80, masked-word 0.68, size 288->192
 004a2310	FunnelWindUpdateStrip	game:Graphics	00342a90	FunnelWindUpdateStrip	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 1.00, size 2432->2432; same name in both decomps
-004a2c90	FunnelWindPackColors	game:Graphics	00344720	func_00344720	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
+004a2c90	FunnelWindPackColors	game:Graphics	00344720	FallingFunnelWindPackColors	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
 004a3640	FallingFunnelWindUpdateStrip	game:Graphics	00343d60	FallingFunnelWindUpdateStrip	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 1.00, size 2496->2496; same name in both decomps
-004a4000	FallingFunnelWindPackColors	game:Graphics	00343410	func_00343410	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
+004a4000	FallingFunnelWindPackColors	game:Graphics	00343410	FunnelWindPackColors	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
 004a4a10	SpiralWindUpdateStrip	game:Graphics	003450d0	SpiralWindUpdateStrip	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 1.00, size 2208->2208; same name in both decomps
-004a52b0	SpiralWindPackColors	game:Graphics	00345970	func_00345970	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
-004a5630	WindAllocKindEntry	game:Graphics	00341f10	func_00341f10	edited	low	kind=vu0/mmi-compute; opcode-shape 0.80, masked-word 0.68, size 288->192
-004a5bb0	mdlEffectCreateInstance	game:Graphics	003461a0	func_003461a0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.87, masked-word 0.78, size 560->432
+004a52b0	SpiralWindPackColors	game:Graphics	00345970	SpiralWindPackColors	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
+004a5630	WindAllocKindEntry	game:Graphics	00341f10	FlashQuadAllocInstance	edited	low	kind=vu0/mmi-compute; opcode-shape 0.80, masked-word 0.68, size 288->192
+004a5bb0	mdlEffectCreateInstance	game:Graphics	003461a0	mdlEffectCreateInstance	edited	low	kind=vu0/mmi-compute; opcode-shape 0.87, masked-word 0.78, size 560->432
 004a5fc0	EffSpriteUpdate	game:Graphics	00346530	EffSpriteUpdate	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-004a6c00	mdlEffectCreateGridForRecord	game:Graphics	00347170	func_00347170	near	medium	kind=vu0/mmi-compute; opcode-shape 0.94, masked-word 0.94, size 400->352
+004a6c00	mdlEffectCreateGridForRecord	game:Graphics	00347170	mdlEffectCreateGridForRecord	near	medium	kind=vu0/mmi-compute; opcode-shape 0.94, masked-word 0.94, size 400->352
 004a6e70	mdlEffectRenderFlares	game:Graphics	003473b0	mdlEffectRenderFlares	near	medium	kind=vu0/mmi-compute; opcode-shape 0.99, masked-word 0.76, size 2288->2304
 004a93d0	effBlurFilterUpdateScreenRect	game:Graphics	00349870	effBlurFilterUpdateScreenRect	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
 004a9690	effBlurFilterUpdateRectFromScale	game:Graphics	00349af0	effBlurFilterUpdateRectFromScale	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-004a9bd0	effBlurFilterStepSlotsA	game:Graphics	00349fd0	func_00349fd0	norm-exact-ambig-resolved	medium	kind=vu0/mmi-compute; identical after masking; 2 candidates, resolved by calls+5,neighbor~; alts 0034a9c0
+004a9bd0	effBlurFilterStepSlotsA	game:Graphics	00349fd0	effBlurFilterStepSlotsA	norm-exact-ambig-resolved	medium	kind=vu0/mmi-compute; identical after masking; 2 candidates, resolved by calls+5,neighbor~; alts 0034a9c0
 004a9fd0	effBlurFilterStepSlotsC	game:Graphics	0034a370	effBlurFilterStepSlotsC	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004aa2b0	effBlurFilterUpdateScreenRectSimple	game:Graphics	0034a650	effBlurFilterUpdateScreenRectSimple	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-004aa690	effBlurFilterStepSlotsB	game:Graphics	0034a9c0	func_0034a9c0	norm-exact-ambig-resolved	medium	kind=vu0/mmi-compute; identical after masking; 2 candidates, resolved by calls+5,neighbor; alts 00349fd0
+004aa690	effBlurFilterStepSlotsB	game:Graphics	0034a9c0	effBlurFilterStepSlotsB	norm-exact-ambig-resolved	medium	kind=vu0/mmi-compute; identical after masking; 2 candidates, resolved by calls+5,neighbor; alts 00349fd0
 004aa960	effBlurFilterUpdateScreenRectFlagged	game:Graphics	0034ac70	effBlurFilterUpdateScreenRectFlagged	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
 004aab50	effBlurFilterUpdateRectFromScaleAux	game:Graphics	0034ae30	effBlurFilterUpdateRectFromScaleAux	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-004aaee0	effBlurFilterCopiedCreate	game:Graphics	0034b3a0	func_0034b3a0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.76, masked-word 0.65, size 384->368
-004ab420	effBlurFilterDirectCreate	game:Graphics	0034b8b0	func_0034b8b0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.76, masked-word 0.65, size 384->368
-004abe80	EffModelCreate	game:Graphics	0034bfc0	func_0034bfc0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.83, masked-word 0.79, size 560->416
+004aaee0	effBlurFilterCopiedCreate	game:Graphics	0034b3a0	effBlurFilterCopiedDuplicate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.76, masked-word 0.65, size 384->368
+004ab420	effBlurFilterDirectCreate	game:Graphics	0034b8b0	effBlurFilterDirectDuplicate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.76, masked-word 0.65, size 384->368
+004abe80	EffModelCreate	game:Graphics	0034bfc0	EffModelCreate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.83, masked-word 0.79, size 560->416
 004ac300	EffModelUpdate	game:Graphics	0034c390	func_0034c390	edited	low	kind=retail-transliteration; opcode-shape 0.90, masked-word 0.70, size 592->528
 004ad030	EffModelDrawableUpdate	game:Graphics			none	none	kind=retail-transliteration; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0034a650 shape 0.65 word 0.46
 004ad460	EffHelperCreate	game:Graphics	0034c670	EffHelperCreate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.59, size 768->544; same name in both decomps
 004adb50	mdlEffectUpdateModelChildTransforms	game:Graphics	0034cc00	mdlEffectUpdateModelChildTransforms	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
 004ae0a0	mdlEffectInitDirectionEntry	game:Graphics	0034d150	mdlEffectInitDirectionEntry	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-004ae2f0	mdlEffectMultiplyPaletteColorVU	game:Graphics	0034d3a0	func_0034d3a0	norm-exact	high	kind=retail-transliteration; bytes identical after address masking
+004ae2f0	mdlEffectMultiplyPaletteColorVU	game:Graphics	0034d3a0	mdlEffectMultiplyPaletteColorVU	norm-exact	high	kind=retail-transliteration; bytes identical after address masking
 004aed70	ObjectParticleDraw	game:Graphics	0034dc00	ObjectParticleDraw	near	medium	kind=vu0/mmi-compute; opcode-shape 0.99, masked-word 0.92, size 1968->1936; same name in both decomps
 004afe20	DistortParticleDrawSky	game:Graphics	0034eae0	DistortParticleDrawSky	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.83, size 3168->3024; same name in both decomps
 004b0ce0	DistortParticleProjectRecords	game:Graphics	0034f910	func_0034f910	edited	low	kind=vu0/mmi-compute; opcode-shape 0.92, masked-word 0.72, size 656->560
 004b1290	mdlEffectSetEulerRotation	game:Graphics	0034fe30	mdlEffectSetEulerRotation	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004b12e0	mdlEffectSetMatrixPose	game:Graphics(unplaced)	0034fe80	mdlEffectSetMatrixPose	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004b1ad0	mdlEffectUpdateScreenSprite	game:Graphics	003505d0	mdlEffectUpdateScreenSprite	near	medium	kind=retail-transliteration; opcode-shape 0.99, masked-word 0.99, size 3184->3200; same name in both decomps
-004b36b0	LineNovaUpdateCameraQuads	game:Graphics	003520a0	func_003520a0	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.80, size 1760->1888
+004b36b0	LineNovaUpdateCameraQuads	game:Graphics	003520a0	FlashRandomQueueDraw	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.80, size 1760->1888
 004b4430	LineNovaUpdateVertices	game:Graphics			none	none	kind=vu0/mmi-compute; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003520a0 shape 0.56 word 0.28
-004b4cb0	LineNovaCreateKindInstance	game:Graphics	00352800	func_00352800	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.64, size 352->272
+004b4cb0	LineNovaCreateKindInstance	game:Graphics	00352800	LineNovaCreateFromScript	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.64, size 352->272
 004b50f0	EffBattleAllocWork	game:Graphics	00357770	func_00357770	edited	low	kind=vu0/mmi-compute; opcode-shape 0.78, masked-word 0.55, size 272->192
-004b55a0	mdlEffectInstanceAdvance	game:Graphics	00357c10	func_00357c10	edited	low	kind=retail-transliteration; opcode-shape 0.90, masked-word 0.60, size 128->112
+004b55a0	mdlEffectInstanceAdvance	game:Graphics	00357c10	mdlEffectInstanceAdvance	edited	low	kind=retail-transliteration; opcode-shape 0.90, masked-word 0.60, size 128->112
 004b5620	mdlEffectInstanceUpdate	game:Graphics			none	none	kind=retail-transliteration; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00357ce0 shape 0.75 word 0.64
 004bce50	effMiscQuatMultiplyVU	game:Graphics	00357dd0	effMiscQuatMultiplyVU	norm-exact	high	kind=retail-transliteration; bytes identical after address masking (raw bytes equal); same name in both decomps
 004bce80	effMiscNormalizeVU	game:Graphics	00357e00	effMiscNormalizeVU	norm-exact	high	kind=retail-transliteration; bytes identical after address masking (raw bytes equal); same name in both decomps

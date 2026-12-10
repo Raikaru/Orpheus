@@ -8,7 +8,7 @@ call-count	src/cri/p4/gcc_ee_004460f0.c:func_00532f60	ADXT thunk func_0054d100: 
 call-count	src/cri/p4/gcc_ee_004460f0.c:func_005334a8	ADXT thunk func_0054d208: retail `j func_005334a8` (a0, a1 handed on); tail call, never ran in any route (audit_thunks SHORT, audio lane)
 call-count	src/cri/p4/gcc_ee_004460f0.c:func_00533808	ADXT thunk func_0054d390: retail `j func_00533808` (a0 handed on); tail call, never ran in any route (audit_thunks SHORT, audio lane)
 call-count	src/cri/re4/acssbadx_bdda8.c:ADXSTM_SetBufSize	func_00586428 (ACSS bridge) passes the object only: audit_arity PASS (retail hands its own a1/a2 on); the caller ran in no route (audio lane)
-call-count	src/h_cdvd.c:func_00508670	func_00102d10's search call: func_00508670 spills a0..a7 (ni 8, a variadic RPC marshaller) and reads the words its command takes; the caller ran in no route
+call-count	src/h_cdvd.c:func_00508670	H_Cdvd_HddFileExists's search call: func_00508670 spills a0..a7 (ni 8, a variadic RPC marshaller) and reads the words its command takes; the caller ran in no route
 call-count	src/h_sfdply.c:func_0051db00	sceSdRemote(command, ...) (libsd RPC): a variadic that spills a1..a7 into its frame and reads as many words as the command takes (retail's call sites set only those); the host's callee is the sound platform layer (src/platform/sound); runs at every boot
 call-count	src/h_snd.c:func_0051db00	sceSdRemote(command, ...): see src/h_sfdply.c:func_0051db00
 call-count	src/h_sndcom.c:func_0051dc70	sceSdRemote-family variadic RPC (spills a0..a7, reads the words its command takes): see src/h_sfdply.c:func_0051db00

@@ -1,4 +1,4 @@
-/* Carried from Izanagi overrides/003a3e90.c (func_003a3e90): P3 00475d60 is its identical twin (norm-exact); retargeted by
+/* Carried from Izanagi overrides/003a3e90.c (itfMesMngClearFlagBits): P3 00475d60 is its identical twin (norm-exact); retargeted by
  * tools/p3/carry_overrides.py. */
 /* rpPTankSkyCreateCallBack (retail 0x00475D60), the create callback of the sky platform:
  * func_00475d60(atomic, pd, maxP, dataFlags, platFlags) returns 1 when the tank is created.

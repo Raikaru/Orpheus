@@ -25,7 +25,6 @@ sCampTargetLoadTask 0x007CDF80 data  # src/Camp/h_camp.c
 sCdvdCache 0x007D6F80 data  # src/h_cdvd.c
 sCdvdListHead 0x007E0380 data  # src/h_cdvd.c
 sClearColor 0x007CE128 data  # src/Kernel/Kwln/kwln.c
-sClearColorAlt 0x007CE124 data  # src/Kernel/Kwln/kwln.c
 sClndTask 0x007CDFEC data  # src/datCalendar.c
 sCmdPartySwapState 0x007CE278 data  # src/Kosaka/k_command.c
 sCmdTimeLimitFrame 0x007CE270 data  # src/Kosaka/k_command.c
@@ -73,6 +72,7 @@ sFclLevelUpShade 0x007CD768 data  # src/Event/Fcl/fclCombine.c
 sFclShopBgNumberFormat 0x007CDA50 data  # src/Event/Fcl/fclShopBGManager.c
 sFclShopDateNumber 0x007CD7C8 data  # src/Event/Fcl/fclShop.c
 sField 0x00869F60 data  # src/Kosaka/Field/k_field.c
+sFieldBaseClearColor 0x007CE124 data  # src/Kernel/Kwln/kwln.c
 sFieldIconTextures 0x00875A60 data  # src/Kosaka/k_support.c
 sFieldRuntimeNodes 0x007CE2B8 data  # src/Kosaka/k_vpad.c
 sFieldScriptPhase 0x007CE24C data  # src/Kosaka/Field/k_field.c
@@ -103,13 +103,13 @@ sMemcardAbort 0x007CE01C data  # src/Kernel/h_memcard.c
 sMemcardBuffer 0x007CE028 data  # src/Kernel/h_memcard.c
 sMemcardBufferSize 0x007CE030 data  # src/Kernel/h_memcard.c
 sMemcardEntryInfo 0x00846C90 data  # src/Kernel/h_memcard.c
-sMemcardFile 0x007CE034 data  # src/Kernel/h_memcard.c
 sMemcardFileInfo 0x00846C80 data  # src/Kernel/h_memcard.c
+sMemcardFileKind 0x007CE038 data  # src/Kernel/h_memcard.c
 sMemcardInfo 0x00846EA0 data  # src/Kernel/h_memcard.c
-sMemcardMode 0x007CE038 data  # src/Kernel/h_memcard.c
 sMemcardPath 0x00846DA0 data  # src/Kernel/h_memcard.c
 sMemcardResult 0x007CE02C data  # src/Kernel/h_memcard.c
 sMemcardSeqMode 0x007CE03C data  # src/Kernel/h_memcard.c
+sMemcardSlot 0x007CE034 data  # src/Kernel/h_memcard.c
 sMemory 0x00957C00 data  # src/Script/scrTraceCode.c
 sMoverDebugColor 0x007CC21C data  # src/Kosaka/Field/k_fldFrame.c
 sMovieToggle 0x007CE384 data  # src/Main/OpEd/op_root.c

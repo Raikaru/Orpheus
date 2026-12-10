@@ -28,6 +28,7 @@
  * Alarms: p4pc_set_alarm / p4pc_cancel_alarm are the model API (the SetAlarm wrapper address
  * is not mapped yet). The callback returns the delay in microseconds until its next run, 0 to
  * stop. */
+#include "p4pc/dt.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1297,6 +1298,7 @@ uint32_t p4pc_flip_count(void) {
 /* P4PC_DUMP_TASKS_FRAMES=a,b,c prints the game's task tree (kwlnTaskDumpAll) at those frame flips: where a boot that
  * went black is stuck, without a debugger. */
 extern void kwlnTaskDumpAll(void) __attribute__((weak)); /* absent from the platform unit tests */
+extern void kwlnTaskPrintTrees(void) __attribute__((weak)); /* Persona 3: the game's own process tree print (decomp kwlnTask.c) */
 
 static void kt_dump_tasks_at_flip(uint32_t flip) {
     static const char *list;
@@ -1306,7 +1308,7 @@ static void kt_dump_tasks_at_flip(uint32_t flip) {
         init = 1;
         list = getenv("P4PC_DUMP_TASKS_FRAMES");
     }
-    if (list != NULL && kwlnTaskDumpAll != NULL) {
+    if (list != NULL && (kwlnTaskDumpAll != NULL || kwlnTaskPrintTrees != NULL)) {
         const char *p = list;
 
         while (*p != 0) {
@@ -1317,7 +1319,10 @@ static void kt_dump_tasks_at_flip(uint32_t flip) {
                 break;
             }
             if (v == flip) {
-                kwlnTaskDumpAll();
+                if (kwlnTaskDumpAll != NULL)
+                    kwlnTaskDumpAll();
+                else
+                    kwlnTaskPrintTrees();
                 break;
             }
             p = *end == ',' ? end + 1 : end;
@@ -1535,6 +1540,11 @@ static void kt_stall_test_note(void) {
 }
 
 void p4pc_vsync_wait(void) {
+    p4dt_work_note();
+    if (p4dt_sub_update()) { /* a sub-tick update of the 60 Hz mode (src/platform/dt.c): the flip's wait only, it is not a counted flip */
+        p4pc_wait_frame_boundary();
+        return;
+    }
     kt_flips++;
     kt_dump_tasks_at_flip(kt_flips);
     if (kt_virtual_clock() && kt_flips % 1000u == 0) {

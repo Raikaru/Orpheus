@@ -304,6 +304,8 @@ void p4_os_headless_env(void) { setenv("P4PC_HIDDEN_WINDOW", "1", 0); }
 void p4_os_headless_env(void) { setenv("SDL_VIDEODRIVER", "offscreen", 0); }
 #endif
 
+void p4_os_console_attach(void) {}   /* the terminal already is the standard streams */
+
 int p4_os_is_dir_nofollow(const char *path) {
     struct stat st;
     return lstat(path, &st) == 0 && S_ISDIR(st.st_mode);

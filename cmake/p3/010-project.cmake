@@ -44,3 +44,24 @@ endif()
 set(P4_ANDROID FALSE)
 set(P4_ANDROID64 FALSE)
 set(P4_APPLE FALSE)
+# The Android build (docs/platform/android.md): -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a. The game is the shared library
+# libmain.so that SDL's activity loads (src/platform/android/android_main.c) and it is the 64-bit guest-memory model, like win64: the mirror is rewritten per unit and the tables are
+# generated with --ptr64 --arm64 --pic. arm64-v8a is the only ABI (the i386 model has no ARM counterpart, and the x86 and x86_64 emulator images are not built).
+if(CMAKE_SYSTEM_NAME STREQUAL "Android")
+  set(P4_ANDROID TRUE)
+  if(NOT ANDROID_ABI STREQUAL "arm64-v8a")
+    message(FATAL_ERROR "the Android build is arm64-v8a only (ANDROID_ABI='${ANDROID_ABI}')")
+  endif()
+  set(P4_ANDROID64 TRUE)
+endif()
+# The 64-bit guest-memory model: the rewritten mirror (cmake/p3/150-port64.cmake). Its object directory under the generated tree names the target, because the tools that read
+# the objects find them by it (tools/gen_port.py tables, tools/p3/p4rw_bind.py): obj64w for x86_64 Windows, obj64a for Android.
+set(P4_PORT64 FALSE)
+set(P4_OBJ64 "")
+if(P4_WIN64)
+  set(P4_PORT64 TRUE)
+  set(P4_OBJ64 "obj64w")
+elseif(P4_ANDROID64)
+  set(P4_PORT64 TRUE)
+  set(P4_OBJ64 "obj64a")
+endif()

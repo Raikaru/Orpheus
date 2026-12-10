@@ -9,6 +9,7 @@
 #include <math.h>
 #include <stdint.h>
 
+#include "p4pc/dt.h"
 #include "p4pc/os.h"
 
 extern int32_t func_0050d3a0(void);
@@ -47,6 +48,9 @@ int32_t ADXM_IsSetupThrd(void)
 
 void ADXM_WaitVsync(void)
 {
+    if (p4_dt_active) {
+        return; /* the 60 Hz mode (src/platform/dt.c): the flip of each update paces it; the CRI server's passes go on without waking the game thread */
+    }
     *(volatile int32_t *)P4_G2H(0x0078869C) = 1;
     func_00540098();
 }

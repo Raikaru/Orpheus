@@ -525,7 +525,8 @@ void p4gl_context_close(void)
  * replaces it. A new context holds nothing: the entry points are resolved again, the state caches forget what they believed the
  * context held, every module drops its GL names and rebuilds on its next use, the rasters' textures are uploaded again from their CPU
  * shadows, and the present target is recreated (its picture is lost; the game redraws the whole frame the next frame). `adopt` is set when
- * SDL made the new context itself (SDL_EVENT_RENDER_DEVICE_RESET): then the current context is taken over instead of creating one. */
+ * SDL made the new context itself (SDL_EVENT_RENDER_DEVICE_RESET): then the current context is taken over instead of creating one. 2 is a new context after binds to
+ * the window's surface were followed by failed swaps (p4gl_surface.h): the context is created as for 0. */
 static int context_recover(int adopt)
 {
     SDL_Window *window = p4pc_pad_sdl_window();
@@ -536,6 +537,13 @@ static int context_recover(int adopt)
 
     if (window == NULL || sContext == NULL) {
         return -1;
+    }
+    if (adopt == 2) {
+        const char *err = p4gl_win_error();
+
+        fprintf(stderr, "p4gl: %d binds to the window's surface were followed by failed swaps (%s); the GL context is built again\n", (int)P4GL_SURFACE_REBINDS,
+                err != NULL && err[0] != '\0' ? err : "no reason given");
+        adopt = 0;
     }
     p4gl_rt_stop(0); /* its commands are dropped or run; the context is replaced or taken over below, and goes back to the thread at the end */
     p4gl_fence_reset(); /* the old context's fences go with it */
@@ -1112,6 +1120,9 @@ static void swapWindow(SDL_Window *window)
     }
     if (p4gl_surface_wanted(&sSurface)) {
         /* The app resumed or a swap failed: bind the context to the window's current surface, and keep trying while there is none yet (p4gl_surface.h). */
+        if (sContext != NULL) {
+            p4gl_win_release(window); /* the system's "already current" shortcut would keep the surface that went away (p4gl_surface.h) */
+        }
         const int made = sContext != NULL && p4gl_win_make_current(window, sContext);
         const int result = p4gl_surface_bound(&sSurface, made, made && p4gl_win_has_surface());
 
@@ -1133,6 +1144,8 @@ static void swapWindow(SDL_Window *window)
 
         if (err != NULL && (strstr(err, "CONTEXT_LOST") != NULL || strstr(err, "0x300e") != NULL)) {
             context_recover(0);
+        } else if (p4gl_surface_rebuild_wanted(&sSurface)) {
+            context_recover(2); /* binds to the window's surface keep being followed by failed swaps (the message is in context_recover: the CRT guard's reviewed list has no print for this function) */
         }
     }
 }

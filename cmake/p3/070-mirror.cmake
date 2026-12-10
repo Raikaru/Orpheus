@@ -95,7 +95,7 @@ add_custom_command(
     "${CMAKE_SOURCE_DIR}/config/mirror_fixes.txt" "${CMAKE_SOURCE_DIR}/config/vendor_drafts.txt" "${CMAKE_SOURCE_DIR}/config/vendor_decls.txt" "${CMAKE_SOURCE_DIR}/config/mirror_fixes_late.txt" "${CMAKE_SOURCE_DIR}/config/mirror_zero_init.txt" "${CMAKE_SOURCE_DIR}/config/native_names.txt"
     "${CMAKE_SOURCE_DIR}/config/mirror_contracts.json" "${CMAKE_SOURCE_DIR}/config/unbound_natives.txt"
     "${CMAKE_SOURCE_DIR}/tools/gen_port.py" "${CMAKE_SOURCE_DIR}/tools/p3_mirror.py" "${CMAKE_SOURCE_DIR}/tools/p3_views.py" "${CMAKE_SOURCE_DIR}/tools/p3_placed.py" "${CMAKE_SOURCE_DIR}/tools/p3_narrow.py"
-    "${CMAKE_SOURCE_DIR}/tools/p3/data/function_state.tsv"
+    "${CMAKE_SOURCE_DIR}/tools/p3/data/function_state.tsv" "${CMAKE_SOURCE_DIR}/tools/p3/commented_statics.py"
     "${CMAKE_SOURCE_DIR}/include/p4pc/libc_rename.h"
   VERBATIM
   COMMENT "Mirroring the decomp (gen_port mirror)")
@@ -103,7 +103,7 @@ add_custom_target(p3_mirror DEPENDS ${P4_MIRROR_FILES})
 
 # The decomp mirror: every unit, with the EE arithmetic launcher (tools/ee_float_cc.py) when enabled.
 add_library(p3decomp OBJECT ${P4_UNIT_SRCS})
-if(P4_WIN64)
+if(P4_PORT64)
   # The 64-bit build does not compile the mirror as it is: every unit goes through the rewrite (150-port64.cmake).
   set_target_properties(p3decomp PROPERTIES EXCLUDE_FROM_ALL TRUE)
 endif()

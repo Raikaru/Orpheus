@@ -774,6 +774,20 @@ int p4_os_setenv(const char *name, const char *value, int overwrite) {
 }
 void p4_os_headless_env(void) { p4_os_setenv("P4PC_HIDDEN_WINDOW", "1", 0); }
 
+/* A standard handle that is missing, or that no file type can be told of, is not redirected: the stream has nowhere to go until the console is joined. */
+static int std_handle_unset(DWORD id) {
+    HANDLE h = GetStdHandle(id);
+    return h == NULL || h == INVALID_HANDLE_VALUE || GetFileType(h) == FILE_TYPE_UNKNOWN;
+}
+
+void p4_os_console_attach(void) {
+    int out = std_handle_unset(STD_OUTPUT_HANDLE), err = std_handle_unset(STD_ERROR_HANDLE);
+    if (!out && !err) return;
+    if (!AttachConsole(ATTACH_PARENT_PROCESS)) return;   /* no console to join (started from Explorer): stay silent */
+    if (out && freopen("CONOUT$", "w", stdout) != NULL) setvbuf(stdout, NULL, _IONBF, 0);
+    if (err && freopen("CONOUT$", "w", stderr) != NULL) setvbuf(stderr, NULL, _IONBF, 0);
+}
+
 int p4_os_is_dir_nofollow(const char *path) {
     WCHAR wide[4096];
     DWORD a;

@@ -1,6 +1,7 @@
 /* RenderWare camera and frame handlers for the OpenGL device (stdFunc slots 1, 10, 20, 21).
  * Updates nest: camera textures keep their guest dimensions while physical storage and
  * viewports follow rendering density, then the enclosing camera and target are restored. */
+#include "p4pc/dt.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -620,6 +621,11 @@ int32_t func_004d9460(void *pOut, void *pInOut, int32_t nI)
     (void)pInOut;
     (void)nI;
     static unsigned flips;
+    if (p4dt_sub_update()) { /* a sub-tick update of the 60 Hz mode (src/platform/dt.c): present and wait, none of the per-flip harness hooks (the flip counter counts ticks) */
+        p4gl_context_present();
+        p4pc_vsync_wait();
+        return 1;
+    }
     if (p4_battle_live_active) p4_battle_live_before_present();
 
     p4pc_heap_verify();

@@ -2144,7 +2144,7 @@ static int model_portrait_uv(P4AtomicCacheEntry *e, const float xy[8],
  * secondary directional light that the character lighting of k_sceneDraw.c colours); the gatherer below sorts them by subtype. */
 extern uint8_t *kwlnGetAmbientLight(void);
 extern uint8_t *kwlnGetDirectionalLight(void);
-extern uint8_t *func_00198580(void);
+extern uint8_t *kwlnGetSecondaryLight(void);
 
 typedef struct P4Lights {
     float amb[3];
@@ -2157,7 +2157,7 @@ static P4Lights sLights;
 
 static void gather_lights(void)
 {
-    uint8_t *(*const get[3])(void) = { kwlnGetAmbientLight, kwlnGetDirectionalLight, func_00198580 };
+    uint8_t *(*const get[3])(void) = { kwlnGetAmbientLight, kwlnGetDirectionalLight, kwlnGetSecondaryLight };
     int i;
 
     memset(&sLights, 0, sizeof sLights);

@@ -4,7 +4,7 @@ The year of the story from 7/7 to 1/31 costs hours of automation per month (a le
 Persona 3 / FES for 15 years; `tools/p3/saveimport.py` turns them into the memory-card fixtures Orpheus already loads (`rrun.sh --save-in`, `<saves>/README.txt`),
 so a smoke test can start from any day of the year: **52 fixtures (50 from the GameFAQs save archive, 2 from a Reddit thread), 7/20 to 3/31, PLv 25 to 99**; all load and walk on Linux and win64 (Wine), 0 TRAP lines; the fight sweep found two crashes.
 
-**Game data stays private.** The downloaded saves are under `<<community-saves>>/`, the fixtures under `<saves>/` (index: `README.txt` there), never in a repo.
+**Game data stays private.** The downloaded saves are under `<<<community-saves>>>/`, the fixtures under `<saves>/` (index: `README.txt` there), never in a repo.
 This document names them by GameFAQs id and says what they reach; it contains no save bytes.
 
 ## Where the saves come from
@@ -50,14 +50,14 @@ A save is the card directory `BASLUS-21621Save<N>` (N = slot 0..15: LOAD GAME sh
 | zip / folder / fixture tar | unwrapped by content | |
 
 **The `.VME` key is a console key** (the PS3 PS2-Classics CEX VMC key, `ps2_key_cex_vmc` in `bucanero/apollo-ps3` `include/ps2_data.h`, published by flatz in 2013). It is **not in this repository**:
-`--vme-key HEX`, `P3_VME_KEY` or `P3_VME_KEY_FILE` supply it (`vme-cex.key.hex` in `<<community-saves>>/`). Without it the zip's other members still convert and the `.VME` one says what is missing.
+`--vme-key HEX`, `P3_VME_KEY` or `P3_VME_KEY_FILE` supply it (`vme-cex.key.hex` in `<<<community-saves>>>/`). Without it the zip's other members still convert and the `.VME` one says what is missing.
 
 ## Usage
 
 ```sh
 python tools/p3/saveimport.py selftest                                    # encode -> decode round trips of every container (no game data)
-python tools/p3/saveimport.py info  <<community-saves>>/raw/.../24308.zip   # the saves of a container: date, PLv, field, checks
-P3_VME_KEY_FILE=<<community-saves>>/vme-cex.key.hex \
+python tools/p3/saveimport.py info  <<<community-saves>>>/raw/.../24308.zip   # the saves of a container: date, PLv, field, checks
+P3_VME_KEY_FILE=<<<community-saves>>>/vme-cex.key.hex \
 python tools/p3/saveimport.py convert FILE... -o <saves> --prefix gf- --dedupe [--p3 fes|raw] [--card] [--fix] [--answer yes|no]
 python tools/p3/saveimport_smoke.py [--bin FILE | --win64] [--route tools/p3/routes/smoke-fight.route] FIXTURE.save.tar...    # rrun.sh per fixture, one TSV row each
 ```
@@ -173,9 +173,9 @@ Linux, `P4PC_TURBO=2`, one run per fixture (`<evidence>/`):
   `fclShopRequestWantsEnemyDefeat` (`fclShopMisc.c`) reads `gFclShopSlots[slot]` (0x007cd8f0), which is **NULL** in the port: fault address = `slot * 0x40 + 0x1a` (slot 55: 0xdda, 83: 0x14da, 53: 0xd5a, 6: 0x19a).
   The decomp has no writer of the pointer or of `gFclShopSlotCount` (0x007cd8f4). Repro: `gf-24308-Save0-1-31` + `smoke-fight.route` (flip ~1740). Saves with all slots -1 (the vanilla-transplanted 1/31s, 21868) fight fine. an earlier batch has it.
 * **BUG 2, SIGSEGV in the font code on a message page** (`gf-24308-Save7-1-6`, 1/6 afternoon, 1F lounge, deterministic): after `lib/lounge_reenter.route` a lounge message opens (flip 1380), Cross (1418), then
-  `FUN_003b0620` (`_frFont.c`: `glyph = fmGslContPopNode(gFrFontManager.glyphPool)` is NULL, `K_Assert` falls through, `glyph->character` writes at 0) from `frFontBuildTextSimple` / `itfMesMngRequestMessage`: the glyph pool
+  `frFontCreateGlyphNode` (`_frFont.c`: `glyph = fmGslContPopNode(gFrFontManager.glyphPool)` is NULL, `K_Assert` falls through, `glyph->character` writes at 0) from `frFontBuildTextSimple` / `itfMesMngRequestMessage`: the glyph pool
   is exhausted (a leak across pages, or a very long page). The same save on 11/16 (Save6) does not crash, and **the win64 build under Wine plays the same route through** (`smoke-fight.route`
-  from this save: the lounge message, then `no-mitsuru` at flip 5,882): a Linux-i386-only difference. **Fixed (docs/p3/bug-classes.md class 29): not the pool and not a leak, a stack overflow of retail's own: the hero-name message tag `FUN_003ac820` prints the 8-byte first name 'Yuki' (+ NUL) into `char text[8]`, which retail's frame hides (the caller's dead `$s0` save slot) and the i386 frame turns into the low byte of the dispatcher's saved `%esi` (its text pointer): the dispatcher re-read the command stream until the 1,024 glyphs were out. Three rows of `config/mirror_fixes_late.txt` enlarge the buffers; the retail oracle uses 20 / 45 glyphs for the same message and so does the fixed port.**
+  from this save: the lounge message, then `no-mitsuru` at flip 5,882): a Linux-i386-only difference. **Fixed (docs/p3/bug-classes.md class 29): not the pool and not a leak, a stack overflow of retail's own: the hero-name message tag `itfMesCmdInsertHeroFamilyName` prints the 8-byte first name 'Yuki' (+ NUL) into `char text[8]`, which retail's frame hides (the caller's dead `$s0` save slot) and the i386 frame turns into the low byte of the dispatcher's saved `%esi` (its text pointer): the dispatcher re-read the command stream until the 1,024 glyphs were out. Three rows of `config/mirror_fixes_late.txt` enlarge the buffers; the retail oracle uses 20 / 45 glyphs for the same message and so does the fixed port.**
 * Not bugs (routes, nothing is wrong with the game state): four lounge saves time out in `lib/lounge_reenter.route` ("talk until field=f007_002 control": on 1/31 the dorm door leads to the Command Room, f007_006,
   three saves; the 12/31 one stays in the lounge with an event); 15 lounge saves stop at `no-mitsuru` (neither the sofa nor the armchair spot of 6/6 gives Mitsuru's menu: who sits where, and who takes you to Tartarus after Fuuka joins,
   is a per-day schedule that `lib/tartaros_mitsuru_try.route` does not know; it worked on 10/3 evening).

@@ -81,6 +81,21 @@ ninja -C build-win32 p3pc
 Run the result under Wine (`wine p3pc.exe` beside the four DLLs, `P4PC_GL_API=gl`, see [docs/p3/REMOTE.md](docs/p3/REMOTE.md) "Windows exes under Wine"), or copy the folder to Windows.
 Building natively on Windows (Git Bash, MSYS2, llvm-mingw) is in [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) (`tools/p3/win/setup.sh`, `build.sh`).
 
+## Android (arm64-v8a)
+
+The APK is built in a container that holds the Android SDK 34, NDK r27.2, Gradle 8.7 and a JDK ([ci/android/Dockerfile](ci/android/Dockerfile): `podman build -t p4pc-android ci/android`), with the same two inputs as above mounted
+(`p4pin`, `izroot`). Inside it, from the repository root and with a cache directory for SDL3, FFmpeg and Gradle (`/android-cache` below):
+
+```sh
+sh ci/android/build_deps.sh /android-cache/deps arm64-v8a            # SDL3 3.2.10 and the FFmpeg 7.1.1 subset, for the ABI
+cmake -S . -B build-android -G Ninja -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 \
+      -DANDROID_STL=c++_static -DP4_ANDROID_PREFIX=/android-cache/deps -DP3_P4RW_DECOMP=/path/to/p4pin -DP3_P4RW_IZANAGI=/path/to/izroot
+ninja -C build-android p3pc                                          # libmain.so
+APK_VARIANT=release ORPHEUS_VERSION_NAME=v0.2.0 ORPHEUS_VERSION_CODE=2 sh tools/p3/android_apk.sh . build-android /android-cache out   # out/orpheus-release.apk, unsigned
+```
+
+The release APK is signed with the maintainer's key outside the repository ([docs/platform/android.md](docs/platform/android.md) "Releasing"); a debug APK (`APK_VARIANT=debug`, the default) is signed with Gradle's debug key.
+
 ## Release builds
 
 A release package is built from a clean clone of the commit that is tagged, the same way, with the release named at configure time: `P4PC_BUILD_VERSION=v0.1.0 cmake ...` (the other

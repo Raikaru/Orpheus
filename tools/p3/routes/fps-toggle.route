@@ -1,0 +1,52 @@
+# The 60 Hz mode's transitions (docs/p3/FRAMERATE.md): walk in the 1F Lounge (mode on), open the COMMAND menu (mode off), page it, close it (mode on), five times, while the hero keeps walking
+# between the menus. Real-time runs of this route at 60 and at 30 (same binary) give the pacing and the audio around each switch. Ends with `exit 0`.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+hold up 12
+sleep 60
+hold up 40
+hold right 30
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 40
+press down
+sleep 20
+press circle
+sleep 70
+hold left 40
+hold down 30
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 40
+press cross
+sleep 90
+press circle
+sleep 20
+press circle
+sleep 70
+hold up 40
+hold right 40
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 40
+press circle
+sleep 70
+hold down 40
+hold left 40
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 40
+press down
+sleep 20
+press circle
+sleep 70
+hold up 40
+hold up+right 40
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 40
+press circle
+sleep 70
+hold down 40
+sleep 40
+exit 0

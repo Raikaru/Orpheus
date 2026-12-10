@@ -1,5 +1,5 @@
 # w5routes: the title screen with a card (fixture `w5-ui3slots`, made by ui-save.route: slots 1, 2 and 16): PRESS ANY BUTTON, the first list (The Journey / The Answer: both entries), the second list's
-# cursor over LOAD GAME / NEW GAME / CONFIG / RETURN TO TITLE (wraps), **CONFIG: the title's own copy of the options screen (task H_ConfigMenuDraw, started by `opRoot00265bb0`; it shares the work of the camp's System
+# cursor over LOAD GAME / NEW GAME / CONFIG / RETURN TO TITLE (wraps), **CONFIG: the title's own copy of the options screen (task H_ConfigMenuDraw, started by `opRootStartConfigMenu`; it shares the work of the camp's System
 # page: state 8 = the options, +0x154 the row): every option toggled both ways, CONFIRM**, RETURN TO TITLE (the first list again), The Answer's second list, CONFIG left with Circle, the idle wait on the menu
 # (450 flips without a button: the title leaves to its attract stage and comes back), then LOAD GAME of The Journey, slot 2.
 wait title=5 timeout=3000

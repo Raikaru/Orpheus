@@ -7,9 +7,10 @@
  * (SIO2MAN, SIO2D, PADMAN, DBCMAN, MC2_S1, LIBSD, CRI_ADXI, SDRDRV, MODHSYN, MODMSIN, MODSESQ, SKSOUND, SKHSYNTH x2, SKSESQ).
  * Their owners (pad, memory card, sound) are native; see docs/p3/M2-REPORT.md.
  */
+#include "p4pc/dt.h"
 #include <stdint.h>
 #include <stdio.h>
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)   /* (bionic has backtrace only from API 33: the Android build leaves the caller out) */
 #include <execinfo.h>
 #endif
 #include <stdlib.h>
@@ -107,7 +108,7 @@ uint32_t p4pc_dcr_value(uint32_t max, uint32_t value) {   /* datCalcRand (the ba
     if (rngLogOn()) {
         void *bt[3] = {0, 0, 0};
         unsigned long caller = 0;
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
         /* the host address of datCalcRand's caller (backtrace: bt[0] is this function, bt[1] datCalcRand): tools/p3/oracle/hostsym.py turns it into a function of the binary (llvm-nm) */
         if (backtrace(bt, 3) >= 3) caller = (unsigned long)bt[2];
 #endif
@@ -129,5 +130,5 @@ void p3_platform_init(void) {
     /* Paced practice play (p4pc_pace_request): audio follows the VBLANK periods, muted. */
     p4pc_pace_audio_hook = p4snd_set_frame_driven;
     func_00510460(0);
-    p4pc_pad_autopress_set_clock(p4pc_flip_count);
+    p4pc_pad_autopress_set_clock(p4dt_input_clock);
 }

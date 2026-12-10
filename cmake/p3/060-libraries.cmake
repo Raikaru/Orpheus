@@ -56,6 +56,43 @@ if(P4_WIN32 OR P4_WIN64)
       DEPENDS "${dll}" VERBATIM)
   endforeach()
   add_custom_target(p4_dlls ALL DEPENDS ${P4_DLL_COPIES})
+elseif(P4_ANDROID64)
+  # SDL3 and FFmpeg for the ABI, built by ci/android/build_deps.sh into P4_ANDROID_PREFIX/<abi> (shared libraries; the Java side of SDL is packaged by android/). Host names for the tables
+  # step: bionic's libc, libm, libdl and liblog stubs of the NDK sysroot, the compiler runtime, SDL3 and FFmpeg.
+  set(P4_ANDROID_PREFIX "/android-cache/deps" CACHE PATH "ci/android/build_deps.sh output (per-ABI subdirectories)")
+  set(P4_ABI_PREFIX "${P4_ANDROID_PREFIX}/${ANDROID_ABI}")
+  # the NDK toolchain re-roots find_* under its sysroot: NO_CMAKE_FIND_ROOT_PATH keeps these absolute
+  find_library(P4_SDL3_LIB NAMES SDL3 PATHS "${P4_ABI_PREFIX}/lib" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
+  set(P4_LIBM_LIB "")
+  find_library(P4_AVCODEC_LIB NAMES avcodec PATHS "${P4_ABI_PREFIX}/lib" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
+  find_library(P4_AVUTIL_LIB NAMES avutil PATHS "${P4_ABI_PREFIX}/lib" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
+  find_library(P4_SWSCALE_LIB NAMES swscale PATHS "${P4_ABI_PREFIX}/lib" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
+  find_path(P4_FFMPEG_INC libavcodec/avcodec.h PATHS "${P4_ABI_PREFIX}/include" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH REQUIRED)
+  include_directories(SYSTEM "${P4_ABI_PREFIX}/include")
+  set(P4_HOST_LIB_ARGS)
+  foreach(lib c m dl log)
+    execute_process(COMMAND "${CMAKE_C_COMPILER}" --target=${CMAKE_C_COMPILER_TARGET} -print-file-name=lib${lib}.so
+      OUTPUT_VARIABLE P4_NDK_${lib} OUTPUT_STRIP_TRAILING_WHITESPACE)
+    list(APPEND P4_HOST_LIB_ARGS --host-lib "${P4_NDK_${lib}}")
+  endforeach()
+  list(APPEND P4_HOST_LIB_ARGS --host-lib "${P4_SDL3_LIB}" --host-lib "${P4_AVCODEC_LIB}" --host-lib "${P4_SWSCALE_LIB}" --host-lib "${P4_AVUTIL_LIB}"
+    --host-name atexit --host-name at_quick_exit --host-name pthread_atfork) # bionic's libc_nonshared.a defines these, libc.so exports none
+  # the compiler runtime's 64-bit helpers (__udivti3 for the EE float integer path ...), which the clang driver links statically into libmain
+  execute_process(COMMAND "${CMAKE_C_COMPILER}" --target=${CMAKE_C_COMPILER_TARGET} -print-libgcc-file-name OUTPUT_VARIABLE P4_BUILTINS_LIB OUTPUT_STRIP_TRAILING_WHITESPACE)
+  list(APPEND P4_HOST_LIB_ARGS --host-lib "${P4_BUILTINS_LIB}")
+  # Native crash traces use the NDK unwinder, linked by the clang driver.
+  execute_process(COMMAND "${CMAKE_C_COMPILER}" --target=${CMAKE_C_COMPILER_TARGET} -print-file-name=libunwind.a
+    OUTPUT_VARIABLE P4_NDK_UNWIND OUTPUT_STRIP_TRAILING_WHITESPACE)
+  list(APPEND P4_HOST_LIB_ARGS --host-lib "${P4_NDK_UNWIND}")
+  get_filename_component(P4_NDK_BIN "${CMAKE_C_COMPILER}" DIRECTORY)
+  set(P4_NM "${P4_NDK_BIN}/llvm-nm" CACHE FILEPATH "nm for the target objects")
+  set(P4_OBJDUMP "${P4_NDK_BIN}/llvm-objdump" CACHE FILEPATH "objdump for the target objects")
+  set(P4_OBJCOPY "${P4_NDK_BIN}/llvm-objcopy" CACHE FILEPATH "objcopy for the target objects (tools/p3/p4rw_bind.py renames the library's symbols)")
+  set(P4_CLANG "${CMAKE_C_COMPILER}" CACHE FILEPATH "clang the 64-bit mirror's rewrite and layout oracle run (tools/port64/unit64.py)")
+  set(P4_GEN_TOOL_ARGS --ptr64 --arm64 --pic --nm "${P4_NM}" --objdump "${P4_OBJDUMP}")
+  set(P4_RW_BIND_ARGS --nm "${P4_NM}" --objcopy "${P4_OBJCOPY}" ${P4_HOST_LIB_ARGS})
+  function(p4_ps2_exe target)
+  endfunction()
 else()
   # Host SDL3 for the pad and window and FFmpeg for the movie picture decode. The build is 32-bit, so the libraries come from the
   # i386 multiarch directory (NO_DEFAULT_PATH); the headers are the shared /usr/include copy.

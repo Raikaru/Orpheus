@@ -1293,6 +1293,7 @@ static RT_NOINLINE void surface_bind(void)
         S.surface.wanted = 0;
         return;
     }
+    p4gl_win_release(S.window); /* the system's "already current" shortcut would keep the surface that went away (p4gl_surface.h) */
     made = p4gl_win_make_current(S.window, S.context);
     has = made && p4gl_win_has_surface();
     r = p4gl_surface_bound(&S.surface, made, has);
@@ -1302,7 +1303,7 @@ static RT_NOINLINE void surface_bind(void)
         if (S.surface.waits == 1u) {
             fprintf(stderr, "p4gl: the window has no surface yet; the picture waits for it\n");
         }
-    } else if (S.surface.rebinds != rebinds) {
+    } else if (S.surface.rebinds != rebinds && S.surface.bindsSincePresent == 1u) {
         fprintf(stderr, "p4gl: the context is bound to the window's new surface (%u swaps had failed)\n", failed);
     }
 }
@@ -1341,6 +1342,10 @@ static RT_NOINLINE void do_swap(SDL_Window *window)
 
         if (err != NULL && (strstr(err, "CONTEXT_LOST") != NULL || strstr(err, "0x300e") != NULL)) {
             S.lost = 1;
+        } else if (p4gl_surface_rebuild_wanted(&S.surface)) {
+            fprintf(stderr, "p4gl: %d binds to the window's surface were followed by failed swaps (%s); the GL context is built again\n", (int)P4GL_SURFACE_REBINDS,
+                    err != NULL && err[0] != '\0' ? err : "no reason given");
+            S.lost = 1; /* the game thread replaces the context at the next present (context_recover), on the window's current surface */
         } else if (S.surface.failedSwaps == 1u) {
             fprintf(stderr, "p4gl: a swap failed (%s); the context is bound again before the next one\n", err != NULL && err[0] != '\0' ? err : "no reason given");
         }
@@ -1783,7 +1788,12 @@ static RT_NOINLINE int start_common(void)
         }
     }
     S.quit = S.lost = S.started = S.startOk = S.exited = 0;
-    memset(&S.surface, 0, sizeof S.surface);
+    {
+        const unsigned rebuilds = S.surface.rebuilds; /* the back-off of the rebuilds outlives the restart of the thread that a rebuild is */
+
+        memset(&S.surface, 0, sizeof S.surface);
+        S.surface.rebuilds = rebuilds;
+    }
     S.framesSubmitted = S.framesDone = 0;
     if (p4gl_rt_stage_hook != NULL) {
         p4gl_rt_stage_hook(P4GL_RT_STAGE_START, 0, 0);

@@ -1,0 +1,59 @@
+// The APK of Orpheus, the native Persona 3 FES port. Gradle only packages: libmain.so and its libraries are built with the NDK toolchain file (the NDK, not AGP's
+// CMake integration, because the port's tables step needs the decomp tree and the whole host-library set) into orpheus.libs, and SDL's Java classes come from the SDL
+// release that built libSDL3.so (orpheus.sdlJava, copied by ci/android/build_deps.sh). tools/p3/android_apk.sh runs it:
+//   gradle -p android assembleDebug -Porpheus.abi=arm64-v8a -Porpheus.libs=<dir with <abi>/lib*.so> -Porpheus.sdlJava=<SDL android-project java dir>
+plugins {
+    id 'com.android.application'
+}
+
+def oAbi = project.findProperty('orpheus.abi') ?: 'arm64-v8a'
+def oLibs = project.findProperty('orpheus.libs') ?: "${rootDir}/../build/android/libs"
+def oSdlJava = project.findProperty('orpheus.sdlJava') ?: "${rootDir}/../build/android/deps/sdl-java/app/src/main/java"
+def oAssets = project.findProperty('orpheus.assets') ?: "${rootDir}/../build/android/package-assets"
+def oVersionName = project.findProperty('orpheus.versionName') ?: 'dev'
+def oVersionCode = (project.findProperty('orpheus.versionCode') ?: '1').toInteger()
+def oUnsigned = project.findProperty('orpheus.unsigned') == 'true'
+
+android {
+    namespace 'io.github.raikaru.orpheus'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.raikaru.orpheus'
+        minSdk 24
+        targetSdk 34
+        versionCode oVersionCode
+        versionName oVersionName
+        manifestPlaceholders = [oAppLabel: 'Orpheus']
+        ndk { abiFilters oAbi }
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java', oSdlJava]
+            jniLibs.srcDirs = [oLibs]
+            assets.srcDirs += [oAssets]
+        }
+    }
+
+    buildTypes {
+        debug {
+            // a separate application id: a debug build never replaces (or shares the storage of) the player's release
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+            manifestPlaceholders = [oAppLabel: 'Orpheus Debug']
+            if (oUnsigned) signingConfig null
+        }
+        release {
+            // Unsigned output: the release key is not in the repository (docs/platform/android.md "Releasing").
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1072,3 +1072,7 @@ src/cri/nadx_dev.c	00787560	p3	own:0053ea90
 src/cri/nadx_dev.c	00787568	p3	own:0053ea90
 src/cri/nadx_dev.c	00787570	p3	own:0053ea90
 src/cri/nadx_dev.c	007c0000	p3	own:0052c000
+src/platform/dt.c	007ce064	p3	manual:`static KwlnTask* sStagedTaskHead; // 007ce064` of decomp/src/Kernel/Kwln/kwlnTask.c
+src/platform/dt.c	007ce07c	p3	manual:`static KwlnTask* sRunningTaskHead; // 007ce07c` of decomp/src/Kernel/Kwln/kwlnTask.c
+src/platform/dt.c	007e0940	p3	manual:`HPad gPads[HPAD_PORT_MAX]; // 007e0940` of decomp/src/h_pad.c
+src/platform/dt.c	00959ed0	p3	manual:gItfMesManager.pool.usedHead (0x959ec0 + 0x10), as src/platform/pad/input_script.c A_ITFMES_USED

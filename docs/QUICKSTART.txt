@@ -30,7 +30,9 @@ Unzip the whole folder anywhere (p3pc.exe must stay beside its .dll files), then
 * Linux: ./p3pc (if it will not start: chmod +x p3pc). Same file picker.
 * Without the picker (or to use another image for one run): set the environment variable P4PC_ISO to the .iso's path, for example
   (Windows, cmd.exe)  set P4PC_ISO=%USERPROFILE%\Games\persona3fes.iso  then p3pc.exe     or (Linux)  P4PC_ISO=$HOME/games/persona3fes.iso ./p3pc
-  or write "iso = <path>" under [game] in orpheus.ini (below). p3pc --help lists the command line, p3pc --version prints the release (add > out.txt 2>&1 on Windows to see it).
+  or write "iso = <path>" under [game] in orpheus.ini (below). p3pc --help lists the command line, p3pc --version prints the release. On Windows
+  they print into the Command Prompt or PowerShell you started them from (the prompt can come back before the text does: use  start /wait p3pc.exe --version
+  in cmd.exe, or add  > out.txt 2>&1  to write the text to a file); double-clicking prints nothing.
 
 Controls: arrow keys or W A S D = D-pad; Z X C V = Cross, Circle, Triangle, Square; Enter = Start; Backspace = Select; Q E = L1 R1; 1 3 = L2 R2;
 Left/Right Shift = L3/R3. A game controller works too (the first one found). F11 or Alt+Enter toggles fullscreen. The window can be resized.
@@ -60,8 +62,8 @@ a card image, or a folder that holds BASLUS-21621Save<N>) can be copied into the
     p3pc.exe --import-save "C:\path\to\the save file or folder" [--slot N]          (Linux: ./p3pc --import-save /path/to/save)
 
 --slot N (0 to 15) puts it in that slot, replacing what is there; the message says which slot got it (slot 0 is the first one in LOAD GAME). Then start the
-game and choose LOAD GAME. Only saves of the USA Persona 3 FES (SLUS-21621) work. p3pc.exe is a windowed program, so a Command Prompt shows none of its text:
-add  > import.txt 2>&1  to the end of the command and open import.txt for the message. More: docs/p3/SAVE-IMPORT.md in the project.
+game and choose LOAD GAME. Only saves of the USA Persona 3 FES (SLUS-21621) work. On Windows the message prints into the Command Prompt that ran it (if the
+prompt comes back before the text, use  start /wait p3pc.exe --import-save ...  or add  > import.txt 2>&1  and open import.txt). More: docs/p3/SAVE-IMPORT.md in the project.
 
 5. Settings
 -----------
@@ -73,19 +75,24 @@ orpheus.ini is created at the first run (folder above). Environment variables of
               vsync = 0|1                                P4PC_VSYNC
               aspect = 4:3 (default)                     P4PC_ASPECT        16:9 and auto are EXPERIMENTAL (the menus were laid out for 4:3)
               resolution = native (default)              P4PC_RESOLUTION    scale:2 and the like are EXPERIMENTAL
+              framerate = 30 (default)                   P4PC_FRAMERATE     60 is EXPERIMENTAL: see below
     [audio]   volume = 0..100                            P4PC_VOLUME
     [input]   deadzone = 0..50 (percent)                 P4PC_STICK_DEADZONE         kb.<button> = key names: rebind the keyboard
     [updates] check = 0                                  P4PC_UPDATE_CHECK  0 (the default): the game never connects to the internet.
                                                          1: at most one request a day to the project's GitHub releases page, to tell you
                                                          when a newer release exists (Config > SUPPORT). No identifier, no telemetry.
 
-The game runs at its native 30 frames per second (there is no 60 fps mode yet). The full list of keys: docs/platform/settings.md and
-docs/platform/video_presentation.md in the project.
+The game runs at its native 30 frames per second. EXPERIMENTAL 60 Hz field mode: set framerate = 60 under [video] (or P4PC_FRAMERATE=60). While the hero
+walks or runs freely in the field the game updates 60 times a second and reads the stick every update (the lag between a push and the hero moving falls
+from about 56 ms to about 15 ms); menus, events and battles stay at 30 and the mode switches itself off there. Doors, talk prompts, enemies' decisions and
+particle effects still tick at 30, and a part of the game that was not tested at 60 can show glitches: if one does, remove the line. Needs vsync on. More:
+docs/p3/FRAMERATE.md in the project. The full list of keys: docs/platform/settings.md and docs/platform/video_presentation.md in the project.
 
 6. Known problems
 -----------------
 This is early software. Large parts of the game have not been played through on the port; expect crashes and "trap" lines in the log where code that
 the port does not have yet is reached. Saving often, in more than one slot, is wise. Real-time play on desktop graphics cards has had little testing.
+There is also an Android package (Orpheus-<version>-android-arm64.apk, a separate download; see README.md): this package is for the desktop.
 
 7. Report a bug
 ---------------

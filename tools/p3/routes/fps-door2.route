@@ -1,0 +1,23 @@
+# The phase of a door at 60 Hz (docs/p3/FRAMERATE.md, "Routes that are sensitive to one tick of timing"): from tartarus-entrance-4-20 to the 1st floor lobby of Gekkoukan High (the classroom door with a hold of 7 ticks, the
+# stairs), then the lobby's centre exit (hit box 3401, a thin box) reached from the standing point z = $Z by a nudge: a sweep (ROUTE_PARAMS="Z=1480" ... "Z=1530") run at 30 and at 60 shows the window of Z that enters the box
+# move by about one step. Ends with `exit 0` (a miss is a FAIL line 32 at the `spam cross` step).
+default Z 1500
+# From tartarus-entrance-4-20.save.tar (the Tartarus Entrance save point, 4/20 night) to the 1F Lounge on 4/21 evening, with control there.
+# Replaces <work>/o11/ap_l8.txt + the P4PC_HERO_TELEPORT list (docs/p3/M3-REPORT.md "The route from the Entrance fixture to the dorm lounge of 4/21").
+include lib/load_slot1.route
+assert field=f032_002 control
+shot l8-entrance
+# the south zone (script 10): HELP, "Would you like to return to the dorm?" (Yes), the night ends: 4/21 early morning gate, assembly, class, After School
+teleport -3 3 1839 nudge=left post=4
+talk until field=f006_003 control timeout=20000
+shot l8-classroom-2f
+# door B of Classroom 2-F (hit box 3401, facing +x/-z = `down` there) -> 2nd Floor Hallway
+teleport 597 3 581 nudge=up post=2
+hold down 7
+spam cross every=40 until field=f006_004 control timeout=3000
+# the stairs down (3403, auto) -> 1st Floor Main Lobby
+teleport -3000 -56 -495 nudge=up post=2
+wait field=f006_001 control timeout=3000
+teleport 12 3 $Z nudge=left post=3
+spam cross every=40 until field=f006_002 timeout=300
+exit 0
