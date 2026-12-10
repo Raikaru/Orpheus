@@ -247,3 +247,11 @@ commit they come from is not in the public Izanagi history. None contains a priv
 - **the Android app and its build:** `android/` (the Gradle project and the Java of the launcher, activity, touch pad and log export: adapted from Izanagi's Android app), `tools/p3/android_{apk.sh,sign.py,run.py,matrix.py,compare.py}`, `config/port64android_census.txt`, `docs/platform/android.md`;
   with `ci/android/Dockerfile` and `ci/android/build_deps.sh` (Izanagi's, used unchanged by the APK build) restored to the tree. The signing key is never in the repository.
 - **the experimental 60 Hz field mode:** `src/platform/dt.c`, `include/p4pc/dt.h`, `tools/p3/dt_{hitch,scan,smallint,trans}.py`, the `tools/p3/routes/fps-*.route` scripts and `docs/p3/FRAMERATE.md`. The structure follows Izanagi's delta-time design for Persona 4; the code is new.
+
+## Added by the v0.3.0 sync (2026-12-10)
+
+36 files have a row since this sync (30 are new in the public tree, six were missing from the earlier sync's rows); all are MIT (Orpheus's own work, or derived from Izanagi, Copyright Izanagi contributors), except `overrides/00155830.c`, a reconstruction of retail code like the rest of `overrides/` (NOTICE), and none holds retail data:
+
+- **the in-game settings menu:** `src/platform/config/p4settings.c` (adapted from Izanagi's settings model: the registry, the binding capture and the video queue; the list, the views and the bridge to Persona 3's Config screen are new), `include/p4pc/cfgmenu.h`, `overrides/00155830.c` (the decomp's Config draw function with the PC rows' drawing) and the `tools/p3/routes/cfg-*.route` scripts.
+- **the 16:9 widescreen:** `config/widescreen_sites.tsv`, `src/platform/config/p3_widescreen.c`, `include/p4pc/p3_widescreen.h`, `tools/p3/p3_widescreen.py`, `docs/p3/WIDESCREEN.md`, `docs/p3/WIDESCREEN-ROWS.tsv`, `tools/p3/oracle/{ws_pnach,shotcmp}.py` and the `tools/p3/routes/widescreen-*.route` scripts. The layout follows the community PCSX2 widescreen patch for the US disc as a **specification only** (nemesis2000, devina, CeruleansBlue, Arapapa, The Calculator, Alexankitty; THIRD_PARTY.md): none of its code is copied and the patch file is not stored here.
+- **older gaps:** `recomplauncher.json`, `docs/p3/README.md`, `tools/p3/remote/hosts.example.sh` and the three licence texts under `LICENSES/` that the earlier sync's rows missed.

@@ -1,0 +1,19 @@
+# From tartarus-entrance-4-22 to Thebel 2F and into a fight, with pictures of the floor, the battle's command wheel and its result screens (docs/p3/WIDESCREEN.md "Scenes"):
+# tartarus-4-22-visit.route with `shot`s. Run it with P4PC_ASPECT=16:9 (4:3 for the control) on a picture host (<picture-host>, P4PC_TURBO=1).
+include lib/load_slot1.route
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+sleep 60
+shot thebel-2f
+teleport enemy nudge=up post=6
+wait battle=command timeout=3000
+sleep 90
+shot battle-command
+include lib/fight.route
+shot after-fight
+exit 0

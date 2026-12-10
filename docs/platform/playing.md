@@ -8,9 +8,9 @@ A no-argument launch is the player path (`src/loader.c`, `src/platform/config/p4
 Developer/gate invocations supply the ELF explicitly and do not run first-start dialogs.
 
 Disc selection order is `P4PC_ISO`, then `[game] iso` in `orpheus.ini`, then SDL's system
-file picker. `p4iso_locate_elf` requires an ISO 9660 disc with `SLUS_217.82` in its root.
+file picker. `p4iso_locate_elf` requires an ISO 9660 disc with `SLUS_216.21` in its root.
 A wrong file shows an error and asks again; cancel quits with a message. The validated
-choice is persisted. The executable is extracted to `SLUS_217.82` beside the INI once,
+choice is persisted. The executable is extracted to `SLUS_216.21` beside the INI once,
 with its size checked on subsequent launches; players need not extract it manually.
 
 The [settings file](settings.md#file-and-precedence) lives in SDL's per-user data folder:
@@ -21,8 +21,8 @@ On Windows, Linux and macOS, player startup redirects stdout/stderr to sibling `
 as `orpheus.prev.log` (and as `orpheus.unclean.log` when that run did not end by itself) instead of being truncated. Android
 uses internal `boot.log` (with `boot.prev.log` and `boot.unclean.log`) plus logcat; its launcher has **Export logs**. Fatal native
 signals on Linux, macOS and Android also retain `p4pc-crash.log` beside it; attach it too. What the logs hold, and how a player
-sends them: [diagnostics](diagnostics.md). After a run that did not end by itself, **Config > SUPPORT** offers a crash report zip (desktop; the Android launcher has a banner) and
-tells you when a newer release exists ([crash reports](diagnostics.md#crash-reports), [update check](diagnostics.md#update-check), [privacy](diagnostics.md#privacy)).
+sends them: [diagnostics](diagnostics.md). After a run that did not end by itself, **Config > SUPPORT** (Esc or F1 opens Config) offers a crash report zip and tells you when a newer release exists
+([crash reports](diagnostics.md#crash-reports), [update check](diagnostics.md#update-check), [privacy](diagnostics.md#privacy)).
 The log's first line, and the first lines of every native crash report, name the build: `p4pc: build 49eee0d109ab` (12 hex digits of the
 git commit; `-dirty` when the tree had uncommitted changes, `unknown` when no commit was known). The id comes from the source tree alone
 (tools/build_id.py, include/p4pc/build_id.h), never the time, so building one commit twice gives identical binaries. A build made outside git

@@ -43,14 +43,7 @@ void p4pc_lockstep_frame(void (*capture)(const char *)) { (void)capture; }
 void p4pc_lockstep_presented(void) {}
 void p4pc_lockstep_disc_poll(const void *handle) { (void)handle; }
 
-/* the settings pages and their pad/event hooks: nothing registered, nothing active */
-void p4_settings_message(const char *message) { (void)message; }
-int p4_settings_register(const P4SettingsEntry *entry) { (void)entry; return -1; }
-int p4_settings_active(void) { return 0; }
-void p4_settings_pad(SDL_Gamepad *gamepad) { (void)gamepad; }
-int p4_settings_event(const SDL_Event *event) { (void)event; return 0; }
-void p4_settings_native_frame_end(void) {}
-int p4_settings_model_capturing(void) { return 0; }
+/* the settings model (the PC rows of Config) is src/platform/config/p4settings.c */
 
 /* mod-host game tables: no skill or passive overrides */
 int p4_game_skill_active(uint32_t id) { (void)id; return 0; }

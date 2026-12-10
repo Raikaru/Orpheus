@@ -11,6 +11,7 @@
 #include "p4pc/image.h"
 #include "p4pc/os.h"
 #include "p4pc/save_import.h"
+#include "p4pc/settings.h"
 #include "platform/diag/p4diag.h"
 #include "platform/diag/p4latency.h"
 
@@ -123,6 +124,7 @@ int main(int argc, char **argv) {
     fprintf(stderr, "p3pc: entering game (PS2 entry 0x%08x)\n", (unsigned)entry);
 
     p4save_import_settings_init();
+    p4settings_init();
     char *game_argv[] = { (char *)path, NULL };
     p4pc_start(1, game_argv);
     return 0;

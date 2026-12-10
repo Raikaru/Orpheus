@@ -1,6 +1,6 @@
 # Releasing Orpheus
 
-How a release is cut, written from the first three (v0.1.0, v0.2.0 and v0.2.1). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
+How a release is cut, written from the first four (v0.1.0, v0.2.0, v0.2.1 and v0.3.0). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
 `SHA256SUMS.txt` and release notes, attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
 v0.1.0 and v0.2.0 were marked **pre-release**; from v0.2.1 a release is a full GitHub release, so that launchers such as RecompLauncher can install it and the update check offers it, and the README, QUICKSTART and the notes say plainly that the port is still early and incomplete.
 
@@ -10,7 +10,7 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 ## 0. Decide
 
 - The commit: the head of the public `main`, which is the verified tree (the maintainers' sync notes). Nothing is built from a working branch.
-- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
+- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release; `v0.3.0` the fourth: the in-game settings menu and the experimental 16:9 widescreen). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
   played, the known gaps); fix them first and sync, because the zips carry QUICKSTART.txt and the notes are written from the status.
 - The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.
@@ -107,6 +107,7 @@ On a machine or container without the build setup: unzip each package into an em
   screen buffer back (`ReadConsoleOutputCharacter`); then again with stdout and stderr redirected to a file, where nothing may reach the console. v0.1.0 prints nothing in the first case, v0.2.0 prints the text.
 - A visible window is **not** part of the routine test: it opens on a person's desktop. If one is wanted, ask the machine's owner first, use the same soft stop as `lrun.sh`, and keep it short. The first-run
   flow (the file dialog for the disc image) cannot be scripted; a maintainer does it once by hand on a Windows PC they own.
+- **The in-game settings menu and the widescreen** (from v0.3.0, the two features whose code is in the packages): the proof matrix of the commit (95 routes, three targets, identical to the control) is the check of the default 4:3 game and is cited, not re-run per package. Then, from the Windows x64 zip, hidden, one run of a menu route that writes the settings file: `cfg-camp.route` (fixture `gf-24308-Save0-1-31`) with `P4PC_SETTINGS_TEST=1` and `P4PC_CONFIG=<a path to a file in the run's folder>`: the file it writes must hold exactly the route's changes (`fullscreen = 1`, `resolution = scale:2`, `aspect = 16:9`, `fit = 4:3`, `vsync = on`, `movie_fit = zoom`, `framerate = 60`, `volume = 90`); and one run of `newgame-4-18-exit.route` with `P4PC_ASPECT=16:9`, which must end where the 4:3 run does (74 steps, 53,529 flips, 0 `TRAP` lines: the widescreen rows change what is drawn, not what the game does). The pictures of the 16:9 comparison with the patched PCSX2 are the maintainers' (docs/p3/WIDESCREEN.md).
 - **RecompLauncher** (`recomplauncher.json`): check it against the schema (`https://recomplauncher.com/schema/recomplauncher.json`, any JSON-schema validator) and that every key it
   writes still exists in `orpheus.ini`; then run the unzipped program the way the launcher starts it, `RECOMPLAUNCHER=1 RECOMPLAUNCHER_DATA=<empty folder> P4PC_ISO=<disc image>`: the
   memory card (`save/`), the settings, the logs and the shader cache (`cache/shadercache/`) must appear in that folder and nowhere else, and no update check may run. The same package

@@ -58,7 +58,7 @@ static void value(char *out,size_t cap,void *user) {
 #ifdef __ANDROID__
     snprintf(out,cap,"Read files/import");
 #else
-    snprintf(out,cap,"%s",atomic_load(&pending)?"Choosing...":choose_folder?"Choose folder":"Choose file");
+    snprintf(out,cap,"%s",atomic_load(&pending)?"Wait...":choose_folder?"Folder":"File");
 #endif
 }
 #ifdef __ANDROID__

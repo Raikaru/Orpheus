@@ -15,6 +15,7 @@
 #include "p4pc/battle_live.h"
 #include "p4gl_gl.h"
 #include "../platform/config/p4cfg.h"
+#include "p4pc/p3_widescreen.h"
 #if defined(P4_MOD_GAME_BINDINGS) && defined(P4_MOD_LUAU)
 #include "p4pc/mod_services.h"
 #endif
@@ -162,7 +163,8 @@ void p4gl_aspect_camera_begin(void *camera)
      * widens the leased view like any other. Restored in reverse at END. */
     if (p4_mod_camera_override) p4_mod_camera_view(camera, 1);
 #endif
-    if (sAspectWidth == 1.0f) return;
+    /* The 16:9 layout of Persona 3 (docs/p3/WIDESCREEN.md): the game builds a 16:9 view window itself (gAspectRatio, K_View_SetFov), the camera is not widened again */
+    if (sAspectWidth == 1.0f || p3ws_active()) return;
     if (sAspectDepth == P4_CAMERA_STACK) {
         fprintf(stderr, "p4gl: widescreen camera nesting exceeds device stack\n");
         abort();
@@ -187,7 +189,7 @@ void p4gl_aspect_camera_begin(void *camera)
 
 void p4gl_aspect_camera_end(void *camera)
 {
-    if (sAspectWidth != 1.0f) {
+    if (sAspectWidth != 1.0f && !p3ws_active()) {
         if (sAspectDepth == 0 || sAspectStack[sAspectDepth - 1].camera != camera) {
             fprintf(stderr, "p4gl: unbalanced widescreen camera update\n");
             abort();
@@ -291,7 +293,7 @@ float p4gl_camera_wide_scale(const void *camera)
     uint32_t frameBuffer;
     const P4RwRaster *raster;
 
-    if (camera == NULL || camera_projection(camera) != 1u) return 1.0f;
+    if (camera == NULL || camera_projection(camera) != 1u || p3ws_active()) return 1.0f;
     memcpy(&frameBuffer, (const uint8_t *)camera + P4_CAMERA_FRAMEBUFFER, sizeof frameBuffer);
     raster = P4_G2H(frameBuffer);
     if (raster != NULL && (raster->cType & 7u) == P4_RASTER_TYPE_CAMERATEXTURE) return 1.0f;

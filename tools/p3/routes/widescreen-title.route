@@ -1,0 +1,20 @@
+# Boot to the title with a picture of the opening movie (the first FMV), the "PRESS ANY BUTTON" title and the first title menu: the movie and title scenes of docs/p3/WIDESCREEN.md
+# "Scenes". No fixture needed. Run it with P4PC_ASPECT=16:9 (4:3 for the control) on a picture host (<picture-host>, P4PC_TURBO=1).
+wait title=5 timeout=3000
+sleep 20
+shot movie-a
+sleep 40
+shot movie-b
+sleep 40
+shot movie-c
+sleep 40
+shot movie-d
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+sleep 60
+shot title-press
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+sleep 30
+shot title-menu
+exit 0

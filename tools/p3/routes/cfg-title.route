@@ -1,0 +1,71 @@
+# cfgmenu1: the title's CONFIG with the PC rows (fixture w5-ui3slots, P4PC_SETTINGS_TEST=1 and a P4PC_CONFIG file): the list, a few rows changed, left with Circle, then opened again with Esc from the title's second list.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+press cross
+wait title=9 title_ready title_cursor=0 stable=3
+press down
+sleep 24
+wait title=9 title_cursor=1 stable=3
+press down
+sleep 24
+wait title=9 title_cursor=2 stable=3
+shot cfg-title-1-list
+sleep 3
+press cross
+wait task=H_ConfigMenuDraw timeout=900
+wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
+sleep 40
+shot cfg-title-2-top
+sleep 3
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+shot cfg-title-3-fullscreen
+sleep 3
+press down
+sleep 14
+press right
+sleep 40
+shot cfg-title-4-resolution
+sleep 3
+press down
+sleep 14
+press right
+sleep 24
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+shot cfg-title-5-end
+sleep 3
+press circle
+wait notask=H_ConfigMenuDraw timeout=900
+wait title=9 title_ready stable=3 timeout=900
+sleep 20
+shot cfg-title-6-left
+sleep 3
+key Escape
+wait task=H_ConfigMenuDraw timeout=3000
+wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
+sleep 40
+shot cfg-title-7-reopened
+sleep 3
+exit 0

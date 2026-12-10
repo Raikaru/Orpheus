@@ -247,6 +247,7 @@ static void pumpEvents(void)
 void p4_settings_pump(void)
 {
     pumpEvents();
+    p4_settings_service();
 #if defined(SDL_PLATFORM_ANDROID)
     extern void p4_android_pad_layout_pump(void);
     p4_android_pad_layout_pump();
@@ -1335,6 +1336,7 @@ void p4pc_pad_sdl_read(P4PadSnapshot *out)
                     ? axis > 16000 : axis < -16000 || axis > 16000;
             }
         }
+        held |= out->buttons != 0; /* a scripted press still held (autoPressRead above) keeps the fence: releasing it mid-press made one Cross two edges */
         if (!held && !(sSettingsActive && sSettingsActive())) sSettingsFence = 0;
         memset(out, 0, sizeof *out);
         out->lx = out->ly = out->rx = out->ry = 0x80;

@@ -19,7 +19,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 
 ## Download and play
 
-**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.2.1`):
+**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.3.0`):
 
 | File | For |
 |---|---|
@@ -33,6 +33,9 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 2. **Run `p3pc.exe`** (Linux: `./p3pc`). The first time it asks for your disc image, a plain `.iso` of your own Persona 3 FES (USA) disc, checks it and remembers where it is
    ([docs/bring_your_own_iso.md](docs/bring_your_own_iso.md) says how to make one). Keep the `.iso` where it is: the game reads its files from it on every run.
 3. **Play.** Keyboard: arrow keys or WASD, `Z` `X` `C` `V` for Cross, Circle, Triangle and Square, `Enter` for Start; a game controller works as well; `F11` toggles fullscreen.
+4. **Settings are in the game.** Press **Esc** or **F1** (on a controller, hold Select and Start for about half a second), or open the camp's System > Config or the title's CONFIG as usual: after the game's own
+   options come the PC ones (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Movie fit, Volume, the experimental 60 Hz mode, Import save, Controls to rebind keys and pad buttons, Support for a crash report). They are
+   drawn with the game's own fonts and saved to `orpheus.ini` ([what each row does and when it applies](docs/platform/settings.md#in-game-settings)).
 
 **With [RecompLauncher](https://recomplauncher.com):** the releases carry a `recomplauncher.json`, so the launcher installs and updates Orpheus, checks your disc image
 (Easy Setup), shows the main settings on the game's page, and keeps the settings, saves and logs in its own data folder for the game (`recompdata`). The game's own
@@ -68,6 +71,9 @@ What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3
   flip of every step, every state line, the end, no `TRAP` line, the audio's PCM hash). In real time on the phone the logo, the opening movie with its sound and the title run at 30 frames a second, and the touch pad draws and edits.
   A phone has not played further than that, and there is no controller test, thermal soak or second device ([docs/platform/android.md](docs/platform/android.md)).
 - **An experimental 60 Hz field mode** (off by default, below) lowers the lag between a stick press and the hero moving from about 56 ms to about 15 ms in the field.
+- **An in-game settings menu** (v0.3.0): the PC options are extra rows of the game's own System > Config and of the title's CONFIG, with the game's frame, cursor and fonts (read from your disc), opened with Esc, F1 or Select + Start.
+  The default game is unchanged: the proof matrix (95 routes on Linux, Windows i386 and Windows x64) ends identically with the menu in the build.
+- **An experimental 16:9 widescreen** (v0.3.0, off by default, below): the game laid out for a 16:9 picture the way the community PCSX2 widescreen patch does it, compared with the patched PCSX2 in a dozen scenes.
 
 Known gaps, stated plainly:
 
@@ -77,7 +83,8 @@ Known gaps, stated plainly:
   not in this repository (the Persona 4 decompilation's RenderWare units and a pinned Izanagi checkout; the release packages are built with them, [BUILDING.md](BUILDING.md)). 32 library
   functions have no Persona 3 twin and stay logged traps, and about 140 more were never translated (they stay traps too).
 - **Fidelity against the original has been checked mostly by game state and audio, and against retail frames on a few scenes**; the effect system's
-  output, widescreen and the higher resolutions were not compared systematically ([docs/platform/performance.md](docs/platform/performance.md)).
+  output and the higher resolutions were not compared systematically ([docs/platform/performance.md](docs/platform/performance.md)). **Widescreen** was compared with the patched PCSX2 in the field, the camp, the Velvet Room, the title and the opening movie only
+  (see "Experimental: 16:9 widescreen").
 - **Frame rate.** The game runs at its native 30 frames per second. The **60 Hz field mode is experimental and off by default**, and it covers the free roam only: menus, events and battles stay at 30 (see "Experimental: 60 Hz in the field").
 - **Platforms.** Linux (i386 build), Windows (i386 and x64) and Android (arm64-v8a, one phone). There is no macOS, iOS, 32-bit ARM or Android x86 build.
 - Most testing was done in "turbo" mode (the game's own frame limiter off) and headless; real-time play on desktop GPUs has had little testing.
@@ -96,6 +103,14 @@ Nothing is interpolated: the second update of each 1/30 s is a real update of th
 footstep sounds can shift by about a tick; the HUD is assumed to hold no per-update counter in a steady free roam, which was audited in the lounge, the dorm entrance and the Tartarus floors and found right after one fix, but a scene nobody audited can still show a glitch. Rates above 60 are not supported.
 At the default of 30 the game is **byte-identical** to a build without the option: the proof matrix (95 routes on Linux, Windows i386 and Windows x64) ends identically to the control. With the mode on, 84 of the 94 routes of the informational matrix still end as at 30; the other 10
 are scripts tuned to the 30 Hz tick phase (a fixed hold into a door, a fight that goes the other way because the hero arrived at another tick). [docs/p3/FRAMERATE.md](docs/p3/FRAMERATE.md) has the measurements, the design and the known limits; it has not been tried on Android.
+
+## Experimental: 16:9 widescreen
+
+Set **Picture shape** to 16:9 in the in-game Config (it takes effect after a restart; or `aspect = 16:9` under `[video]` in `orpheus.ini`, or `P4PC_ASPECT=16:9`) to play with the game laid out for a 16:9 picture. It follows the community **PCSX2 widescreen patch** for the US disc
+(by nemesis2000, devina, CeruleansBlue, Arapapa, The Calculator and Alexankitty; the patch is read as a specification only: Orpheus contains none of its code and does not ship it, [THIRD_PARTY.md](THIRD_PARTY.md)): the 3D view is wider and the interface layers that the patch
+treats are re-placed, the others are stretched as in the patched PCSX2. It is **experimental**: it was compared with the patched PCSX2 in the field (the lounge, the Tartarus entrance), the camp menu with its pages, the Velvet Room, the title and the opening movie, and **not** in battle,
+on the Tartarus floor select, the Shuffle Time panels and the Dark Hour clock, so some of those may look wrong. `4:3` is the default and is unchanged. `auto` uses 16:9 when the window is about that shape and keeps the older behaviour otherwise
+([docs/p3/WIDESCREEN.md](docs/p3/WIDESCREEN.md): the method, the proof, the known gaps).
 
 ## Requirements
 
@@ -124,7 +139,7 @@ variables, which win over the file. [docs/platform/settings.md](docs/platform/se
 | `video.fullscreen`, `video.width`, `video.height`, `video.vsync` / `P4PC_FULLSCREEN`, `P4PC_WINDOW_W`, `P4PC_WINDOW_H`, `P4PC_VSYNC` | window and presentation |
 | `video.resolution` / `P4PC_RESOLUTION` | render resolution: `native`, `native:N`, `scale:N` or `WxH` (**experimental** above the native 640x448) |
 | `video.framerate` / `P4PC_FRAMERATE` | `30` (default, the game's own rate); `60` is the **experimental** field mode above |
-| `video.aspect` / `P4PC_ASPECT` | `4:3` (default); `16:9` and `auto` are **experimental** (the interface layouts were made for Persona 4 and not checked for this game) |
+| `video.aspect` / `P4PC_ASPECT` | `4:3` (default); `16:9` is the **experimental** widescreen layout after the community PCSX2 patch (above; needs a restart); `auto` picks 16:9 for a window of about that shape and is experimental too |
 | `audio.volume`, `audio.latency` / `P4PC_VOLUME`, `P4PC_AUDIO_LATENCY` | sound |
 | `input.deadzone`, `input.kb.<button>` | pad dead zone and keyboard bindings |
 | `[updates] check` / `P4PC_UPDATE_CHECK` | `0` (default): the game never connects. `1` turns on the opt-in update check: at most one request a day to the project's GitHub releases page to see whether a newer release exists ([docs/platform/diagnostics.md](docs/platform/diagnostics.md)) |

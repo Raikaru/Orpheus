@@ -141,7 +141,7 @@
       "id": "aspect",
       "label": "Picture shape",
       "group": "Video",
-      "help": "4:3 is the original picture. 16:9 and Match the window are experimental: some of the interface may be misplaced.",
+      "help": "4:3 is the original picture. 16:9 is the experimental widescreen layout after the community PCSX2 patch (restart the game after changing it); some scenes (battle, the floor select) were not compared with it. Match the window uses 16:9 for a window of about that shape and is experimental too.",
       "choices": [
         {
           "label": "4:3",

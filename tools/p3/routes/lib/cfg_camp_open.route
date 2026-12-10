@@ -1,0 +1,12 @@
+# cfgmenu1: with a loaded field save (the 1/31 Dark Hour fixture), open the camp's System > Config by the long way (Triangle, System, Config) and put the cursor on its first row.
+include load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include w5_camp_open.route
+include w5_camp_root_to.route N=6
+wait tw=H_CampSystemMenuDraw:0:3 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+include w5_sys_to.route N=4
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 40
+spam up every=30 until tw=H_CampSystemMenuDraw:0x154:0 timeout=300
+sleep 20

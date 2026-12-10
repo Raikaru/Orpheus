@@ -203,7 +203,7 @@ The semitone and fine tables are `floor(32768 * 2^(n/12))` and
 `floor(32768 * 2^(n/1536))`, generated with integer roots by
 `tools/spu_pitch_table.py`. All 140 independently generated coefficients match
 the retail module's tables at `0x54c0`/`0x54d8`. The guest sequencer (including
-sounds requested by the game's native Config path) uses this Q12 conversion.
+the menu sounds the game's own Config page requests) uses this Q12 conversion.
 Tone pitch and live bend are added
 before the single table lookup; existing mixer pacing and rate-cap policy are
 unchanged. A zero pitch freezes source position without stopping the envelope.

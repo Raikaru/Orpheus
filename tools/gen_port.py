@@ -29,6 +29,8 @@ import tarfile
 from pathlib import Path, PurePosixPath
 import build_cache
 import p3_mirror
+sys.path.insert(0, str(Path(__file__).resolve().parent / "p3"))
+import p3_widescreen  # noqa: E402  (tools/p3/p3_widescreen.py: the 16:9 rows of docs/p3/WIDESCREEN.md)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -4303,6 +4305,8 @@ def generate_mirror(a):
     owned = contracts.run(port_owned_storage, decomp, stage, units)
     late = contracts.run(apply_mirror_fixes, stage, "mirror_fixes_late.txt", stage_name="apply_late_fixes")
     print(f"gen_port: mirror: applied {late} late fixes (config/mirror_fixes_late.txt: spellings the prototype passes produce)")
+    widescreen = contracts.run(p3_widescreen.apply, stage, stage_name="apply_widescreen_rows")
+    print(f"gen_port: mirror: applied {widescreen} 16:9 rows of the PCSX2 widescreen patch (config/widescreen_sites.tsv, tools/p3/p3_widescreen.py)")
     zero_init = contracts.run(apply_mirror_fixes, stage, "mirror_zero_init.txt", stage_name="apply_zero_init")
     print(f"gen_port: mirror: gave {zero_init} locals that are read before a write a zero initialiser (config/mirror_zero_init.txt, tools/p3/audit_uninit.py)")
     offset_checks, offset_files = contracts.run(portable_offset_asserts, stage)

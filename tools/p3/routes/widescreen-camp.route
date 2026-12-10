@@ -1,0 +1,109 @@
+# The camp (COMMAND) menu at 16:9 with a picture of every page: camp-menus.route with a `shot` after each page (docs/p3/WIDESCREEN.md "Scenes"). Run it with P4PC_ASPECT=16:9 on a picture host
+# (<picture-host>, P4PC_TURBO=1) from the fixture gf-p3v-15538-Save7-11-1, and with P4PC_ASPECT=4:3 for the control; ROUTE_PARAMS "LOAD=any".
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+sleep 60
+press triangle
+wait task=H_CampRootDraw timeout=900
+sleep 90
+log CAMP root
+shot camp-root
+press cross
+sleep 150
+log CAMP skill
+shot camp-skill
+press down
+sleep 30
+press cross
+sleep 120
+log CAMP skill-target
+shot camp-skill-target
+press cross
+sleep 120
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP item
+shot camp-item
+press cross
+sleep 120
+log CAMP item-target
+shot camp-item-target
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP persona
+shot camp-persona
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP persona-details
+shot camp-persona-details
+press cross
+sleep 150
+talk idle=40 until choice_ready timeout=500 else=noassign
+include lib/choice_to.route N=0
+press cross
+sleep 300
+label noassign
+log CAMP persona-assigned
+shot camp-persona-assigned
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP equip
+shot camp-equip
+press cross
+sleep 150
+log CAMP equip-slots
+shot camp-equip-slots
+press cross
+sleep 150
+log CAMP equip-weapons
+shot camp-equip-weapons
+press cross
+sleep 200
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP status
+shot camp-status
+press right
+sleep 40
+press left
+sleep 40
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP slink
+shot camp-slink
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP slink-detail
+shot camp-slink-detail
+include lib/camp_root.route
+press down
+sleep 30
+press cross
+sleep 150
+log CAMP system
+shot camp-system
+include lib/camp_root.route
+press circle
+wait control timeout=900
+log CAMP closed
+shot camp-closed
+exit 0

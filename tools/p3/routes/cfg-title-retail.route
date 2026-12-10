@@ -1,0 +1,21 @@
+# cfgmenu1: the title's CONFIG with the PC rows (fixture w5-ui3slots, P4PC_SETTINGS_TEST=1 and a P4PC_CONFIG file): the list, a few rows changed, left with Circle, then opened again with Esc from the title's second list.
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+spam start every=30 until title=17 timeout=3000
+wait title=17 title_ready title_cursor=0 stable=3
+press cross
+wait title=9 title_ready title_cursor=0 stable=3
+press down
+sleep 24
+wait title=9 title_cursor=1 stable=3
+press down
+sleep 24
+wait title=9 title_cursor=2 stable=3
+shot cfg-title-1-list
+press cross
+wait task=H_ConfigMenuDraw timeout=900
+wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
+sleep 40
+shot cfg-title-2-top
+exit 0

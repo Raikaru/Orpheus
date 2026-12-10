@@ -1,0 +1,27 @@
+# cfgmenu1: Esc opens the Config screen by the real path (Triangle, System, Config) from a field with control; Esc in it leaves the page; Esc again on the System list does nothing more.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+shot cfg-shortcut-1-field
+sleep 3
+key Escape
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=3000
+sleep 60
+shot cfg-shortcut-2-opened
+sleep 3
+key Escape
+wait tw=H_CampSystemMenuDraw:0:3 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+shot cfg-shortcut-3-system
+sleep 3
+press circle
+sleep 40
+press circle
+wait control timeout=900
+sleep 20
+key F1
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=3000
+sleep 60
+shot cfg-shortcut-4-opened-again
+sleep 3
+exit 0

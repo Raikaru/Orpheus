@@ -1,0 +1,5 @@
+# scratch: font / palette samples over the Config page
+include lib/cfg_camp_open.route
+shot cfg-font-test
+sleep 3
+exit 0

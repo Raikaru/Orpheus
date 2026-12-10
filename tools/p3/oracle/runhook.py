@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""runhook.py OUT [--timeout S] [--card TAR|DIR] -- p4hook args...   (retail P3 under p4hook: headless, below-normal, no console window)
+"""runhook.py OUT [--timeout S] [--card TAR|DIR] [--patches DIR] -- p4hook args...   (retail P3 under p4hook: headless, below-normal, no console window)
 
 Runs Izanagi's p4hook (the PCSX2 core with hooks; software GS, no window, no audio device) on the Persona 3 FES disc. Adds --bios, --out and the ISO. OUT must not exist (p4hook
 refuses to overwrite evidence); its siblings OUT.stderr.txt (the run log), OUT.data (private PCSX2 data dir) and OUT.card (the staged card) are made beside it.
 --card: a .tar (an Orpheus fixture: ./mc0/BASLUS-21621Save0/...) or a folder; staged into OUT.card with a PCSX2 folder-card superblock (made here: no binary file needed).
+--patches DIR: a folder of .pnach files (PCSX2HOOK_PATCHES: the hook turns EnablePatches on); tools/p3/oracle/ws_pnach.py makes the folder of the community widescreen patch (docs/p3/WIDESCREEN.md).
 
 Paths (hook, bios, iso, work dir) come from oracle_cfg.py (ORACLE_HOOK, ORACLE_BIOS, ORACLE_ISO, ORACLE_WORK or oracle.json). The command line is kept in OUT.cmd. Relative paths in the p4hook arguments (--state, --walk, --walk-save, --call-trace ...) are relative to the current directory.
 Importable: runhook.run(out, hook_args, card=None, timeout=1800) -> (returncode or 'timeout', wall seconds).
@@ -48,7 +49,7 @@ def stage_card(src, dst):
         f.write(superblock())
 
 
-def run(out, hook_args, card=None, timeout=1800):
+def run(out, hook_args, card=None, timeout=1800, patches=None):
     hook, bios, iso = oracle_cfg.get("hook"), oracle_cfg.get("bios"), oracle_cfg.get("iso")
     out = os.path.abspath(out)
     if os.path.exists(out):
@@ -67,6 +68,8 @@ def run(out, hook_args, card=None, timeout=1800):
         f.write(" ".join('"%s"' % c if " " in c else c for c in cmd) + "\n")
     flags = 0x00004000 | 0x08000000  # BELOW_NORMAL_PRIORITY_CLASS | CREATE_NO_WINDOW
     env = dict(os.environ, PCSX2HOOK_DATA_DIR=out + ".data", SDL_AUDIODRIVER="dummy")
+    if patches:
+        env["PCSX2HOOK_PATCHES"] = os.path.abspath(patches)
     t0 = time.time()
     with open(out + ".stderr.txt", "wb") as f:
         p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, creationflags=flags, cwd=os.getcwd(), env=env)
@@ -84,20 +87,22 @@ def main():
         print(__doc__)
         return 2
     out = a.pop(0)
-    timeout, card = 1800, None
+    timeout, card, patches = 1800, None, None
     while a and a[0] != "--":
         k = a.pop(0)
         if k == "--timeout":
             timeout = float(a.pop(0))
         elif k == "--card":
             card = a.pop(0)
+        elif k == "--patches":
+            patches = a.pop(0)
         else:
             print("unknown option", k)
             return 2
     if a and a[0] == "--":
         a.pop(0)
     try:
-        rc, wall = run(out, a, card, timeout)
+        rc, wall = run(out, a, card, timeout, patches)
     except FileExistsError as e:
         print("exists:", e)
         return 2

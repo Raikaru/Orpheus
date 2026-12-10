@@ -53,6 +53,10 @@ void p4_settings_android_keyboard_presence(int connected);
 int p4_settings_event(const SDL_Event *event);
 void p4_settings_pad(SDL_Gamepad *gamepad);
 void p4_settings_pump(void);
+/* Orpheus: the model (src/platform/config/p4settings.c). Called once at start: the SUPPORT list and the update check of a player run. */
+void p4settings_init(void);
+/* Called every pad read: serves a pending Esc / F1 / Select+Start request (starts the scripted path to the Config screen). */
+void p4_settings_service(void);
 /* Config owns temporary cursor/relative-mode state only while its task lives. */
 void p4_settings_cursor_begin(void);
 void p4_settings_cursor_end(void);

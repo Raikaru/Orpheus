@@ -1,0 +1,7 @@
+# The Tartarus Entrance on the Dark Hour of 4/22 (fixture tartarus-entrance-4-22): the field with the Dark Hour date HUD, the party's HP panels and the place label, with a picture
+# (docs/p3/WIDESCREEN.md "Scenes"). Run it with P4PC_ASPECT=16:9 (4:3 for the control) on a picture host (<picture-host>, P4PC_TURBO=1).
+include lib/load_slot1.route
+assert field=f032_002 control
+sleep 90
+shot entrance
+exit 0

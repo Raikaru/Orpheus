@@ -1,0 +1,19 @@
+# cfgmenu1: Esc on the title's PRESS ANY BUTTON screen opens CONFIG by the real path (Start, The Journey, the second list's CONFIG); Esc in it leaves it for the list; Esc again opens it again (fixture w5-ui3slots, P4PC_SETTINGS_TEST=1).
+wait title=5 timeout=3000
+spam start every=40 until title=8 timeout=4000
+wait title=8 stable=3
+shot cfg-title-esc-1-press-any-button
+sleep 3
+key Escape
+wait task=H_ConfigMenuDraw timeout=3000
+wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
+sleep 40
+shot cfg-title-esc-2-config
+sleep 3
+key Escape
+wait notask=H_ConfigMenuDraw timeout=900
+wait title=9 title_ready stable=3 timeout=900
+sleep 20
+shot cfg-title-esc-3-left
+sleep 3
+exit 0

@@ -92,7 +92,7 @@ const char *p4cfg_template(void)
            "# Internal rendering resolution: native (fitted output pixels), native:N (native, at most N times the original), WxH, or scale:N (1 to 8 times the original).\n"
            "# Left out (the default): native:3 on a computer, native:2 on a phone. Test and harness runs always draw at scale:1.\n"
            "# resolution = native:3\n"
-           "# 4:3: original picture; 16:9: wider horizontal view; auto: match the window without stretching the interface.\n"
+           "# 4:3: original picture; 16:9 (EXPERIMENTAL): the game laid out for a 16:9 frame, after the community PCSX2 widescreen patch (docs/p3/WIDESCREEN.md); auto: 16:9 on a 16:9 window, else the earlier wide camera with a centred 4:3 interface.\n"
            "aspect = 4:3\n"
            "# Movies only: bars keeps the original picture; zoom fills uniformly and crops centrally; stretch fills non-uniformly.\n"
            "movie_fit = bars\n"
@@ -417,6 +417,15 @@ void p4cfg_load(void)
         return;
     }
 #ifndef P4CFG_CONSOLE
+    if (over != NULL && over[0] != '\0' && getenv("P4PC_SETTINGS_TEST") != NULL) {
+        /* a test of the in-game settings (P4PC_SETTINGS_TEST=1) writes the file P4PC_CONFIG names: it is made when missing, so there is somewhere to save to */
+        f = p4_host_fopen(sPath, "wb");
+        if (f != NULL) {
+            fputs("# written by a settings test\n", f);
+            fclose(f);
+            return;
+        }
+    }
     if (over == NULL && p4cfg_player_run()) {
         /* the first run of a player: write the file (and use it), so the settings can be found */
         f = p4_host_fopen(sPath, "wb");

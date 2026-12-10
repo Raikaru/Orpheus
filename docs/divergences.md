@@ -67,13 +67,14 @@ Defaults differ between a player run and a test or harness run: gates and tests 
 
 - **PS2:** Every 3D camera has the fixed 4:3 view window.
 - **Port:** With video.aspect 16:9 or auto, every perspective RenderWare camera (field, battle and event/cutscene cameras alike; camera-texture targets excepted) gets a horizontally wider view window while the vertical view is kept (Hor+). The view matrix, clip planes and bounding box are rebuilt from the wider window, so RenderWare's own culling widens with it. The interface stays 4:3 in the centre. video.cutscene_fov=wide additionally zooms event cameras the way PCSX2's widescreen patch does (docs/platform/video_presentation.md); the default (matched) keeps the Hor+ view described above.
+- **Persona 3 (EXPERIMENTAL):** `16:9` (and `auto` on a 16:9 window) lays the game out for a 16:9 frame itself, after the community PCSX2 widescreen patch for SLUS-21621: the game builds a 16:9 view window (`gAspectRatio`, `K_View_SetFov`), its interface keeps the 640x448 coordinates stretched over the wide frame with the patch's x constants and 0.75 scales (source rows of `config/widescreen_sites.tsv`), and the renderer neither widens the camera nor applies a 4:3 layout rule. `auto` on any other shape keeps the Hor+ camera with the centred 4:3 interface. docs/p3/WIDESCREEN.md has the rows, the proof against the patched PCSX2 and the known gaps.
 - **Switch:** `video.aspect`, `P4PC_ASPECT`, `video.cutscene_fov`, `P4PC_CUTSCENE_FOV`
 - **Default:** 4:3 (no change)
-- **Game state:** no, presentation only
+- **Game state:** no, presentation only (the Persona 3 rows change positions and scales of drawn layers, never game logic: the New Game route ends at the same flip at 16:9 and at 4:3)
 - **How it shows:** More of the world visible at the left and right edges; anything the game culls by its own 4:3 test (NPC, sector or effect visibility decided in game code, not in RenderWare) can pop at the screen edge. That game-side culling has not been audited (PS2PortAudit R9).
 - **Status:** to-check (open: Audit game-side visibility decisions at 16:9, 21:9 and 32:9 (field sectors, NPCs, shadow/fog planes, dungeon walls).)
-- **Code:** [`src/render/p4gl_camera.c`](../src/render/p4gl_camera.c), [`src/render/p4gl_context.c`](../src/render/p4gl_context.c)
-- **Docs:** [`docs/platform/video_presentation.md`](platform/video_presentation.md), [`docs/renderer_port.md`](renderer_port.md)
+- **Code:** [`src/render/p4gl_camera.c`](../src/render/p4gl_camera.c), [`src/render/p4gl_context.c`](../src/render/p4gl_context.c), [`src/platform/config/p3_widescreen.c`](../src/platform/config/p3_widescreen.c), [`config/widescreen_sites.tsv`](../config/widescreen_sites.tsv)
+- **Docs:** [`docs/platform/video_presentation.md`](platform/video_presentation.md), [`docs/renderer_port.md`](renderer_port.md), [`docs/p3/WIDESCREEN.md`](p3/WIDESCREEN.md)
 
 ### DIV-VIDEO-MOVIE-FIT
 
@@ -285,14 +286,15 @@ Defaults differ between a player run and a test or harness run: gates and tests 
 
 **PC rows in the game's Config screen**
 
-- **PS2:** System > Config lists six options.
-- **Port:** The six retail options are unchanged; display, volume and dead-zone rows, a Controls sub-list, rows registered by mods and the stock confirmation row follow them. The title screen's Config opens the same list.
-- **Switch:** none (always)
+- **PS2:** System > Config lists seven options and CONFIRM.
+- **Port:** the seven retail options are unchanged; in a player run the PC rows (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Movie fit, Volume, the experimental 60 Hz field mode, Import save, Controls, SUPPORT) follow them
+  and CONFIRM stays last. The title screen's CONFIG opens the same list. Esc / F1 / Select + Start open it.
+- **Switch:** none (always in a player run); `P4PC_SETTINGS_RETAIL_ONLY=1` removes the rows; no test, gate or capture run has them (`P4PC_SETTINGS_TEST=1` asks for them)
 - **Default:** always present in a player run
-- **Game state:** no, presentation only
-- **How it shows:** A longer Config screen with native row bars.
+- **Game state:** no, presentation only (the retail flags are written exactly as before)
+- **How it shows:** a longer Config screen that scrolls eight rows at a time; the PC labels use the game's big bold font in the retail label colours (the retail labels are sprites)
 - **Status:** accepted
-- **Code:** [`src/platform/config/p4settings.c`](https://github.com/Raikaru/Izanagi/blob/main/src/platform/config/p4settings.c), [`src/platform/config/p4settings_native.c`](https://github.com/Raikaru/Izanagi/blob/main/src/platform/config/p4settings_native.c), [`src/platform/config/native_rows_native.c`](https://github.com/Raikaru/Izanagi/blob/main/src/platform/config/native_rows_native.c)
+- **Code:** [`src/platform/config/p4settings.c`](../src/platform/config/p4settings.c), [`overrides/00155830.c`](../overrides/00155830.c), [`include/p4pc/cfgmenu.h`](../include/p4pc/cfgmenu.h)
 - **Docs:** [`docs/platform/settings.md`](platform/settings.md)
 
 ## Movies

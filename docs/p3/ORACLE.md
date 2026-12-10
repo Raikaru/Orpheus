@@ -45,6 +45,7 @@ the TTY comparer, the printf decoder, the tape writer, the differ on synthetic i
 | `gen_fields.py [--check]` | generates `fields.json` (below) |
 | `scenelist.py STATE` | the loaded scene's type-13 / 21 hit boxes and the hero's position, out of RAM (what a retail walk has to reach: the sign-in sheet `3405`, a door ...) |
 | `dayloop.py retail\|route\|compare` | the day-loop driver (below) |
+| `ws_pnach.py`, `shotcmp.py` | the widescreen reference (docs/p3/WIDESCREEN.md): `ws_pnach.py OUTDIR` fetches the community PCSX2 widescreen patch for SLUS-21621 (never stored in the repository) and writes the folder `runhook.py --patches OUTDIR` takes (203 patches active in the log; the patch must be on from boot: a savestate of an unpatched run keeps its 4:3 camera); `shotcmp.py REF ORPHEUS OUT` compares a PCSX2 frame (p4hook `--gs-at` / `--timeline`: 640x480, the 640 columns stretched over the 16:9 frame) with an Orpheus 853x448 picture |
 | `walks/`, `routes/` | an earlier batch's retail walk files (waits on calendar words, `--walk-save`) and the matching Orpheus input scripts |
 | `rngstate.py`, `btl_state.py`, `btlretail.py`, `btlroute.py`, `btlcmp.py`, `rngcmp.py`, `rngpass1.py`, `hostsym.py`, `routes/fight-4-22-e*.route` | the RNG-aligned battle comparison: retail fights under p4hook, the port's `rngload` / `rngarm` / `rng rolls` steps, unit states and rolls compared turn by turn: see "RNG-aligned battle comparison" at the end |
 

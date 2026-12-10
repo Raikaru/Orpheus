@@ -57,7 +57,7 @@ Golden's VP9 movies on Android decode on the hardware decoder and are scaled on 
 `video.movie_fit` (`P4PC_MOVIE_FIT`) defaults to `bars`, preserving the original
 4:3 picture and the shorter movie's authored letterboxing. `zoom` uniformly
 covers the selected canvas with centred cropping; `stretch` fills it
-non-uniformly. Native Config's **Movie fit** row changes this policy live.
+non-uniformly. The Config **MOVIE FIT** row changes this policy live.
 The actual movie draw seam applies it without modifying decoded pixels, guest
 vertices, camera framing or movie clocks. Black pixels encoded in an SFD remain
 part of its picture; the renderer does not guess a content rectangle.

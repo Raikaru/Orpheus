@@ -1,0 +1,6 @@
+# The 1F Lounge of the dorm (fixture dorm-4-21-evening: 4/21 Evening, the field and its date HUD) with a picture: the field scene of docs/p3/WIDESCREEN.md "Scenes".
+# Run it with P4PC_ASPECT=16:9 (and 4:3 for the control) on a picture host (<picture-host>, P4PC_TURBO=1).
+include lib/load_slot1.route
+sleep 90
+shot lounge
+exit 0

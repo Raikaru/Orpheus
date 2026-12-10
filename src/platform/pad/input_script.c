@@ -42,8 +42,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <SDL3/SDL.h>
+
 #include "p4pc/guest.h"
 #include "p4pc/input_script.h"
+#include "p4pc/settings.h"
 #include "pad_sdl.h"
 
 extern uint32_t datGetFlag(int32_t bit);
@@ -131,7 +134,7 @@ typedef struct {
     int inv;               /* !COND: the condition is negated (any condition) */
 } Cond;
 
-enum { S_WAIT = 1, S_PRESS, S_HOLD, S_HOLDUNTIL, S_SPAM, S_SLEEP, S_TELEPORT, S_ASSERT, S_LOG, S_SHOT, S_EXIT, S_TALK, S_LABEL, S_GOTO, S_FOEHP, S_NAV, S_INC, S_DUMP, S_RNGLOAD, S_RNGLOG, S_RNG, S_RNGARM };
+enum { S_WAIT = 1, S_PRESS, S_HOLD, S_HOLDUNTIL, S_SPAM, S_SLEEP, S_TELEPORT, S_ASSERT, S_LOG, S_SHOT, S_EXIT, S_TALK, S_LABEL, S_GOTO, S_FOEHP, S_NAV, S_INC, S_DUMP, S_RNGLOAD, S_RNGLOG, S_RNG, S_RNGARM, S_KEY };
 
 #define MAX_CONDS 12
 typedef struct {
@@ -157,6 +160,9 @@ typedef struct {
 static Step *sSteps;
 static int sNSteps, sPc;
 static int sMode = -1;        /* -1 unknown, 0 off, 1 on */
+static int sMacro;            /* the running script is a macro of the port (p4pc_input_macro), started over whatever script there was */
+static struct { Step *steps; int nsteps, pc, done, mode; unsigned start; } sSaved;   /* the script a macro interrupted */
+static void macroEnd(void);
 static int sStepLog = 1, sStateLog;
 static int sTimeoutScale = 100;
 #define N_CTR 8
@@ -1151,6 +1157,17 @@ static void parseScript(const char *text)
                 die("line %d: shot NAME", line);
             }
             snprintf(st->text, sizeof st->text, "%s", tok[1]);
+        } else if (strcmp(tok[0], "key") == 0) {
+            /* key NAME: a keyboard key (SDL's scancode name: Escape, F1, Z, "Left Shift") pressed and released, as the settings test device (P4PC_SETTINGS_TEST=1): it reaches the
+             * settings code only, never the game's pad */
+            st->kind = S_KEY;
+            if (nt != 2) {
+                die("line %d: key NAME", line);
+            }
+            snprintf(st->text, sizeof st->text, "%s", tok[1]);
+            if (SDL_GetScancodeFromName(st->text) == SDL_SCANCODE_UNKNOWN) {
+                die("line %d: key %s: not an SDL scancode name", line, st->text);
+            }
         } else if (strcmp(tok[0], "label") == 0) {
             st->kind = S_LABEL;
             if (nt != 2) {
@@ -2170,6 +2187,12 @@ static void fail(const Step *st, const State *s, const char *why)
     int i;
     uint32_t last, from, seq;
 
+    if (sMacro) {
+        /* a macro the port started for the player (the Config shortcut) is a request the game may refuse: it is dropped, never fatal */
+        fprintf(stderr, "p4pc: the Config request was dropped (the game was not ready for it: %s: %s)\n", why, st->text);
+        sPc = sNSteps;
+        return;
+    }
     fprintf(stderr, "p4pc: INPUT_SCRIPT FAIL line %d (step %d): %s: %s\n", st->line, sPc, why, st->text);
     fprintf(stderr, "p4pc: INPUT_SCRIPT   state: ");
     describeState(stderr, s);
@@ -2738,6 +2761,27 @@ static void run(const State *s)
             sPc++;
             continue;
         }
+        case S_KEY: {
+            SDL_Event event;
+            const SDL_Scancode scancode = SDL_GetScancodeFromName(st->text);
+
+            if (getenv("P4PC_SETTINGS_TEST") == NULL) {
+                die("line %d: key %s needs P4PC_SETTINGS_TEST=1", st->line, st->text);
+            }
+            memset(&event, 0, sizeof event);
+            event.type = SDL_EVENT_KEY_DOWN;
+            event.key.which = P4_SETTINGS_TEST_DEVICE;
+            event.key.scancode = scancode;
+            event.key.key = SDL_GetKeyFromScancode(scancode, SDL_KMOD_NONE, false);
+            event.key.down = true;
+            SDL_PushEvent(&event);
+            event.type = SDL_EVENT_KEY_UP;
+            event.key.down = false;
+            SDL_PushEvent(&event);
+            stepOk(st, s, 0);
+            sPc++;
+            return;   /* the settings code reads the event at the next pad poll */
+        }
         case S_SHOT:
             doShot(st, s);
             stepOk(st, s, 0);
@@ -2755,6 +2799,10 @@ static void run(const State *s)
             sPc++;
         }
     }
+    if (sMacro && sPc >= sNSteps) {
+        macroEnd();
+        return;
+    }
     if (sPc >= sNSteps && !sDone) {
         sDone = 1;
         fprintf(stderr, "[input_script] DONE flip=%u (%u flips since the first step), %d steps\n", flip, flip - sStartFlip, sNSteps);
@@ -2766,6 +2814,59 @@ static void run(const State *s)
             sSteps[sPc].begun = 0;
             sDone = 0;
         }
+    }
+}
+
+/* ---- a macro: a short script of the port's own ----
+ * The Config shortcut (Esc / F1 / Select + Start, src/platform/config/p4settings.c) opens the game's own Config screen by pressing what a player would, when the game's memory says
+ * each press can be taken: the engine above already knows how to wait for the hero's control, the COMMAND menu and the title's lists. A macro takes the engine over for its
+ * steps (the script it interrupted, if any, is put back when it ends) and drops quietly when a step times out: a request the game's gates refuse is discarded, not forced. */
+static void macroEnd(void)
+{
+    free(sSteps);
+    sSteps = sSaved.steps;
+    sNSteps = sSaved.nsteps;
+    sPc = sSaved.pc;
+    sDone = sSaved.done;
+    sMode = sSaved.mode;
+    sStartFlip = sSaved.start;
+    sMacro = 0;
+    sHaveFlip = 0;
+    sOut = 0;
+}
+
+int p4pc_input_macro(const char *text)
+{
+    (void)p4pc_input_script_active();   /* settles sMode from the environment */
+    if (sMacro) {
+        return -1;
+    }
+    sSaved.steps = sSteps;
+    sSaved.nsteps = sNSteps;
+    sSaved.pc = sPc;
+    sSaved.done = sDone;
+    sSaved.mode = sMode;
+    sSaved.start = sStartFlip;
+    sSteps = NULL;
+    sNSteps = 0;
+    sPc = 0;
+    sDone = 0;
+    parseScript(text);
+    sMacro = 1;
+    sMode = 1;
+    sHaveFlip = 0;
+    return 0;
+}
+
+int p4pc_input_macro_running(void)
+{
+    return sMacro;
+}
+
+void p4pc_input_macro_cancel(void)
+{
+    if (sMacro) {
+        macroEnd();
     }
 }
 

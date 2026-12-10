@@ -15,6 +15,12 @@ int p4pc_input_script_active(void);
 uint16_t p4pc_input_script_buttons(uint32_t flip);
 /* A line the game printed (printf of the decomp: "procedure start <name>", dialogue and choice prints): `wait log=...` and `wait proc=...` see it. Any thread. */
 void p4pc_input_script_log_line(const char *line);
+/* A macro: a built-in script the port runs on its own over the same engine (the Config shortcut presses Triangle, moves the COMMAND menu to System and the System list to Config).
+ * It takes over from any script that is running and puts it back when it ends; a step that times out drops it quietly instead of failing the run. 0 when it started, -1 when
+ * another macro is running. The text is a script as INPUT-SCRIPTS.md describes it (no `include`). */
+int p4pc_input_macro(const char *text);
+int p4pc_input_macro_running(void);
+void p4pc_input_macro_cancel(void);
 /* The player-character collision controller update (p3_addr.c, p4pc_hero_log): records the hero's position and carries out `teleport`. */
 void p4pc_input_script_hero(unsigned id, float *pos);
 

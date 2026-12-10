@@ -1,0 +1,42 @@
+# lounge-4-21-to-tartarus-4-22.route with pictures of the conversation with Mitsuru (a bust, the message window and its choices) and of the Dark Hour transition (the clock) as 'Go to Tartarus tonight'
+# is chosen (docs/p3/WIDESCREEN.md "Scenes"). Run it with P4PC_ASPECT=16:9 (4:3 for the control) on a picture host (<picture-host>, P4PC_TURBO=1), fixture dorm-4-21-evening.
+include lib/load_slot1.route
+assert field=f007_002 control
+teleport -664 85 -2523 nudge=up post=3
+wait field=f007_003 control timeout=600
+teleport -297 3 596 nudge=down post=0
+wait prompt timeout=60 stable=1
+press cross
+talk until choice_ready timeout=800                      # "Will you go back to your room now?" Go back / Don't go back
+press cross
+talk until field=f007_001 timeout=800
+talk until choice_ready timeout=800                      # Late Night: "What will you do?" Sleep earlier / Study, then go to sleep
+shot sleep-menu
+press cross
+talk idle=60 until field=f007_002 control timeout=9000   # 4/22: the school day passes in cut-ins; control in the lounge, Evening
+shot lounge-4-22
+teleport 400 3 415 nudge=left post=3 press=cross
+talk until choice_ready timeout=900
+shot mitsuru-menu
+press down                                               # Go to Tartarus tonight
+wait choice_cursor=1
+press cross
+sleep 25
+shot dark-hour-1
+sleep 25
+shot dark-hour-2
+sleep 25
+shot dark-hour-3
+sleep 25
+shot dark-hour-4
+sleep 25
+shot dark-hour-5
+sleep 25
+shot dark-hour-6
+sleep 25
+shot dark-hour-7
+sleep 25
+shot dark-hour-8
+talk idle=60 until field=f032_002 control timeout=6000
+shot entrance-night
+exit 0

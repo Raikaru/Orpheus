@@ -32,6 +32,7 @@
 #include "p4pc/tables.h"
 #include "p4pc/battle_sim.h"
 #include "p4pc/p3_addr.h"
+#include "p4pc/p3_widescreen.h"
 
 /* RwPrimitiveType values used by the Im2D primitive entry points. */
 #define P4GL_PRIM_LINELIST 1
@@ -2062,6 +2063,10 @@ static int im2d_canvas(const P4Sky2Vertex *vertices, int32_t count, int width, i
     int layout = layout_force(sLayoutKey, sLayout);
     const uint32_t raster = p4gl_render_state(P4GL_RS_TEXTURERASTER);
     int clip = 0;
+
+    /* The 16:9 layout of Persona 3 (docs/p3/WIDESCREEN.md): the game lays its interface out for a 16:9 frame itself (the rows of config/widescreen_sites.tsv:
+     * x constants, 0.75 scales, a 16:9 view window), the 640x448 canvas covers the whole wide target as on the PS2 behind the patch, so no 4:3 layout rule applies. */
+    if (ratio != 1.0f && p3ws_active()) layout = P4GL_LAYOUT_FILL;
 
     if (width == 640 && height == 448 && sMovieFit >= P4CFG_MOVIE_ZOOM) {
         float left = vertices[0].x, right = left;

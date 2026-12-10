@@ -18,7 +18,10 @@ Environment overrides take precedence over the INI file.
   ([default resolution](#default-resolution)).
 - `video.aspect` / `P4PC_ASPECT`: default `4:3`; `16:9` gives a horizontal-plus camera
   view with an unstretched interface, and `auto` follows drawable aspect, including ultrawide.
-  Aspect and physical resolution are independent policies.
+  Aspect and physical resolution are independent policies. **Persona 3 (EXPERIMENTAL):** `16:9` lays the game out for a 16:9 frame itself, after the community PCSX2
+  widescreen patch (docs/p3/WIDESCREEN.md): a 16:9 view window built by the game, the 640x448 interface stretched over the wide frame with the patch's x constants and
+  0.75 scales, no renderer-side camera widening, no 4:3 layout rules; `auto` does the same on a 16:9 window and keeps the horizontal-plus camera with a centred 4:3
+  interface on any other shape. The layout rules and the horizontal-plus camera below are the Persona 4 port's.
 - `video.cutscene_fov` / `P4PC_CUTSCENE_FOV`: default `matched`; only matters with a wide `video.aspect`. Event scenes (cutscenes,
   the cameras of `MT_Scene_UpdateCameraResource`) were staged for a 4:3 frame: the game parks characters just outside it, and a
   wider camera shows them walking in place. `matched` frames those scenes as PCSX2's widescreen patch does (its "zoom fix"
@@ -36,8 +39,7 @@ Environment overrides take precedence over the INI file.
   at most 58 at a haze edge), and the whole-target copy and the full-screen blended draws read a fraction of the memory (the copy at 4x is 1/16 of the pixels). `scale:1` is unaffected (the copy is the frame itself). Recorded as a divergence from "scaled modes are the original picture at N times".
 - `video.movie_fit` / `P4PC_MOVIE_FIT`: default `bars`, retaining the original movie
   picture and bars. `zoom` fills the selected aspect uniformly with centred cropping
-  (top/bottom for a wider target); `stretch` fills non-uniformly. The native Config
-  **Movie fit** row applies immediately, independently of the camera/aspect setting.
+  (top/bottom for a wider target); `stretch` fills non-uniformly. The Config **MOVIE FIT** row applies immediately, independently of the camera/aspect setting.
 - `video.fit` / `P4PC_PRESENT_FIT`: desktop default `stretch`, mobile `4:3`.
   `4:3` adds bars; `integer` fits the largest whole multiple of 640x480 with bars.
 - `video.present` / `P4PC_PRESENT`: default `auto`. `blit` renders offscreen and fits to
@@ -114,8 +116,8 @@ picture is laid out as at native. Where the fitted picture is smaller than the c
 Test and harness runs keep `scale:1`, the baseline the gates measure. Any entry wins, an
 explicit `scale:1` included. The first-run INI leaves the key out (a comment names the
 default); an INI written by an earlier build still holds `resolution = scale:1`, which
-stays in force until the line is deleted. The Config **Resolution** row shows what is in
-effect and cycles `scale:1`..`scale:8`, `native:2`, `native`, then fixed sizes.
+stays in force until the line is deleted. The Config **RESOLUTION** row shows what is in
+effect (Up to 3x, Original, 2x, 3x, 4x, Match window) and cycles those; another value by hand shows as `scale:5` -> 5x, `1920x1080`.
 
 The caps come from measurements, with the render thread on, carry pacing, and the heavy
 areas of the game (North Shopping, class 2-2, castle floor, a battle). Real time is the

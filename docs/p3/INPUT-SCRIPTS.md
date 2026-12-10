@@ -73,6 +73,7 @@ talk [idle=N] hold=BTN until COND...                  walks that way while nothi
 COND... or COND...                                    (in any step with conditions) alternatives: the step holds when every condition of one group holds, e.g. `until field=f031_006 control or field=f007_002 control` (won the carriage / the Game Over loaded the save)
 wait|spam|talk|hold ... until COND... timeout=N else=LABEL     a timeout (or a false `assert COND else=LABEL`) jumps to LABEL instead of failing: a route that retries (a lost fight) or tries the next facing
 assert COND...      log TEXT      shot NAME      dump TAG      exit [CODE]
+key NAME            a keyboard key (SDL scancode name: Escape, F1, Z, "Left Shift") pressed and released as the settings TEST device: only with P4PC_SETTINGS_TEST=1, and only the settings code sees it (never the game's pad)
 rng KEY WORDS..     rngload [FILE]     rngarm     rnglog 0|1             DEV ONLY, the retail oracle's RNG alignment (below)
 ```
 
@@ -129,6 +130,12 @@ the lounge (done), Classroom 2-F after school (`lib/school_to_lounge.route`), th
 A Tartarus floor needs three things the scene gives: `teleport hit 3400` (the up stairs; the hero must have updated once in the new floor: `hold up 6`), `battle=command` / `battle=allout` in a fight and, to leave, the Access Point: a floor either has one (`access`, hit box 3401) or
 not; the fixed floors (Thebel 5F, `f051_004`) have a pad (hit box 3402 `fix_dungeon_warp_00`: `mode 1`, face its middle) that opens the **Terminal Point** list (`task=y_StratumParts_proc`; the cursor starts on the floor he stands on, `up` + Cross = the Entrance).
 **The facing of a `mode 1` hit box depends on the camera** (the d-pad direction that walks +z changes with the area camera: on Thebel 5F `up` before the guardian's fight, `right` after it), so `lib/forced_night.route` tries the four directions in turn with `else=`.
+
+## Macros: the Config shortcut
+
+The in-game settings (Esc / F1 / Select + Start, `docs/platform/settings.md`) open the game's own Config screen by pressing what a player would, with this engine: `p4pc_input_macro(text)` (`include/p4pc/input_script.h`)
+takes the engine over for a built-in script (`kOpenMacro` in `src/platform/config/p4settings.c`: Triangle, the COMMAND menu to System, System to Config; or the title's lists to CONFIG), puts the script it interrupted back when it
+ends, and **drops quietly** when a step times out (a request the game's gates refuse is discarded, never forced). A route can start one with `key Escape` under P4PC_SETTINGS_TEST=1 (`cfg-shortcut.route`).
 
 ## Routes (`tools/p3/routes/`, no game data)
 

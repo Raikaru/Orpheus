@@ -15,7 +15,7 @@ Repository-relative source paths in the pages identify the implementation owners
 - [Content packs](platform/content_packs.md): built-in content identity, original-only texture
   dumping, source lifetimes and asset-distribution restrictions.
 - [Input](platform/input.md): libpad packets, player bindings, request deadlines and isolation.
-- [Settings](platform/settings.md): INI precedence, persistence and the paused settings interface.
+- [Settings](platform/settings.md): INI precedence, every PC option and its key, persistence, the PC rows in the game's own Config screens.
 - [Video and presentation](platform/video_presentation.md): resolution, aspect, movie fitting and pacing.
 - [Saves and memory cards](platform/saves_memcard.md): libmc2, imports and save integrity.
 - [Playing and packages](platform/playing.md): disc selection, user paths and release contents.

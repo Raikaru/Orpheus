@@ -17,6 +17,7 @@
 #include "p4pc/settings.h"
 #include "p4pc/settings_native.h"
 #include "p4pc/ps2_libc.h"
+#include "p4pc/p3_widescreen.h"
 #include "p4gl.h"
 #include "p4gl_api.h"
 #include "p4gl_fence.h"
@@ -192,8 +193,11 @@ static void updateAspect(SDL_Window *window)
     } else if (mode == P4CFG_ASPECT_AUTO) {
         int w = 0, h = 0;
         if (!SDL_GetWindowSizeInPixels(window, &w, &h) || w <= 0 || h <= 0) return;
+        p3ws_decide_auto(w, h); /* once, at the first measure: 16:9 within 2 % lays the game out for 16:9 (docs/p3/WIDESCREEN.md) */
         aspect = (float)w / (float)h;
     }
+    /* The 16:9 layout is the game's own (the patch's rows): its frame is 16:9 whatever the window does later; the presenter fits it */
+    if (p3ws_active()) aspect = 16.0f / 9.0f;
     p4gl_aspect_set(mode == P4CFG_ASPECT_4_3 ? 1.0f : aspect * 0.75f);
 }
 
@@ -263,10 +267,10 @@ static int renderSize(SDL_Window *window, const P4CfgVideo *video, uint32_t *w, 
     return *w > 0 && *h > 0;
 }
 
-static void resolutionFormat(char *out, size_t capacity, void *unused)
+/* The resolution as the INI spells it (native:3, scale:2, 1920x1080). */
+static void resolutionValue(char *out, size_t capacity)
 {
     const P4CfgVideo *video = p4cfg_video();
-    (void)unused;
     if (video->resolution == P4CFG_RESOLUTION_NATIVE && video->nativeCap > 0) p4pc_ee_snprintf(out, capacity, "native:%d", video->nativeCap);
     else if (video->resolution == P4CFG_RESOLUTION_NATIVE) p4pc_ee_snprintf(out, capacity, "native");
     else if (video->resolution == P4CFG_RESOLUTION_EXPLICIT)
@@ -274,20 +278,40 @@ static void resolutionFormat(char *out, size_t capacity, void *unused)
     else p4pc_ee_snprintf(out, capacity, "scale:%d", video->scale);
 }
 
+/* The choices of a row, in the words of recomplauncher.json: the default first. */
+static const struct { const char *value, *label; } kResolutionChoices[] = {
+    {"native:3", "Up to 3x"}, {"scale:1", "Original"}, {"scale:2", "2x"}, {"scale:3", "3x"}, {"scale:4", "4x"}, {"native", "Match window"},
+};
+
+/* What the row shows: the choice's word, or for another value the same idea (scale:5 -> 5x, native:2 -> Up to 2x) or the value itself (1920x1080). */
+static void resolutionFormat(char *out, size_t capacity, void *unused)
+{
+    char value[48];
+    (void)unused;
+    resolutionValue(value, sizeof value);
+    for (size_t i = 0; i < sizeof kResolutionChoices / sizeof kResolutionChoices[0]; i++) {
+        if (strcmp(value, kResolutionChoices[i].value) == 0) {
+            p4pc_ee_snprintf(out, capacity, "%s", kResolutionChoices[i].label);
+            return;
+        }
+    }
+    if (strncmp(value, "scale:", 6) == 0) p4pc_ee_snprintf(out, capacity, "%sx", value + 6);
+    else if (strncmp(value, "native:", 7) == 0) p4pc_ee_snprintf(out, capacity, "Up to %sx", value + 7);
+    else p4pc_ee_snprintf(out, capacity, "%s", value);
+}
+
 static void resolutionAdjust(int direction, void *unused)
 {
-    static const char *const choices[] = {"scale:1", "scale:2", "scale:3", "scale:4",
-        "scale:5", "scale:6", "scale:7", "scale:8", "native:2", "native", "1366x768",
-        "1920x1080", "2560x1440", "3840x2160"};
-    const int count = (int)(sizeof choices / sizeof choices[0]);
+    const int count = (int)(sizeof kResolutionChoices / sizeof kResolutionChoices[0]);
     char current[48];
     P4CfgVideo candidate;
-    int selected = 0;
-    resolutionFormat(current, sizeof current, unused);
-    for (int i = 0; i < count; i++) if (strcmp(current, choices[i]) == 0) selected = i;
-    selected = (selected + (direction < 0 ? -1 : 1) + count) % count;
-    p4cfg_video_preview_resolution(choices[selected], &candidate);
-    if (applySettings(&candidate, choices[selected]) != 0)
+    int selected = -1;
+    (void)unused;
+    resolutionValue(current, sizeof current);
+    for (int i = 0; i < count; i++) if (strcmp(current, kResolutionChoices[i].value) == 0) selected = i;
+    selected = selected < 0 ? 0 : (selected + (direction < 0 ? -1 : 1) + count) % count; /* a value that is not a choice (1920x1080 by hand) goes to the first */
+    p4cfg_video_preview_resolution(kResolutionChoices[selected].value, &candidate);
+    if (applySettings(&candidate, kResolutionChoices[selected].value) != 0)
         p4_settings_message("Resolution unchanged: could not apply or save");
 }
 
@@ -296,14 +320,14 @@ static void registerResolutionSetting(void)
     static int registered;
     static const P4SettingsEntry entry = {
         .label = "Resolution", .format = resolutionFormat, .adjust = resolutionAdjust,
-        .key = "video.resolution", .description = "Choose render size."
+        .key = "video.resolution", .description = "How sharp the picture is drawn."
     };
     if (!registered) registered = p4_settings_register(&entry) == 0;
 }
 
 static void aspectFormat(char *out, size_t size, void *unused)
 {
-    static const char *const names[] = {"4:3", "16:9", "auto"};
+    static const char *const names[] = {"4:3", "16:9", "Auto"};
     (void)unused;
     snprintf(out, size, "%s", names[p4cfg_video()->aspect]);
 }
@@ -323,8 +347,8 @@ static void registerAspectSetting(void)
 {
     static int registered;
     static const P4SettingsEntry entry = {
-        .label = "Aspect ratio", .format = aspectFormat, .adjust = aspectAdjust,
-        .restart = 1, .key = "video.aspect", .description = "Choose field/battle framing."
+        .label = "Picture shape", .format = aspectFormat, .adjust = aspectAdjust,
+        .restart = 1, .key = "video.aspect", .description = "16:9 and Auto are experimental."
     };
     if (!registered) {
         registered = p4_settings_register(&entry) == 0;
@@ -333,7 +357,7 @@ static void registerAspectSetting(void)
 
 static void movieFitFormat(char *out, size_t size, void *unused)
 {
-    static const char *const names[] = {"bars", "zoom", "stretch"};
+    static const char *const names[] = {"Bars", "Zoom", "Stretch"};
     (void)unused;
     snprintf(out, size, "%s", names[p4cfg_video()->movieFit]);
 }
@@ -353,7 +377,7 @@ static void registerMovieFitSetting(void)
     static int registered;
     static const P4SettingsEntry entry = {
         .label = "Movie fit", .format = movieFitFormat, .adjust = movieFitAdjust,
-        .key = "video.movie_fit", .description = "Movie picture: bars, zoom or stretch."
+        .key = "video.movie_fit", .description = "How movies fill the picture."
     };
     if (!registered)
         registered = p4_settings_register(&entry) == 0;

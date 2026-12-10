@@ -18,8 +18,10 @@ add_library(p3port OBJECT
   src/platform/ps2_dma.c
   # configuration, diagnostics, input
   src/platform/config/p4cfg.c
+  src/platform/config/p3_widescreen.c
   src/platform/config/p4iso.c
   src/platform/config/game_profile.c
+  src/platform/config/p4settings.c
   src/platform/diag/p4diag.c
   src/platform/diag/p4latency.c
   src/platform/diag/p4latency_install.c

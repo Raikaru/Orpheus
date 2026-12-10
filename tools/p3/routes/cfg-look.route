@@ -1,0 +1,35 @@
+# cfgmenu1 (scratch): the retail Config page of the camp's System menu, pictures.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+shot field
+include lib/w5_camp_open.route
+shot camp-root
+include lib/w5_camp_root_to.route N=6
+wait task=H_CampSystemMenuDraw timeout=900
+wait tw=H_CampSystemMenuDraw:0:3 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 20
+shot system
+include lib/w5_sys_to.route N=4
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 40
+shot config0
+press down
+sleep 14
+press down
+sleep 14
+press left
+sleep 14
+shot config2
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 20
+shot config7
+exit 0

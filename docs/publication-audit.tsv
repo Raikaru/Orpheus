@@ -6527,3 +6527,39 @@ tools/zig_build_step.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product cod
 tools/zig_link_map.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
 tools/zig_runtime_gates.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
 tools/zig_tool_tests.py	izanagi	b2	public	0		Izanagi (MIT) Persona 4 product code or tooling that the P3 build and the docs do not use	remove
+LICENSES/LicenseRef-sky2hook-permission.txt	orpheus	b3	public	0		licence text	keep what applies
+LICENSES/MIT-Izanagi.txt	orpheus	b3	public	0		licence text	keep what applies
+LICENSES/MIT.txt	orpheus	b3	public	0		licence text	keep what applies
+config/widescreen_sites.tsv	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+docs/p3/README.md	orpheus	a	neither	0		written for Orpheus	keep
+docs/p3/WIDESCREEN-ROWS.tsv	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+docs/p3/WIDESCREEN.md	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+include/p4pc/cfgmenu.h	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+include/p4pc/p3_widescreen.h	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+overrides/00155830.c	orpheus	b4	public	0		decompiled replacement for a retail function (reconstruction): the decomp's Config draw function with the PC rows	keep as a reconstruction (NOTICE)
+recomplauncher.json	orpheus	a	neither	0		written for Orpheus (RecompLauncher's setup file)	keep
+src/platform/config/p3_widescreen.c	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+src/platform/config/p4settings.c	izanagi-modified	b2	neither	0		Izanagi (MIT) src/platform/config/p4settings.c, adapted: the registry, the binding capture and the video queue; the list, the views and the bridge to Persona 3's Config screen are new	keep with credit (MIT, Izanagi contributors)
+tools/p3/oracle/shotcmp.py	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/oracle/ws_pnach.py	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/p3_widescreen.py	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/remote/hosts.example.sh	orpheus	a	neither	0		written for Orpheus	keep
+tools/p3/routes/cfg-camp.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-controls.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-fonttest.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-look.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-shortcut.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-support.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-title-esc.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-title-retail.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/cfg-title.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/lib/cfg_camp_open.route	orpheus	a	neither	0		written for Orpheus (the in-game settings menu)	keep
+tools/p3/routes/widescreen-battle.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-camp.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-camp2.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-camp3.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-camp4.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-clock.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-entrance.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-lounge.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+tools/p3/routes/widescreen-title.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
