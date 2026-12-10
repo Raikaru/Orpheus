@@ -38,6 +38,16 @@ The Windows executables can equally be built natively on a Windows PC (Git Bash,
 the v0.1.0 Windows packages were. Either way the inputs, the commits and `P4PC_BUILD_ID` / `P4PC_BUILD_VERSION` are the same, and **the build id must be the release's: a build directory that was configured for an
 earlier commit keeps its old id until CMake is re-run** (check `p3pc --version` on the result: it prints the release and the first 12 hex of the commit).
 
+**A clean build** (v0.2.0; v0.1.0's builds were incremental) is a fresh clone of the public repository and of the two inputs (`git archive` of the pins into directories), a **fresh build directory per target, and no compiler cache**
+(the container recipe of the maintainers' `rbuild-remote.sh` without the `ccache` launcher: sources at `/orpheus/src`, the inputs read-only at `/orpheus/p4pin` and `/orpheus/izroot`, the build at `/orpheus/build`, `SOURCE_DATE_EPOCH=0`,
+`P4PC_BUILD_VERSION=<the release>` and `P4PC_CHECK_SHA=<the commit>` in the environment, `ninja -j4`), one build at a time on the host; the clone is mounted read-write (the Android Gradle step writes under `android/`). Times at `-j4` on an 8-core host shared with other jobs:
+Windows x64 18 minutes, Linux 8.5, Windows i386 8, Android 17. Check `p3pc --version` on each result: it must say the release and the first 12 hex of the commit, and not `-dirty`.
+
+**Prove that the public inputs build what the maintainers' pinned ones do** (a sync that did not move a pin repeats it on the final tree): build the same tree once more **without its `.git`** (a copy made with `tar --exclude=.git`: the build id is then `unknown`, as in the maintainers'
+pre-push guard, whose hosts have no `.git` either) with the public inputs, and compare it with the executable the guard built from the same code with the private pins. A Linux build records an MD5 of every source file in its DWARF and a GNU build id, so a scrubbed
+comment changes the file but not the code: compare after `llvm-objcopy --strip-debug --remove-section .note.gnu.build-id` (the loaded sections `.text .rodata .data` are identical before it too). The Windows executables carry no such debug info and compare whole.
+v0.2.0: the Linux executable of the public inputs and the guard's are byte-identical after that.
+
 The Windows packages take the four DLLs (`SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll`) from the prefix that `ci/win32/build_deps.sh` made (SDL3 3.2.10, FFmpeg 7.1.1 with the LGPL-only
 configuration and `ci/ffmpeg-7.1.1-hca-window-alignment.patch`): `/opt/p4win32` and `/opt/p4win64` in the image, `tools/p3/win/setup.sh`'s `p4win32` / `p4win64` on a Windows PC. Record their sha256 in the notes.
 
@@ -69,7 +79,8 @@ The fourth package of a release, built in the `p4pc-android` image (SDK 34, NDK 
    the native libraries' alignment). The key is `~/.orpheus-android/orpheus-release.jks` with its password file beside it (`android_sign.py --create-key` made them: alias `orpheus`, RSA 4096, 100 years); `ORPHEUS_ANDROID_KEYSTORE`,
    `ORPHEUS_ANDROID_KEYPASS_FILE` and `ORPHEUS_APKSIGNER` (the image's `apksigner.jar`, copied out with `podman cp`) name the inputs. **Back the key and its password up outside the PC**: a release signed with another key cannot update
    an installed one and the key cannot be recovered. Record the signer certificate's SHA-256 in the notes.
-3. **Test the signed APK as a player would**, on a phone (nothing is tested in an emulator): `adb install` it (application id `io.github.raikaru.orpheus`, separate from the debug build's `.debug`), and run the two smoke routes from it
+3. **Test the signed APK as a player would**, on a phone (nothing is tested in an emulator; v0.2.0 on the Galaxy S20+ took about 6 minutes of the phone: `install` 15 s, `push-iso` of the 4.6 GB image 112 s, `run ng` 43 s, `run visit` 11 s, a minute of `live`, then `uninstall` and removal of the app's media folder, which leaves the lab phone as it was found;
+   compare each run with a desktop run of the same package through `tools/p3/android_compare.py`, which checks the steps, every flip, every state line, the end and the audio hash). `adb install` it (application id `io.github.raikaru.orpheus`, separate from the debug build's `.debug`), and run the two smoke routes from it
    (`tools/p3/android_run.py install` and `run --route ...`, [android.md](platform/android.md) "Testing"): they must give the desktop packages' numbers. The release build has no `.debug` suffix and no debuggable flag. The phone is a shared lab
    phone: `android_run.py` holds its lock for one command at a time; remove the disc image and the release app from it when done.
 4. **Publish** the APK next to the zips with its SHA-256 in `SHA256SUMS.txt`. The notes say arm64-v8a, Android 7.0 (API 24) or newer, and which devices it has run on (one: a Galaxy S20+).
@@ -89,6 +100,10 @@ On a machine or container without the build setup: unzip each package into an em
   with `AttachConsole` unless stdout / stderr are redirected; started from Explorer it stays silent), and into a file with `> out.txt 2>&1` as before: test both.
 - **The experimental 60 Hz field mode** (from v0.2.0): the same package with `P4PC_FRAMERATE=60` runs `fps-walk2.route` (the 1F lounge, 15 continuous holds; fixture `gf-p3v-15538-Save7-11-1` of the maintainers' saves, `lib/load_slot1_any.route`) and must end as at 30 (both
   end at flip 1,718 in the maintainers' runs, the final hero position within a unit of the 30 Hz run's), with `p4pc dt: on` lines in the log. At the default the two smoke routes' numbers above are the check.
+- **Hero positions at 30 against 60** (`P4PC_DT_HERO=1` prints `[dthero flip=N x y z]` with `%.2f`): the Windows and the Linux C libraries round the second decimal differently (about 6 % of the ticks differ by 0.01 between the two; the 30 Hz and 60 Hz runs of one target
+  agree with each other the same way on all three). Compare the flips, the audio hashes and the final position (within 0.3 units of the 30 Hz run's: 0.25 in v0.2.0), not the digits across targets.
+- **The Windows command line, without a window:** start the exe with no standard handles from a process that has a console (`CreateProcess` with `STARTF_USESTDHANDLES` and NULL handles: what a GUI-subsystem program gets when it is typed into a terminal) and read that console's
+  screen buffer back (`ReadConsoleOutputCharacter`); then again with stdout and stderr redirected to a file, where nothing may reach the console. v0.1.0 prints nothing in the first case, v0.2.0 prints the text.
 - A visible window is **not** part of the routine test: it opens on a person's desktop. If one is wanted, ask the machine's owner first, use the same soft stop as `lrun.sh`, and keep it short. The first-run
   flow (the file dialog for the disc image) cannot be scripted; a maintainer does it once by hand on a Windows PC they own.
 - Read QUICKSTART.txt against what you saw: the data folder, the log, importing a save (`--import-save`), the settings keys.
