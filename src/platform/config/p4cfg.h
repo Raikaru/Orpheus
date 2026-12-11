@@ -77,7 +77,7 @@ typedef struct {
     int renderWidth, renderHeight; /* physical target dimensions for WxH */
     int fit;           /* the picture in the window: P4CFG_FIT_* */
     int aspect;        /* P4CFG_ASPECT_*: projection and layout, independent of presentation fit */
-    int movieFit;      /* P4CFG_MOVIE_*: movie-only fit, applied immediately */
+    int movieFit;      /* P4CFG_MOVIE_*: movie-only fit; read, but nothing in Persona 3 acts on it (docs/p3/WIDESCREEN.md): no Config row, no template line */
     int cutsceneFov;   /* video.cutscene_fov: 1 matched (default), 0 wide: event cameras zoom as PCSX2's widescreen patch does (p4gl_scene_fov) */
     int blit;
     int feedbackNative; /* video.feedback: 1 (native, the default) keeps the frame-feedback copy (the afterimage) at the native sample grid at an enhanced resolution; 0 (full): the target's size */

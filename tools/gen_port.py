@@ -1047,7 +1047,9 @@ _STRUCT_TAG_RE = re.compile(r"\bstruct\s+([A-Za-z_]\w*)")
 
 def forward_declare_prototype_structs(mirror):
     inserted, files = 0, 0
-    for path in sorted((mirror / "src").rglob("*.c")):
+    # the units and the decomp's own headers: gate 584's headers declare `void psStatusSetPreview(KwlnTask*, struct DatPersonaWork*, struct FclCombineResult*);` (twice in one header)
+    # with tags no earlier line declares, which MWCC accepts and clang reads as two prototype-scope tags: "conflicting types for 'psStatusSetPreview'"
+    for path in sorted((mirror / "src").rglob("*.c")) + sorted((mirror / "include").rglob("*.h")):
         text = path.read_text(encoding="utf-8", errors="surrogateescape")
         if "struct" not in text:
             continue
@@ -3944,6 +3946,21 @@ def task_create_returns(mirror):
     return len(changed), nfiles
 
 
+def read_named_statics_placed():
+    """the names config/port_symbols_named_statics.txt marks `placed` (tools/p3/commented_statics.py checks the file against the decomp)"""
+    path = ROOT / "config" / "port_symbols_named_statics.txt"
+    names = []
+    for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines() if path.is_file() else [], 1):
+        parts = raw.split("#", 1)[0].split()
+        if not parts:
+            continue
+        if len(parts) != 2 or parts[1] not in ("placed", "local"):
+            die(f"{path}:{n}: expected `name placed|local`, got {raw.strip()!r}")
+        if parts[1] == "placed":
+            names.append(parts[0])
+    return names
+
+
 def check_commented_statics(decomp):
     """config/port_symbols_statics.txt is generated from the decomp's `static T sName; // 007ce160` lines (tools/p3/commented_statics.py) and nothing else reads
     the decomp's own comments: a static the decomp renames or adds (a gate's renames, a new file-local variable with its retail address) that the file does not
@@ -3952,7 +3969,7 @@ def check_commented_statics(decomp):
     script = ROOT / "tools" / "p3" / "commented_statics.py"
     r = subprocess.run([sys.executable, str(script), "--check", "--decomp", str(decomp)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
-        die("config/port_symbols_statics.txt does not match the decomp:\n" + (r.stdout + r.stderr).rstrip())
+        die("config/port_symbols_statics.txt / config/port_symbols_named_statics.txt do not match the decomp:\n" + (r.stdout + r.stderr).rstrip())
     print("gen_port: mirror: " + r.stdout.strip())
 
 
@@ -4251,7 +4268,11 @@ def generate_mirror(a):
     print(f"gen_port: mirror: made {ext} definitions of retail-addressed names extern in {ext_files} files")
     named_data = {n: a for n, (a, k) in read_symbols(decomp).items() if k == "data" and 0x5A2000 <= a < 0x9ACC80}
     placed_data = {n: a for n, (a, k) in read_port_symbols().items() if k == "data" and n not in named_data and 0x5A2000 <= a < 0x9ACC80}
-    placed_statics = contracts.run(p3_mirror.globalize_placed_statics, stage, placed_data)
+    # a file-local static that the decomp's own symbol lists name (`static T sName; // DAT_007ce5ac` and `sName = 0x007ce5ac;` in symbols_recovered.txt: gate 584 named
+    # seven that were placeholder-named) is one object with the retail word when config/port_symbols_named_statics.txt says `placed`: the definition is made global here and
+    # extern by externalize_named_data (a static is skipped there), the tables step places the name. check_commented_statics fails when that file is not complete.
+    named_placed = {n: named_data[n] for n in read_named_statics_placed() if n in named_data}
+    placed_statics = contracts.run(p3_mirror.globalize_placed_statics, stage, {**named_placed, **placed_data})
     print(f"gen_port: mirror: made {placed_statics} file-local definitions of port-placed retail data global")
     named_data.update(placed_data)
     named, named_files = contracts.run(p3_mirror.externalize_named_data, stage, named_data)

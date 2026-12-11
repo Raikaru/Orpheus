@@ -287,7 +287,7 @@ static void p3cfgPlainText(const char* text, f32 x, f32 y, CampMenuDrawItem* ite
 /* A blank value plate (retail's own plate sprite has ON and OFF drawn in it): the plate's colour, 117 x 30 pixels at the row. */
 static void p3cfgPlate(CampMenuDrawItem* item, f32 y)
 {
-    func_00113a30(item->scale, (0xff - item->alpha) | 0x0e8aea00u, item->x + 1.0f, y + 1.0f, 117, 30);
+    H_Maestro_DrawFilledRect(item->scale, (0xff - item->alpha) | 0x0e8aea00u, item->x + 1.0f, y + 1.0f, 117, 30);
 }
 
 /* Help line: up to three lines of 35 characters, broken at a space (the bar left of "Change which setting?" is about 335 pixels). */
@@ -305,7 +305,7 @@ static void p3cfgHelpText(const char* help, f32 x, f32 y, CampMenuDrawItem* item
     lines = length > 70 ? 3 : length > 35 ? 2 : 1;
     if (length > 0) {
         /* the plate under the text, in the retail help plate's colour */
-        func_00113a30(item->scale, (0xff - item->alpha) | 0x3a9bf600u, x - 7.0f, y + 3.0f, 342, 5 + lines * 16);
+        H_Maestro_DrawFilledRect(item->scale, (0xff - item->alpha) | 0x3a9bf600u, x - 7.0f, y + 3.0f, 342, 5 + lines * 16);
     }
     for (row = 0; row < 3 && length > 0; row++) {
         cut = length;
@@ -354,7 +354,7 @@ static s32 p3cfgDrawRecord(CampMenuDrawItem* item, MaestroBlobNode** resources, 
     case 3:
         slot = sP3Cfg.cursor - sP3Cfg.top;
         if (slot >= 0 && slot < P3CFG_SLOTS && p3cfgRowClass(sP3Cfg.cursor, &pcIndex) >= 0) {
-            func_001159f0(NULL, resources[0], 0x99, item->x, item->y + (f32)(slot * P3CFG_PITCH), item->alpha, item->scale);
+            campD8DrawSprite(NULL, resources[0], 0x99, item->x, item->y + (f32)(slot * P3CFG_PITCH), item->alpha, item->scale);
         }
         return 1;
     case 4:
@@ -362,10 +362,10 @@ static s32 p3cfgDrawRecord(CampMenuDrawItem* item, MaestroBlobNode** resources, 
             row = sP3Cfg.top + slot;
             klass = p3cfgRowClass(row, &pcIndex);
             if (klass == 0) {
-                func_001159f0(NULL, resources[0], row == 2 && optionValues[1] == 0 ? 0x9b : 0x9a, item->x, item->y + (f32)(slot * P3CFG_PITCH), item->alpha, item->scale);
+                campD8DrawSprite(NULL, resources[0], row == 2 && optionValues[1] == 0 ? 0x9b : 0x9a, item->x, item->y + (f32)(slot * P3CFG_PITCH), item->alpha, item->scale);
             } else if (klass == 1 && p3cfg_row(pcIndex, &pc) == 0) {
                 if (pc.kind == P3CFG_ROW_TOGGLE) {
-                    func_001159f0(NULL, resources[0], 0x9a, item->x, item->y + (f32)(slot * P3CFG_PITCH), item->alpha, item->scale);
+                    campD8DrawSprite(NULL, resources[0], 0x9a, item->x, item->y + (f32)(slot * P3CFG_PITCH), item->alpha, item->scale);
                 } else if (pc.value[0] != '\0') {
                     p3cfgPlate(item, item->y + (f32)(slot * P3CFG_PITCH));
                 }
@@ -382,24 +382,24 @@ static s32 p3cfgDrawRecord(CampMenuDrawItem* item, MaestroBlobNode** resources, 
             if (klass == 0) {
                 if (row != 2 || optionValues[1] != 0) {
                     if (optionValues[row] == 1) {
-                        func_001159f0(NULL, resources[0], 0x9c, item->x, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], 0x9c, item->x, y, item->alpha, item->scale);
                     } else {
-                        func_001159f0(NULL, resources[0], 0x9d, 432.0f + item->x - 388.0f, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], 0x9d, 432.0f + item->x - 388.0f, y, item->alpha, item->scale);
                     }
                 }
             } else if (klass == 2) {
-                func_001159f0(NULL, resources[0], selected ? 0xa6 : 0xa5, item->x, y, item->alpha, item->scale);
+                campD8DrawSprite(NULL, resources[0], selected ? 0xa6 : 0xa5, item->x, y, item->alpha, item->scale);
             } else if (klass == 1 && p3cfg_row(pcIndex, &pc) == 0) {
                 if (pc.kind == P3CFG_ROW_TOGGLE) {
                     if (pc.on != 0) {
-                        func_001159f0(NULL, resources[0], 0x9c, item->x, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], 0x9c, item->x, y, item->alpha, item->scale);
                     } else {
-                        func_001159f0(NULL, resources[0], 0x9d, 432.0f + item->x - 388.0f, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], 0x9d, 432.0f + item->x - 388.0f, y, item->alpha, item->scale);
                     }
                 } else if (pc.value[0] != '\0') {
                     p3cfgValueText(pc.value, item->x + 62.0f, y + 9.0f, item, 8);
                 } else if (pc.kind == P3CFG_ROW_ACTION || pc.kind == P3CFG_ROW_LINK) {
-                    func_001159f0(NULL, resources[0], selected ? 0xa6 : 0xa5, item->x, y, item->alpha, item->scale);
+                    campD8DrawSprite(NULL, resources[0], selected ? 0xa6 : 0xa5, item->x, y, item->alpha, item->scale);
                 }
             }
         }
@@ -417,20 +417,20 @@ static s32 p3cfgDrawRecord(CampMenuDrawItem* item, MaestroBlobNode** resources, 
             if (klass == 0 || klass == 2) {
                 if (selected) {
                     if (row == 5) {
-                        func_001159f0(NULL, resources[0], 0x95, item->x, y, item->alpha, item->scale);
-                        func_001159f0(NULL, resources[0], 0x96, 230.0f + item->x - 95.0f, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], 0x95, item->x, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], 0x96, 230.0f + item->x - 95.0f, y, item->alpha, item->scale);
                     } else if (row > 5) {
-                        func_001159f0(NULL, resources[0], row + 0x91, item->x, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], row + 0x91, item->x, y, item->alpha, item->scale);
                     } else {
-                        func_001159f0(NULL, resources[0], row + 0x90, item->x, y, item->alpha, item->scale);
+                        campD8DrawSprite(NULL, resources[0], row + 0x90, item->x, y, item->alpha, item->scale);
                     }
                 } else if (row == 5) {
-                    func_001159f0(NULL, resources[0], 0x8c, item->x, y, item->alpha, item->scale);
-                    func_001159f0(NULL, resources[0], 0x8d, 230.0f + item->x - 95.0f, y, item->alpha, item->scale);
+                    campD8DrawSprite(NULL, resources[0], 0x8c, item->x, y, item->alpha, item->scale);
+                    campD8DrawSprite(NULL, resources[0], 0x8d, 230.0f + item->x - 95.0f, y, item->alpha, item->scale);
                 } else if (row > 5) {
-                    func_001159f0(NULL, resources[0], row + 0x88, item->x, y, item->alpha, item->scale);
+                    campD8DrawSprite(NULL, resources[0], row + 0x88, item->x, y, item->alpha, item->scale);
                 } else {
-                    func_001159f0(NULL, resources[0], row + 0x87, item->x, y, item->alpha, item->scale);
+                    campD8DrawSprite(NULL, resources[0], row + 0x87, item->x, y, item->alpha, item->scale);
                 }
             } else if (klass == 1 && p3cfg_row(pcIndex, &pc) == 0) {
                 p3cfgBoldText(pc.label, item->x + 5.0f, y + 9.0f, item, (pc.flags & P3CFG_ROW_DISABLED) != 0 ? P3CFG_TINT_GRAY : selected ? P3CFG_TINT_LIT : P3CFG_TINT_LABEL, FRFONT_ALIGN_MIDDLE, 120, 17);
@@ -442,16 +442,16 @@ static s32 p3cfgDrawRecord(CampMenuDrawItem* item, MaestroBlobNode** resources, 
     }
     /* 99: the footer: the frame, the "change which setting" hint, the help of the row and the button hints */
     klass = p3cfgRowClass(sP3Cfg.cursor, &pcIndex);
-    func_001159f0(NULL, resources[1], 0, item->x, item->y, item->alpha, item->scale);
-    func_001159f0(NULL, resources[1], 0xd, 408.0f + item->x - 392.0f, item->y, item->alpha, item->scale);
+    campD8DrawSprite(NULL, resources[1], 0, item->x, item->y, item->alpha, item->scale);
+    campD8DrawSprite(NULL, resources[1], 0xd, 408.0f + item->x - 392.0f, item->y, item->alpha, item->scale);
     if (klass == 0 || klass == 2) {
-        func_001159f0(NULL, resources[1], (klass == 0 ? sP3Cfg.cursor : P3CFG_RETAIL_ROWS) + 0xf, 47.0f + item->x - 392.0f, item->y, item->alpha, item->scale);
+        campD8DrawSprite(NULL, resources[1], (klass == 0 ? sP3Cfg.cursor : P3CFG_RETAIL_ROWS) + 0xf, 47.0f + item->x - 392.0f, item->y, item->alpha, item->scale);
     } else if (klass == 1) {
         p3cfg_help(pcIndex, help, sizeof help);
         p3cfgHelpText(help, 55.0f + item->x - 392.0f, -2.0f + item->y, item);
     }
-    func_001159f0(NULL, gCampResources[12], 0, 102.0f + item->x, (f32)0x19f + item->y - (f32)0x181, item->alpha, item->scale);
-    func_001159f0(NULL, gCampResources[12], 1, (f32)0x231 + item->x - 392.0f, (f32)0x19f + item->y - (f32)0x181, item->alpha, item->scale);
+    campD8DrawSprite(NULL, gCampResources[12], 0, 102.0f + item->x, (f32)0x19f + item->y - (f32)0x181, item->alpha, item->scale);
+    campD8DrawSprite(NULL, gCampResources[12], 1, (f32)0x231 + item->x - 392.0f, (f32)0x19f + item->y - (f32)0x181, item->alpha, item->scale);
     return 1;
 }
 
@@ -489,15 +489,15 @@ void h_campSystemDrawConfigRecord(CampMenuDrawItem* item, MaestroBlobNode** reso
         s32 row;
 
         for (row = 0; row < 8; row++) {
-            func_001159f0(inheritedParent, resources[0], 0xe, item->x, item->y + (f32)(row * 33), item->alpha,
+            campD8DrawSprite(inheritedParent, resources[0], 0xe, item->x, item->y + (f32)(row * 33), item->alpha,
                           item->scale);
-            func_001159f0(inheritedParent, resources[0], 0xe, (f32)0x17b + item->x - 87.0f, item->y + (f32)(row * 33),
+            campD8DrawSprite(inheritedParent, resources[0], 0xe, (f32)0x17b + item->x - 87.0f, item->y + (f32)(row * 33),
                           item->alpha, item->scale);
         }
         break;
     }
     case 3:
-        func_001159f0(inheritedParent, resources[0], 0x99, item->x, item->y + (f32)(configRow * 33), item->alpha,
+        campD8DrawSprite(inheritedParent, resources[0], 0x99, item->x, item->y + (f32)(configRow * 33), item->alpha,
                       item->scale);
         break;
     case 4: {
@@ -506,14 +506,14 @@ void h_campSystemDrawConfigRecord(CampMenuDrawItem* item, MaestroBlobNode** reso
         for (row = 0; row < 7; row++) {
             if (row == 2) {
                 if (optionValues[1] == 0) {
-                    func_001159f0(inheritedParent, resources[0], 0x9b, item->x, item->y + (f32)(row * 33), item->alpha,
+                    campD8DrawSprite(inheritedParent, resources[0], 0x9b, item->x, item->y + (f32)(row * 33), item->alpha,
                                   item->scale);
                 } else {
-                    func_001159f0(inheritedParent, resources[0], 0x9a, item->x, item->y + (f32)(row * 33), item->alpha,
+                    campD8DrawSprite(inheritedParent, resources[0], 0x9a, item->x, item->y + (f32)(row * 33), item->alpha,
                                   item->scale);
                 }
             } else {
-                func_001159f0(inheritedParent, resources[0], 0x9a, item->x, item->y + (f32)(row * 33), item->alpha,
+                campD8DrawSprite(inheritedParent, resources[0], 0x9a, item->x, item->y + (f32)(row * 33), item->alpha,
                               item->scale);
             }
         }
@@ -525,18 +525,18 @@ void h_campSystemDrawConfigRecord(CampMenuDrawItem* item, MaestroBlobNode** reso
         for (row = 0; row < 7; row++) {
             if (row != 2 || optionValues[1] != 0) {
                 if (optionValues[row] == 1) {
-                    func_001159f0(inheritedParent, resources[0], 0x9c, item->x, item->y + (f32)(row * 33), item->alpha,
+                    campD8DrawSprite(inheritedParent, resources[0], 0x9c, item->x, item->y + (f32)(row * 33), item->alpha,
                                   item->scale);
                 } else {
-                    func_001159f0(inheritedParent, resources[0], 0x9d, 432.0f + item->x - 388.0f,
+                    campD8DrawSprite(inheritedParent, resources[0], 0x9d, 432.0f + item->x - 388.0f,
                                   item->y + (f32)(row * 33), item->alpha, item->scale);
                 }
             }
         }
         if (configRow != 7) {
-            func_001159f0(inheritedParent, resources[0], 0xa5, item->x, 231.0f + item->y, item->alpha, item->scale);
+            campD8DrawSprite(inheritedParent, resources[0], 0xa5, item->x, 231.0f + item->y, item->alpha, item->scale);
         } else {
-            func_001159f0(inheritedParent, resources[0], 0xa6, item->x, 231.0f + item->y, item->alpha, item->scale);
+            campD8DrawSprite(inheritedParent, resources[0], 0xa6, item->x, 231.0f + item->y, item->alpha, item->scale);
         }
         break;
     }
@@ -546,41 +546,41 @@ void h_campSystemDrawConfigRecord(CampMenuDrawItem* item, MaestroBlobNode** reso
         for (row = 0; row < 8; row++) {
             if (configRow == row) {
                 if (row == 5) {
-                    func_001159f0(inheritedParent, resources[0], 0x95, item->x, item->y + (f32)(row * 33), item->alpha,
+                    campD8DrawSprite(inheritedParent, resources[0], 0x95, item->x, item->y + (f32)(row * 33), item->alpha,
                                   item->scale);
-                    func_001159f0(inheritedParent, resources[0], 0x96, 230.0f + item->x - 95.0f,
+                    campD8DrawSprite(inheritedParent, resources[0], 0x96, 230.0f + item->x - 95.0f,
                                   item->y + (f32)(row * 33), item->alpha, item->scale);
                 } else if (row > 5) {
-                    func_001159f0(inheritedParent, resources[0], row + 0x91, item->x, item->y + (f32)(row * 33),
+                    campD8DrawSprite(inheritedParent, resources[0], row + 0x91, item->x, item->y + (f32)(row * 33),
                                   item->alpha, item->scale);
                 } else {
-                    func_001159f0(inheritedParent, resources[0], row + 0x90, item->x, item->y + (f32)(row * 33),
+                    campD8DrawSprite(inheritedParent, resources[0], row + 0x90, item->x, item->y + (f32)(row * 33),
                                   item->alpha, item->scale);
                 }
             } else if (row == 5) {
-                func_001159f0(inheritedParent, resources[0], 0x8c, item->x, item->y + (f32)(row * 33), item->alpha,
+                campD8DrawSprite(inheritedParent, resources[0], 0x8c, item->x, item->y + (f32)(row * 33), item->alpha,
                               item->scale);
-                func_001159f0(inheritedParent, resources[0], 0x8d, 230.0f + item->x - 95.0f, item->y + (f32)(row * 33),
+                campD8DrawSprite(inheritedParent, resources[0], 0x8d, 230.0f + item->x - 95.0f, item->y + (f32)(row * 33),
                               item->alpha, item->scale);
             } else if (row > 5) {
-                func_001159f0(inheritedParent, resources[0], row + 0x88, item->x, item->y + (f32)(row * 33), item->alpha,
+                campD8DrawSprite(inheritedParent, resources[0], row + 0x88, item->x, item->y + (f32)(row * 33), item->alpha,
                               item->scale);
             } else {
-                func_001159f0(inheritedParent, resources[0], row + 0x87, item->x, item->y + (f32)(row * 33), item->alpha,
+                campD8DrawSprite(inheritedParent, resources[0], row + 0x87, item->x, item->y + (f32)(row * 33), item->alpha,
                               item->scale);
             }
         }
         break;
     }
     case 99:
-        func_001159f0(inheritedParent, resources[1], 0, item->x, item->y, item->alpha, item->scale);
-        func_001159f0(inheritedParent, resources[1], 0xd, 408.0f + item->x - 392.0f, item->y, item->alpha,
+        campD8DrawSprite(inheritedParent, resources[1], 0, item->x, item->y, item->alpha, item->scale);
+        campD8DrawSprite(inheritedParent, resources[1], 0xd, 408.0f + item->x - 392.0f, item->y, item->alpha,
                       item->scale);
-        func_001159f0(inheritedParent, resources[1], configRow + 0xf, 47.0f + item->x - 392.0f, item->y, item->alpha,
+        campD8DrawSprite(inheritedParent, resources[1], configRow + 0xf, 47.0f + item->x - 392.0f, item->y, item->alpha,
                       item->scale);
-        func_001159f0(inheritedParent, gCampResources[12], 0, 102.0f + item->x, (f32)0x19f + item->y - (f32)0x181,
+        campD8DrawSprite(inheritedParent, gCampResources[12], 0, 102.0f + item->x, (f32)0x19f + item->y - (f32)0x181,
                       item->alpha, item->scale);
-        func_001159f0(inheritedParent, gCampResources[12], 1, (f32)0x231 + item->x - 392.0f,
+        campD8DrawSprite(inheritedParent, gCampResources[12], 1, (f32)0x231 + item->x - 392.0f,
                       (f32)0x19f + item->y - (f32)0x181, item->alpha, item->scale);
         break;
     }

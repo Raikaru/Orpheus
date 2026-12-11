@@ -1,7 +1,6 @@
 # File-local retail variables the decomp places by a trailing address comment, made one object at that address (tools/p3/commented_statics.py; addresses only).
 # `name 0xADDR data  # decomp file`
 cdvds 0x007E39D0 data  # src/h_fade.c
-gUnk_007cad7c 0x007CAD7C data  # src/Battle/btlUnit.c
 sActAlign 0x007CB270 data  # src/h_pad.c
 sAmbientLight 0x007CE0A8 data  # src/Kernel/Kwln/kwln.c
 sBaiMain 0x007CE338 data  # src/Main/Battle/Cmd/bai_main.c
@@ -15,6 +14,7 @@ sBrRes 0x007CE30C data  # src/Main/Battle/Result/br_res.c
 sBrpParam 0x007CE3D0 data  # src/Main/Battle/Result/brp_param.c
 sBtlPanelTask 0x007CE2E4 data  # src/Main/Battle/Panel/bp_root.c
 sBtlUnitLookAtBlend 0x007CB080 data  # src/Battle/btlUnit.c
+sBtlUnitLookAtBlendRot 0x007CAD7C data  # src/Battle/btlUnit.c
 sBtlUnitNullifyScale 0x007CAE10 data  # src/Battle/btlUnit.c
 sCampFrStatusFlashTask 0x007CDF88 data  # src/Camp/h_camp.c
 sCampItemDiscardTask 0x007CDF7C data  # src/Camp/h_camp.c
@@ -30,17 +30,10 @@ sCmdPartySwapState 0x007CE278 data  # src/Kosaka/k_command.c
 sCmdTimeLimitFrame 0x007CE270 data  # src/Kosaka/k_command.c
 sCmdTimeLimitStage 0x007CE274 data  # src/Kosaka/k_command.c
 sCollisionSphereColor 0x007CC218 data  # src/Kosaka/Field/k_fldFrame.c
-sCombineSpinAngle 0x007CDA68 data  # src/Event/Fcl/fclCombineEffect.c
+sCombinePanelRingTilt 0x007CDA68 data  # src/Event/Fcl/fclCombineEffect.c
 sCurrCharResId 0x007CC518 data  # src/Battle/battle.c
 sCurrScript 0x007CE5A8 data  # src/Script/scrTraceCode.c
 sCylinderColor 0x007CC1B8 data  # src/Kosaka/k_draw.c
-sDat007ce5ac 0x007CE5AC data  # src/Script/scrComuCommand.c
-sDat007ce5b0 0x007CE5B0 data  # src/Script/scrComuCommand.c
-sDat007ce5b4 0x007CE5B4 data  # src/Script/scrComuCommand.c
-sDat007ce5b8 0x007CE5B8 data  # src/Script/scrComuCommand.c
-sDat007ce5c0 0x007CE5C0 data  # src/Script/scrComuCommand.c
-sDat007ce5c4 0x007CE5C4 data  # src/Script/scrComuCommand.c
-sDat007ce5d4 0x007CE5D4 data  # src/Script/scrComuCommand.c
 sDestroyTaskHead 0x007CE070 data  # src/Kernel/Kwln/kwlnTask.c
 sDestroyTaskTail 0x007CE074 data  # src/Kernel/Kwln/kwlnTask.c
 sDirectionalLight 0x007CE0AC data  # src/Kernel/Kwln/kwln.c
@@ -142,6 +135,7 @@ sRunningTaskTail 0x007CE080 data  # src/Kernel/Kwln/kwlnTask.c
 sRushRaster 0x007CE3A8 data  # src/Main/Battle/Panel/bp_persona.c
 sSavedPartyIds 0x007CDFA8 data  # src/Main/g_data.c
 sScenarioMode 0x007CDFA4 data  # src/Main/g_data.c
+sScrComuDueDayEventSlot 0x007CE5D4 data  # src/Script/scrComuCommand.c
 sScrHead 0x007CE580 data  # src/Script/scrScriptProcess.c
 sScrNo 0x007CE57C data  # src/Script/scrScriptProcess.c
 sScrTail 0x007CE584 data  # src/Script/scrScriptProcess.c

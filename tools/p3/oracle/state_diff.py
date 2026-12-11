@@ -44,7 +44,7 @@ EXPECTED = {
     "gPcs[*].physicalState.oldFatigueCounter": "rng: copy of the fatigue counter taken at the day change",
     "gGlobalWork.flags bit 3125": "timing: FLG_HERO_HANDS_IN_POCKET is set after 60 standing frames (k_vpad.c), the checkpoints stand a different time",
     "gGlobalWork.heroName": "inputs: the New Game name entry differs between the retail tape and the port route by design",
-    "gPcs[0].unk_1d0": "inputs: the hero's name (second copy)",
+    "gPcs[0].unused1d0": "inputs: the hero's name (second copy)",
 }
 IGNORE_NOTES = {
     "every pointer-typed member": "guest heap addresses (allocator order differs between retail and the port)",

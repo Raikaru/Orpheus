@@ -2,7 +2,7 @@
  *
  * The disc image is the player's own, named by P4PC_ISO, else by `iso` in the `[game]` section of orpheus.ini, else asked for with the system's file dialog
  * (the answer is checked: it must be a disc with SLUS_217.82 in its root, and is saved to orpheus.ini). The game's executable is read from that disc
- * (SLUS_217.82, the PS2 boot file) and kept beside orpheus.ini, so the player never handles it. Started with an executable path (every test and gate does),
+ * (SLUS_217.82, the PS2 boot file) and kept beside orpheus.ini (p4elf_cache.h: a copy is the disc's only when its SHA-256 is), so the player never handles it. Started with an executable path (every test and gate does),
  * nothing here runs. */
 #ifndef P4PC_PLATFORM_CONFIG_P4ISO_H
 #define P4PC_PLATFORM_CONFIG_P4ISO_H

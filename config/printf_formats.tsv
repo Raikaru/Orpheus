@@ -1,15 +1,9 @@
 # Written by tools/p3/audit_nofmt.py --tsv (docs/p3/bug-classes.md class 27): the number of conversions of each printf-family format that a call names instead of spelling
-# as a literal (`sprintf(text, D_007cc424)`), from the decomp's own strings and the retail executable. Numbers only. tools/p3/check_abi.py (varargs-count) compares them with the calls.
-DAT_006a2d60_str	0
-DAT_006a2d80_str	0
+# as a literal (`sprintf(text, sSflPselNumberFormat)`), from the decomp's own strings and the retail executable. Numbers only. tools/p3/check_abi.py (varargs-count) compares them with the calls.
 DAT_006a3e30	0
 DAT_007bb740	0
 DAT_007bb760	0
 DAT_007bb790	2
-D_006A2C00_abs	0
-D_007CC348	1
-D_007CC350	2
-D_007CD524	1
 D_007c2e38	0
 D_007c2e68	0
 D_007c2e98	0
@@ -19,8 +13,6 @@ D_007c6610	0
 D_007c6638	0
 D_007c6660	0
 D_007c6798	0
-D_007cc078	2
-D_007cc424	1
 gFclBankAssertFormat	2
 gSpecialStatusMessage	0
 gp0xffffaa08	2
@@ -30,6 +22,9 @@ sClaimError	0
 sConditionStringFormat	1
 sConditionUnavailable	0
 sConditionValueFormat	1
+sDatNameFormat	2
+sDecimalFormat	1
+sEffectHandleNotFoundMessage	0
 sEvtParamResId	0
 sEvtParamTitle	0
 sEvtParamType	0
@@ -68,7 +63,11 @@ sFldModelSuffix	1
 sFootstepDisabled	0
 sFootstepLabel	0
 sGcmInitializeFmt	0
+sHexFormatString	1
+sIntPairFormatString	2
+sInvalidEffectDataMessage	0
 sLine0Fmt	0
+sMdlHandleNotFoundMessage	0
 sMessageNumberFormat	1
 sMessageStringFormat	1
 sMoveSpeedFormat	1
@@ -76,6 +75,7 @@ sMovementNumber	1
 sMovementString	1
 sMovementUnavailable	0
 sPartyPanelPositionFormat	2
+sSflPselNumberFormat	1
 sShopEpisodeMessageFormat	1
 sShopEpisodePackageFormat	1
 sShopLoadFileFormat	1

@@ -7,7 +7,7 @@
 
 A fixture is the tar `./mc0/BASLUS-21621Save0/{BASLUS-21621Save0,icon.sys,icon.ico}` that rrun.sh / lrun.sh --save-in take
 (<saves>/README.txt; tools/p3/oracle/runhook.py stages the same tar as a PCSX2 folder card). Fixtures and the
-downloaded saves are game data: they stay under <saves> and <<<community-saves>>>, never in a repo.
+downloaded saves are game data: they stay under <saves> and <<<<community-saves>>>>, never in a repo.
 
 Containers (detected by content, not by name; zips, folders, fixture tars and a stack of them are unwrapped):
   .psv  PS3 / Apollo PS2 export          .psu  uLaunchELF / mymc EMS export      .max  Action Replay MAX (LZARI)
@@ -722,7 +722,7 @@ class P3Image:
         self.records = []
         self.type = u32(data, 0) if len(data) >= 4 else None
         self.days = self.time = self.play_frames = self.level = self.mode = self.persona = 0
-        self.name1 = self.name2 = ""
+        self.firstName = self.secondName = ""
         self.fld_major = self.fld_minor = 0
         self.parse()
 
@@ -737,7 +737,7 @@ class P3Image:
         self.days, self.time = struct.unpack_from("<hh", h, 0)
         self.play_frames, = struct.unpack_from("<I", h, 4)
         self.level, self.mode, self.persona = h[8], h[9], h[10]
-        self.name1, self.name2 = cstr(h[0x0C:0x1E]), cstr(h[0x1E:0x30])
+        self.firstName, self.secondName = cstr(h[0x0C:0x1E]), cstr(h[0x1E:0x30])
         self.fld_major, self.fld_minor = h[0x30], h[0x31]
         self.header_sum_stored = u16(h, 0x32)
         self.header_sum = sum(h[:0x32]) & 255
@@ -857,7 +857,7 @@ def p3_to_fes(img, scenario=0):
         raise SaveError("no party records")
     out = bytearray(img[:at] + struct.pack("<III", 0x24, 4, scenario) + img[at:])
     # FES loads a save made in a dungeon (record 0x17 savedDungeonFloor != 0) through auxData[0x35], which its sign-in/menu code sets to the floor
-    # (datCalendar.c func_001885a0, and the load at datCalendar.c ~2366); the original game never wrote it, so such a save would load field 0/0
+    # (datCalendar.c clndScrCmdStartSaveWindow, and the load at datCalendar.c ~2366); the original game never wrote it, so such a save would load field 0/0
     # (F000_000.PAC missing). The saved floor is the same number (both are K_FldDungeon_GetCurrentFloor()).
     floor = u32(p.record(0x17), 0) if p.record(0x17) else 0
     aux = next((o for r, o, s in p.records if r == 0x19 and s >= 4 * 54), None)

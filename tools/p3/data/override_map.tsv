@@ -8,13 +8,13 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 001026b0	FldShadow_PollIntcBit13	game:Kosaka/Field	0019d320	FldShadow_PollIntcBit13	norm-exact	high	kind=platform; bytes identical after address masking (raw bytes equal); same name in both decomps
 00104c50	datEntryTableUseBuiltin	game:g_data	00361050	evtWorkSetJumpFrame	edited	low	kind=port-feature-hook; opcode-shape 0.75, masked-word 0.50, size 32->32
 00105dc0	datSetEquippedItemByUnit	game:g_data	00170b90	datSetEquipPairValue	edited	low	kind=port-feature-hook; opcode-shape 0.71, masked-word 0.43, size 112->112
-00106600	datItemCount	game:g_data	0016dd20	func_0016dd20	edited	low	kind=port-feature-hook; opcode-shape 0.88, masked-word 0.88, size 32->32
+00106600	datItemCount	game:g_data	0016dd20	datGetSocialLinkProgress	edited	low	kind=port-feature-hook; opcode-shape 0.88, masked-word 0.88, size 32->32
 00106620	datItemSetCount	game:g_data	00171390	datAddKeyItem	weak	very-low	kind=port-feature-hook; opcode-shape 0.69, masked-word 0.48, size 464->288
-001067f0	datGetItemNameId	game:g_data	0011a810	h_camp_getAcademicLevelString	norm-exact-ambiguous	low	kind=port-feature-hook; identical after masking but 3 P3 candidates (no disambiguator); first 0011a810; alts 0011a840,0011a870
+001067f0	datGetItemNameId	game:g_data	0011a810	h_campGetAcademicLevelString	norm-exact-ambiguous	low	kind=port-feature-hook; identical after masking but 3 P3 candidates (no disambiguator); first 0011a810; alts 0011a840,0011a870
 00106c80	datIdBand	game:g_data	00171250	datGetItemCategory	edited	low	kind=port-feature-hook; opcode-shape 0.77, masked-word 0.62, size 80->128
 00106cd0	datGetEquippedItemByUnit	game:g_data	00170ab0	datGetEquipPairValue	edited	low	kind=port-feature-hook; opcode-shape 0.71, masked-word 0.43, size 112->112
 00106d40	datAssignEquippedItem	game:g_data	00170b20	datSetEquipPairId	edited	low	kind=port-feature-hook; opcode-shape 0.71, masked-word 0.43, size 112->112
-0010d480	datBattleUnitLoadCompleteNoop	game:g_data	00177270	func_00177270	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 7 candidates, resolved by neighbor~; alts 001007f0,00101800,00103cf0,0011bba0
+0010d480	datBattleUnitLoadCompleteNoop	game:g_data	00177270	datPersonaNoOp	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 7 candidates, resolved by neighbor~; alts 001007f0,00101800,00103cf0,0011bba0
 0010e710	datSaveRestoreImage	game:g_data	00179030	datApplySaveImage	edited	low	kind=port-feature-hook; opcode-shape 0.89, masked-word 0.73, size 368->416
 00110810	datSetStateTableEntry	game:datCalendar	00106e90	H_Chrdsp_SetAlpha	edited	low	kind=port-feature-hook; opcode-shape 0.80, masked-word 0.80, size 32->48
 00110830	clndGetMoonPhase	game:datCalendar	00181b50	clndGetMoonPhase	norm-exact	high	kind=port-feature-hook; bytes identical after address masking; same name in both decomps
@@ -40,15 +40,15 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 001a1c80	btlActionTargetInit	game:Battle	0028c310	btlActionInitStateTarget	edited	low	kind=port-feature-hook; opcode-shape 0.88, masked-word 0.68, size 544->640
 001a2b50	btlActionAiUpdate	game:Battle	0028ce50	btlActionUpdateStateAI	near	medium	kind=port-feature-hook; opcode-shape 0.96, masked-word 0.80, size 192->208
 001a4800	btlActionReadyUpdate	game:Battle	0028dbf0	btlActionUpdateStateReady	edited	low	kind=port-feature-hook; opcode-shape 0.79, masked-word 0.62, size 1152->784
-001b15b0	btlActionUpdateQueue	game:Battle	0029ae40	btlOrder0029ae40	edited	low	kind=port-feature-hook; opcode-shape 0.85, masked-word 0.42, size 592->512
+001b15b0	btlActionUpdateQueue	game:Battle	0029ae40	btlOrderUpdate	edited	low	kind=port-feature-hook; opcode-shape 0.85, masked-word 0.42, size 592->512
 001b1d70	btlMainUnitCreateInit	game:Battle	0029b280	btlMainInitStateUnitCreate	edited	low	kind=port-feature-hook; opcode-shape 0.77, masked-word 0.54, size 1552->1248
 001d44a0	btlFormationVuTransform	game:Battle	002b96f0	btlFormationVuTransform	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-001d5130	btlFormationAttachRotation	game:Battle	002ba0f0	func_002ba0f0	near	medium	kind=vu0/mmi-compute; opcode-shape 0.99, masked-word 0.85, size 688->688
+001d5130	btlFormationAttachRotation	game:Battle	002ba0f0	btlFormationGetEntryRotation	near	medium	kind=vu0/mmi-compute; opcode-shape 0.99, masked-word 0.85, size 688->688
 001e1530	btlAICommandSideIdQueryMyHp	game:Battle	002c98d0	btlAICommandSideIdQueryMyHp	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by name,neighbor; alts 002c99c0,002c9ab0,002c9da0,002c9e90; same name in both decomps
 001e1800	btlAICommandSideIdQueryMyBad	game:Battle	002c9ba0	btlAICommandSideIdQueryMyBad	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
-001e6d20	btlEffectScriptPickUnitByKind	game:Battle	002ce440	func_002ce440	near	medium	kind=retail-transliteration; opcode-shape 0.97, masked-word 0.97, size 160->160
+001e6d20	btlEffectScriptPickUnitByKind	game:Battle	002ce440	btlAICommandScriptGetUnitIdBySide	near	medium	kind=retail-transliteration; opcode-shape 0.97, masked-word 0.97, size 160->160
 001f3010	btlTargetApplyHpSpChange	game:Battle	002d79a0	btlTargetUpdateResultPacket	edited	low	kind=port-feature-hook; opcode-shape 0.78, masked-word 0.61, size 1696->1104
-001f39d0	btlTargetConsumeActionCost	game:Battle	002d8110	func_002d8110	edited	low	kind=port-feature-hook; opcode-shape 0.75, masked-word 0.43, size 304->512
+001f39d0	btlTargetConsumeActionCost	game:Battle	002d8110	btlTargetUpdateCommandCostPacket	edited	low	kind=port-feature-hook; opcode-shape 0.75, masked-word 0.43, size 304->512
 001f5680	btlActionGetSlotMsgCode	game:Battle			none	none	kind=retail-transliteration; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 002d8ef0 shape 0.80 word 0.45
 001f6930	btlSoundSelectCureableStatuses	game:Battle	002dc180	btlActionRollBadStatusCures	edited	low	kind=port-feature-hook; opcode-shape 0.80, masked-word 0.61, size 704->976
 002011c0	btlUiCreateTask	game:Battle	001870e0	clndCreateTime25ChgDrawTask	edited	low	kind=port-feature-hook; opcode-shape 0.79, masked-word 0.50, size 192->192
@@ -61,25 +61,25 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 00231f80	datCalcMaxHp	game:Main/Battle	002ffdf0	datCalcGetMaxHp	near	medium	kind=port-feature-hook; opcode-shape 1.00, masked-word 0.94, size 784->784
 00232290	datCalcMaxSp	game:Main/Battle	00300100	datCalcGetMaxSp	near	medium	kind=port-feature-hook; opcode-shape 1.00, masked-word 0.94, size 784->784
 00232680	datCalcSetBadStatus	game:Main/Battle	003004f0	datCalcSetBadStatus	norm-exact	high	kind=port-feature-hook; bytes identical after address masking (raw bytes equal); same name in both decomps
-00232aa0	datCalcIsFlaggedPersonaSkill	game:Main/Battle	002055f0	func_002055f0	weak	very-low	kind=port-feature-hook; opcode-shape 0.59, masked-word 0.47, size 160->96
+00232aa0	datCalcIsFlaggedPersonaSkill	game:Main/Battle	002055f0	bcmIsSkillUsableInBattle	weak	very-low	kind=port-feature-hook; opcode-shape 0.59, masked-word 0.47, size 160->96
 00232c70	datCalcGetBattleStat	game:Main/Battle	00300c90	datCalcGetTotalStat	near	medium	kind=port-feature-hook; opcode-shape 0.94, masked-word 0.91, size 272->240
-00233bc0	datCalcBuffMultiplier	game:Main/Battle	00301880	func_00301880	edited	low	kind=port-feature-hook; opcode-shape 0.89, masked-word 0.42, size 1280->1056
+00233bc0	datCalcBuffMultiplier	game:Main/Battle	00301880	datCalcGetBuffMultiplier	edited	low	kind=port-feature-hook; opcode-shape 0.89, masked-word 0.42, size 1280->1056
 00235520	datCalcSkillAmount	game:Main/Battle	00303130	datCalcCalcDamage	weak	very-low	kind=port-feature-hook; opcode-shape 0.63, masked-word 0.40, size 12176->10304
 00238940	datCalcInflictStatus	game:Main/Battle			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00309490 shape 0.52 word 0.32
 0023e6f0	datCalcResolveSkillHit	game:Main/Battle			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00303130 shape 0.53 word 0.33
 002411a0	datCalcHitResult	game:Main/Battle	0030a740	datCalcRollHitKind	weak	very-low	kind=port-feature-hook; opcode-shape 0.69, masked-word 0.51, size 2592->1984
-00241bc0	datCalcSkillAppliesToTarget	game:Main/Battle	0030af00	func_0030af00	near	medium	kind=port-feature-hook; opcode-shape 0.94, masked-word 0.76, size 544->560
+00241bc0	datCalcSkillAppliesToTarget	game:Main/Battle	0030af00	datCalcCanKnockDown	near	medium	kind=port-feature-hook; opcode-shape 0.94, masked-word 0.76, size 544->560
 00242990	datCalcResolveSkillId	game:Main/Battle			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00309490 shape 0.50 word 0.28
 00243840	datCalcGetIdRecord	game:Main/Battle	0030bb40	datCalcGetSkillName	near	medium	kind=port-feature-hook; opcode-shape 1.00, masked-word 0.93, size 112->112
-00244110	datScriptCalcPhysicalDamage	game:Main/Battle	0030ea00	datCalcFormulaPhysicalDamageFlag1319	near	medium	kind=port-feature-hook; opcode-shape 0.97, masked-word 0.94, size 1072->1040
-00244540	datScriptCalcMagicDamage	game:Main/Battle	0030ee10	datCalcFormulaMagicDamageFlag1319	near	medium	kind=port-feature-hook; opcode-shape 0.96, masked-word 0.94, size 640->608
+00244110	datScriptCalcPhysicalDamage	game:Main/Battle	0030ea00	datCalcFormulaPhysicalDamageHard	near	medium	kind=port-feature-hook; opcode-shape 0.97, masked-word 0.94, size 1072->1040
+00244540	datScriptCalcMagicDamage	game:Main/Battle	0030ee10	datCalcFormulaMagicDamageHard	near	medium	kind=port-feature-hook; opcode-shape 0.96, masked-word 0.94, size 640->608
 002447c0	datCalcFormulaTerms13And1A	game:Main/Battle	0030cb90	datCalcFormulaHealing	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 2 candidates, resolved by calls+1,neighbor~; alts 0030f070
-00244870	datScriptCalcHitRate	game:Main/Battle	0030f120	datCalcFormulaHitRateFlag1319	edited	low	kind=port-feature-hook; opcode-shape 0.86, masked-word 0.82, size 336->368
+00244870	datScriptCalcHitRate	game:Main/Battle	0030f120	datCalcFormulaHitRateHard	edited	low	kind=port-feature-hook; opcode-shape 0.86, masked-word 0.82, size 336->368
 002449c0	datCalcFormulaScaledRatio	game:Main/Battle	0030cdb0	datCalcFormulaCriticalRate	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 2 candidates, resolved by calls+1,neighbor~; alts 0030f290
-00244ad0	datCalcFormulaPassCalc15	game:Main/Battle	0030cec0	func_0030cec0	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 3 candidates, resolved by calls+1,neighbor~; alts 0030e140,0030f3a0
+00244ad0	datCalcFormulaPassCalc15	game:Main/Battle	0030cec0	datCalcFormulaTerm21	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 3 candidates, resolved by calls+1,neighbor~; alts 0030e140,0030f3a0
 00244b10	datCalcFormulaWeightedRatio	game:Main/Battle	0030cf00	datCalcFormulaEscapeChance	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 3 candidates, resolved by calls+1,neighbor~; alts 0030e180,0030f3e0
 00244c10	datCalcFormulaInverseRatio	game:Main/Battle	0030d1c0	datCalcFormulaDizzyRecovery	norm-exact-ambig-resolved	medium	kind=port-feature-hook; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0030d000,0030d0e0,0030d2a0,0030d380
-00244cf0	datScriptCalcPhysicalDamageScaled	game:Main/Battle	0030f9c0	datCalcFormulaAllOutDamageFlag1319	near	medium	kind=port-feature-hook; opcode-shape 0.95, masked-word 0.93, size 304->304
+00244cf0	datScriptCalcPhysicalDamageScaled	game:Main/Battle	0030f9c0	datCalcFormulaAllOutDamageHard	near	medium	kind=port-feature-hook; opcode-shape 0.95, masked-word 0.93, size 304->304
 00244e20	datCalcFormulaRatioOfProducts	game:Main/Battle	0030d610	datCalcFormulaAilmentRate	norm-exact	high	kind=port-feature-hook; bytes identical after address masking; same name in both decomps until gate 549 renamed the P3 function
 00244f60	datScriptRunCalc	game:Main/Battle	0030fc40	datScriptRunFormula	edited	low	kind=port-feature-hook; opcode-shape 0.68, masked-word 0.64, size 208->384
 00245030	datScriptCalcFloat	game:Main/Battle	0030fdf0	datScriptEvalTerm	near	medium	kind=port-feature-hook; opcode-shape 0.96, masked-word 0.88, size 5152->5008
@@ -90,7 +90,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 002bc0e0	fclMesWindowDrawItemEntry	game:Event	003c7e50	nmHelpMessageDrawWithFlags	edited	low	kind=port-feature-hook; opcode-shape 0.90, masked-word 0.58, size 976->992
 002bc4b0	fclMesWindowDrawItemCategory	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003ca780 shape 0.47 word 0.32
 002bdb50	fclShopCreate	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00108bc0 shape 0.53 word 0.34
-002bdea0	fclClearMoonFlagEntries	game:Event	003bec50	func_003bec50	edited	low	kind=port-feature-hook; opcode-shape 0.73, masked-word 0.62, size 128->80
+002bdea0	fclClearMoonFlagEntries	game:Event	003bec50	Comu_ClearLinkCalledFlags	edited	low	kind=port-feature-hook; opcode-shape 0.73, masked-word 0.62, size 128->80
 002e24a0	yListCreate	game:Yajima			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00425c60 shape 0.73 word 0.42
 002e2590	yListCreateChild	game:Yajima			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 004264d0 shape 0.77 word 0.40
 002e2a10	yListRebuild	game:Yajima			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0016a030 shape 0.45 word 0.26
@@ -107,7 +107,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 002f9c30	fclCombineFuseSourceRecords	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 001778b0 shape 0.49 word 0.39
 00303a20	fclCombineCheckIds	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00432bb0 shape 0.42 word 0.27
 00311d60	cmmCommunityPassesFlagGate	game:Event(unplaced)	003d5bb0	fclCombineIsResultAllowed	near	medium	kind=port-feature-hook; opcode-shape 0.98, masked-word 0.80, size 224->224
-00311e40	cmmCommunityHasFlagGate	game:Event(unplaced)	0029adf0	func_0029adf0	edited	low	kind=port-feature-hook; opcode-shape 0.73, masked-word 0.41, size 96->80
+00311e40	cmmCommunityHasFlagGate	game:Event(unplaced)	0029adf0	btlOrderContainsAction2	edited	low	kind=port-feature-hook; opcode-shape 0.73, masked-word 0.41, size 96->80
 00311ea0	fclFuseTripleArcana	game:Event	003d5e60	fclCombineGetTriangleArcana	near	medium	kind=port-feature-hook; opcode-shape 0.98, masked-word 0.91, size 896->928
 00312220	fclFuseRecipeLookup	game:Event	003d6200	fclCombineFuseSpecial	near	medium	kind=port-feature-hook; opcode-shape 0.96, masked-word 0.76, size 640->672
 00312c60	fclFuseRollPersona	game:Event	003d74f0	fclCombineInheritSkills	weak	very-low	kind=port-feature-hook; opcode-shape 0.66, masked-word 0.42, size 1152->1344
@@ -115,9 +115,9 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 003133b0	fclFuseLowestCandidateAtMost	game:Event	003d7da0	fclCombinePickResultBelow	near	medium	kind=port-feature-hook; opcode-shape 1.00, masked-word 0.99, size 736->736
 00313690	datGetSelectorByte	game:Main/g_data.c	0016dba0	datGetSocialLinkLevel	norm-exact-ambiguous	low	kind=port-feature-hook; identical after masking but 2 P3 candidates (no disambiguator); first 0016dba0; alts 0016dd20
 00313800	fclCombineMaterialListBuild	game:Main(unplaced)			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 002bea80 shape 0.58 word 0.31
-003139d0	fclCombineMaterialsHeld	game:Main(unplaced)	00424880	func_00424880	weak	very-low	kind=port-feature-hook; opcode-shape 0.62, masked-word 0.40, size 176->304
+003139d0	fclCombineMaterialsHeld	game:Main(unplaced)	00424880	Y_Misc_ScrCmd_GET_MEMBER_COLLECTED_ITEM_RANK	weak	very-low	kind=port-feature-hook; opcode-shape 0.62, masked-word 0.40, size 176->304
 00313a80	fclCombineSlotOwned	game:Main(unplaced)			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003d8230 shape 0.67 word 0.61
-00313ae0	fclCombineItemSlot	game:Main(unplaced)	00449c90	func_00449c90	edited	low	kind=port-feature-hook; opcode-shape 0.77, masked-word 0.33, size 112->128
+00313ae0	fclCombineItemSlot	game:Main(unplaced)	00449c90	Y_StParts_GetEntryScriptIndex	edited	low	kind=port-feature-hook; opcode-shape 0.77, masked-word 0.33, size 112->128
 00317900	fclCombineDrawEntryCell	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00448cf0 shape 0.44 word 0.26
 00318840	fclCombineUpdateEntryHighlight	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00136a10 shape 0.47 word 0.27
 00318f30	fclCombineMarkRow	game:Event			none	none	kind=port-feature-hook; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00427830 shape 0.37 word 0.14
@@ -518,17 +518,17 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 004561a0	H_Cdvd_StartPlayback	platform:h_cdvd	001023f0	H_Cdvd_StartPlayback	norm-exact	high	kind=platform; bytes identical after address masking; same name in both decomps
 00460a80	PrimClearNodes	game:Graphics	003a8600	itfMesMngSetAssistSlot	edited	low	kind=port-feature-hook; opcode-shape 0.78, masked-word 0.50, size 64->80
 00463930	tmxDecodeStream	kernel:sdkUttmx	0010e0d0	tmxDecodeStream	norm-exact	high	kind=port-feature-hook; bytes identical after address masking; same name in both decomps
-00463ea0	tmxDmaCopy	kernel:sdkUttmx	0010e630	func_0010e630	near	medium	kind=platform; opcode-shape 0.99, masked-word 0.99, size 608->592
+00463ea0	tmxDmaCopy	kernel:sdkUttmx	0010e630	tmxCopyViaScratchpad	near	medium	kind=platform; opcode-shape 0.99, masked-word 0.99, size 608->592
 00464650	H_Memcard_BeginLoad	kernel:h_memcard	0018f170	H_Memcard_BeginSave	norm-exact	high	kind=port-feature-hook; bytes identical after address masking
 00465570	H_Memcard_BeginSave	kernel:h_memcard	0018f170	H_Memcard_BeginSave	norm-exact	high	kind=port-feature-hook; bytes identical after address masking
 0047b0c0	mdlReadAuxChunks	game:Graphics	00319970	mdlStreamParseChunks	edited	low	kind=retail-transliteration; opcode-shape 0.86, masked-word 0.68, size 5536->4448
 00484b30	write	game:Graphics	00324b50	mdlEffectInitParticleState	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
-00484bb0	mdlEffectBuildFromResource	game:Graphics	00324bd0	func_00324bd0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.75, masked-word 0.64, size 2688->1744
-00485630	mdlEffectCommitTreeFrame	game:Graphics	003252a0	func_003252a0	near	medium	kind=vu0/mmi-compute; opcode-shape 0.95, masked-word 0.86, size 576->608
-00485870	mdlEffectFlushTreeFrame	game:Graphics	00325500	func_00325500	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.88, size 624->672
-00485c80	mdlEffectCloneWithNodes	game:Graphics	00325920	func_00325920	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.45, size 864->608
-004861f0	mdlEffectSetChildPositions	game:Graphics	00325c10	func_00325c10	near	medium	kind=vu0/mmi-compute; opcode-shape 0.98, masked-word 0.93, size 320->336
-00486330	mdlEffectSetChildRotations	game:Graphics	00325d60	func_00325d60	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.89, size 208->224
+00484bb0	mdlEffectBuildFromResource	game:Graphics	00324bd0	mdlEffectBuildFromResource	edited	low	kind=vu0/mmi-compute; opcode-shape 0.75, masked-word 0.64, size 2688->1744
+00485630	mdlEffectCommitTreeFrame	game:Graphics	003252a0	mdlEffectCommitTreeFrame	near	medium	kind=vu0/mmi-compute; opcode-shape 0.95, masked-word 0.86, size 576->608
+00485870	mdlEffectFlushTreeFrame	game:Graphics	00325500	mdlEffectFlushTreeFrame	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.88, size 624->672
+00485c80	mdlEffectCloneWithNodes	game:Graphics	00325920	mdlEffectCloneWithNodes	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.45, size 864->608
+004861f0	mdlEffectSetChildPositions	game:Graphics	00325c10	mdlEffectSetChildPositions	near	medium	kind=vu0/mmi-compute; opcode-shape 0.98, masked-word 0.93, size 320->336
+00486330	mdlEffectSetChildRotations	game:Graphics	00325d60	mdlEffectSetChildRotations	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.89, size 208->224
 00486400	mdlEffectSetChildScales	game:Graphics	00325e40	mdlEffectSetChildScales	near	medium	kind=vu0/mmi-compute; opcode-shape 0.95, masked-word 0.85, size 448->496
 004865c0	mdlEffectApplyPackedColor	game:Graphics	00326030	mdlEffectApplyPackedColor	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.91, size 288->304
 00486840	mdlEffectResolveChildOffset	game:Graphics	00326280	mdlEffectResolveChildOffset	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
@@ -559,7 +559,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 0048f5f0	EffBezierEmitterUpdate	game:Graphics	0032eb40	EffBezierEmitterUpdate	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004903c0	mdlEffectUpdateFloorEmitter	game:Graphics	0032f910	mdlEffectUpdateFloorEmitter	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 00490c40	mdlEffectUpdateBoundedEmitter	game:Graphics	00330190	mdlEffectUpdateBoundedEmitter	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
-00492b20	mdlEffectAllocateTrackPath	game:Graphics	00332070	func_00332070	edited	low	kind=vu0/mmi-compute; opcode-shape 0.87, masked-word 0.62, size 432->352
+00492b20	mdlEffectAllocateTrackPath	game:Graphics	00332070	mdlEffectAllocTrackPath	edited	low	kind=vu0/mmi-compute; opcode-shape 0.87, masked-word 0.62, size 432->352
 004938e0	TrackUpdateSlots	game:Graphics	00332b60	TrackUpdateSlots	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
 004941f0	mdlEffectInterpolateRibbonColors	game:Graphics	00333420	mdlEffectInterpolateRibbonColors	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 1.00, size 1168->1168; same name in both decomps
 00494740	mdlEffectAdvanceRibbon	game:Graphics	00333970	mdlEffectAdvanceRibbon	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
@@ -572,7 +572,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 004988c0	ThunderTextureForIndex	game:Graphics	00337a60	ThunderInstanceCreate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.84, masked-word 0.72, size 368->272
 00498f10	RingRebuildCircle	game:Graphics	00337fd0	RingRebuildCircle	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004992a0	RingUpdateRowColour	game:Graphics	00338360	RingCircleUpdateColor	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 2 candidates, resolved by calls+1,neighbor; alts 00339200
-00499730	RingRebuildStrip	game:Graphics	003387c0	func_003387c0	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
+00499730	RingRebuildStrip	game:Graphics	003387c0	RingLineAdvance	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
 00499a30	RingUpdateLineSegment	game:Graphics	00338ac0	RingUpdateLineSegment	norm-exact	high	kind=retail-transliteration; bytes identical after address masking; same name in both decomps
 00499e40	RingRebuildCircleScaled	game:Graphics	00338ea0	RingRebuildCircleScaled	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 0049a1a0	RingUpdateRowColourAlt	game:Graphics	00339200	RingScaledCircleUpdateColor	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 2 candidates, resolved by calls+1,neighbor; alts 00338360
@@ -593,7 +593,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 004a05f0	FlashAgedBoxPackColors	game:Graphics	0033f2e0	FlashBoxQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
 004a0c00	FlashAgedBoxEmitQuads	game:Graphics	0033f860	FlashAgedBoxEmitQuads	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004a14a0	FlashQuadCopyPackColors	game:Graphics	00340100	FlashAgedBoxQueueDraw	norm-exact-ambig-resolved	medium	kind=retail-transliteration; identical after masking; 7 candidates, resolved by calls+1,neighbor; alts 0033a220,0033af10,0033bbe0,0033c960
-004a1660	FlashQuadCopyAlloc	game:Graphics	00345cf0	func_00345cf0	edited	low	kind=vu0/mmi-compute; opcode-shape 0.80, masked-word 0.68, size 288->192
+004a1660	FlashQuadCopyAlloc	game:Graphics	00345cf0	WindAllocKindEntry	edited	low	kind=vu0/mmi-compute; opcode-shape 0.80, masked-word 0.68, size 288->192
 004a2310	FunnelWindUpdateStrip	game:Graphics	00342a90	FunnelWindUpdateStrip	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 1.00, size 2432->2432; same name in both decomps
 004a2c90	FunnelWindPackColors	game:Graphics	00344720	FallingFunnelWindPackColors	near	medium	kind=retail-transliteration; opcode-shape 1.00, masked-word 0.98, size 896->896
 004a3640	FallingFunnelWindUpdateStrip	game:Graphics	00343d60	FallingFunnelWindUpdateStrip	near	medium	kind=vu0/mmi-compute; opcode-shape 1.00, masked-word 1.00, size 2496->2496; same name in both decomps
@@ -616,7 +616,7 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 004aaee0	effBlurFilterCopiedCreate	game:Graphics	0034b3a0	effBlurFilterCopiedDuplicate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.76, masked-word 0.65, size 384->368
 004ab420	effBlurFilterDirectCreate	game:Graphics	0034b8b0	effBlurFilterDirectDuplicate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.76, masked-word 0.65, size 384->368
 004abe80	EffModelCreate	game:Graphics	0034bfc0	EffModelCreate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.83, masked-word 0.79, size 560->416
-004ac300	EffModelUpdate	game:Graphics	0034c390	func_0034c390	edited	low	kind=retail-transliteration; opcode-shape 0.90, masked-word 0.70, size 592->528
+004ac300	EffModelUpdate	game:Graphics	0034c390	EffModelDraw	edited	low	kind=retail-transliteration; opcode-shape 0.90, masked-word 0.70, size 592->528
 004ad030	EffModelDrawableUpdate	game:Graphics			none	none	kind=retail-transliteration; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 0034a650 shape 0.65 word 0.46
 004ad460	EffHelperCreate	game:Graphics	0034c670	EffHelperCreate	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.59, size 768->544; same name in both decomps
 004adb50	mdlEffectUpdateModelChildTransforms	game:Graphics	0034cc00	mdlEffectUpdateModelChildTransforms	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking
@@ -624,14 +624,14 @@ p4addr	p4name	subsystem	p3addr	p3name	method	confidence	note
 004ae2f0	mdlEffectMultiplyPaletteColorVU	game:Graphics	0034d3a0	mdlEffectMultiplyPaletteColorVU	norm-exact	high	kind=retail-transliteration; bytes identical after address masking
 004aed70	ObjectParticleDraw	game:Graphics	0034dc00	ObjectParticleDraw	near	medium	kind=vu0/mmi-compute; opcode-shape 0.99, masked-word 0.92, size 1968->1936; same name in both decomps
 004afe20	DistortParticleDrawSky	game:Graphics	0034eae0	DistortParticleDrawSky	near	medium	kind=vu0/mmi-compute; opcode-shape 0.97, masked-word 0.83, size 3168->3024; same name in both decomps
-004b0ce0	DistortParticleProjectRecords	game:Graphics	0034f910	func_0034f910	edited	low	kind=vu0/mmi-compute; opcode-shape 0.92, masked-word 0.72, size 656->560
+004b0ce0	DistortParticleProjectRecords	game:Graphics	0034f910	DistortParticleProjectRecords	edited	low	kind=vu0/mmi-compute; opcode-shape 0.92, masked-word 0.72, size 656->560
 004b1290	mdlEffectSetEulerRotation	game:Graphics	0034fe30	mdlEffectSetEulerRotation	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004b12e0	mdlEffectSetMatrixPose	game:Graphics(unplaced)	0034fe80	mdlEffectSetMatrixPose	norm-exact	high	kind=vu0/mmi-compute; bytes identical after address masking; same name in both decomps
 004b1ad0	mdlEffectUpdateScreenSprite	game:Graphics	003505d0	mdlEffectUpdateScreenSprite	near	medium	kind=retail-transliteration; opcode-shape 0.99, masked-word 0.99, size 3184->3200; same name in both decomps
 004b36b0	LineNovaUpdateCameraQuads	game:Graphics	003520a0	FlashRandomQueueDraw	near	medium	kind=vu0/mmi-compute; opcode-shape 0.96, masked-word 0.80, size 1760->1888
 004b4430	LineNovaUpdateVertices	game:Graphics			none	none	kind=vu0/mmi-compute; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 003520a0 shape 0.56 word 0.28
 004b4cb0	LineNovaCreateKindInstance	game:Graphics	00352800	LineNovaCreateFromScript	edited	low	kind=vu0/mmi-compute; opcode-shape 0.82, masked-word 0.64, size 352->272
-004b50f0	EffBattleAllocWork	game:Graphics	00357770	func_00357770	edited	low	kind=vu0/mmi-compute; opcode-shape 0.78, masked-word 0.55, size 272->192
+004b50f0	EffBattleAllocWork	game:Graphics	00357770	EffBattleAllocWork	edited	low	kind=vu0/mmi-compute; opcode-shape 0.78, masked-word 0.55, size 272->192
 004b55a0	mdlEffectInstanceAdvance	game:Graphics	00357c10	mdlEffectInstanceAdvance	edited	low	kind=retail-transliteration; opcode-shape 0.90, masked-word 0.60, size 128->112
 004b5620	mdlEffectInstanceUpdate	game:Graphics			none	none	kind=retail-transliteration; no P3 function with opcode-shape>=0.5 free of an identical twin; best taken candidate 00357ce0 shape 0.75 word 0.64
 004bce50	effMiscQuatMultiplyVU	game:Graphics	00357dd0	effMiscQuatMultiplyVU	norm-exact	high	kind=retail-transliteration; bytes identical after address masking (raw bytes equal); same name in both decomps

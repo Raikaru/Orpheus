@@ -293,6 +293,15 @@ int p4update_set_enabled(int on)
     return p4cfg_set_str("updates.check", on ? "1" : "0");
 }
 
+/* RecompLauncher (RECOMPLAUNCHER=1) installs and updates the game: no request of any kind, whatever the setting says (p4update_enabled), including the one a
+ * Config toggle or "check now" would start. */
+int p4update_managed(void)
+{
+    const char *launcher = p4_host_getenv("RECOMPLAUNCHER");
+
+    return launcher != NULL && strcmp(launcher, "1") == 0;
+}
+
 static void lock(void)
 {
     if (U.lock == NULL) {
@@ -359,7 +368,7 @@ static int start_locked(void)
 {
     SDL_Thread *thread;
 
-    if (U.checking || !U.version_ok || U.dir[0] == '\0') {
+    if (p4update_managed() || U.checking || !U.version_ok || U.dir[0] == '\0') {
         return -1;
     }
     SDL_SetAtomicInt(&U.cancel, 0);

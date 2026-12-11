@@ -1,7 +1,7 @@
 /* The PC rows of Persona 3's own Config screens (docs/platform/settings.md, "In-game settings").
  *
  * The retail Config page (the camp's System > Config and the title's CONFIG) keeps its seven options and CONFIRM exactly as they are; in a player run the PC options follow the
- * seven retail rows: Fullscreen, Resolution, Picture shape, Fit, V-Sync, Movie fit, Volume, the experimental 60 Hz field mode, the Controls list and SUPPORT, plus the rows other
+ * seven retail rows: Fullscreen, Resolution, Picture shape, Fit, V-Sync, Volume, the experimental 60 Hz field mode, the Controls list and SUPPORT, plus the rows other
  * port code registers (include/p4pc/settings.h: p4_settings_register). The game-side code that draws and drives them is overrides/00155830.c, inside the decomp's own
  * Config functions; it sees nothing but this header: counts, texts and small integers, no host pointers, no SDL.
  *

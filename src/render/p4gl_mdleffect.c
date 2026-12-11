@@ -1,6 +1,6 @@
 /* The mdlEffect GS register emitters: P4's own packet writers, not RenderWare's. Each retail body
  * opens a two-quadword GIF packet (func_004d59d0) and appends one A+D write to the packet pointer at
- * iGpffffbd04 (a 0x1000000000008001 tag, then register and value): FRAME_1 (0x4c) to change the
+ * gSkyDmaPacketCursor (iGpffffbd04 before gate 584) (a 0x1000000000008001 tag, then register and value): FRAME_1 (0x4c) to change the
  * frame-buffer write mask, or CLAMP_1 (0x08). The port has no GIF packet, so the overrides
  * (overrides/00489f80.c, 0048a000.c, 0048a070.c, 0048a0e0.c, 001852f0.c, 00185370.c) call these,
  * which set the GL state (src/render/p4gl_state.c) that every draw path reads. Names, addresses

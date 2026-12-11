@@ -3,7 +3,7 @@
 mismatches).
 
 A MIPS function that ends with `move v0, x` (or a callee's result still in `$v0`) returns it whatever the C says; callers and callback tables read `$v0`. On i386 a `void`
-function leaves `eax` as the code last happened to use it: a caller that reads it gets garbage (`btlTargetCreateHitPacket` ended with `work->action = action`, so every battle
+function leaves `eax` as the code last happened to use it: a caller that reads it gets garbage (`btlTargetCreateCommandCostPacket` ended with `work->action = action`, so every battle
 action packet pointer was the action: the first skill corrupted it). tools/p3/retail_sigs.py records, for each retail function, the class of its result, where the value comes
 from at each return (rsrc: c = the last call's result handed on, v/f = written by this function, n = never written) and how many retail callers read it (rv/rf). This lists the
 mirror's `void` definitions of functions that retail returns from:

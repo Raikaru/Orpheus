@@ -19,7 +19,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 
 ## Download and play
 
-**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.3.0`):
+**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.3.1`):
 
 | File | For |
 |---|---|
@@ -34,7 +34,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
    ([docs/bring_your_own_iso.md](docs/bring_your_own_iso.md) says how to make one). Keep the `.iso` where it is: the game reads its files from it on every run.
 3. **Play.** Keyboard: arrow keys or WASD, `Z` `X` `C` `V` for Cross, Circle, Triangle and Square, `Enter` for Start; a game controller works as well; `F11` toggles fullscreen.
 4. **Settings are in the game.** Press **Esc** or **F1** (on a controller, hold Select and Start for about half a second), or open the camp's System > Config or the title's CONFIG as usual: after the game's own
-   options come the PC ones (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Movie fit, Volume, the experimental 60 Hz mode, Import save, Controls to rebind keys and pad buttons, Support for a crash report). They are
+   options come the PC ones (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Volume, the experimental 60 Hz mode, Import save, Controls to rebind keys and pad buttons, Support for a crash report). They are
    drawn with the game's own fonts and saved to `orpheus.ini` ([what each row does and when it applies](docs/platform/settings.md#in-game-settings)).
 
 **With [RecompLauncher](https://recomplauncher.com):** the releases carry a `recomplauncher.json`, so the launcher installs and updates Orpheus, checks your disc image

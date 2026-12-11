@@ -131,6 +131,8 @@ The game can tell you when a newer release is out; there is no store that would.
 - **Turn it on or off:** the toggle, `[updates] check = 1` / `0` in `orpheus.ini`, or `P4PC_UPDATE_CHECK=1` / `0`. Under RecompLauncher (`RECOMPLAUNCHER=1`) it is always off: the launcher updates the game.
 - **How:** it never blocks the game: a background thread, cancelled when the game exits. Windows asks through WinHTTP, Linux and macOS start the system `curl` (a fixed command line, no shell); with no `curl` the check is
   silently skipped. Only a player run checks: tests, gates and captures never connect (a settings test shows the SUPPORT rows but never starts the check).
+- **Under RecompLauncher** (`RECOMPLAUNCHER=1`) no request of any kind starts, whatever the setting says: not at start, not by CHECK FOR UPDATES NOW, not by the toggle (which SUPPORT then leaves out), because the launcher
+  updates the game (`p4update_managed`, `src/platform/diag/p4update.c`). `tools/p3/tests/p4update_managed.sh` runs the check with a fake transport on Linux i386 / x86-64 and win32 / win64 (Wine) and counts the requests.
 
 ## Privacy
 

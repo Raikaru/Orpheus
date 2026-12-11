@@ -80,5 +80,8 @@ void p4update_get(P4UpdateInfo *info);
 /* The [updates] check setting (default on), and writing it. */
 int p4update_enabled(void);
 int p4update_set_enabled(int on);
+/* 1 under RecompLauncher (RECOMPLAUNCHER=1): the launcher updates the game, so p4update_enabled is 0 whatever the file says, no request starts (p4update_init, and
+ * p4update_check_now returns -1), and the Config's SUPPORT page does not offer the toggle. */
+int p4update_managed(void);
 
 #endif

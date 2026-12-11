@@ -1,12 +1,12 @@
 # What tools/p3/audit_returns.py accepts: `function<TAB>class<TAB>reason`. FALL-OFF: a definition on which clang's -Wreturn-type fires (a path ends without `return`); VOID: a `void` definition of a function
 # whose retail result is read. A finding whose result nobody reads is accepted with the reason; one that retail's callers read is FIXED (config/mirror_fixes_late.txt: `return` the callee's result), never listed here.
-# A row whose function no longer matches fails the audit (the list cannot rot). The list below is the state of the win32 mirror on 2026-12-05 on the decomp at gate 537 (the decomp's own fixes, gate 536, removed the rows of camp_list_base_address, func_001a5000, h_permixefcStartPerEfcMixraid, mdlFileResolvePackPath and itfMesPaintChoiceRow; docs/p3/bug-classes.md class 19).
+# A row whose function no longer matches fails the audit (the list cannot rot). The list below is the state of the win32 mirror on 2026-12-05 on the decomp at gate 537 (the decomp's own an earlier batch fixes, gate 536, removed the rows of camp_list_base_address, K_Draw_SnapPositionToGround, h_permixefcStartPerEfcMixraid, mdlFileResolvePackPath and itfMesPaintChoiceRow; docs/p3/bug-classes.md class 19).
 p3_retail_main	FALL-OFF	the decomp's `main` (retail 0x00193980): `initAndLoop(0)` runs kwlnMain, which owns the loop and does not return; the port enters through its own main
 FUN_0059e8f0	FALL-OFF	CRI ADX: returns the decremented counter on the non-NULL path; on the NULL-argument path retail returns the caller's own $v0 as well (no defined value), the one caller passes a stream it owns
 func_004d2030	VOID	RenderWare rwcore: the address is bound to the library's p4rw_func_003f0510 (p4rw_bindings.tsv), the mirror's C body is not what runs
 fclCombineListItemExit	FALL-OFF	NmNode step callback ending in `fclPanelStreamDestroy(list)`: that function returns a callee's $v0 on one path and the caller's own on the other (retail `rsrc=cn`: never a defined value); no retail caller reads the result
-FUN_00405a90	FALL-OFF	the shop twin of fclCombineListItemExit: same tail call, same reasoning
-FUN_00409f20	FALL-OFF	the shop twin of fclCombineListItemExit: same tail call, same reasoning
+fclShopRequestListNodeExit	FALL-OFF	the shop twin of fclCombineListItemExit: same tail call, same reasoning
+fclShopBookListNodeExit	FALL-OFF	the shop twin of fclCombineListItemExit: same tail call, same reasoning
 FUN_005a0388	FALL-OFF	CRI ADX: no retail caller reads the result
 SFSET_SetCond	VOID	CRI Sofdec: retail returns $v0 as the set path left it (an address) or sfset_IsSettable's 0: never a defined value; the callers take no result
 SFTIM_Tc2Time	VOID	CRI Sofdec: the result comes back through *ncount / *tscale; $v0 is the indirect conversion callback's leftover and the callers overwrite it before use

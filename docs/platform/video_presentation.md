@@ -37,9 +37,9 @@ Environment overrides take precedence over the INI file.
   reduction, and the draws that read it sample it stretched, as the PS2 did with its 640x448 frame; `full` keeps the copy at the render resolution. The picture is the same
   with the afterimage and haze edges a little softer (Galaxy S20+ at `scale:2`, the Shopping District and Yukiko's Castle: against `full`, 1 to 3% of the pixels differ by more than 2 of 255,
   at most 58 at a haze edge), and the whole-target copy and the full-screen blended draws read a fraction of the memory (the copy at 4x is 1/16 of the pixels). `scale:1` is unaffected (the copy is the frame itself). Recorded as a divergence from "scaled modes are the original picture at N times".
-- `video.movie_fit` / `P4PC_MOVIE_FIT`: default `bars`, retaining the original movie
-  picture and bars. `zoom` fills the selected aspect uniformly with centred cropping
-  (top/bottom for a wider target); `stretch` fills non-uniformly. The Config **MOVIE FIT** row applies immediately, independently of the camera/aspect setting.
+- `video.movie_fit` / `P4PC_MOVIE_FIT`: **no effect in Persona 3.** The key is still read (`bars`, `zoom`, `stretch`), but the fit applies only to a draw that goes through
+  `p4gl_movie_draw`, the seam of Persona 4's Sofdec task, and Persona 3's movie task (`H_SfdPlay_UpdateTask`) draws with `RwIm2DRenderPrimitive`, which never calls it: the movie
+  is always the original picture with its bars (under `16:9`, the widescreen patch's quad). The Config screen has no MOVIE FIT row and the player template no longer lists the key.
 - `video.fit` / `P4PC_PRESENT_FIT`: desktop default `stretch`, mobile `4:3`.
   `4:3` adds bars; `integer` fits the largest whole multiple of 640x480 with bars.
 - `video.present` / `P4PC_PRESENT`: default `auto`. `blit` renders offscreen and fits to

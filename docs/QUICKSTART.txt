@@ -39,8 +39,8 @@ Left/Right Shift = L3/R3. A game controller works too (the first one found). F11
 
 Settings in the game: press Esc or F1 (on a controller, hold Select + Start for half a second) to open the game's Config screen from the field or the title (or use
 Triangle > System > Config in the camp, or CONFIG on the title). After the game's own options come the PC ones: Fullscreen, Resolution, Picture shape, Fit to window,
-V-Sync, Movie fit, Volume, 60 Hz field mode (experimental), Import save, Controls (rebind keys and pad buttons; a key already in use asks first) and Support (a crash
-report). Fullscreen, Resolution, Fit, V-Sync, Movie fit and Volume apply at once; Picture shape and the 60 Hz mode apply after a restart (the row says so). Esc or F1
+V-Sync, Volume, 60 Hz field mode (experimental), Import save, Controls (rebind keys and pad buttons; a key already in use asks first) and Support (a crash
+report). Fullscreen, Resolution, Fit, V-Sync and Volume apply at once; Picture shape and the 60 Hz mode apply after a restart (the row says so). Esc or F1
 inside the screen goes back like Circle. The game refuses to open it during an event or a battle: try again in the field. Everything it changes is saved in orpheus.ini.
 
 3. Where things are

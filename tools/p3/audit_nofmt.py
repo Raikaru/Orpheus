@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """printf-family calls of the decomp whose format is NOT a string literal (the half of class 13 that audit_varargs.py lists only as NOFMT).
 
-`sprintf(text, D_007cc424)` with `D_007cc424` = "%d" (sfl_psel.c func_00218250) compiles on MIPS to a call that leaves the caller's a2 (the value) in place, and on i386 the
+`sprintf(text, sSflPselNumberFormat)` with `sSflPselNumberFormat` = "%d" (sfl_psel.c sflPselSetDigitFrames) compiles on MIPS to a call that leaves the caller's a2 (the value) in place, and on i386 the
 formatter reads a stack word that nothing wrote (the Persona-select list's page-count digits wrote past their sprites and the next draw faulted: docs/p3/bug-classes.md,
 class 27). audit_varargs.py takes the format from a literal at the call; this resolves a NAME instead: a `const char NAME[] = "..."` of the decomp, or the string the retail
 executable holds at the address a `D_xxxxxxxx` / `DAT_xxxxxxxx` name carries, and compares its conversions with the arguments the call passes:
@@ -204,7 +204,7 @@ for r in sorted(rows, key=lambda r: (r[0], str(r[1]), r[2])):
 if _a.tsv:
     with open(_a.tsv, "w", newline="\n") as o:
         o.write("# Written by tools/p3/audit_nofmt.py --tsv (docs/p3/bug-classes.md class 27): the number of conversions of each printf-family format that a call names instead of spelling\n")
-        o.write("# as a literal (`sprintf(text, D_007cc424)`), from the decomp's own strings and the retail executable. Numbers only. tools/p3/check_abi.py (varargs-count) compares them with the calls.\n")
+        o.write("# as a literal (`sprintf(text, sSflPselNumberFormat)`), from the decomp's own strings and the retail executable. Numbers only. tools/p3/check_abi.py (varargs-count) compares them with the calls.\n")
         for nm in sorted(resolved):
             o.write("%s\t%d\n" % (nm, resolved[nm]))
 c = {}

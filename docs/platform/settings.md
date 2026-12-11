@@ -76,12 +76,13 @@ to the retail label colours; the help line the small font): nothing is bundled a
 | PICTURE SHAPE | 4:3 / 16:9 / Auto, the last two experimental (`video.aspect`) | after a restart (the row says so) |
 | FIT TO WINDOW | Keep 4:3 / Multiples / Stretch (`video.fit`) | live |
 | V-SYNC | Auto / On / Off (`video.vsync`) | live |
-| MOVIE FIT | Bars / Zoom / Stretch (`video.movie_fit`) | live |
 | VOLUME | 0..100 % in steps of 5 (`audio.volume`) | live |
 | 60 HZ FIELD MODE | ON / OFF, **EXPERIMENTAL** (`video.framerate` 60 / 30, [FRAMERATE](../p3/FRAMERATE.md)) | after a restart |
 | IMPORT SAVE | opens the system file (or folder) picker; the import runs while the screen is open, once a file is chosen | - |
 | CONTROLS | a list: two keyboard keys and one pad button for each of the 16 PS2 buttons, and RESET ALL BINDINGS | live |
 | SUPPORT | a list: LAST RUN, SAVE CRASH REPORT, INCLUDE MY SAVES, REPORT FOLDER, OPEN REPORT FOLDER, DISMISS CRASH NOTICE, and, only while `updates.check` is on, UPDATES / OPEN RELEASE PAGE / CHECK FOR UPDATES NOW, then the CHECK FOR UPDATES toggle; the root row reads NEW when a report is waiting or a release exists | - |
+
+There is no Movie fit row: `video.movie_fit` (`P4PC_MOVIE_FIT`) is still read, but nothing in Persona 3 acts on it ([video presentation](video_presentation.md#settings)), so a row would offer a choice that changes nothing.
 
 A row whose environment variable is set (`P4PC_FULLSCREEN`, `P4PC_RESOLUTION`, ...) cannot change anything and says so in its help line: the environment wins over the file. Values are written to `orpheus.ini` with
 `p4cfg_set_str` / `p4cfg_set_batch` ([Persistence invariants](#persistence-invariants)); a live change that the renderer cannot make is saved and the help line says "Applies after a restart". The desktop-only rows

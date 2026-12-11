@@ -10,8 +10,10 @@ Developer/gate invocations supply the ELF explicitly and do not run first-start 
 Disc selection order is `P4PC_ISO`, then `[game] iso` in `orpheus.ini`, then SDL's system
 file picker. `p4iso_locate_elf` requires an ISO 9660 disc with `SLUS_216.21` in its root.
 A wrong file shows an error and asks again; cancel quits with a message. The validated
-choice is persisted. The executable is extracted to `SLUS_216.21` beside the INI once,
-with its size checked on subsequent launches; players need not extract it manually.
+choice is persisted. The executable is extracted to `SLUS_216.21` beside the INI. Each launch
+reads the disc's executable again and compares its SHA-256 with the copy's (the size alone is
+not a key: another disc's boot file can have the same size), and the copy is rewritten only when
+the bytes differ, with a stderr line giving the digest; players need not extract it manually.
 
 The [settings file](settings.md#file-and-precedence) lives in SDL's per-user data folder:
 `~/.local/share/Orpheus/Persona3FES/` on Linux, `%APPDATA%\Orpheus\Persona3FES\` on Windows and

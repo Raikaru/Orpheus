@@ -9,8 +9,8 @@ What it reads (decomp include/Main/datSocialLink.h `DatSocialLinkBlock`, which i
   socialLinkStat[30]     s8 at +2: the rank (0 = not open, 1..10)
   socialLinkExp[30]      u32 at +0x20: the experience towards the next rank (it stops at the limit of the rank, func_0016e2b0)
   points[30], lastMetDay[30]
-  flag 0x400 + link * 0x20 + rank   "the event of this rank may play" (FUN_001723a0): set when the experience reached the limit; DUE = the flag of rank + 1 for a link of rank 1..9
-  flag 0x900 + link      the link is reversed (FUN_00171c40(link, 1): the script's flag 0xa14 asks for it; 0xa15 repairs); flag 0x940 + link: the link is cut (FUN_00172200)
+  flag 0x400 + link * 0x20 + rank   "the event of this rank may play" (datSetSocialLinkRankReadyFlag): set when the experience reached the limit; DUE = the flag of rank + 1 for a link of rank 1..9
+  flag 0x900 + link      the link is reversed (FUN_00171c40(link, 1): the script's flag 0xa14 asks for it; 0xa15 repairs); flag 0x940 + link: the link is cut (datSetSocialLinkBrokenFlag)
 The link ids are the indices of gDatSocialLinkArcana (decomp g_data.c): 0 Fool (SEES), 1 Magician (Kenji), 2 Priestess and 3 Empress (the female protagonist's), 4 Emperor (Student Council),
 5 Hierophant (Bunkichi and Mitsuko), 6 Lovers (Yukari), 7 Priestess (Fuuka), 8 Empress (Mitsuru), 9 Aeon (Aigis), 10 Strength, 11 Justice (Chihiro), 12-14 Chariot (the club: Kazushi),
 15 Justice, 16 Hermit, 17-19 Fortune, 20 Strength, 21 Hanged Man, 22 Death, 23 Temperance, 24 Devil, 25 Tower, 26 Star (Mamoru), 27 Moon, 28 Sun, 29 Judgement.

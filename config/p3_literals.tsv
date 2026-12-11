@@ -829,7 +829,7 @@ src/platform/pad/input_script.c	007ce07c	p3	manual:`static KwlnTask* sRunningTas
 src/platform/pad/input_script.c	007ce2e8	p3	symbol:gBcmWork (decomp symbols_recovered)
 src/platform/pad/input_script.c	007ce2e4	p3	manual:`static KwlnTask* sBtlPanelTask; // 007ce2e4` of decomp/src/Main/Battle/Panel/bp_root.c (its workData +0x3c is the BpRootWork, whose command[] at +0x20 is the BcmWork)
 src/platform/pad/input_script.c	007ce3ec	p3	symbol:gBtl (decomp symbols_recovered)
-src/platform/pad/input_script.c	007ce414	p3	symbol:iGpffffb724 (the pointer to the enemy affinity table of decomp/src/Main/Battle/Data/datCalc.c datCalcGetUnitAffinity: DatAffinityRow, 16 halfwords per DatUnit.id2)
+src/platform/pad/input_script.c	007ce414	p3	symbol:gDatEnemyAffinityRows (the pointer to the enemy affinity table of decomp/src/Main/Battle/Data/datCalc.c datCalcGetUnitAffinity: DatAffinityRow, 16 halfwords per DatUnit.id2)
 src/platform/pad/input_script.c	00959ed0	p3	manual:gItfMesManager (0x00959ec0, decomp symbols_recovered) + 0x10 = its FmGslContPool usedHead (include/fmGslCont.h, itfMesManager.h)
 src/platform/pad/input_script.c	007ce388	p3	manual:`static OpRootWork* sOpRoot; // 007ce388` of decomp/src/Main/OpEd/op_root.c
 src/platform/pad/input_script.c	007ce28c	p3	symbol:gFldUnitsEcCount (decomp symbols_recovered)

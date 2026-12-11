@@ -255,3 +255,9 @@ commit they come from is not in the public Izanagi history. None contains a priv
 - **the in-game settings menu:** `src/platform/config/p4settings.c` (adapted from Izanagi's settings model: the registry, the binding capture and the video queue; the list, the views and the bridge to Persona 3's Config screen are new), `include/p4pc/cfgmenu.h`, `overrides/00155830.c` (the decomp's Config draw function with the PC rows' drawing) and the `tools/p3/routes/cfg-*.route` scripts.
 - **the 16:9 widescreen:** `config/widescreen_sites.tsv`, `src/platform/config/p3_widescreen.c`, `include/p4pc/p3_widescreen.h`, `tools/p3/p3_widescreen.py`, `docs/p3/WIDESCREEN.md`, `docs/p3/WIDESCREEN-ROWS.tsv`, `tools/p3/oracle/{ws_pnach,shotcmp}.py` and the `tools/p3/routes/widescreen-*.route` scripts. The layout follows the community PCSX2 widescreen patch for the US disc as a **specification only** (nemesis2000, devina, CeruleansBlue, Arapapa, The Calculator, Alexankitty; THIRD_PARTY.md): none of its code is copied and the patch file is not stored here.
 - **older gaps:** `recomplauncher.json`, `docs/p3/README.md`, `tools/p3/remote/hosts.example.sh` and the three licence texts under `LICENSES/` that the earlier sync's rows missed.
+
+## Added by the v0.3.1 sync (2026-12-11)
+
+Seven files have a row since this sync (new in the public tree; all Orpheus's own work, MIT): `src/platform/config/p4elf_cache.{c,h}` (the boot executable's cache, keyed by name and SHA-256), `tools/p3/tests/p4iso_cache{.sh,_test.c}` and
+`tools/p3/tests/p4update_managed{.sh,_test.c}` (their tests; the `.sh` runners take the build host from `ORPHEUS_BUILD_HOST`), `config/port_symbols_named_statics.txt` (the statics the decomp's symbol lists name, gate 584). `docs/decomp_followups.md` stays removed
+(its row above). The `decomp` pin moved to a commit of github.com/Megami-Decomps/p3fes-decomp (readability renames only). No new third-party code and no new licence text.

@@ -53,11 +53,11 @@ the patch's `lui` replaces (100 rows, 0 problems on the decomp and on the genera
 
 ## The rows
 
-`docs/p3/WIDESCREEN-ROWS.tsv` has **every row of the patch's section (203 `patch=` rows)**: the address, the decomp function (gate 569 names), the retail original and the
+`docs/p3/WIDESCREEN-ROWS.tsv` has **every row of the patch's section (203 `patch=` rows)**: the address, the decomp function (gate 584 names), the retail original and the
 patched word with their disassembly, what it means and which rows of `config/widescreen_sites.tsv` implement it. The table below is the same by feature (the line numbers are
 those of the `.tsv`). `0.75` is the 4/3 compensation of the stretch.
 
-| Retail address (patch) | Decomp function (gate 569) | Retail original -> patched | Meaning | Orpheus implementation |
+| Retail address (patch) | Decomp function (gate 584) | Retail original -> patched | Meaning | Orpheus implementation |
 |---|---|---|---|---|
 | `007cad1c` | data word `gAspectRatio` (`kwln.c`), read by `kwlnInitRenderer` (`0x197350`) and `K_View_SetFov` (`0x1a4580`, `k_lbox.c`) | `4/3` (`3faaaaab`) -> `16/9` (`3fe38e38`) | the view window of every perspective camera is 16:9 wide (`viewWindow.x = A * y`); the 3D shows 4/3 more width at the same height | rows 4, 5: `1.7777777f` (the patch's bits) where retail loads the word |
 | `003bb94c`-`003bb984` | `MT_Scene_ApplyCameraResource` (`0x3bb7a0`, `Scene/mt_sceneFunc.c`) | `K_View_SetFov(camera, fov)` -> `fov / 1.2578125` (`3fa10000`) | event cameras were framed for 4:3: they zoom by 1.2578125 so the sides show the 4:3 width plus about 4 % | row 6: `p3ws_scene_fov()` (`video.cutscene_fov = wide` leaves the event FOV alone) |
@@ -65,13 +65,13 @@ those of the `.tsv`). `0.75` is the 4/3 compensation of the stretch.
 | `00106e30`-`00106e4c` | `H_Chrdsp_RequestBust` (`0x106860`, `h_chrdsp.c`) | `layerWidth = 1.0` -> `0.75` | bust-ups (conversation portraits) are 0.75 as wide | row 9 |
 | `0010afc8`-`0010b028`, `00698ebc`-`00698ee0` | `H_SfdPlay_UpdateTask` (`0x10a860`, `h_sfdply.c`) | movie quad: type 5 `x 0..640, y 0..448`, type 6 `y 40..408` -> type 5 `x 80..558.75, y 0.125..448`, type 6 `x 31..609.25, y 0.125..450` | the movie is a 4:3 picture in the middle of the 16:9 frame (the right edges, `0x440bb000` and `0x44185000`, are written by the patch's unaligned `sw`) | rows 10-25 |
 | `0010b0e4`, `0010b0e8` | same | `uMax = (maxWidth + 1) / tex` -> `maxWidth / tex` | 1 px tiling fix: the last texture column of the movie is not drawn | row 26 |
-| `00114390` + cave `005a1d68` | `func_001140d0` (`0x1140d0`, `h_cutin.c`: textured quad at x, y, w, h) | quad x -> `x * 0.75` | S.LINK community 2D characters, cards, the Tartarus floor sprites: left-anchored 3/4 width; the callers' x constants below place them | row 27 |
-| `00115148` + cave `000c00b0` | `func_00114e70` (`0x114e70`, `h_cutin.c`) | quad x -> `x * 0.75` | S.LINK community cards #2 | row 28 |
+| `00114390` + cave `005a1d68` | `H_Maestro_DrawTexturedRect` (`0x1140d0`, `h_cutin.c`: textured quad at x, y, w, h) | quad x -> `x * 0.75` | S.LINK community 2D characters, cards, the Tartarus floor sprites: left-anchored 3/4 width; the callers' x constants below place them | row 27 |
+| `00115148` + cave `000c00b0` | `H_Maestro_DrawTexturedRectOriented` (`0x114e70`, `h_cutin.c`) | quad x -> `x * 0.75` | S.LINK community cards #2 | row 28 |
 | `00112b94` + cave `000c00d0`, `E0` row on `007cdf48` | `campD8SetSprite` (`0x1127d0`, `h_cutin.c`) | width override `w` -> `(3 * w) >> 2` while the camp menu is open | in-game menu portraits | rows 29, 30 |
 | `0020caf4` + cave `005a1d50` | `pscBuildModelMatrix` (`0x20ca90`, `Main/Social/gc_model.c`) | `scale.x` -> `* 0.75` | Shuffle Time card fix | row 31 |
 | `00347b38`, `00347b50` + cave `000c0020` | `mdlEffectRenderFlares` (`0x3473b0`, `Graphics/Model/mdlEffect.c`) | flare layer `halfWidth = 2.0 * ...` -> `1.5 * ...` (height unchanged) | flare effect | row 32 |
-| `0022d7c4`, `0022d804`, `0022d904`, `0022dd98`, `0022dd58` + caves `000c0030`-`000c0088` | `func_0022c8a0` (`0x22c8a0`, `Main/Battle/Panel/bpp_panel.c`: the battle party panel) | `frameQuad[0].x 30 -> 40`, widths of `frameQuad[0]`, `[1]` (and `[2]`, which reuses the rect) and of the condition icon `* 0.75`, the icon's `x 116 -> 104` | head portraits and emoticon (right side, in battles) | rows 33-35 and the auto row for `116.0f` |
-| `003c90ac`, `003c9084`, `003ab7f8` | `FUN_003c9000` (`0x3c9000`, `Event/Fcl/fclMisc.c`), `itfPnlDrawAssist` (`0x3ab320`, `itfPanel.c`) | `xScale 4096 * s` -> `3072 * s`; the `sprite->x` store removed; the slide amplitude `64 -> 0` | the left-top popup portrait in battles | row 36, auto rows for `4096` and `64` |
+| `0022d7c4`, `0022d804`, `0022d904`, `0022dd98`, `0022dd58` + caves `000c0030`-`000c0088` | `bppPanelUpdateLayout` (`0x22c8a0`, `Main/Battle/Panel/bpp_panel.c`: the battle party panel) | `frameQuad[0].x 30 -> 40`, widths of `frameQuad[0]`, `[1]` (and `[2]`, which reuses the rect) and of the condition icon `* 0.75`, the icon's `x 116 -> 104` | head portraits and emoticon (right side, in battles) | rows 33-35 and the auto row for `116.0f` |
+| `003c90ac`, `003c9084`, `003ab7f8` | `fclMiscDrawSlotSprite` (`0x3c9000`, `Event/Fcl/fclMisc.c`), `itfPnlDrawAssist` (`0x3ab320`, `itfPanel.c`) | `xScale 4096 * s` -> `3072 * s`; the `sprite->x` store removed; the slide amplitude `64 -> 0` | the left-top popup portrait in battles | row 36, auto rows for `4096` and `64` |
 | `0011cb14`, `0011cbc4`, `0011d118`, `0011d7f4`, `0011e0dc` | `h_campUpdateRootMenuEntryEffect` / `...EntryTransition` / `...EntryFadeOut` / `...SelectionEffect` (`0x11c880`, `0x11cfb0`, `0x11d6d0`, `0x11dfe0`, `Camp/h_camp.c`) | `border->x = 428` -> `480` | the camp root menu's main character x | auto rows |
 | `00125e94`, `001260c8`, `0014ca5c`, `00160914`, `00160b64`, `0018a744` | `h_campStatusUpdatePcStatusPartsTask`, `h_campUpdateNewItemTask`, `h_campSkillUpdateSkillDrawTask` and its inlined `campSkillOverlayDraw`, `h_permixefcUpdateMixWord5DrawTask` | `428` -> `480` | main character x in the status, new item, skill and calendar pages | auto rows, 2 rows for the skill page |
 | `0012633c`, `00126530` | `h_campStatusUpdatePcStatusPartsTask` (`0x125d70`) | `sprite->x = 449` -> `501` | status page main character #2 | rows 43, 44 |
@@ -79,10 +79,10 @@ those of the `.tsv`). `0.75` is the 4/3 compensation of the stretch.
 | `00126890`, `001268b0` | `h_campStatusDrawViewport` (`0x126710`) | `vertices[1].u = 1.0` -> `1.3359375` | main character's shadow in the menu | row 45 |
 | `00126ca4`-`0012729c`, `00164cf0` | `h_campStatusUpdatePartsTask` (`0x1269a0`), `h_campFrStatusUpdatePartyStatusDrawTask` | `188` -> `304` (seven sites), partner's `188` -> `408` | status page shadows | auto rows |
 | `003a0374`, `003a0448`, `003a0060` | `evtMessageUpdateCardEffDrawProcTask` (`0x3a0220`), `evtMessageDrawCardFlip` (`0x39ffc0`, `Event/mt_evtMessage.c`) | `cardWidth 127` -> `95`, `angle - 90` -> `angle - 48` | the Arcana card of the event messages | auto rows |
-| `0013a2ac`, `0013a350` | `h_campComuDrawDetailEntrance` (`0x139fc0`; `campDetailShade`, `campDetailBadge` inlined) | shade x `374 -> 532`, badge x `354 -> 512` in the entrance animation only | S.LINK community 2D characters (the patch leaves `FUN_0013afd0`'s copies alone; so does the port) | rows 46-50 (the shade at the call site, the badge through a parameter) |
+| `0013a2ac`, `0013a350` | `h_campComuDrawDetailEntrance` (`0x139fc0`; `campDetailShade`, `campDetailBadge` inlined) | shade x `374 -> 532`, badge x `354 -> 512` in the entrance animation only | S.LINK community 2D characters (the patch leaves `h_campComuDrawDetailSteady`'s copies alone; so does the port) | rows 46-50 (the shade at the call site, the badge through a parameter) |
 | `001379f0`, `0013804c`, `00138618`, `00138ce4`, `001368fc` | `campListStripIntro`, `campListBanner` (inlined into `0x137580`, `0x1380e0`, `0x1387b0`), `h_campComuDrawScrollingBackdrop` | `x - 100` -> `x - 22` | S.LINK main menu shadows | rows 51, 52 and an auto row |
 | `001373f4`, `00137398`, `0013749c`, `001395dc`, `00139470`, `00139544` | `h_campComuDrawLinkRowPortrait` (`0x137300`), `h_campComuDrawArcanaCard` (`0x1392d0`) | `24 -> 52`, `17 -> 22.75`, `28 -> 53.5`, `28 -> 37.5`, `12 -> 2.25` | S.LINK cards and reverse cards x | auto rows |
-| `00441720`, `004477f8`, `0043fc64`, `0044a4ec`, `00442cc0`, `0044341c` + `004416e8`, `0043fbb8`, `004477c0`, `0043ea58`, `00442c88`, `00443370` + cave `007ed32c` | `Y_StParts_UpdateStratumPartsProcTask` (`0x43ca30`, `Yajima/y_stparts.c`), `FUN_0044a420` | floor sprites `x - 128` -> `x + 56`; the tower call `x` -> `x + 184` | the Tartarus floor select moves right with the 0.75 sprites | auto rows for `128` and rows 96-101 for the six tower calls |
+| `00441720`, `004477f8`, `0043fc64`, `0044a4ec`, `00442cc0`, `0044341c` + `004416e8`, `0043fbb8`, `004477c0`, `0043ea58`, `00442c88`, `00443370` + cave `007ed32c` | `Y_StParts_UpdateStratumPartsProcTask` (`0x43ca30`, `Yajima/y_stparts.c`), `Y_StParts_DrawBlockTabFadeIn` | floor sprites `x - 128` -> `x + 56`; the tower call `x` -> `x + 184` | the Tartarus floor select moves right with the 0.75 sprites | auto rows for `128` and rows 96-101 for the six tower calls |
 | `0026e7d4`-`0026eaac`, `0026ea50` | `opWaitStart` (`0x26e780`, `Main/OpEd/op_wait.c`) | `layout[2] = 1.0` -> `1.3359375` (five quads), `232 / w` -> `310 / w` | the title menu and its shadow | rows 37-41 and an auto row |
 | `0026b524`, `0026b534` | `opMenuUpdate` (`0x26a2c0`, `Main/OpEd/op_menu.c`) | sprite width `313.9` -> `313.9 * 0.75` | the Select Episode shadow | row 42 |
 | `E0` rows `e0020000`, `e0010000` | (the patch tests `007cdf48`, `007cded4` every frame and switches code on and off) | | camp menu open / a scene change is fading | `p3ws_menu_open()`, `p3ws_fade_active()` |
@@ -119,8 +119,8 @@ The New Game route `newgame-4-18-exit.route` (74 steps: the opening, the first b
 53,529, as at 4:3 (`remote-ws1-ng169.out`, <build-host>): the rows change what is drawn and laid out, not what the game does.
 
 Rows exercised by those pairs: the view window (`gAspectRatio`: both readers), the camp root / status / skill / item / persona / equip / system rows (the 428/449/358/188 x constants, the
-shadows, `campD8SetSprite`'s width with the menu open, the `0.75` x of `func_001140d0` and `func_00114e70`), the S.LINK list and detail rows (24, 28, 12, 17 constants, `campListStripIntro`
-and `campListBanner`, the entrance-only shade and badge, `FUN_0013afd0`'s untouched copies), the title menu's five quads and its shadow, the movie quad
+shadows, `campD8SetSprite`'s width with the menu open, the `0.75` x of `H_Maestro_DrawTexturedRect` and `H_Maestro_DrawTexturedRectOriented`), the S.LINK list and detail rows (24, 28, 12, 17 constants, `campListStripIntro`
+and `campListBanner`, the entrance-only shade and badge, `h_campComuDrawDetailSteady`'s untouched copies), the title menu's five quads and its shadow, the movie quad
 (type 5) and the 1 px fix, the bust-ups (`H_Chrdsp_RequestBust`: Igor and Elizabeth). Not exercised: see below.
 
 ## 4:3 is untouched (the proof matrix)
@@ -134,7 +134,7 @@ pixel for pixel the control's (the same Radeon). The commit under test differs f
 ## Known gaps
 
 * **Rows without a retail pair** (Orpheus pictures at 16:9 exist, `remote-ws1-bt169_*`, `clock169_*`; they look as the patch intends, but that is a reading, not a measurement): the battle party
-  panel and the left-top popup portrait (`func_0022c8a0`, `FUN_003c9000`, `itfPnlDrawAssist`), the Arcana card of event messages, the Shuffle Time panels (`pscBuildModelMatrix`), the Tartarus
+  panel and the left-top popup portrait (`bppPanelUpdateLayout`, `fclMiscDrawSlotSprite`, `itfPnlDrawAssist`), the Arcana card of event messages, the Shuffle Time panels (`pscBuildModelMatrix`), the Tartarus
   floor select (`Y_StParts`), the flare effect, the Select Episode shadow, the Dark Hour clock and the Rt2d scale of `func_004aa410` (whether any picture above draws through it was not checked). A retail run to those scenes needs a fight to begin or the
   stairs of the Entrance to be climbed with blind presses; walking to a door worked (the Velvet Room above: the hero's position is read from the savestate with `p2s.py` after each
   attempt), the stairs and a fight were not reached in the time box (a poke of the hero's model matrix has no effect: it is rewritten every frame).
@@ -144,7 +144,7 @@ pixel for pixel the control's (the same Radeon). The commit under test differs f
 * **Unpatched layers are stretched, as in the patch**: dialogue windows, message text, most 2D fades and the like are 4/3 as wide as at 4:3. This is the patch's look, not a defect of
   the port; undoing it (a per-layer layout like the Persona 4 port's) would be a different feature.
 * **Other shapes**: 16:10, 21:9 and wider are not part of the patch. `auto` on them keeps the earlier horizontal-plus camera with the 4:3 interface in the middle.
-* `video.movie_fit` (`zoom`, `stretch`) has no effect in Persona 3: its draw seam (`p4gl_movie_draw`) is Persona 4's; with `16:9` the movie quad is the patch's.
+* `video.movie_fit` (`zoom`, `stretch`) has no effect in Persona 3: its draw seam (`p4gl_movie_draw`) is Persona 4's and nothing calls it (`H_SfdPlay_UpdateTask` draws with `RwIm2DRenderPrimitive`); with `16:9` the movie quad is the patch's. The key is still read; there is no Config row for it and the player template does not list it.
 * The patch's `f30` trick (the flare height divided by whatever `f30` holds) is read as "the height stays 2.0"; the unaligned stores of the FMV rows are read as the right edges
   `558.75` and `609.25`.
 

@@ -1,6 +1,6 @@
 {
  "generator": "tools/p3/oracle/gen_fields.py",
- "decomp": "28c6d91d692a5e9f9658cabac57dc22e6b3dc1f6 Sync with the working branch (gate 569)",
+ "decomp": "e6dde2540094dd480e82a90b163c1f6db53f8ef4 Sync with the working branch (gate 584)",
  "headers": [
   "Main/g_data.h",
   "Kernel/Kwln/kwlnTask.h",
@@ -82,10 +82,19 @@
   "390": "FLG_OPT_BATTLE_COMMAND_MEMORY",
   "391": "FLG_OPT_TACTICS_MEMORY",
   "393": "FLG_OPT_CAMERA_INVERT",
+  "1024": "FLG_COMU_RANK_READY_BASE",
+  "1040": "FLG_COMU_RANK_DONE_BASE",
+  "2304": "FLG_COMU_REVERSED_BASE",
+  "2336": "FLG_COMU_PENDING_BASE",
+  "2368": "FLG_COMU_BROKEN_BASE",
   "2400": "FLG_COMU_INVITED_BASE",
   "2432": "FLG_COMU_EVENT_SET",
   "2435": "FLG_COMU_EVENT_248_SET",
+  "2439": "FLG_COMU_ANY_LINK_REVERSED",
+  "2440": "FLG_COMU_ANY_LINK_BROKEN",
+  "2441": "FLG_COMU_UNK_0989",
   "2444": "FLG_COMU_MORNING_CLASS_DONE",
+  "2512": "FLG_COMU_CALLED_BASE",
   "2560": "FLG_CLND_SKIP_SOUCHOU_ACTION",
   "2561": "FLG_CLND_SKIP_EVENING_SEQ",
   "2562": "FLG_CLND_SKIP_LATE_NIGHT_SEQ",
@@ -116,6 +125,8 @@
   "2693": "FLG_TIME_IS_EVENING",
   "2694": "FLG_TIME_IS_LATE_NIGHT",
   "2695": "FLG_TIME_IS_DARK_HOUR",
+  "2696": "FLG_CLND_SCHOOL_ACTIVITY_DAY",
+  "2697": "FLG_CLND_DAY_OFF",
   "2702": "FLG_HERO_SICK_RECOVERY_30",
   "2703": "FLG_HERO_SICK_RECOVERY_60",
   "2709": "FLG_COND_HELP_SICK_TO_GOOD",
@@ -553,7 +564,7 @@
      "size": 2
     },
     {
-     "name": "unk_a06",
+     "name": "reinforceQueued",
      "off": 2566,
      "ctype": "u16",
      "count": 1,
@@ -583,7 +594,7 @@
      "size": 2
     },
     {
-     "name": "unk_a0e",
+     "name": "pad_0a0e",
      "off": 2574,
      "ctype": "u16",
      "count": 1,
@@ -613,7 +624,7 @@
      "size": 2
     },
     {
-     "name": "preloadFlags",
+     "name": "soundRecordFlags",
      "off": 2582,
      "ctype": "u16",
      "count": 1,
@@ -623,7 +634,7 @@
      "size": 2
     },
     {
-     "name": "preloadResult",
+     "name": "soundRecordState",
      "off": 2584,
      "ctype": "u16",
      "count": 1,
@@ -693,7 +704,7 @@
      "size": 36
     },
     {
-     "name": "voiceChars",
+     "name": "enemySlots",
      "off": 2656,
      "ctype": "BtlVoiceCharSlot[12]",
      "count": 12,
@@ -845,20 +856,20 @@
     {
      "name": "",
      "off": 2900,
-     "ctype": "struct Battle::(anonymous at include/Battle/battle.h:255:9)",
+     "ctype": "struct Battle::(anonymous at include/Battle/battle.h:274:9)",
      "count": 1,
      "kind": "ptr",
-     "elem": "Battle::(anonymous at include/Battle/battle.h:255:9)",
+     "elem": "Battle::(anonymous at include/Battle/battle.h:274:9)",
      "esize": 4,
      "size": 4
     },
     {
      "name": "",
      "off": 2904,
-     "ctype": "struct Battle::(anonymous at include/Battle/battle.h:263:9)",
+     "ctype": "struct Battle::(anonymous at include/Battle/battle.h:282:9)",
      "count": 1,
      "kind": "ptr",
-     "elem": "Battle::(anonymous at include/Battle/battle.h:263:9)",
+     "elem": "Battle::(anonymous at include/Battle/battle.h:282:9)",
      "esize": 4,
      "size": 4
     },
@@ -883,7 +894,7 @@
      "size": 4
     },
     {
-     "name": "unk_b78",
+     "name": "bossCameraFallback",
      "off": 2936,
      "ctype": "u16",
      "count": 1,
@@ -903,7 +914,7 @@
      "size": 2
     },
     {
-     "name": "unk_b7c",
+     "name": "bossCameraOwnActionId",
      "off": 2940,
      "ctype": "u32",
      "count": 1,
@@ -913,7 +924,7 @@
      "size": 4
     },
     {
-     "name": "unk_b80",
+     "name": "bossCameraOwnGeometryApplied",
      "off": 2944,
      "ctype": "u32",
      "count": 1,
@@ -1240,7 +1251,7 @@
      "size": 2
     },
     {
-     "name": "unk_1a",
+     "name": "activeFlags",
      "off": 26,
      "ctype": "u16",
      "count": 1,
@@ -1280,7 +1291,7 @@
      "size": 4
     },
     {
-     "name": "unk_28",
+     "name": "oneMoreCount",
      "off": 40,
      "ctype": "u8",
      "count": 1,
@@ -1290,7 +1301,7 @@
      "size": 1
     },
     {
-     "name": "unk_29",
+     "name": "rageTurnsLeft",
      "off": 41,
      "ctype": "u8",
      "count": 1,
@@ -1300,7 +1311,7 @@
      "size": 1
     },
     {
-     "name": "unk_2c",
+     "name": "pad_002c",
      "off": 44,
      "ctype": "s32",
      "count": 1,
@@ -1370,7 +1381,7 @@
      "size": 1
     },
     {
-     "name": "unk_c9",
+     "name": "hitClass",
      "off": 201,
      "ctype": "u8",
      "count": 1,
@@ -1380,7 +1391,7 @@
      "size": 1
     },
     {
-     "name": "unk_ca",
+     "name": "resultFlags",
      "off": 202,
      "ctype": "u8",
      "count": 1,
@@ -1420,7 +1431,7 @@
      "size": 2
     },
     {
-     "name": "unk_d0",
+     "name": "targetSurvived",
      "off": 208,
      "ctype": "u32",
      "count": 1,
@@ -1440,7 +1451,7 @@
      "size": 4
     },
     {
-     "name": "unk_d8",
+     "name": "unusableReason",
      "off": 216,
      "ctype": "u32",
      "count": 1,
@@ -1460,7 +1471,7 @@
      "size": 2
     },
     {
-     "name": "unk_de",
+     "name": "voiceEventId",
      "off": 222,
      "ctype": "s16",
      "count": 1,
@@ -1560,7 +1571,7 @@
      "size": 2
     },
     {
-     "name": "unk_488",
+     "name": "stateStep",
      "off": 1160,
      "ctype": "u32",
      "count": 1,
@@ -1570,7 +1581,7 @@
      "size": 4
     },
     {
-     "name": "unk_48c",
+     "name": "roundUpPromptDone",
      "off": 1164,
      "ctype": "u32",
      "count": 1,
@@ -1620,7 +1631,7 @@
      "size": 4
     },
     {
-     "name": "unk_498",
+     "name": "roundUpNoSurvivors",
      "off": 1176,
      "ctype": "u32",
      "count": 1,
@@ -1670,7 +1681,7 @@
      "size": 4
     },
     {
-     "name": "unk_4ac",
+     "name": "pad_04ac",
      "off": 1196,
      "ctype": "s32",
      "count": 1,
@@ -1981,7 +1992,7 @@
      "size": 4
     },
     {
-     "name": "unk_114",
+     "name": "stationaryCast",
      "off": 276,
      "ctype": "s32",
      "count": 1,
@@ -2058,7 +2069,7 @@
      "size": 2
     },
     {
-     "name": "unk_02",
+     "name": "pad_0002",
      "off": 2,
      "ctype": "u16",
      "count": 1,
@@ -2108,7 +2119,7 @@
      "size": 2
     },
     {
-     "name": "unk_7a",
+     "name": "pad_007a",
      "off": 122,
      "ctype": "u8[2]",
      "count": 2,
@@ -2148,7 +2159,7 @@
      "size": 4
     },
     {
-     "name": "unk_88",
+     "name": "pad_0088",
      "off": 136,
      "ctype": "u8[12]",
      "count": 12,
@@ -2239,7 +2250,7 @@
    "align": 4,
    "fields": [
     {
-     "name": "unk_00",
+     "name": "pad_0000",
      "off": 0,
      "ctype": "u32",
      "count": 1,
@@ -2269,7 +2280,7 @@
      "size": 4
     },
     {
-     "name": "unk_0c",
+     "name": "pad_000c",
      "off": 12,
      "ctype": "f32",
      "count": 1,
@@ -2665,7 +2676,7 @@
      "size": 1
     },
     {
-     "name": "unk_05",
+     "name": "pad_0005",
      "off": 5,
      "ctype": "u8",
      "count": 1,
@@ -2702,7 +2713,7 @@
      "size": 1
     },
     {
-     "name": "unk_03",
+     "name": "pad_0003",
      "off": 3,
      "ctype": "u8",
      "count": 1,
@@ -2739,7 +2750,7 @@
      "size": 2
     },
     {
-     "name": "reserved02",
+     "name": "pad_0002",
      "off": 2,
      "ctype": "u16",
      "count": 1,
@@ -2893,7 +2904,7 @@
      "size": 2
     },
     {
-     "name": "unk_12",
+     "name": "pad_0012",
      "off": 18,
      "ctype": "u16",
      "count": 1,
@@ -2940,7 +2951,7 @@
      "size": 1
     },
     {
-     "name": "unk_31",
+     "name": "pad_0031",
      "off": 49,
      "ctype": "u8",
      "count": 1,
@@ -3060,7 +3071,7 @@
      "size": 1
     },
     {
-     "name": "unk_4b",
+     "name": "pad_004b",
      "off": 75,
      "ctype": "u8",
      "count": 1,
@@ -3072,10 +3083,10 @@
     {
      "name": "procedureTask",
      "off": 76,
-     "ctype": "void *",
+     "ctype": "struct KwlnTask *",
      "count": 1,
      "kind": "ptr",
-     "elem": "void *",
+     "elem": "KwlnTask *",
      "esize": 4,
      "size": 4
     }
@@ -3659,7 +3670,7 @@
      "size": 16
     },
     {
-     "name": "unk_70",
+     "name": "lightColorQuat",
      "off": 112,
      "ctype": "struct RtQuat",
      "count": 1,
@@ -3799,7 +3810,7 @@
      "size": 4
     },
     {
-     "name": "childValue",
+     "name": "personaDrawFlag",
      "off": 172,
      "ctype": "u8",
      "count": 1,
@@ -3899,7 +3910,7 @@
      "size": 12
     },
     {
-     "name": "unk_e8",
+     "name": "stoppingDistanceBits",
      "off": 232,
      "ctype": "s32",
      "count": 1,
@@ -3939,7 +3950,7 @@
      "size": 4
     },
     {
-     "name": "unk_4f8",
+     "name": "unused04f8",
      "off": 1272,
      "ctype": "s32",
      "count": 1,
@@ -4009,7 +4020,7 @@
      "size": 2
     },
     {
-     "name": "unk_9da",
+     "name": "holdStartFrame",
      "off": 2522,
      "ctype": "s16",
      "count": 1,
@@ -4019,7 +4030,7 @@
      "size": 2
     },
     {
-     "name": "unk_9dc",
+     "name": "holdFramesLeft",
      "off": 2524,
      "ctype": "s16",
      "count": 1,
@@ -4049,7 +4060,7 @@
      "size": 2
     },
     {
-     "name": "unk_9e2",
+     "name": "pendingBlendFrames",
      "off": 2530,
      "ctype": "s16",
      "count": 1,
@@ -4109,7 +4120,7 @@
      "size": 1
     },
     {
-     "name": "unk_9f1",
+     "name": "pad_09f1",
      "off": 2545,
      "ctype": "u8",
      "count": 1,
@@ -4181,10 +4192,10 @@
     {
      "name": "",
      "off": 2564,
-     "ctype": "struct BtlUnit::(anonymous at include/Battle/btlUnit.h:160:9)",
+     "ctype": "struct BtlUnit::(anonymous at include/Battle/btlUnit.h:170:9)",
      "count": 1,
      "kind": "ptr",
-     "elem": "BtlUnit::(anonymous at include/Battle/btlUnit.h:160:9)",
+     "elem": "BtlUnit::(anonymous at include/Battle/btlUnit.h:170:9)",
      "esize": 4,
      "size": 4
     },
@@ -4330,7 +4341,7 @@
      "size": 1
     },
     {
-     "name": "unk_01",
+     "name": "pad_0001",
      "off": 1,
      "ctype": "u8",
      "count": 1,
@@ -4357,7 +4368,7 @@
    "align": 4,
    "fields": [
     {
-     "name": "unk_00",
+     "name": "pad_0000",
      "off": 0,
      "ctype": "u16",
      "count": 1,
@@ -4387,7 +4398,7 @@
      "size": 2
     },
     {
-     "name": "unk_06",
+     "name": "pad_0006",
      "off": 6,
      "ctype": "u8[2]",
      "count": 2,
@@ -4541,7 +4552,7 @@
      "size": 1
     },
     {
-     "name": "unk_03",
+     "name": "pad_03",
      "off": 3,
      "ctype": "u8",
      "count": 1,
@@ -4571,7 +4582,7 @@
      "size": 1
     },
     {
-     "name": "unk_09",
+     "name": "pad_09",
      "off": 9,
      "ctype": "u8[3]",
      "count": 3,
@@ -4621,7 +4632,7 @@
      "size": 24
     },
     {
-     "name": "unk_36",
+     "name": "pad_36",
      "off": 54,
      "ctype": "u8[2]",
      "count": 2,
@@ -4638,7 +4649,7 @@
    "align": 2,
    "fields": [
     {
-     "name": "messageId",
+     "name": "placeId",
      "off": 0,
      "ctype": "s16",
      "count": 1,
@@ -4658,7 +4669,7 @@
      "size": 2
     },
     {
-     "name": "arg",
+     "name": "variantId",
      "off": 4,
      "ctype": "u8",
      "count": 1,
@@ -4695,7 +4706,7 @@
      "size": 2
     },
     {
-     "name": "unk_02",
+     "name": "pad_02",
      "off": 2,
      "ctype": "u16",
      "count": 1,
@@ -4775,7 +4786,7 @@
      "size": 2
     },
     {
-     "name": "unk_12",
+     "name": "pad_12",
      "off": 18,
      "ctype": "u8[2]",
      "count": 2,
@@ -4972,7 +4983,7 @@
      "size": 16
     },
     {
-     "name": "unk_4528",
+     "name": "farewellVariants",
      "off": 17704,
      "ctype": "u8[8]",
      "count": 8,
@@ -5133,7 +5144,7 @@
      "size": 6
     },
     {
-     "name": "unk_12",
+     "name": "pad_12",
      "off": 18,
      "ctype": "u8[2]",
      "count": 2,
@@ -5358,7 +5369,7 @@
      "size": 6
     },
     {
-     "name": "unk_52",
+     "name": "pad_52",
      "off": 82,
      "ctype": "u8[2]",
      "count": 2,
@@ -5438,7 +5449,7 @@
      "size": 80
     },
     {
-     "name": "unk_1d0",
+     "name": "unused1d0",
      "off": 464,
      "ctype": "u8[320]",
      "count": 320,
@@ -5592,7 +5603,7 @@
      "size": 5
     },
     {
-     "name": "unk_2b",
+     "name": "pad_2b",
      "off": 43,
      "ctype": "u8",
      "count": 1,
@@ -5820,7 +5831,7 @@
      "size": 60
     },
     {
-     "name": "unk_1e2",
+     "name": "pad_01e2",
      "off": 482,
      "ctype": "u8[2]",
      "count": 2,
@@ -5840,7 +5851,7 @@
      "size": 56
     },
     {
-     "name": "eventFlag",
+     "name": "lastRomanceValid",
      "off": 540,
      "ctype": "u8",
      "count": 1,
@@ -5850,7 +5861,7 @@
      "size": 1
     },
     {
-     "name": "unk_21d",
+     "name": "pad_021d",
      "off": 541,
      "ctype": "u8",
      "count": 1,
@@ -5860,7 +5871,7 @@
      "size": 1
     },
     {
-     "name": "eventPersonaId",
+     "name": "lastRomanceLink",
      "off": 542,
      "ctype": "s16",
      "count": 1,
@@ -5870,7 +5881,7 @@
      "size": 2
     },
     {
-     "name": "eventDays",
+     "name": "lastRomanceDay",
      "off": 544,
      "ctype": "s16",
      "count": 1,
@@ -5880,7 +5891,7 @@
      "size": 2
     },
     {
-     "name": "unk_222",
+     "name": "pad_0222",
      "off": 546,
      "ctype": "u8[2]",
      "count": 2,
@@ -5950,7 +5961,7 @@
      "size": 30
     },
     {
-     "name": "unk_4fc",
+     "name": "unused04fc",
      "off": 1276,
      "ctype": "u8[3]",
      "count": 3,
@@ -5960,7 +5971,7 @@
      "size": 3
     },
     {
-     "name": "extraCounters",
+     "name": "eventCounters",
      "off": 1279,
      "ctype": "u8[8]",
      "count": 8,
@@ -5970,7 +5981,7 @@
      "size": 8
     },
     {
-     "name": "unk_507",
+     "name": "pad_0507",
      "off": 1287,
      "ctype": "u8",
      "count": 1,
@@ -6017,7 +6028,7 @@
      "size": 1
     },
     {
-     "name": "reserved03",
+     "name": "unused0003",
      "off": 3,
      "ctype": "u8",
      "count": 1,
@@ -6114,7 +6125,7 @@
      "size": 1
     },
     {
-     "name": "unk_11",
+     "name": "pad_11",
      "off": 17,
      "ctype": "u8[3]",
      "count": 3,
@@ -6174,7 +6185,7 @@
      "size": 2
     },
     {
-     "name": "unk_3a",
+     "name": "pad_3a",
      "off": 58,
      "ctype": "u8[2]",
      "count": 2,
@@ -6258,7 +6269,7 @@
      "size": 4
     },
     {
-     "name": "unk_44",
+     "name": "ownsModel",
      "off": 68,
      "ctype": "s32",
      "count": 1,
@@ -6368,7 +6379,7 @@
      "size": 4
     },
     {
-     "name": "unk_17c",
+     "name": "markerTask",
      "off": 380,
      "ctype": "struct KwlnTask *",
      "count": 1,
@@ -6398,7 +6409,7 @@
      "size": 4
     },
     {
-     "name": "unk_188",
+     "name": "lastLevel",
      "off": 392,
      "ctype": "s32",
      "count": 1,
@@ -6458,7 +6469,7 @@
      "size": 5
     },
     {
-     "name": "unk_19d",
+     "name": "pad_019d",
      "off": 413,
      "ctype": "u8",
      "count": 1,
@@ -6548,7 +6559,7 @@
      "size": 4
     },
     {
-     "name": "unk_1bc",
+     "name": "pad_01bc",
      "off": 444,
      "ctype": "u32",
      "count": 1,
@@ -6565,7 +6576,7 @@
    "align": 4,
    "fields": [
     {
-     "name": "unk_00",
+     "name": "unused0000",
      "off": 0,
      "ctype": "u8[256]",
      "count": 256,
@@ -6699,7 +6710,7 @@
      "size": 4
     },
     {
-     "name": "unk_24",
+     "name": "unused0024",
      "off": 36,
      "ctype": "u32",
      "count": 1,
@@ -6789,7 +6800,7 @@
      "size": 4
     },
     {
-     "name": "unk_48",
+     "name": "prevCopy",
      "off": 72,
      "ctype": "KwlnTask *",
      "count": 1,
@@ -6829,7 +6840,7 @@
      "size": 4
     },
     {
-     "name": "unk_58",
+     "name": "unused0058",
      "off": 88,
      "ctype": "s32",
      "count": 1,
@@ -6839,7 +6850,7 @@
      "size": 4
     },
     {
-     "name": "unk_5c",
+     "name": "unused005c",
      "off": 92,
      "ctype": "s32",
      "count": 1,
@@ -6849,7 +6860,7 @@
      "size": 4
     },
     {
-     "name": "unk_60",
+     "name": "unused0060",
      "off": 96,
      "ctype": "s32",
      "count": 1,
@@ -6859,7 +6870,7 @@
      "size": 4
     },
     {
-     "name": "unk_64",
+     "name": "unused0064",
      "off": 100,
      "ctype": "s32",
      "count": 1,
@@ -7036,7 +7047,7 @@
      "size": 12
     },
     {
-     "name": "unk_44",
+     "name": "scaleChunkX",
      "off": 68,
      "ctype": "f32",
      "count": 1,
@@ -7046,7 +7057,7 @@
      "size": 4
     },
     {
-     "name": "unk_48",
+     "name": "scaleChunkY",
      "off": 72,
      "ctype": "f32",
      "count": 1,
@@ -7558,7 +7569,7 @@
      "size": 2
     },
     {
-     "name": "unk_1e",
+     "name": "unused001e",
      "off": 30,
      "ctype": "u8",
      "count": 1,
@@ -7578,7 +7589,7 @@
      "size": 1
     },
     {
-     "name": "unk_20",
+     "name": "unused0020",
      "off": 32,
      "ctype": "f32",
      "count": 1,
@@ -8012,7 +8023,7 @@
      "size": 4
     },
     {
-     "name": "unk_14",
+     "name": "fieldVariant",
      "off": 20,
      "ctype": "s16",
      "count": 1,
@@ -8072,7 +8083,7 @@
      "size": 4
     },
     {
-     "name": "unk_28",
+     "name": "pad_0028",
      "off": 40,
      "ctype": "u8[8]",
      "count": 8,

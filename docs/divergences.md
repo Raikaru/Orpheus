@@ -14,7 +14,6 @@ Defaults differ between a player run and a test or harness run: gates and tests 
 |---|---|---|---|---|
 | [DIV-VIDEO-RESOLUTION](#div-video-resolution) | Render resolution above 640x448 | `video.resolution`, `P4PC_RESOLUTION` | no | accepted |
 | [DIV-VIDEO-ASPECT](#div-video-aspect) | Widescreen camera (16:9 / auto) | `video.aspect`, `P4PC_ASPECT`, `video.cutscene_fov` ... | no | to-check |
-| [DIV-VIDEO-MOVIE-FIT](#div-video-movie-fit) | Movie picture fit | `video.movie_fit`, `P4PC_MOVIE_FIT` | no | accepted |
 | [DIV-VIDEO-DYNRES](#div-video-dynres) | Dynamic resolution | `video.dynamic`, `P4PC_DYNRES`, `P4PC_DYNRES_MS` | no | accepted |
 | [DIV-VIDEO-WINDOW](#div-video-window) | Window, fullscreen, picture fit and presentation path | `video.fullscreen`, `video.width`, `video.height` ... | no | accepted |
 | [DIV-VIDEO-VSYNC](#div-video-vsync) | Display vsync policy | `video.vsync`, `P4PC_VSYNC` | no | accepted |
@@ -75,20 +74,6 @@ Defaults differ between a player run and a test or harness run: gates and tests 
 - **Status:** to-check (open: Audit game-side visibility decisions at 16:9, 21:9 and 32:9 (field sectors, NPCs, shadow/fog planes, dungeon walls).)
 - **Code:** [`src/render/p4gl_camera.c`](../src/render/p4gl_camera.c), [`src/render/p4gl_context.c`](../src/render/p4gl_context.c), [`src/platform/config/p3_widescreen.c`](../src/platform/config/p3_widescreen.c), [`config/widescreen_sites.tsv`](../config/widescreen_sites.tsv)
 - **Docs:** [`docs/platform/video_presentation.md`](platform/video_presentation.md), [`docs/renderer_port.md`](renderer_port.md), [`docs/p3/WIDESCREEN.md`](p3/WIDESCREEN.md)
-
-### DIV-VIDEO-MOVIE-FIT
-
-**Movie picture fit**
-
-- **PS2:** Movies play at their authored picture with its letterboxing.
-- **Port:** bars (default) keeps that picture; zoom fills the selected aspect uniformly with centred cropping; stretch fills non-uniformly. Decoded pixels, guest vertices and movie clocks are untouched; only the draw seam changes.
-- **Switch:** `video.movie_fit`, `P4PC_MOVIE_FIT`
-- **Default:** bars (no change)
-- **Game state:** no, presentation only
-- **How it shows:** Cropped or stretched movies when not bars.
-- **Status:** accepted
-- **Code:** [`src/render/p4gl_context.c`](../src/render/p4gl_context.c), [`src/movie/movie_upload.c`](../src/movie/movie_upload.c)
-- **Docs:** [`docs/platform/movies.md`](platform/movies.md), [`docs/platform/video_presentation.md`](platform/video_presentation.md)
 
 ### DIV-VIDEO-DYNRES
 
@@ -287,7 +272,7 @@ Defaults differ between a player run and a test or harness run: gates and tests 
 **PC rows in the game's Config screen**
 
 - **PS2:** System > Config lists seven options and CONFIRM.
-- **Port:** the seven retail options are unchanged; in a player run the PC rows (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Movie fit, Volume, the experimental 60 Hz field mode, Import save, Controls, SUPPORT) follow them
+- **Port:** the seven retail options are unchanged; in a player run the PC rows (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Volume, the experimental 60 Hz field mode, Import save, Controls, SUPPORT) follow them
   and CONFIRM stays last. The title screen's CONFIG opens the same list. Esc / F1 / Select + Start open it.
 - **Switch:** none (always in a player run); `P4PC_SETTINGS_RETAIL_ONLY=1` removes the rows; no test, gate or capture run has them (`P4PC_SETTINGS_TEST=1` asks for them)
 - **Default:** always present in a player run

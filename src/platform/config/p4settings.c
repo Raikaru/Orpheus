@@ -1,7 +1,7 @@
 /* The model behind the PC rows of Persona 3's own Config screens (include/p4pc/cfgmenu.h, docs/platform/settings.md "In-game settings").
  *
  * What it owns: the list of PC options and their values (the INI keys, p4cfg_set_str), the extension registry other port code adds rows to (include/p4pc/settings.h:
- * the renderer's Resolution / Picture shape / Movie fit, the memory card Import save), the Controls list with its press-a-key capture, the SUPPORT list (crash report, update
+ * the renderer's Resolution / Picture shape, the memory card Import save), the Controls list with its press-a-key capture, the SUPPORT list (crash report, update
  * check), the Esc / F1 / Select+Start request and the video changes that wait for the end of the present. What it does not own: the drawing and the input handling of the
  * screen. Those are the game's own (overrides/00155830.c and the hooks of config/mirror_fixes.txt in the camp's System > Config and the title's CONFIG); they ask this
  * module for counts, texts and results and know nothing of SDL or the INI.
@@ -28,13 +28,14 @@
 
 /* ---- the options ---- */
 
-enum { B_FULLSCREEN, B_RESOLUTION, B_ASPECT, B_FIT, B_VSYNC, B_MOVIE_FIT, B_VOLUME, B_FRAMERATE, B_COUNT };
+/* No Movie fit row: video.movie_fit changes nothing in Persona 3 (the Sofdec draw never goes through p4gl_movie_draw, docs/p3/WIDESCREEN.md), so a row would offer a dead choice. */
+enum { B_FULLSCREEN, B_RESOLUTION, B_ASPECT, B_FIT, B_VSYNC, B_VOLUME, B_FRAMERATE, B_COUNT };
 static const char *const kKeys[B_COUNT] = {"video.fullscreen", "video.resolution", "video.aspect", "video.fit",
-                                           "video.vsync",      "video.movie_fit",  "audio.volume", "video.framerate"};
+                                           "video.vsync",      "audio.volume",     "video.framerate"};
 /* the environment variable that wins over the file for each: a row whose variable is set cannot change anything */
 static const char *const kEnvs[B_COUNT] = {"P4PC_FULLSCREEN", "P4PC_RESOLUTION", "P4PC_ASPECT", "P4PC_PRESENT_FIT",
-                                            "P4PC_VSYNC",      "P4PC_MOVIE_FIT",  "P4PC_VOLUME", "P4PC_FRAMERATE"};
-static int kIndex[B_COUNT] = {0, 1, 2, 3, 4, 5, 6, 7};
+                                            "P4PC_VSYNC",      "P4PC_VOLUME",     "P4PC_FRAMERATE"};
+static int kIndex[B_COUNT] = {0, 1, 2, 3, 4, 5, 6};
 /* the INI values, and what a row shows (the words of recomplauncher.json's choices) */
 static const char *const kFits[] = {"stretch", "4:3", "integer"};
 static const char *const kFitNames[] = {"Stretch", "Keep 4:3", "Multiples"};
@@ -42,8 +43,6 @@ static const char *const kVsyncs[] = {"auto", "on", "off"};
 static const char *const kVsyncNames[] = {"Auto", "On", "Off"};
 static const char *const kAspects[] = {"4:3", "16:9", "auto"};
 static const char *const kAspectNames[] = {"4:3", "16:9", "Auto"};
-static const char *const kMovieFits[] = {"bars", "zoom", "stretch"};
-static const char *const kMovieFitNames[] = {"Bars", "Zoom", "Stretch"};
 
 static P4SettingsEntry gBuiltin[B_COUNT], gExt[P4_SETTINGS_EXTENSION_MAX];
 static int gExtCount, gBuiltinInit;
@@ -206,21 +205,6 @@ static void vsyncAdjust(int direction, void *unused)
     if (gRestart[B_VSYNC]) p4_settings_message("Saved. Applies after a restart.");
 }
 
-static void movieFitFormat(char *out, size_t cap, void *unused)
-{
-    (void)unused;
-    snprintf(out, cap, "%s", kMovieFitNames[p4cfg_video()->movieFit]);
-}
-
-static void movieFitAdjust(int direction, void *unused)
-{
-    int n = p4cfg_video()->movieFit;
-
-    (void)unused;
-    n = (n + (direction < 0 ? 2 : 1)) % 3;
-    save("video.movie_fit", kMovieFits[n]);
-}
-
 static void volumeFormat(char *out, size_t cap, void *unused)
 {
     (void)unused;
@@ -272,8 +256,6 @@ static void initBuiltins(void)
         .key = "video.fit", .description = "How the picture fills the window."};
     gBuiltin[B_VSYNC] = (P4SettingsEntry){.label = "V-Sync", .format = vsyncFormat, .adjust = vsyncAdjust, .userdata = (void *)&kIndex[B_VSYNC],
         .key = "video.vsync", .description = "Wait for the display."};
-    gBuiltin[B_MOVIE_FIT] = (P4SettingsEntry){.label = "Movie fit", .format = movieFitFormat, .adjust = movieFitAdjust, .userdata = (void *)&kIndex[B_MOVIE_FIT],
-        .key = "video.movie_fit", .description = "How movies fill the picture."};
     gBuiltin[B_VOLUME] = (P4SettingsEntry){.label = "Volume", .format = volumeFormat, .adjust = volumeAdjust, .userdata = (void *)&kIndex[B_VOLUME],
         .key = "audio.volume", .description = "Master volume."};
     gBuiltin[B_FRAMERATE] = (P4SettingsEntry){.label = "60 Hz field mode", .format = framerateFormat, .adjust = framerateAdjust, .userdata = (void *)&kIndex[B_FRAMERATE],
@@ -572,7 +554,7 @@ static void supportRefresh(int force)
     p4update_get(&gSupport.update);
 }
 
-/* The rows of the SUPPORT list that apply: the update rows only while the check is on (the toggle is always there, to turn it on). */
+/* The rows of the SUPPORT list that apply: the update rows only while the check is on (the toggle is always there, to turn it on, except under RecompLauncher). */
 static int supportRows(int *out)
 {
     int n = 0;
@@ -588,7 +570,7 @@ static int supportRows(int *out)
         out[n++] = S_UPDATE_OPEN;
         out[n++] = S_UPDATE_CHECK;
     }
-    out[n++] = S_UPDATE_ON;
+    if (!p4update_managed()) out[n++] = S_UPDATE_ON; /* under RecompLauncher the launcher updates the game: nothing to switch on */
     return n;
 }
 
@@ -1029,7 +1011,7 @@ int p3cfg_activate(int index, int direction)
             return P3CFG_NOTHING;
         }
         if ((entry->flags & P4_SETTINGS_TOGGLE) == 0 && (entry->flags & P4_SETTINGS_ACTION) && direction != 0) return P3CFG_NOTHING;
-        if (code < ROW_EXT && code != B_VOLUME && code != B_FRAMERATE && code != B_MOVIE_FIT && code != B_ASPECT) {
+        if (code < ROW_EXT && code != B_VOLUME && code != B_FRAMERATE && code != B_ASPECT) {
             /* the video rows: queued to the end of the present, in order */
             if (gVideoCount == sizeof gVideoQueue / sizeof gVideoQueue[0]) {
                 fputs("p4pc settings: video adjustment queue overflow\n", stderr);

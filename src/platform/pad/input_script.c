@@ -65,7 +65,7 @@ extern void p4pc_state_dump_request(unsigned flip);   /* state_dump.c: the RAM d
 #define A_TASK_RUNNING 0x007ce07cu   /* kwlnTask lists (kwlnTask.c): running head, staged head; next at +0x40 */
 #define A_TASK_STAGED 0x007ce064u
 #define A_ITFMES_USED 0x00959ed0u    /* gItfMesManager.pool.usedHead (0x959ec0 + 0x10); entry: next +4, object +0xc */
-#define A_AFFTBL 0x007ce414u         /* iGpffffb724 (decomp datCalc.c): the pointer to the enemy affinity table, DatAffinityRow (16 halfwords) per DatUnit.id2 */
+#define A_AFFTBL 0x007ce414u         /* gDatEnemyAffinityRows (decomp datCalc.c): the pointer to the enemy affinity table, DatAffinityRow (16 halfwords) per DatUnit.id2 */
 #define A_BTL 0x007ce3ecu            /* gBtl */
 #define A_BCM 0x007ce2e8u            /* gBcmWork: flags +0, state +0x10 (reads 0 in the port: the port's gBcmWork is not at its retail address; the work is found through the panel task below) */
 #define A_BTLPANEL 0x007ce2e4u       /* sBtlPanelTask (bp_root.c): the "battle panel" task; workData (+0x3c) is the BpRootWork: flags +0 (4 = the command input runs), the BcmWork at +0x20 */
@@ -1617,8 +1617,8 @@ static void readState(State *s, unsigned flip)
                 s->bw_itemid = isel >= 0 && isel < 0xe0 ? rd16s(bw + 0x9cu + 2u * (uint32_t)isel) & 0xffff : -1;   /* itemIds[] */
                 s->bw_pers = psel;
                 s->bw_persid = psel >= 0 && psel < 12 ? rd16s(bw + 0x268u + 8u * (uint32_t)psel) & 0xffff : -1;   /* personaRows[] (BcmPersonaRow 8 bytes: id, level) */
-                /* when a press is taken (bcmUpdate): the wheel and the lists look at justPressed / justPressedRepeat (justReleased until gate 568) only while no flag says the panel is busy: FUN_00201AF0 = flags 1 | 0x20000000, flags 0x40 (set for
-                 * the frame a refresh ran), and for the wheel (state 0) and the tactics list (4) unk_0004 == 0 (a list is still being torn down: that is where presses were lost); flag 0x20: the command is decided */
+                /* when a press is taken (bcmUpdate): the wheel and the lists look at justPressed / justPressedRepeat (justReleased until gate 568) only while no flag says the panel is busy: bcmIsInputLocked = flags 1 | 0x20000000, flags 0x40 (set for
+                 * the frame a refresh ran), and for the wheel (state 0) and the tactics list (4) pendingDestroy == 0 (a list is still being torn down: that is where presses were lost); flag 0x20: the command is decided */
                 if (s->bw_root_flags & 4) {
                     switch (s->bw_state) {
                     case 0: s->ui_ready = (s->bact_states & (1u << 5)) != 0 && (s->bw_flags & (1 | 0x20 | 0x40 | 0x20000000)) == 0 && s->bw_unk4 == 0; break;

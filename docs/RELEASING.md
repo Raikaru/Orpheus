@@ -1,6 +1,6 @@
 # Releasing Orpheus
 
-How a release is cut, written from the first four (v0.1.0, v0.2.0, v0.2.1 and v0.3.0). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
+How a release is cut, written from the first five (v0.1.0, v0.2.0, v0.2.1, v0.3.0 and v0.3.1). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
 `SHA256SUMS.txt` and release notes, attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
 v0.1.0 and v0.2.0 were marked **pre-release**; from v0.2.1 a release is a full GitHub release, so that launchers such as RecompLauncher can install it and the update check offers it, and the README, QUICKSTART and the notes say plainly that the port is still early and incomplete.
 
@@ -10,7 +10,7 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 ## 0. Decide
 
 - The commit: the head of the public `main`, which is the verified tree (the maintainers' sync notes). Nothing is built from a working branch.
-- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release; `v0.3.0` the fourth: the in-game settings menu and the experimental 16:9 widescreen). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
+- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release; `v0.3.0` the fourth: the in-game settings menu and the experimental 16:9 widescreen; `v0.3.1` the fifth: fixes only, the boot-executable cache keyed by SHA-256, no update request under RecompLauncher). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
   played, the known gaps); fix them first and sync, because the zips carry QUICKSTART.txt and the notes are written from the status.
 - The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.

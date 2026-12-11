@@ -355,34 +355,6 @@ static void registerAspectSetting(void)
     }
 }
 
-static void movieFitFormat(char *out, size_t size, void *unused)
-{
-    static const char *const names[] = {"Bars", "Zoom", "Stretch"};
-    (void)unused;
-    snprintf(out, size, "%s", names[p4cfg_video()->movieFit]);
-}
-
-static void movieFitAdjust(int direction, void *unused)
-{
-    static const char *const names[] = {"bars", "zoom", "stretch"};
-    int mode = p4cfg_video()->movieFit;
-    (void)unused;
-    mode = (mode + (direction < 0 ? 2 : 1)) % 3;
-    if (p4cfg_set_str("video.movie_fit", names[mode]) != 0)
-        p4_settings_message("Could not save movie fit setting");
-}
-
-static void registerMovieFitSetting(void)
-{
-    static int registered;
-    static const P4SettingsEntry entry = {
-        .label = "Movie fit", .format = movieFitFormat, .adjust = movieFitAdjust,
-        .key = "video.movie_fit", .description = "How movies fill the picture."
-    };
-    if (!registered)
-        registered = p4_settings_register(&entry) == 0;
-}
-
 extern int p4_battle_sim_renderless;
 extern int p4_battle_sim_graphics_open(void);
 
@@ -505,7 +477,6 @@ int p4gl_context_open(void)
         }
     }
     registerAspectSetting();
-    registerMovieFitSetting();
     p4gl_frame_rasters_open();
     registerResolutionSetting();
     p4pc_pad_set_settings_hooks(p4_settings_event, p4_settings_model_capturing, p4_settings_active, p4_settings_pad);

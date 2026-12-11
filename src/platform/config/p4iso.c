@@ -18,6 +18,7 @@
 
 #include "../files/iso9660.h"
 #include "p4cfg.h"
+#include "p4elf_cache.h"
 #include "p4pc/hostpath.h"
 #include "p4pc/os.h"
 
@@ -133,22 +134,11 @@ static int ask(char *out, size_t cap)
     }
 }
 
-/* The disc is larger than 2 GB and the executable is near its end. */
-static int seek64(FILE *f, long long off)
-{
-#ifdef _WIN32
-    return _fseeki64(f, off, SEEK_SET);
-#else
-    return fseeko(f, (off_t)off, SEEK_SET);
-#endif
-}
-
 static int extract_elf(const char *iso, char *elf, size_t cap)
 {
-    char dir[1024], *slash, *buf;
+    char dir[1024], digest[P4_CONTENT_DIGEST_HEX + 1], *slash;
     long long off, size;
-    FILE *in, *out;
-    long cur = -1;
+    int rewrote, rc;
 
     if (p4iso_locate_elf(iso, &off, &size) != 0) {
         char msg[1200];
@@ -168,41 +158,22 @@ static int extract_elf(const char *iso, char *elf, size_t cap)
         dir[0] = '\0';
     }
     snprintf(elf, cap, "%s%s", dir, ELF_NAME);
-    out = p4_host_fopen(elf, "rb");
-    if (out != NULL) {
-        fseek(out, 0, SEEK_END);
-        cur = ftell(out);
-        fclose(out);
-    }
-    if (cur == (long)size) {
-        return 0; /* the one from this disc, as before */
-    }
-    in = p4_host_fopen(iso, "rb");
-    buf = malloc((size_t)size);
-    if (in == NULL || buf == NULL || seek64(in, off) != 0 || fread(buf, 1, (size_t)size, in) != (size_t)size) {
-        if (in != NULL) {
-            fclose(in);
-        }
-        free(buf);
+    /* The copy beside the settings is the one of this disc when its bytes are the disc's (the size alone does not say: see p4elf_cache.h). */
+    rc = p4elf_cache_sync(iso, off, size, elf, digest, &rewrote);
+    if (rc == P4ELF_CACHE_READ_ERROR) {
         show_problem("The game's executable could not be read from the disc image.");
         return -1;
     }
-    fclose(in);
-    out = p4_host_fopen(elf, "wb");
-    if (out == NULL || fwrite(buf, 1, (size_t)size, out) != (size_t)size) {
+    if (rc != 0) {
         char msg[1200];
 
-        if (out != NULL) {
-            fclose(out);
-        }
-        free(buf);
         snprintf(msg, sizeof msg, "Cannot write the game's executable to %s.", elf);
         show_problem(msg);
         return -1;
     }
-    fclose(out);
-    free(buf);
-    fprintf(stderr, "p4pc: read %s from the disc (%lld bytes) to %s\n", ELF_NAME, size, elf);
+    if (rewrote) {
+        fprintf(stderr, "p4pc: read %s from the disc (%lld bytes, sha256 %s) to %s\n", ELF_NAME, size, digest, elf);
+    }
     return 0;
 }
 

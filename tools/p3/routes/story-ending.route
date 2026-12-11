@@ -1,7 +1,7 @@
 # The ending of The Journey (w4routes): fixture gf-24308-Save1-3-3 (3/3 Evening, 1F Lounge, PLv 99). lib/w4_days.route plays 3/3 -> 3/4 -> the morning of 3/5 (the graduation events e3xx, the roof, the movies e338_4 / e338_5
 # `H_SfdPlayCmd_CALL_MOVIE`, then `Game_Ending_StaffRoll`: the credits, `edsr`, ~11,000 flips) and leaves with `log W4 stop` when the control stays away for 40,000 flips (it does: the day loop's `talk` is still pressing Cross).
-# What the end of the game waits for (decomp src/Event/mt_evtMain... EVENT/COMUPACK.PAK `Game_Ending_StaffRoll`: cmd468 `edSrRunCredits` the credits task, cmd480/481 `func_00188b50` / `func_00188be0`): the task `GameClearDraw`
-# (`func_00188900`, datCalendar.c): "Would you like to save your clear data?" in the memory-card message window (`mcWNDProc`: Left / Right move the choice, Cross takes it) and, on No, a second question (message 0x13)
+# What the end of the game waits for (decomp src/Event/mt_evtMain... EVENT/COMUPACK.PAK `Game_Ending_StaffRoll`: cmd468 `edSrRunCredits` the credits task, cmd480/481 `clndCreateGameClearDrawTask` / `clndIsGameClearDrawTaskDone`): the task `GameClearDraw`
+# (`clndUpdateGameClearDrawTask`, datCalendar.c): "Would you like to save your clear data?" in the memory-card message window (`mcWNDProc`: Left / Right move the choice, Cross takes it) and, on No, a second question (message 0x13)
 # whose No asks the first again: **a `talk` that presses Cross takes the default (No) of both questions for ever (313 rounds in a 24,000-flip probe: `mcShowMessage` called every ~58 flips)**; the route presses Left, then Cross
 # (Yes at whichever question is up: the first one saves the clear data, the second ends the task without saving) until the task is gone, and the game goes back to the title (`+op`, the opening movie, "PRESS ANY BUTTON":
 # `title=8`). Exit 0 at the title (`log W4 ending-title`); 3: the task never answered (`log W4 clear-save-never-answered`); 4: no title.

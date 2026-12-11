@@ -1,4 +1,4 @@
-patch line	address	kind	decomp function (gate 569)	retail original	patched	meaning	orpheus implementation (config/widescreen_sites.tsv row)
+patch line	address	kind	decomp function (gate 584)	retail original	patched	meaning	orpheus implementation (config/widescreen_sites.tsv row)
 10	007cad1c	word	data word gAspectRatio (kwln.c)	3faaaaab (1.33333)	3fe38e38 (1.77778)	X-FOV: every later field/battle/event FOV change builds the window from the same word (retail loads it at 001a45d0); X-FOV: the main camera's first view window; retail reads the data word the patch re	4, 5
 13	00106e30	word	H_Chrdsp_RequestBust (FUN_00106860, h_chrdsp.c)	3c043f80 lui $a0, 0x3f80	3c043f40 lui $a0, 0x3f40	layerWidth of the bust-up work: 1.0 -> 0.75 (layerHeight stays 1.0)	9
 14	00106e38	word	H_Chrdsp_RequestBust (FUN_00106860, h_chrdsp.c)	24632bac addiu $v1, $v1, 0x2bac	00701821 addu $v1, $v1, $s0	layerWidth of the bust-up work: 1.0 -> 0.75 (layerHeight stays 1.0)	9
@@ -118,23 +118,23 @@ patch line	address	kind	decomp function (gate 569)	retail original	patched	meani
 184	005a1d58	word	code cave in the padding after FUN_005a1d10	00000000 nop	4481f000 mtc1 $at, $f30	Shuffle Time (card) fix: the panel's model scale x is 0.75	31
 185	005a1d5c	word	code cave in the padding after FUN_005a1d10	00000000 nop	461e0002 mul.s $f0, $f0, $f30	Shuffle Time (card) fix: the panel's model scale x is 0.75	31
 186	005a1d60	word	code cave in the padding after FUN_005a1d10	00000000 nop	080832be j 0x20caf8	Shuffle Time (card) fix: the panel's model scale x is 0.75	31
-193	00114390	word	func_001140d0 (FUN_001140d0, h_cutin.c)	c4400000 lwc1 $f0, ($v0)	0816875a j 0x5a1d68	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
+193	00114390	word	H_Maestro_DrawTexturedRect (FUN_001140d0, h_cutin.c)	c4400000 lwc1 $f0, ($v0)	0816875a j 0x5a1d68	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
 195	005a1d68	word	code cave in the padding after FUN_005a1d10	00000000 nop	c4400000 lwc1 $f0, ($v0)	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
 196	005a1d6c	word	code cave in the padding after FUN_005a1d10	00000000 nop	3c013f40 lui $at, 0x3f40	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
 197	005a1d70	word	code cave in the padding after FUN_005a1d10	00000000 nop	4481f000 mtc1 $at, $f30	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
 198	005a1d74	word	code cave in the padding after FUN_005a1d10	00000000 nop	461e0002 mul.s $f0, $f0, $f30	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
 199	005a1d78	word	code cave in the padding after FUN_005a1d10	00000000 nop	080450e5 j 0x114394	S.LINK community 2D characters and cards: every x of the quad is 0.75 of itself (the quad is drawn in the left 3/4 of the 640 canvas; the callers' x constants below place it)	27
-206	00441720	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `func_001140d0(4.0f, 0xffffffff, work->pos[i].x - 128.0f, work->pos[i].` (128 -> -56)	79
+206	00441720	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `H_Maestro_DrawTexturedRect(4.0f, 0xffffffff, work->pos[i].x - 128.0f, work->pos[i].` (128 -> -56)	79
 207	004416e8	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	0c045034 jal 0x1140d0	0c1fb4cb jal 0x7ed32c		99
-209	004477f8	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `func_001140d0(4.0f, 0xffffffff, work->pos[n].x - 128.0f, work->pos[n].` (128 -> -56)	80
+209	004477f8	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `H_Maestro_DrawTexturedRect(4.0f, 0xffffffff, work->pos[n].x - 128.0f, work->pos[n].` (128 -> -56)	80
 210	0043fbb8	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	0c045034 jal 0x1140d0	0c1fb4cb jal 0x7ed32c		100
-212	0043fc64	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `func_001140d0(4.0f, alpha | 0xffffff00, work->pos[i].x - 128.0f, work-` (128 -> -56)	81
+212	0043fc64	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `H_Maestro_DrawTexturedRect(4.0f, alpha | 0xffffff00, work->pos[i].x - 128.0f, work-` (128 -> -56)	81
 213	004477c0	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	0c045034 jal 0x1140d0	0c1fb4cb jal 0x7ed32c	Tartarus floor select (glow/outline and tower): the call's x is 184 further right (the patch's hooked draw subtracts -184.0, 0xc338)	96
-215	0044a4ec	word	FUN_0044a420 (FUN_0044a420, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `func_001140d0(4.0f, alpha | 0xffffff00, work->pos[slot].x - 128.0f, wo` (128 -> -56)	82
+215	0044a4ec	word	Y_StParts_DrawBlockTabFadeIn (FUN_0044a420, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `H_Maestro_DrawTexturedRect(4.0f, alpha | 0xffffff00, work->pos[slot].x - 128.0f, wo` (128 -> -56)	82
 216	0043ea58	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	0c045034 jal 0x1140d0	0c1fb4cb jal 0x7ed32c		101
-218	00442cc0	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `func_001140d0(4.0f, 0xffffffff, work->pos[m].x - 128.0f, work->pos[m].` (128 -> -56)	83
+218	00442cc0	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `H_Maestro_DrawTexturedRect(4.0f, 0xffffffff, work->pos[m].x - 128.0f, work->pos[m].` (128 -> -56)	83
 219	00442c88	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	0c045034 jal 0x1140d0	0c1fb4cb jal 0x7ed32c		98
-221	0044341c	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `func_001140d0(4.0f, alpha | 0xffffff00, work->pos[m].x - 128.0f, work-` (128 -> -56)	84
+221	0044341c	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	3c024300 lui $v0, 0x4300	3c02c260 lui $v0, 0xc260	x/size constant of `H_Maestro_DrawTexturedRect(4.0f, alpha | 0xffffff00, work->pos[m].x - 128.0f, work-` (128 -> -56)	84
 222	00443370	word	Y_StParts_UpdateStratumPartsProcTask (FUN_0043ca30, Yajima/y_stparts.c)	0c045034 jal 0x1140d0	0c1fb4cb jal 0x7ed32c		97
 225	007ed32c	word	code cave in the padding at 0x007ed320	00000000 (0)	3c02c338 (0.00798111)	Tartarus floor select (glow/outline and tower): the call's x is 184 further right (the patch's hooked draw subtracts -184.0, 0xc338)	96
 226	007ed330	word	code cave in the padding at 0x007ed320	00000000 (0)	4482e800 (1047.25)	Tartarus floor select (glow/outline and tower): the call's x is 184 further right (the patch's hooked draw subtracts -184.0, 0xc338)	96
@@ -142,32 +142,32 @@ patch line	address	kind	decomp function (gate 569)	retail original	patched	meani
 228	007ed338	word	code cave in the padding at 0x007ed320	00000000 (0)	461d6b41 (10074.8)	Tartarus floor select (glow/outline and tower): the call's x is 184 further right (the patch's hooked draw subtracts -184.0, 0xc338)	96
 233	0013a2ac	word	h_campComuDrawDetailEntrance (FUN_00139fc0, Camp/_h_camp_comu.c)	3c0243bb lui $v0, 0x43bb	3c024405 lui $v0, 0x4405	S.LINK community 2D characters: the shade's x constant 374 becomes 532 in the entrance animation only (+158)	46
 235	0013a350	word	h_campComuDrawDetailEntrance (FUN_00139fc0, Camp/_h_camp_comu.c)	3c0243b1 lui $v0, 0x43b1	3c024400 lui $v0, 0x4400	the badge's x constant 354 becomes 512 in the entrance animation only (+158)	47, 48, 49, 50
-239	001373f4	word	h_campComuDrawLinkRowPortrait (FUN_00137300, Camp/_h_camp_comu.c)	3c0241c0 lui $v0, 0x41c0	3c024250 lui $v0, 0x4250	x/size constant of `func_001140d0(depth, opacity | 0xffffff00U, 24.0f + position.x` (24 -> 52)	85
+239	001373f4	word	h_campComuDrawLinkRowPortrait (FUN_00137300, Camp/_h_camp_comu.c)	3c0241c0 lui $v0, 0x41c0	3c024250 lui $v0, 0x4250	x/size constant of `H_Maestro_DrawTexturedRect(depth, opacity | 0xffffff00U, 24.0f + position.x` (24 -> 52)	85
 244	001368fc	word	h_campComuDrawScrollingBackdrop (FUN_001368a0, Camp/_h_camp_comu.c)	3c0342c8 lui $v1, 0x42c8	3c0341b0 lui $v1, 0x41b0	x/size constant of `x = (position.x + 318.0f) - 100.0f;` (100 -> 22)	86
 245	001379f0	word	h_campComuDrawLinkListEntrance (FUN_00137580, Camp/_h_camp_comu.c)	3c0342c8 lui $v1, 0x42c8	3c0341b0 lui $v1, 0x41b0	S.LINK main menu shadows x: 100 -> 22 (every inlined copy: 001379f0, 0013804c, 00138618, 00138ce4)	51
 246	0013804c	word	h_campComuDrawLinkListEntrance (FUN_00137580, Camp/_h_camp_comu.c)	3c0342c8 lui $v1, 0x42c8	3c0341b0 lui $v1, 0x41b0		52
 247	00138618	word	h_campComuDrawLinkListSteady (FUN_001380e0, Camp/_h_camp_comu.c)	3c0342c8 lui $v1, 0x42c8	3c0341b0 lui $v1, 0x41b0		52
-248	00138ce4	word	FUN_001387b0 (FUN_001387b0, Camp/_h_camp_comu.c)	3c0342c8 lui $v1, 0x42c8	3c0341b0 lui $v1, 0x41b0		52
-253	00115148	word	func_00114e70 (FUN_00114e70, h_cutin.c)	c4600000 lwc1 $f0, ($v1)	0803002c j 0xc00b0	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
+248	00138ce4	word	h_campComuDrawLinkListWithAlpha (FUN_001387b0, Camp/_h_camp_comu.c)	3c0342c8 lui $v1, 0x42c8	3c0341b0 lui $v1, 0x41b0		52
+253	00115148	word	H_Maestro_DrawTexturedRectOriented (FUN_00114e70, h_cutin.c)	c4600000 lwc1 $f0, ($v1)	0803002c j 0xc00b0	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
 254	000c00b0	word	code cave in the unused page at 0x000c0000	-	c4600000 lwc1 $f0, ($v1)	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
 255	000c00b4	word	code cave in the unused page at 0x000c0000	-	3c013f40 lui $at, 0x3f40	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
 256	000c00b8	word	code cave in the unused page at 0x000c0000	-	4481f000 mtc1 $at, $f30	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
 257	000c00bc	word	code cave in the unused page at 0x000c0000	-	461e0002 mul.s $f0, $f0, $f30	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
 258	000c00c0	word	code cave in the unused page at 0x000c0000	-	08045453 j 0x11514c	S.LINK community cards #2 X-size: the same 0.75 for the second quad routine	28
-262	001395dc	word	h_campComuDrawArcanaCard (FUN_001392d0, Camp/_h_camp_comu.c)	3c0241e0 lui $v0, 0x41e0	3c024256 lui $v0, 0x4256	x/size constant of `func_00114e70(0, depth, opacity | 0xffffff00U, 28.0f + position.x` (28 -> 53.5)	87
-267	00137398	word	h_campComuDrawLinkRowPortrait (FUN_00137300, Camp/_h_camp_comu.c)	3c0241c0 lui $v0, 0x41c0	3c024250 lui $v0, 0x4250	x/size constant of `func_00114e70(2, depth, opacity | 0xffffff00U, 24.0f + position.x` (24 -> 52)	88
-268	0013749c	word	h_campComuDrawLinkRowPortrait (FUN_00137300, Camp/_h_camp_comu.c)	3c024188 lui $v0, 0x4188	3c0241b6 lui $v0, 0x41b6	x/size constant of `func_001159f0(inheritedParent, gCampComuSprites[4], 0, 17.0f + positio` (17 -> 22.75)	89
-272	00139544	word	h_campComuDrawArcanaCard (FUN_001392d0, Camp/_h_camp_comu.c)	3c024140 lui $v0, 0x4140	3c024010 lui $v0, 0x4010	x/size constant of `func_00115ad0(inheritedParent, gCampComuSprites[7], 0, position.x - 12` (12 -> 2.25)	90
-274	00139470	word	h_campComuDrawArcanaCard (FUN_001392d0, Camp/_h_camp_comu.c)	3c0241e0 lui $v0, 0x41e0	3c024216 lui $v0, 0x4216	x/size constant of `func_00114e70(2, depth, opacity | 0xffffff00U, 28.0f + position.x` (28 -> 37.5)	91
-279	003c90ac	word	FUN_003c9000 (FUN_003c9000, Event/Fcl/fclMisc.c)	3c024580 lui $v0, 0x4580	3c024540 lui $v0, 0x4540	x/size constant of `sprite->xScale = (u16)(4096.0f * scaleX);` (4096 -> 3072)	92
-283	003c9084	word	FUN_003c9000 (FUN_003c9000, Event/Fcl/fclMisc.c)	e4400010 swc1 $f0, 0x10($v0)	00000000 nop	Popup portraits (left top, in the battles): the x store is removed (the sprite stays at 0)	36
-286	003ab7f8	word	itfPnlDrawAssist (FUN_003ab320, itfPanel.c)	3c024280 lui $v0, 0x4280	3c020000 lui $v0, 0	x/size constant of `FUN_003c9000(x, (s32)(-16.0f + 64.0f * sinf(1.5707964f * (f32)(14 - an` (64 -> 0)	93
+262	001395dc	word	h_campComuDrawArcanaCard (FUN_001392d0, Camp/_h_camp_comu.c)	3c0241e0 lui $v0, 0x41e0	3c024256 lui $v0, 0x4256	x/size constant of `H_Maestro_DrawTexturedRectOriented(0, depth, opacity | 0xffffff00U, 28.0f + position.x` (28 -> 53.5)	87
+267	00137398	word	h_campComuDrawLinkRowPortrait (FUN_00137300, Camp/_h_camp_comu.c)	3c0241c0 lui $v0, 0x41c0	3c024250 lui $v0, 0x4250	x/size constant of `H_Maestro_DrawTexturedRectOriented(2, depth, opacity | 0xffffff00U, 24.0f + position.x` (24 -> 52)	88
+268	0013749c	word	h_campComuDrawLinkRowPortrait (FUN_00137300, Camp/_h_camp_comu.c)	3c024188 lui $v0, 0x4188	3c0241b6 lui $v0, 0x41b6	x/size constant of `campD8DrawSprite(inheritedParent, gCampComuSprites[4], 0, 17.0f + positio` (17 -> 22.75)	89
+272	00139544	word	h_campComuDrawArcanaCard (FUN_001392d0, Camp/_h_camp_comu.c)	3c024140 lui $v0, 0x4140	3c024010 lui $v0, 0x4010	x/size constant of `campD8DrawSpriteFaded(inheritedParent, gCampComuSprites[7], 0, position.x - 12` (12 -> 2.25)	90
+274	00139470	word	h_campComuDrawArcanaCard (FUN_001392d0, Camp/_h_camp_comu.c)	3c0241e0 lui $v0, 0x41e0	3c024216 lui $v0, 0x4216	x/size constant of `H_Maestro_DrawTexturedRectOriented(2, depth, opacity | 0xffffff00U, 28.0f + position.x` (28 -> 37.5)	91
+279	003c90ac	word	fclMiscDrawSlotSprite (FUN_003c9000, Event/Fcl/fclMisc.c)	3c024580 lui $v0, 0x4580	3c024540 lui $v0, 0x4540	x/size constant of `sprite->xScale = (u16)(4096.0f * scaleX);` (4096 -> 3072)	92
+283	003c9084	word	fclMiscDrawSlotSprite (FUN_003c9000, Event/Fcl/fclMisc.c)	e4400010 swc1 $f0, 0x10($v0)	00000000 nop	Popup portraits (left top, in the battles): the x store is removed (the sprite stays at 0)	36
+286	003ab7f8	word	itfPnlDrawAssist (FUN_003ab320, itfPanel.c)	3c024280 lui $v0, 0x4280	3c020000 lui $v0, 0	x/size constant of `fclMiscDrawSlotSprite(x, (s32)(-16.0f + 64.0f * sinf(1.5707964f * (f32)(14 - an` (64 -> 0)	93
 290	00347b38	word	mdlEffectRenderFlares (FUN_003473b0, Graphics/Model/mdlEffect.c)	3c024000 lui $v0, 0x4000	3c023fc0 lui $v0, 0x3fc0	Flare effect fix: halfWidth uses 1.5 (the patch divides the height's copy back by 0.75: the y extent stays 2.0)	32
 293	00347b50	word	mdlEffectRenderFlares (FUN_003473b0, Graphics/Model/mdlEffect.c)	46000942 mul.s $f5, $f1, $f0	08030008 j 0xc0020	Flare effect fix: halfWidth uses 1.5 (the patch divides the height's copy back by 0.75: the y extent stays 2.0)	32
 294	000c0020	word	code cave in the unused page at 0x000c0000	-	46000942 mul.s $f5, $f1, $f0	Flare effect fix: halfWidth uses 1.5 (the patch divides the height's copy back by 0.75: the y extent stays 2.0)	32
 295	000c0024	word	code cave in the unused page at 0x000c0000	-	461e2943 div.s $f5, $f5, $f30	Flare effect fix: halfWidth uses 1.5 (the patch divides the height's copy back by 0.75: the y extent stays 2.0)	32
 296	000c0028	word	code cave in the unused page at 0x000c0000	-	080d1ed5 j 0x347b54	Flare effect fix: halfWidth uses 1.5 (the patch divides the height's copy back by 0.75: the y extent stays 2.0)	32
-301	0022d804	word	func_0022c8a0 (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	26440010 addiu $a0, $s2, 0x10	0803000c j 0xc0030	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
+301	0022d804	word	bppPanelUpdateLayout (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	26440010 addiu $a0, $s2, 0x10	0803000c j 0xc0030	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
 302	000c0030	word	code cave in the unused page at 0x000c0000	-	26440010 addiu $a0, $s2, 0x10	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
 303	000c0034	word	code cave in the unused page at 0x000c0000	-	c7bf0078 lwc1 $f31, 0x78($sp)	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
 304	000c0038	word	code cave in the unused page at 0x000c0000	-	3c013f40 lui $at, 0x3f40	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
@@ -175,7 +175,7 @@ patch line	address	kind	decomp function (gate 569)	retail original	patched	meani
 306	000c0040	word	code cave in the unused page at 0x000c0000	-	461effc2 mul.s $f31, $f31, $f30	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
 307	000c0044	word	code cave in the unused page at 0x000c0000	-	e7bf0078 swc1 $f31, 0x78($sp)	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
 308	000c0048	word	code cave in the unused page at 0x000c0000	-	0808b602 j 0x22d808	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
-311	0022d904	word	func_0022c8a0 (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	26440110 addiu $a0, $s2, 0x110	08030014 j 0xc0050	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
+311	0022d904	word	bppPanelUpdateLayout (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	26440110 addiu $a0, $s2, 0x110	08030014 j 0xc0050	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
 312	000c0050	word	code cave in the unused page at 0x000c0000	-	26440110 addiu $a0, $s2, 0x110	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
 313	000c0054	word	code cave in the unused page at 0x000c0000	-	c7bf0078 lwc1 $f31, 0x78($sp)	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
 314	000c0058	word	code cave in the unused page at 0x000c0000	-	3c013f40 lui $at, 0x3f40	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
@@ -183,8 +183,8 @@ patch line	address	kind	decomp function (gate 569)	retail original	patched	meani
 316	000c0060	word	code cave in the unused page at 0x000c0000	-	461effc2 mul.s $f31, $f31, $f30	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
 317	000c0064	word	code cave in the unused page at 0x000c0000	-	e7bf0078 swc1 $f31, 0x78($sp)	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
 318	000c0068	word	code cave in the unused page at 0x000c0000	-	0808b642 j 0x22d908	frame 1 (and frame 2, which reuses rect): 0.75 as wide	34
-322	0022d7c4	word	func_0022c8a0 (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	3c0341f0 lui $v1, 0x41f0	3c034220 lui $v1, 0x4220	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
-326	0022dd98	word	func_0022c8a0 (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	26440530 addiu $a0, $s2, 0x530	0803001c j 0xc0070	Emoticon (in the battles): 0.75 as wide	35
+322	0022d7c4	word	bppPanelUpdateLayout (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	3c0341f0 lui $v1, 0x41f0	3c034220 lui $v1, 0x4220	Head portraits (right, in the battles): frame 0 starts at 40 (was 30) and is 0.75 as wide	33
+326	0022dd98	word	bppPanelUpdateLayout (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	26440530 addiu $a0, $s2, 0x530	0803001c j 0xc0070	Emoticon (in the battles): 0.75 as wide	35
 327	000c0070	word	code cave in the unused page at 0x000c0000	-	26440530 addiu $a0, $s2, 0x530	Emoticon (in the battles): 0.75 as wide	35
 328	000c0074	word	code cave in the unused page at 0x000c0000	-	c7bf0078 lwc1 $f31, 0x78($sp)	Emoticon (in the battles): 0.75 as wide	35
 329	000c0078	word	code cave in the unused page at 0x000c0000	-	3c013f40 lui $at, 0x3f40	Emoticon (in the battles): 0.75 as wide	35
@@ -192,7 +192,7 @@ patch line	address	kind	decomp function (gate 569)	retail original	patched	meani
 331	000c0080	word	code cave in the unused page at 0x000c0000	-	461effc2 mul.s $f31, $f31, $f30	Emoticon (in the battles): 0.75 as wide	35
 332	000c0084	word	code cave in the unused page at 0x000c0000	-	e7bf0078 swc1 $f31, 0x78($sp)	Emoticon (in the battles): 0.75 as wide	35
 333	000c0088	word	code cave in the unused page at 0x000c0000	-	0808b767 j 0x22dd9c	Emoticon (in the battles): 0.75 as wide	35
-337	0022dd58	word	func_0022c8a0 (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	3c0342e8 lui $v1, 0x42e8	3c0342d0 lui $v1, 0x42d0	x/size constant of `rect[0] = 116.0f + posX;` (116 -> 104)	94
+337	0022dd58	word	bppPanelUpdateLayout (FUN_0022c8a0, Main/Battle/Panel/bpp_panel.c)	3c0342e8 lui $v1, 0x42e8	3c0342d0 lui $v1, 0x42d0	x/size constant of `rect[0] = 116.0f + posX;` (116 -> 104)	94
 341	0026e7d4	word	opWaitStart (FUN_0026e780, Main/OpEd/op_wait.c)	00000000 nop	3c013fab lui $at, 0x3fab	Title menu fix: the width factor of the five background quads is 1.3359375 (0x3fab0000)	37
 342	0026e7e4	word	opWaitStart (FUN_0026e780, Main/OpEd/op_wait.c)	afa20068 sw $v0, 0x68($sp)	afa10068 sw $at, 0x68($sp)	Title menu fix: the width factor of the five background quads is 1.3359375 (0x3fab0000)	37
 343	0026e818	word	opWaitStart (FUN_0026e780, Main/OpEd/op_wait.c)	afa20068 sw $v0, 0x68($sp)	afa10068 sw $at, 0x68($sp)		38

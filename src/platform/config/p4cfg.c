@@ -94,8 +94,6 @@ const char *p4cfg_template(void)
            "# resolution = native:3\n"
            "# 4:3: original picture; 16:9 (EXPERIMENTAL): the game laid out for a 16:9 frame, after the community PCSX2 widescreen patch (docs/p3/WIDESCREEN.md); auto: 16:9 on a 16:9 window, else the earlier wide camera with a centred 4:3 interface.\n"
            "aspect = 4:3\n"
-           "# Movies only: bars keeps the original picture; zoom fills uniformly and crops centrally; stretch fills non-uniformly.\n"
-           "movie_fit = bars\n"
            "# Enhanced resolutions only: native keeps the previous-frame copy that the afterimage and haze effects blend in at the original 640x448 sample grid (as the PS2 drew it, and cheaper); full copies it at the render resolution.\n"
            "feedback = native\n"
            "# EXPERIMENTAL, off by default (30 is the game's own update rate): 60 runs the update loop at 60 Hz while the hero is free in the field and keeps the game at 30 everywhere else (menus, events, battles);\n"

@@ -1,0 +1,21 @@
+# File-scope `static` data definitions whose NAME the decomp's own symbol lists place at a retail address (config/symbols_recovered.txt `name = 0xADDR; // type:data`).
+# tools/p3/commented_statics.py --check (run by gen_port.py mirror) fails when the decomp has one that is not listed here, or this file lists one it no longer has.
+# `name placed`  the mirror makes the definition global (tools/p3_placed.py), externalize_named_data makes it extern and the tables step places the name: one object with the
+#                retail word, which is what the control had under the old spelling (an address-comment static in config/port_symbols_statics.txt, a manual row, or a Ghidra
+#                gp-named static that externalize_retail_data made extern). Gate 584 named these.
+# `name local`   host storage, exactly as at the control (the decomp named them before gate 569; no row ever placed them): reviewed so far only as "unchanged".
+# Rows are sorted by name inside each section.
+gSkyDmaPacketCursor placed  # 0x007ce9f4 mdlEffect.c (was `static u8 *puGpffffbd04;`, extern in the mirror; rwcore.c reads the same word by name)
+sContinueEventSeqStarted placed  # 0x007ce5b0 scrComuCommand.c (was sDat007ce5b0 in port_symbols_statics.txt)
+sDatScriptCurrent placed  # 0x007ce514 datScript.c (was sUnk_007ce514 in port_symbols_manual.txt)
+sScrComuHanDenwaTask placed  # 0x007ce5c4 scrComuCommand.c (was sDat007ce5c4)
+sScrComuRevMailSeqTask placed  # 0x007ce5c0 scrComuCommand.c (was sDat007ce5c0)
+sScrComuTodayDayEvent placed  # 0x007ce5b8 scrComuCommand.c (was sDat007ce5b8)
+sScrComuTodayDayEventId placed  # 0x007ce5b4 scrComuCommand.c (was sDat007ce5b4)
+sStartLinkEventSeqStarted placed  # 0x007ce5ac scrComuCommand.c (was sDat007ce5ac)
+sCampHpNameFormat local  # 0x007cb66c h_camp / _h_camp_status.c, static at the control too
+sCampKaniControlTask local  # 0x007cdf58 h_camp.c, static at the control too
+sCampPanelTransitionTask local  # 0x007cdf54 h_camp.c, static at the control too
+sCampSelectedEntry local  # 0x007cdf44 h_camp.c, static at the control too
+sFclStockCountFormat local  # 0x007cd900 fclFacility.c / fclShopMisc.c, static at the control too
+sSceneShakeFullRangeRatios local  # 0x007cd560 mt_sceneFunc.c, static at the control too

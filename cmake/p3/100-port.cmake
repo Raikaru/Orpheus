@@ -20,6 +20,7 @@ add_library(p3port OBJECT
   src/platform/config/p4cfg.c
   src/platform/config/p3_widescreen.c
   src/platform/config/p4iso.c
+  src/platform/config/p4elf_cache.c
   src/platform/config/game_profile.c
   src/platform/config/p4settings.c
   src/platform/diag/p4diag.c

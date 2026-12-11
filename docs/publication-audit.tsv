@@ -6563,3 +6563,10 @@ tools/p3/routes/widescreen-clock.route	orpheus	a	neither	0		written for Orpheus 
 tools/p3/routes/widescreen-entrance.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
 tools/p3/routes/widescreen-lounge.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
 tools/p3/routes/widescreen-title.route	orpheus	a	neither	0		written for Orpheus (the 16:9 widescreen: a specification after the community PCSX2 patch, none of its code; THIRD_PARTY.md)	keep
+config/port_symbols_named_statics.txt	orpheus	a	neither	0		written for Orpheus	keep
+src/platform/config/p4elf_cache.c	orpheus	a	neither	0		written for Orpheus	keep
+src/platform/config/p4elf_cache.h	orpheus	a	neither	0		written for Orpheus	keep
+tools/p3/tests/p4iso_cache.sh	orpheus	a	neither	2	host=1,path-posix=1	written for Orpheus	keep; scrub host=1,path-posix=1
+tools/p3/tests/p4iso_cache_test.c	orpheus	a	neither	0		written for Orpheus	keep
+tools/p3/tests/p4update_managed.sh	orpheus	a	neither	1	host=1	written for Orpheus	keep; scrub host=1
+tools/p3/tests/p4update_managed_test.c	orpheus	a	neither	0		written for Orpheus	keep

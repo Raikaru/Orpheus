@@ -17,7 +17,7 @@ The deep audits (tools/p3/audit_*.py, docs/p3/bug-classes.md) read clang's AST a
                    nobody wrote (`btlCameraUpdateStateSkillReciteP();` for `(BtlCamera *camera)`: retail's thunk hands its own a0 on).
   sret             a prototype that returns a struct by value for a function an override defines with an explicit first pointer (row 71): the callee pops the hidden pointer.
   varargs-count    a printf/sprintf call of the mirror whose literal format has more conversions than the call has arguments (`sprintf(buffer, "%d")`: the value retail leaves in a2 is
-                   not there on the host; the Velvet Room said `create Personas up to level 1681031168!`). A format that is a NAME (`sprintf(text, D_007cc424)`, the Persona-select
+                   not there on the host; the Velvet Room said `create Personas up to level 1681031168!`). A format that is a NAME (`sprintf(text, sSflPselNumberFormat)`, the Persona-select
                    page counts: class 27) is judged by config/printf_formats.tsv (`name<TAB>conversions`: numbers only, written by tools/p3/audit_nofmt.py --tsv from the decomp's
                    strings and the retail executable); a call with fewer arguments than that is a finding keyed `<file>:<name>`
   u64-param        an override or native signature with a 64-bit integer parameter where retail reads that register as a 32-bit value (retail_sigs `wide`).
