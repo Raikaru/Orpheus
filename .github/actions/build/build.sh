@@ -38,6 +38,13 @@ cmake -S "$src" -B "$PWD" -G Ninja "${args[@]}" -DP3_P4RW_DECOMP=/orpheus/p4pin 
 ninja -j4 p3pc >build.log 2>&1 || { tail -100 build.log; exit 1; }
 grep -E '^(check_abi|rwclean_seam_abi|x64 guards):' build.log
 sha256sum "$exe" | tee hashes
+if [[ $exe == p3pc ]]; then
+    readelf --debug-dump=rawline p3pc | awk '$3 ~ /^0x[0-9a-f]+$/ && length($3) > 24 {print "line-md5", $3, $NF}' | sort -u
+    for s in .debug_info .debug_line .debug_line_str .debug_addr .debug_str .debug_abbrev; do
+        objcopy --dump-section "$s=section.bin" p3pc copy.elf
+        echo "$s $(sha256sum section.bin)"
+    done
+fi
 if [[ -z $version ]]; then
     ccache --show-stats
     bash /scripts/test.sh
