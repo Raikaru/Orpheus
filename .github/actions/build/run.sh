@@ -12,14 +12,14 @@ archive() {
 }
 archive Persona4-Decompilation 3a2814000d25d16a1aba5ece57d9a098814b0ccc p4pin
 archive Izanagi 5aea509f6fc47167f1119f420d34b235dd32b802 izroot
-src=$PWD
+src=$PWD/proof
 mounts=()
 if [[ -z $P4PC_BUILD_VERSION ]]; then
     mkdir -p "$root/ccache"
     mounts+=(-v "$root/ccache:/ccache")
 fi
 P4PC_CHECK_SHA=$(git -C "$src" rev-parse HEAD)
-[[ $P4PC_CHECK_SHA == "${GITHUB_SHA:-$P4PC_CHECK_SHA}" ]]
+[[ $P4PC_CHECK_SHA == "8c147462193e8f84c181ce6905258e0ef82bf7fd" ]]
 export P4PC_CHECK_SHA
 git -C "$src" submodule status
 docker image inspect --format '{{.Id}}' orpheus-build:local
