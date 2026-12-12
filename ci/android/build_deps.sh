@@ -55,7 +55,8 @@ if [ ! -f "$out/lib/libSDL3.so" ]; then
   fetch "$SDL_URL" "$SDL_SHA" SDL3-$SDL_VER.tar.gz
   rm -rf "$work/sdl" && mkdir -p "$work/sdl" && tar -xzf "$dl/SDL3-$SDL_VER.tar.gz" -C "$work/sdl" --strip-components=1
   # Keep the race-safe mktemp directory, but not its random suffix in SDL's __FILE__ diagnostics and debug paths.
-  map="-ffile-prefix-map=$work/sdl=/SDL3-$SDL_VER"
+  # CMake passes a canonical source path, not the deps/../ spelling returned by mktemp.
+  map="-ffile-prefix-map=$(cd "$work/sdl" && pwd -P)=/SDL3-$SDL_VER"
   cmake -S "$work/sdl" -B "$work/sdl/build" -G Ninja \
     -DCMAKE_C_FLAGS="$map" -DCMAKE_CXX_FLAGS="$map" \
     -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" -DANDROID_ABI=$abi -DANDROID_PLATFORM=android-$api \
