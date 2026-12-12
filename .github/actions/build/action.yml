@@ -1,4 +1,5 @@
 name: Build Orpheus
+description: Build and check or package one target in the project toolchain image.
 inputs:
   target:
     description: Package target
@@ -12,7 +13,6 @@ runs:
     - name: Prepare hosted runner
       shell: bash
       env:
-        TARGET: ${{ inputs.target }}
         VERSION: ${{ inputs.version }}
       run: |
         if [[ -n $VERSION && ! $VERSION =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then

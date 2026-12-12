@@ -12,13 +12,30 @@ archive() {
 }
 archive Persona4-Decompilation 3a2814000d25d16a1aba5ece57d9a098814b0ccc p4pin
 archive Izanagi 5aea509f6fc47167f1119f420d34b235dd32b802 izroot
-src=$PWD/proof
-export P4PC_CHECK_SHA=$(git -C "$src" rev-parse HEAD)
+src=$PWD
+mounts=()
+if [[ -z $P4PC_BUILD_VERSION ]]; then
+    mkdir -p "$root/ccache"
+    mounts+=(-v "$root/ccache:/ccache")
+else
+    src=$PWD/proof
+fi
+P4PC_CHECK_SHA=$(git -C "$src" rev-parse HEAD)
+export P4PC_CHECK_SHA
 git -C "$src" submodule status
 docker image inspect --format '{{.Id}}' orpheus-build:local
-docker run --rm -w /orpheus/build \
+docker run --rm -w /orpheus/build "${mounts[@]}" \
     -v "$src:/orpheus/src" -v "$GITHUB_ACTION_PATH:/scripts:ro" \
     -v "$root/p4pin:/orpheus/p4pin:ro" -v "$root/izroot:/orpheus/izroot:ro" \
     -v "$root/build:/orpheus/build" -v "$root/dist:/orpheus/dist" \
     -e TARGET -e SOURCE_DATE_EPOCH=0 -e P4PC_BUILD_VERSION -e P4PC_CHECK_SHA \
     orpheus-build:local bash /scripts/build.sh
+if [[ -f $root/build/hashes ]]; then
+    {
+        echo "### $TARGET ($P4PC_CHECK_SHA)"
+        echo '```'
+        docker image inspect --format 'image: {{.Id}}' orpheus-build:local
+        cat "$root/build/hashes"
+        echo '```'
+    } >> "$GITHUB_STEP_SUMMARY"
+fi
