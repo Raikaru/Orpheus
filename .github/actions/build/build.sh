@@ -1,14 +1,6 @@
 #!/usr/bin/env bash
 # Inside ci/Dockerfile or ci/android/Dockerfile. No game inputs, signing or credentials.
 set -euo pipefail
-# Diagnostic only: isolate the one changed DWARF source-file checksum.
-curl -fsSL https://raw.githubusercontent.com/FFmpeg/FFmpeg/3a0867c2bfda4a4d4309ca1a8cbdc6175e67f587/libavcodec/avcodec.h -o /tmp/avcodec.h
-echo 'd6dbc9694974237888592f71020092c4594511e762d609b0076a90e9696ad1b1  /tmp/avcodec.h' | sha256sum -c -
-for f in /usr/include/*linux-gnu/libavcodec/avcodec.h; do
-    md5sum "$f"
-    cp /tmp/avcodec.h "$f"
-    md5sum "$f"
-done
 src=/orpheus/src
 out=/orpheus/dist
 version=$P4PC_BUILD_VERSION
