@@ -19,6 +19,14 @@
 #else
 #include <execinfo.h>
 #endif
+#ifdef __linux__
+#include <sys/prctl.h>
+#include <sys/syscall.h>
+#endif
+#if defined(__ANDROID__) && defined(__aarch64__)
+#include <sys/auxv.h>
+#endif
+#include <setjmp.h>
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
@@ -101,6 +109,25 @@ void p4_os_crash_note_set(const char *text)
     memcpy(crash_note, next, sizeof next); /* always ends in NUL: the last byte is never written non-zero */
 }
 
+/* The gpu and display lines of the report (p4_os_crash_detail_set in os.h), kept like the note above. */
+static char crash_detail[P4_OS_CRASH_DETAIL_SLOTS][256];
+static const char *const crash_detail_name[P4_OS_CRASH_DETAIL_SLOTS] = {"gpu", "display", "exit"};
+
+void p4_os_crash_detail_set(int slot, const char *text)
+{
+    char next[sizeof crash_detail[0]];
+    size_t n = text != NULL ? strlen(text) : 0;
+
+    if (slot < 0 || slot >= P4_OS_CRASH_DETAIL_SLOTS) return;
+    if (n >= sizeof next) n = sizeof next - 1;
+    if (n) memcpy(next, text, n);
+    memset(next + n, 0, sizeof next - n);
+    memcpy(crash_detail[slot], next, sizeof next);
+}
+
+/* Where the game's log is (P4PC_LOG_FILE): its last lines go into the report, which on Android is the only part of the run an exported crash report always holds. */
+static char crash_log_path[1024];
+
 static void crash_address(const char *kind, unsigned index, uintptr_t pc)
 {
 #ifdef __ANDROID__
@@ -127,10 +154,212 @@ static _Unwind_Reason_Code crash_unwind(struct _Unwind_Context *ctx, void *arg)
 }
 #endif
 
+#ifdef __linux__
+/* The thread that faulted (an abort comes from the thread that called abort(), the fault of a signal from the one that made it) and the names of all the threads:
+ * which of the game's, SDL's, the driver's or the runtime's threads it was is the first thing a driver crash needs. Only async-signal-safe calls: prctl, getdents64, open, read. */
+static void crash_thread(void)
+{
+    char name[32] = {0};
+
+    prctl(PR_GET_NAME, (unsigned long)name, 0UL, 0UL, 0UL);
+    dprintf(STDERR_FILENO, "p4pc: thread: tid %ld of process %ld, name \"%s\"\n", (long)syscall(SYS_gettid), (long)getpid(), name);
+}
+
+/* The kernel's linux_dirent64, which getdents64 fills (opendir allocates, which a fault handler must not). */
+typedef struct {
+    uint64_t ino;
+    int64_t off;
+    unsigned short reclen;
+    unsigned char type;
+    char name[];
+} CrashDirent;
+
+static void crash_threads(void)
+{
+    _Alignas(8) char buf[1024];
+    long got;
+    int dir = open("/proc/self/task", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+
+    if (dir < 0) return;
+    dprintf(STDERR_FILENO, "p4pc: threads:");
+    while ((got = syscall(SYS_getdents64, dir, buf, sizeof buf)) > 0) {
+        for (long at = 0; at < got;) {
+            const CrashDirent *entry = (const CrashDirent *)(buf + at);
+            char path[64], comm[32] = {0};
+            int fd;
+            ssize_t n;
+
+            at += entry->reclen;
+            if (entry->name[0] < '0' || entry->name[0] > '9') continue;
+            snprintf(path, sizeof path, "/proc/self/task/%s/comm", entry->name);
+            fd = open(path, O_RDONLY | O_CLOEXEC);
+            n = fd >= 0 ? read(fd, comm, sizeof comm - 1) : -1;
+            if (fd >= 0) close(fd);
+            if (n > 0 && comm[n - 1] == '\n') comm[n - 1] = 0;
+            dprintf(STDERR_FILENO, " %s=%s", entry->name, comm);
+        }
+    }
+    dprintf(STDERR_FILENO, "\n");
+    close(dir);
+}
+#endif
+
+/* The game's log ends with what the run was doing: its last lines (the file is flushed as it is written, so they are the ones just before the fault). A library that
+ * aborts writes its reason to stderr first (bionic's "FORTIFY: ..." lines do), which on Android goes through the logger thread's pipe to the file: a moment is left for it. */
+static void crash_log_tail(void)
+{
+    const struct timespec moment = {0, 30 * 1000 * 1000};
+    char buf[3072], *from = buf;
+    ssize_t n;
+    off_t end;
+    int fd;
+
+    if (!crash_log_path[0]) return;
+    nanosleep(&moment, NULL);
+    if ((fd = open(crash_log_path, O_RDONLY | O_CLOEXEC)) < 0) return;
+    end = lseek(fd, 0, SEEK_END);
+    n = end > (off_t)sizeof buf ? pread(fd, buf, sizeof buf, end - (off_t)sizeof buf) : pread(fd, buf, sizeof buf, 0);
+    close(fd);
+    if (n <= 0) return;
+    if (end > (off_t)sizeof buf) {
+        char *line = memchr(buf, '\n', (size_t)n);
+
+        if (line != NULL) from = line + 1; /* start on a whole line */
+    }
+    dprintf(STDERR_FILENO, "p4pc: the log's last lines:\n");
+    write(STDERR_FILENO, from, (size_t)(buf + n - from));
+    if (buf[n - 1] != '\n') write(STDERR_FILENO, "\n", 1);
+    dprintf(STDERR_FILENO, "p4pc: end of the log's last lines\n");
+}
+
+#if defined(__ANDROID__) && defined(__aarch64__)
+/* _Unwind_Backtrace trusts the stack and the call frame information of every library on the way: it can end early, or fault (the trace of a crash inside Qualcomm's display HAL,
+ * Raikaru/Orpheus#1, ends in its 12th frame with the caller still on the stack; a crash on the game thread here ends at the bottom of its coroutine stack). Two more views of the
+ * same stack, which need nothing from the libraries: the chain of frame pointers (Android's arm64 code keeps them), and a scan of the stack above the stack pointer for words that are
+ * return addresses (the instruction before is a bl or blr). Reading is probed with write() into a pipe, which fails with EFAULT instead of faulting. */
+static int crash_probe[2] = {-1, -1};
+
+static int crash_readable(const void *at, size_t length)
+{
+    char sink[512];
+    ssize_t put;
+
+    if (crash_probe[1] < 0) return 0;
+    put = write(crash_probe[1], at, length);
+    for (ssize_t left = put; left > 0;) {
+        ssize_t got = read(crash_probe[0], sink, (size_t)left < sizeof sink ? (size_t)left : sizeof sink);
+
+        if (got <= 0) break;
+        left -= got;
+    }
+    return put == (ssize_t)length;
+}
+
+/* A return address saved by code with pointer authentication carries its signature in the high bits: xpaci takes it off (it is undefined on a CPU without the extension). */
+static uintptr_t crash_strip_signature(uintptr_t address)
+{
+    if (getauxval(AT_HWCAP) & (1ul << 30)) { /* HWCAP_PACA */
+        register uintptr_t x0 __asm__("x0") = address;
+
+        __asm__ volatile(".inst 0xdac143e0" : "+r"(x0)); /* xpaci x0 */
+        return x0;
+    }
+    return address;
+}
+
+static void crash_fp_chain(const ucontext_t *uc)
+{
+    uintptr_t fp = (uintptr_t)uc->uc_mcontext.regs[29], sp = (uintptr_t)uc->uc_mcontext.sp;
+    unsigned index = 0;
+
+    crash_address("fp", index++, (uintptr_t)uc->uc_mcontext.pc);
+    crash_address("fp", index++, crash_strip_signature((uintptr_t)uc->uc_mcontext.regs[30]));
+    while (index < 64 && fp >= sp && (fp & 15) == 0 && fp - sp < (64u << 20)) {
+        uintptr_t record[2];
+
+        if (!crash_readable((const void *)fp, sizeof record)) break;
+        memcpy(record, (const void *)fp, sizeof record);
+        if (record[1] == 0) break;
+        crash_address("fp", index++, crash_strip_signature(record[1]));
+        if (record[0] <= fp) break;
+        fp = record[0];
+    }
+}
+
+static void crash_stack_scan(const ucontext_t *uc)
+{
+    const uintptr_t sp = (uintptr_t)uc->uc_mcontext.sp;
+    unsigned hits = 0;
+
+    for (uintptr_t page = sp & ~(uintptr_t)4095; page < sp + (32u << 10) && hits < 64; page += 4096) {
+        if (!crash_readable((const void *)page, 4096)) break;
+        for (uintptr_t word = page < sp ? sp : page; word < page + 4096 && hits < 64; word += 8) {
+            uintptr_t value = crash_strip_signature(*(const uintptr_t *)word);
+            uint32_t before;
+
+            if (value < 0x10000 || (value & 3) != 0 || value >= (1ull << 48) || !crash_readable((const void *)(value - 4), 4)) continue;
+            memcpy(&before, (const void *)(value - 4), sizeof before);
+            if ((before & 0xfc000000u) != 0x94000000u && (before & 0xfffffc1fu) != 0xd63f0000u) continue; /* bl, blr */
+            crash_address("scan", (unsigned)((word - sp) / 8), value);
+            hits++;
+        }
+    }
+}
+#endif
+
+/* The steps of the report that read memory the crash may have left in any state (the unwinder trusts the stack and the libraries' unwind tables, the stack views walk frames) run
+ * guarded: a SIGSEGV or SIGBUS inside one jumps back here and the report goes on without the rest of that step. (Without it the fault ended the process with SIGSEGV in the middle of
+ * the report: the first frames and nothing after, the trace of Raikaru/Orpheus#1 that ends in its 12th frame.) Reaching the handler again needs SA_NODEFER (p4_os_init). */
+static sigjmp_buf crash_jump;
+static volatile sig_atomic_t crash_guarded;
+static const ucontext_t *crash_context;
+#ifdef __ANDROID__
+static CrashUnwind crash_trace;
+#endif
+
+static void crash_run_guarded(void (*step)(void), const char *what)
+{
+    if (sigsetjmp(crash_jump, 1) != 0) {
+        dprintf(STDERR_FILENO, "p4pc:   %s faulted: the lines above are all there is of it\n", what);
+        return;
+    }
+    crash_guarded = 1;
+    step();
+    crash_guarded = 0;
+}
+
+/* The unwinder's frames. */
+static void crash_step_backtrace(void)
+{
+#ifdef __ANDROID__
+    crash_trace.depth = 0;
+    _Unwind_Backtrace(crash_unwind, &crash_trace);
+#else
+    void *frames[48];
+    int count = backtrace(frames, 48);
+    for (int i = 0; i < count; ++i) crash_address("frame", (unsigned)i, (uintptr_t)frames[i]);
+#endif
+}
+
+/* The views of the stack that need no unwind information. */
+static void crash_step_stack_views(void)
+{
+#if defined(__ANDROID__) && defined(__aarch64__)
+    crash_fp_chain(crash_context);
+    crash_stack_scan(crash_context);
+#endif
+}
+
 static void crash_handler(int sig, siginfo_t *info, void *context)
 {
     static const char prefix[] = "p4pc: fatal signal; writing native crash report\n";
-    if (crashing) _exit(128 + sig);
+    if (crashing) {
+        if (crash_guarded && (sig == SIGSEGV || sig == SIGBUS)) {
+            crash_guarded = 0;
+            siglongjmp(crash_jump, 1);
+        }
+        _exit(128 + sig);
+    }
     crashing = 1;
     /* The lifecycle crash marker first: it is the record a later launch trusts. */
     p4_os_crash_marker_write();
@@ -155,6 +384,11 @@ static void crash_handler(int sig, siginfo_t *info, void *context)
         write(STDERR_FILENO, crash_note, n);
         write(STDERR_FILENO, "\n", 1);
     }
+    for (int slot = 0; slot < P4_OS_CRASH_DETAIL_SLOTS; ++slot)
+        if (crash_detail[slot][0]) dprintf(STDERR_FILENO, "p4pc: %s: %s\n", crash_detail_name[slot], crash_detail[slot]);
+#ifdef __linux__
+    crash_thread();
+#endif
     if (p4_os_fault_note) p4_os_fault_note((uintptr_t)info->si_addr);
     ucontext_t *uc = context;
 #if defined(__linux__) && defined(__x86_64__)
@@ -206,15 +440,16 @@ static void crash_handler(int sig, siginfo_t *info, void *context)
 #else
     (void)uc;
 #endif
-#ifdef __ANDROID__
-    CrashUnwind trace = {0};
-    _Unwind_Backtrace(crash_unwind, &trace);
-#else
-    void *frames[48];
-    int count = backtrace(frames, 48);
-    for (int i = 0; i < count; ++i) crash_address("frame", (unsigned)i, (uintptr_t)frames[i]);
+    crash_context = uc;
+    crash_run_guarded(crash_step_stack_views, "the stack views");
+#ifdef __linux__
+    crash_threads();
 #endif
     fflush(stderr); /* the existing guest fault note uses stderr */
+    if (crash_fd >= 0) fsync(crash_fd); /* what is written so far survives the unwinder */
+    crash_run_guarded(crash_step_backtrace, "the stack walk");
+    crash_log_tail();
+    fflush(stderr);
     if (crash_fd >= 0) fsync(crash_fd);
 #ifdef __ANDROID__
     /* Do not rely on the game's asynchronous stdout/logcat pipe draining on death. */
@@ -237,6 +472,15 @@ void p4_os_init(void)
 {
     static const int signals[] = {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT};
     const char *log = getenv("P4PC_LOG_FILE");
+    if (log && *log && !crash_log_path[0] && strlen(log) < sizeof crash_log_path) strcpy(crash_log_path, log);
+#if defined(__ANDROID__) && defined(__aarch64__)
+    if (crash_probe[0] < 0 && pipe(crash_probe) == 0) {
+        for (int end = 0; end < 2; ++end) {
+            fcntl(crash_probe[end], F_SETFD, FD_CLOEXEC);
+            fcntl(crash_probe[end], F_SETFL, O_NONBLOCK);
+        }
+    }
+#endif
     if (crash_fd < 0 && log && *log) {
         char path[4096];
         int n = snprintf(path, sizeof path, "%s", log);
@@ -249,8 +493,10 @@ void p4_os_init(void)
     }
     stack_t stack = {.ss_sp = crash_stack, .ss_size = sizeof crash_stack};
     sigaltstack(&stack, NULL);
-    struct sigaction action = {.sa_sigaction = crash_handler, .sa_flags = SA_SIGINFO | SA_ONSTACK};
+    struct sigaction action = {.sa_sigaction = crash_handler, .sa_flags = SA_SIGINFO | SA_ONSTACK | SA_NODEFER};
     sigfillset(&action.sa_mask);
+    sigdelset(&action.sa_mask, SIGSEGV); /* a fault inside the handler's guarded steps reaches it again (crash_run_guarded) */
+    sigdelset(&action.sa_mask, SIGBUS);
     for (unsigned i = 0; i < sizeof signals / sizeof signals[0]; ++i)
         sigaction(signals[i], &action, NULL);
 #ifndef __ANDROID__

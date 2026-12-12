@@ -12,7 +12,20 @@ Not affiliated with or endorsed by Atlus or SEGA.
   the PS2 Classics releases are not supported. Details: docs/bring_your_own_iso.md in the project.
 * Windows 10 or 11 with a graphics driver that has OpenGL ES 3.0 or OpenGL 3.3 (any current NVIDIA, AMD or Intel driver); about 200 MB of memory.
   p3pc.exe in the windows-x64 package is a 64-bit program, in the windows-i386 package a 32-bit one (it also runs on 64-bit Windows).
-* Linux (the linux-i386 package is a 32-bit program, built on Debian 13 "trixie"): the 32-bit libraries it loads. On Debian 13 or newer:
+* Linux, 64-bit (the linux-x64 package: the main Linux download, built on Debian 13 "trixie"): glibc 2.38 or newer (Debian 13, Ubuntu 24.04 or newer, Fedora 39 or newer, Arch, SteamOS 3.7
+  or newer), an X11 or Wayland desktop and a graphics driver with OpenGL ES 3.0 or OpenGL 3.3 (Mesa for AMD and Intel, the NVIDIA driver). It needs NO 32-bit libraries. SDL3 and FFmpeg
+  come in the package (the .so files beside p3pc: keep them in that folder; to use your distribution's SDL3 3.2 or newer instead, delete libSDL3.so.0 from the folder). Everything else
+  it loads is what a desktop installation has already; if the game will not start, shows no picture or plays no sound, install these:
+
+      Debian, Ubuntu:   sudo apt install libgl1 libegl1 libgles2 libgl1-mesa-dri libegl-mesa0 libx11-6 libxext6 libxcursor1 libxi6 libxfixes3 libxrandr2 libxss1 libxkbcommon0 \
+                                         libwayland-client0 libwayland-cursor0 libwayland-egl1 libdecor-0-0 libasound2t64 libpulse0
+      Fedora:           sudo dnf install mesa-libGL mesa-libEGL mesa-libGLES mesa-dri-drivers libX11 libXext libXcursor libXi libXfixes libXrandr libXScrnSaver libxkbcommon \
+                                         libwayland-client libwayland-cursor libwayland-egl libdecor alsa-lib pulseaudio-libs
+      Arch, SteamOS:    sudo pacman -S mesa libglvnd libx11 libxext libxcursor libxi libxfixes libxrandr libxss libxkbcommon wayland libdecor alsa-lib libpulse
+
+  (PipeWire desktops answer through libpulse. A missing X11 library such as libxi6 can crash the game at the start, on X11 only.) SteamOS (the Steam Deck): all of this is part of the system.
+  Unzip in Desktop Mode and run ./p3pc, or add p3pc as a non-Steam game; the controller is read as a gamepad. It has been tried on Debian 13, Fedora and Arch containers, not on a Deck.
+* Linux, 32-bit (the linux-i386 package, only for a system that still has the 32-bit libraries): the 32-bit libraries it loads. On Debian 13 or newer:
 
       sudo dpkg --add-architecture i386 && sudo apt update
       sudo apt install libsdl3-0:i386 libavcodec61:i386 libavutil59:i386 libswscale8:i386 libgl1:i386 libegl1:i386 libgles2:i386 libgl1-mesa-dri:i386 libegl-mesa0:i386
@@ -27,7 +40,7 @@ Unzip the whole folder anywhere (p3pc.exe must stay beside its .dll files), then
 
 * Windows: double-click p3pc.exe. The first time it opens a file picker: choose your .iso. It checks that it is the USA disc, remembers the
   path and reads the game's executable from it. Keep the .iso where it is: the game reads its files from it on every run. Closing the window quits.
-* Linux: ./p3pc (if it will not start: chmod +x p3pc). Same file picker.
+* Linux: ./p3pc from the unzipped folder (if it will not start: chmod +x p3pc). Same file picker.
 * Without the picker (or to use another image for one run): set the environment variable P4PC_ISO to the .iso's path, for example
   (Windows, cmd.exe)  set P4PC_ISO=%USERPROFILE%\Games\persona3fes.iso  then p3pc.exe     or (Linux)  P4PC_ISO=$HOME/games/persona3fes.iso ./p3pc
   or write "iso = <path>" under [game] in orpheus.ini (below). p3pc --help lists the command line, p3pc --version prints the release. On Windows

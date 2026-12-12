@@ -155,6 +155,12 @@ void p4_os_crash_note_set(const char *text) {
     memcpy(crash_note, next, sizeof next); /* always ends in NUL: the last byte is never written non-zero */
 }
 
+/* The gpu / display lines of the POSIX report (os.h): the Windows report keeps none. */
+void p4_os_crash_detail_set(int slot, const char *text) {
+    (void)slot;
+    (void)text;
+}
+
 static LONG WINAPI crash_handler(EXCEPTION_POINTERS *ep) {
     const EXCEPTION_RECORD *er = ep->ExceptionRecord;
     const CONTEXT *c = ep->ContextRecord;

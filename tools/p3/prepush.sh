@@ -1,8 +1,8 @@
 #!/bin/bash
 # prepush.sh: the pre-push guard of Orpheus: the smoke set of tools/p3/matrix.py (New Game -> 4/18 with the first battle, and the Tartarus visit: 2 routes) on the commit that is about
-# to be pushed, built and run remotely for Linux i386, win32 and win64, against origin/main as the control. The first line of the output is the verdict:
+# to be pushed, built and run remotely for Linux i386, win32, win64 and Linux x86-64, against origin/main as the control. The first line of the output is the verdict:
 #
-#     PREPUSH PASS: ...       the routes end, 0 TRAP lines, Linux / win32 / win64 identical (flips, state lines, audio), and the same as origin/main (or: CHANGED, listed)
+#     PREPUSH PASS: ...       the routes end, 0 TRAP lines, Linux / win32 / win64 / Linux x86-64 identical (flips, state lines, audio), and the same as origin/main (or: CHANGED, listed)
 #     PREPUSH FAIL: ...       something broke (a REGRESSION when origin/main passes it); the push is refused
 #     PREPUSH INCOMPLETE: ... a build or a run did not happen (every host busy for 15 minutes, a build error): refused too (PREPUSH_ALLOW_INCOMPLETE=1 lets it through)
 #
@@ -10,7 +10,7 @@
 #   tools/p3/prepush.sh --install [--fast]     make it a git pre-push hook of this repository (opt-in; shared by every worktree: .git/hooks/pre-push); --uninstall removes it
 #   tools/p3/prepush.sh --hook [--fast] REMOTE URL    what the installed hook runs (git gives the refs on stdin): only a push to refs/heads/main is tested (PREPUSH_REFS=all: every branch)
 #
-#   --fast     Linux i386 only (about 3-6 minutes with a warm build home: one incremental build, two routes, ~1 minute of game time); without it three builds and 6 runs (Wine is 2-3 times slower)
+#   --fast     Linux i386 only (about 3-6 minutes with a warm build home: one incremental build, two routes, ~1 minute of game time); without it four builds and 8 runs (Wine is 2-3 times slower)
 #   --force    run even when the push changes nothing that is built or run (docs/, *.md, LICENSES/: that is a PASS without a run)
 #   --strict   a route that differs from origin/main is a FAIL (default: PASS with the difference listed as CHANGED: a commit that changes the game moves its routes)
 #   --control  another control than origin/main (default: origin/main as last fetched; a fetch is tried first)
@@ -59,7 +59,7 @@ if [ $MODE = install ]; then
     echo "exec bash \"\$top/tools/p3/prepush.sh\" --hook$([ $FAST = 1 ] && echo ' --fast') \"\$@\""
   } > "$f"
   chmod +x "$f"
-  echo "prepush.sh: installed $f ($([ $FAST = 1 ] && echo 'Linux only' || echo 'Linux, win32, win64'); only pushes to refs/heads/main are tested; bypass: git push --no-verify)"
+  echo "prepush.sh: installed $f ($([ $FAST = 1 ] && echo 'Linux only' || echo 'Linux, win32, win64, Linux x86-64'); only pushes to refs/heads/main are tested; bypass: git push --no-verify)"
   exit 0
 fi
 if [ $MODE = uninstall ]; then
@@ -103,7 +103,7 @@ ARGS=(--commit "$SHA" --set smoke --out "$EV" --build-wait "${PREPUSH_WAIT:-900}
 [ "$CONTROL" = none ] && ARGS+=(--control none) || ARGS+=(--control "$CONTROL")
 [ $FAST = 1 ] && ARGS+=(--targets lx)
 [ $STRICT = 1 ] && ARGS+=(--strict)
-echo "prepush: testing $SHORT ($(git log -1 --format=%s "$SHA" | cut -c1-70)) against ${CONTROL:0:7}, smoke set, $([ $FAST = 1 ] && echo 'Linux only' || echo 'Linux, win32, win64'); evidence $EV" >&2
+echo "prepush: testing $SHORT ($(git log -1 --format=%s "$SHA" | cut -c1-70)) against ${CONTROL:0:7}, smoke set, $([ $FAST = 1 ] && echo 'Linux only' || echo 'Linux, win32, win64, Linux x86-64'); evidence $EV" >&2
 OUT=$(mktemp)
 if [ "${PREPUSH_VERBOSE:-0}" = 1 ]; then python "$HERE/matrix.py" "${ARGS[@]}" > "$OUT"; RC=$?
 else python "$HERE/matrix.py" "${ARGS[@]}" > "$OUT" 2> /dev/null; RC=$?; fi

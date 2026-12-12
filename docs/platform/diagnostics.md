@@ -18,7 +18,10 @@ is for a player run (no test, capture or headless switch); a test or a gate sees
   `orpheus.prev.log`, and a run that did not end with the `p4diag: clean exit` line (a crash, a kill, a power cut) is also copied to
   `orpheus.unclean.log`, which the next clean run does not replace. A crash followed by a restart therefore does not lose the crash's log.
 - A native crash report is in `p4pc-crash.log` on Linux, macOS and Android; on Windows the report is in `orpheus.log` (the last lines before the end).
-  Every report starts with the `p4pc: context:` line: the build, the area and the time of the run it is from.
+  Every report starts with the `p4pc: context:` line: the build, the area and the time of the run it is from. Then, where known, `gpu:` (the GL driver's version, renderer and vendor, and the
+  window's frame buffer format), `display:` (window size, display mode and refresh rate, swap interval, render target) and `thread:` (which thread faulted), and after the registers and the stack
+  trace `threads:` (every thread's name) and the last lines of the game's log (a library that aborts writes its reason there first). On Android the handler replaces the system's, so a crash leaves no
+  tombstone and `adb logcat -b crash` is empty: use `adb logcat -d -b all`.
 - The logs never include a path of yours in the lines the game adds for diagnostics (the profile folder and the user name are replaced). Lines
   from before (such as the one naming the settings file) can still hold your user name: look before you post a log in public.
 

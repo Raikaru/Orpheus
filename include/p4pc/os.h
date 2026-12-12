@@ -21,6 +21,13 @@ void p4_os_crash_build_set(const char *id);
  * says which build and area it is from. The text is copied (at most 255 bytes) and may be replaced as often as wanted from any thread; the handler only reads it. */
 void p4_os_crash_note_set(const char *text);
 
+/* Facts about the run that the crash report prints on lines of their own (`p4pc: gpu: ...`, `p4pc: display: ...`, `p4pc: exit: ...`), set once they are known: the GL driver's version,
+ * renderer and vendor and the window's frame buffer format; the window's size, the display's mode and refresh rate; that the process is leaving through exit() (a fault in a
+ * library's teardown is then a symptom of the exit). A crash at start-up is reported with the GPU it happened on. Copied (at most 255 bytes) as p4_os_crash_note_set does, from
+ * any thread; an unknown slot is ignored. Windows keeps no such lines. */
+enum { P4_OS_CRASH_GPU, P4_OS_CRASH_DISPLAY, P4_OS_CRASH_EXIT, P4_OS_CRASH_DETAIL_SLOTS };
+void p4_os_crash_detail_set(int slot, const char *text);
+
 /* First statement of each executable entry, before registering other exit handlers.
  * Captures the original argument vector; P4PC_TEST_RESTART=<marker> exercises a
  * once-only fresh-image restart and proves that the old exit handlers drained. */

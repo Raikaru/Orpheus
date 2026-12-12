@@ -7,6 +7,7 @@
 
 #include <SDL3/SDL.h>
 
+#include "p4pc/os.h"
 #include "p4gl_gl.h"
 #include "p4gl_progcache.h"
 #include "p4gl_win.h"
@@ -330,6 +331,21 @@ static void context_probe(void)
     }
     snprintf(sRenderer, sizeof sRenderer, "%s", renderer != NULL ? renderer : "");
     snprintf(sDriverId, sizeof sDriverId, "%s|%s|%s", version, renderer != NULL ? renderer : "", vendor != NULL ? vendor : "");
+    {
+        /* the crash report's gpu line: the driver and the format of the window's frame buffer */
+        int r = 0, g = 0, b = 0, a = 0, depth = 0, stencil = 0;
+        char note[256];
+
+        SDL_GL_GetAttribute(SDL_GL_RED_SIZE, &r);
+        SDL_GL_GetAttribute(SDL_GL_GREEN_SIZE, &g);
+        SDL_GL_GetAttribute(SDL_GL_BLUE_SIZE, &b);
+        SDL_GL_GetAttribute(SDL_GL_ALPHA_SIZE, &a);
+        SDL_GL_GetAttribute(SDL_GL_DEPTH_SIZE, &depth);
+        SDL_GL_GetAttribute(SDL_GL_STENCIL_SIZE, &stencil);
+        snprintf(note, sizeof note, "%s | %s | %s | window frame buffer R%dG%dB%dA%d depth %d stencil %d", version, renderer != NULL ? renderer : "",
+                 vendor != NULL ? vendor : "", r, g, b, a, depth, stencil);
+        p4_os_crash_detail_set(P4_OS_CRASH_GPU, note);
+    }
     sProgCache = -1;
     sIsEs = strncmp(version, "OpenGL ES", 9) == 0;
     sscanf(version + (sIsEs ? 10 : 0), "%d.%d", &major, &minor);

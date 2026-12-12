@@ -64,7 +64,7 @@ def read_markers(objs, syms):
     import gen_port  # noqa: E402
     out = {}
     for o in objs:
-        m = re.search(r"^(.*/decomp/.+?)\.o(?:bj)?$", re.sub(r"/obj64[wa]/units2?/", "/decomp/", o.as_posix().replace("/CMakeFiles/p4rw_raw.dir", "")).replace(".64.o", ".o"))
+        m = re.search(r"^(.*/decomp/.+?)\.o(?:bj)?$", re.sub(r"/obj64[wal]/units2?/", "/decomp/", o.as_posix().replace("/CMakeFiles/p4rw_raw.dir", "")).replace(".64.o", ".o"))
         src = Path(m.group(1)) if m else None
         if src is None or not src.is_file():
             continue
@@ -81,8 +81,8 @@ def read_func_aliases(objs):
     binds it the same way: native_by_alias)."""
     roots = set()
     for o in objs:
-        # (the 64-bit library's objects sit in obj64[wa]/units[2]/<unit>.64.o beside the mirror, not under it: the same mapping as read_markers)
-        m = re.search(r"^(.*/decomp)/", re.sub(r"/obj64[wa]/units2?/", "/decomp/", o.as_posix().replace("/CMakeFiles/p4rw_raw.dir", "")))
+        # (the 64-bit library's objects sit in obj64[wal]/units[2]/<unit>.64.o beside the mirror, not under it: the same mapping as read_markers)
+        m = re.search(r"^(.*/decomp)/", re.sub(r"/obj64[wal]/units2?/", "/decomp/", o.as_posix().replace("/CMakeFiles/p4rw_raw.dir", "")))
         if m:
             roots.add(Path(m.group(1)))
     pat = re.compile(r"^\s*#\s*define\s+(\w+)\s+func_([0-9a-fA-F]{8})\s*(?://.*|/\*.*)?$")
@@ -553,7 +553,7 @@ def main():
                 lines.append(f".refptr.{sym} .refptr.{new}\n")
     mapfile.write_text("".join(lines))
     for o in objs:
-        m = re.search(r"(?:/decomp/|/obj64[wa]/units2?/)(.+?)(?:\.64)?\.o(?:bj)?$", o.as_posix())
+        m = re.search(r"(?:/decomp/|/obj64[wal]/units2?/)(.+?)(?:\.64)?\.o(?:bj)?$", o.as_posix())
         rel = (m.group(1) if m else o.stem).replace("/", "__")
         dst = out_dir / (rel + ".o")
         own = rwc.library_map(o, per[o][0], rename, lines, out_dir) if rwc and COFF else None

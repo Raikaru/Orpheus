@@ -55,7 +55,17 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Android")
   set(P4_ANDROID64 TRUE)
 endif()
 # The 64-bit guest-memory model: the rewritten mirror (cmake/p3/150-port64.cmake). Its object directory under the generated tree names the target, because the tools that read
-# the objects find them by it (tools/gen_port.py tables, tools/p3/p4rw_bind.py): obj64w for x86_64 Windows, obj64a for Android.
+# the objects find them by it (tools/gen_port.py tables, tools/p3/p4rw_bind.py): obj64w for x86_64 Windows, obj64a for Android, obj64l for x86_64 Linux.
+# The Linux x86-64 build (docs/platform/linux.md): -DP3_LINUX64=ON on a Linux x86-64 host. System V x86-64 (LP64) through the same 64-bit model: the mirror is rewritten per unit, the tables are
+# generated with --ptr64 (ELF x86-64 objects), the executable is p3pc as for Linux i386 (a dynamic glibc program linking the host's SDL3 and FFmpeg) and needs no 32-bit libraries.
+option(P3_LINUX64 "build the Linux x86-64 executable (the 64-bit guest-memory model, cmake/p3/150-port64.cmake) instead of the i386 one" OFF)
+set(P4_LINUX64 FALSE)
+if(P3_LINUX64)
+  if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$")
+    message(FATAL_ERROR "P3_LINUX64 builds the Linux x86-64 executable: this is ${CMAKE_SYSTEM_NAME} ${CMAKE_SYSTEM_PROCESSOR}")
+  endif()
+  set(P4_LINUX64 TRUE)
+endif()
 set(P4_PORT64 FALSE)
 set(P4_OBJ64 "")
 if(P4_WIN64)
@@ -64,4 +74,7 @@ if(P4_WIN64)
 elseif(P4_ANDROID64)
   set(P4_PORT64 TRUE)
   set(P4_OBJ64 "obj64a")
+elseif(P4_LINUX64)
+  set(P4_PORT64 TRUE)
+  set(P4_OBJ64 "obj64l")
 endif()

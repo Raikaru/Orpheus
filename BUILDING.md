@@ -10,13 +10,16 @@ Orpheus builds `p3pc`, a native executable, from the Persona 3 FES decompilation
 |---|---|---|
 | Windows x64 (`p3pc.exe`, 64-bit guest-memory model) | `cmake/toolchain-win64.cmake`, cross build on Linux below, or [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) "x64" on Windows | works, same game state as Linux; the main target |
 | Windows i386 (`p3pc.exe`) | `cmake/toolchain-win32.cmake`, below, or [docs/p3/WINDOWS.md](docs/p3/WINDOWS.md) | works, same game state as Linux |
+| Linux x86-64 (`p3pc`, 64-bit guest-memory model) | `-DP3_LINUX64=ON`, [Linux x86-64](#linux-x86-64) below; [docs/platform/linux.md](docs/platform/linux.md) | works, same game state as the others; the main Linux target (no 32-bit libraries) |
 | Linux i386 (`p3pc`) | clang 19 with the 32-bit libraries, below | works; the target the routes and the proof matrix use first |
 
 ## What you need
 
 - CMake 3.20+, Ninja, Python 3.11+ and git.
 - clang 19 (the host C compiler for the Linux build).
-- Linux build: the 32-bit multiarch development libraries for SDL3 and FFmpeg (`/usr/lib/i386-linux-gnu`: `libSDL3.so`, `libavcodec.so`, `libavutil.so`,
+- Linux x86-64 build: the 64-bit development packages of SDL3 3.2 and FFmpeg 7.1 (Debian 13: `libsdl3-dev libavcodec-dev libavutil-dev libswscale-dev`: the tested set; another distribution needs the same
+  versions, or `-DP4_LINUX64_PREFIX=` the libraries of `ci/win32/build_deps.sh`) and `llvm` (`llvm-nm`, `llvm-objdump`, `llvm-objcopy`), beside clang 19.
+- Linux i386 build: the 32-bit multiarch development libraries for SDL3 and FFmpeg (`/usr/lib/i386-linux-gnu`: `libSDL3.so`, `libavcodec.so`, `libavutil.so`,
   `libswscale.so`) and the 32-bit glibc (`libc6-dev-i386`). Debian 13 "trixie" works.
 - Windows builds: **llvm-mingw 20261006** (UCRT; its clang/lld place the `.ps2ram` section) and SDL3 3.2.10 and FFmpeg 7.1.1 built for the target (headers, import libraries, DLLs):
   `sh ci/win32/build_deps.sh <prefix> <llvm-mingw> [x86_64-w64-mingw32]` makes them (`/opt/p4win32` for i686, `/opt/p4win64` for x86_64: the defaults of `P4_WIN32_PREFIX` and
@@ -61,6 +64,22 @@ P4PC_ISO=/path/to/disc.iso build/p3pc
 
 The first build compiles the whole mirror (~375 decomp units and ~150 platform sources): 10 to 15 minutes at `-j2`, and the configure takes a few minutes on a Windows-mounted checkout (the decomp is
 globbed). Build in a directory on the Linux file system, not under `/mnt/c`.
+
+## Linux x86-64
+
+The same tree builds the 64-bit Linux executable (the 64-bit guest-memory model; docs/platform/linux.md), with no 32-bit libraries:
+
+```sh
+cmake -S orpheus -B build64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON \
+      -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot
+ninja -C build64 p3pc        # a cold build is 25 to 40 minutes at -j2
+P4PC_ISO=/path/to/disc.iso build64/p3pc
+```
+
+`p3pc` is a position independent executable (the build insists: a non-PIE x86-64 image would sit in the first 64 MiB, where the 64-bit model mistakes a host address for an offset). The census baseline
+(`config/port64l_census.txt`) and the reviewed undefined-behaviour baseline are made with clang 19; with another major the build still works and only reports a different census
+(`-DP3_CENSUS_CHECK=off`). `-DP4_LINUX64_PREFIX=<dir>` links the SDL3 and FFmpeg that `sh ci/win32/build_deps.sh <dir> /usr x86_64-linux-gnu` built instead of the system's (the libraries of the release
+package, which are found next to `p3pc`: its RUNPATH is `$ORIGIN`).
 
 ## Windows x64 and i386, cross-built on Linux
 

@@ -103,8 +103,8 @@ GEN_MB=${ORPHEUS_CCACHE_GEN_MB:-3500}         # the generated-output cache is tr
 IMAGE_ID=$(podman image inspect "$IMAGE" --format '{{.Id}}')
 cc_mb() { du -sxm "$CC_ROOT${1:+/$1}" 2> /dev/null | awk '{ n = $1 } END { print n + 0 }'; }
 GEN_ON=1; { [ $CC_ON = 0 ] || [ "$GEN_MB" = 0 ] || [ "${RBUILD_NOGEN:-0}" = 1 ]; } && GEN_ON=0
-# only the x64 build uses it: its rewrite / ABI passes run on every build, whatever ccache says; in the i386 and win32 builds ccache hits skip the passes that use it (and its entries are 730 MB per build)
-case "${CMAKE_ARGS:-}" in *toolchain-win64*) ;; *) [ "$ANDROID" = 1 ] || GEN_ON=0 ;; esac
+# only the 64-bit builds (win64, Linux x86-64, Android) use it: their rewrite / ABI passes run on every build, whatever ccache says; in the i386 and win32 builds ccache hits skip the passes that use it (and its entries are 730 MB per build)
+case "${CMAKE_ARGS:-}" in *toolchain-win64*|*P3_LINUX64=ON*) ;; *) [ "$ANDROID" = 1 ] || GEN_ON=0 ;; esac
 [ $CC_ON = 1 ] && mkdir -p "$CC_ROOT/cc"
 [ $GEN_ON = 1 ] && mkdir -p "$CC_ROOT/gen"
 
@@ -118,7 +118,7 @@ if [ "$CC_ON" = 1 ]; then
   export CCACHE_DIR=/ccache/cc CCACHE_MAXSIZE=${CC_GB}G CCACHE_COMPILERCHECK="string:$IMAGE_ID"   # no base_dir: with it ccache hands the compiler relative paths and the objects (debug info) differ from an uncached build's
   export P3W_CCACHE=$(command -v ccache) P4PC_BUILD_TRACE_DIR=/tmp/p4pc-trace
   if [ "$GEN_ON" = 1 ]; then export P4PC_BUILD_CACHE_DIR=/ccache/gen P4PC_BUILD_TOOLCHAIN_ID="sha256:$IMAGE_ID"; fi
-  case "$CMAKE_ARGS" in *toolchain-win64*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w64 ;;  *toolchain-win32*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w32 ;; *) export P4PC_BUILD_PROFILE=orpheus-rbuild-lx ;; esac
+  case "$CMAKE_ARGS" in *toolchain-win64*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w64 ;;  *toolchain-win32*) export P4PC_BUILD_PROFILE=orpheus-rbuild-w32 ;; *P3_LINUX64=ON*) export P4PC_BUILD_PROFILE=orpheus-rbuild-l64 ;; *) export P4PC_BUILD_PROFILE=orpheus-rbuild-lx ;; esac
   [ "$ANDROID" = 1 ] && export P4PC_BUILD_PROFILE=orpheus-rbuild-android
   mkdir -p "$P4PC_BUILD_TRACE_DIR"
   LAUNCH=ccache

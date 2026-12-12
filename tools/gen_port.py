@@ -4895,7 +4895,7 @@ def cmd_tables(a):
         # identical-twin set); the rest are traps until a native body or a stand-in exists. Reported, not fatal (docs/p3/M1-REPORT.md).
         print("gen_port: tables: libc renames whose target is a trap (no native body yet): " +
               ", ".join(f"{name} -> {target}" for name, target in missing_libc))
-    decomp_objs = [o for o in objs if (("obj64w/units" if a.coff64 else "obj64a/units" if a.arm64 and a.pic else "obj64/units") if a.ptr64 else "p3decomp.dir") in o.as_posix()]
+    decomp_objs = [o for o in objs if (re.search(r"/obj64[wal]?/units", o.as_posix()) if a.ptr64 else "p3decomp.dir" in o.as_posix())]   # the object directory names the 64-bit target: obj64w (Windows), obj64a (Android), obj64l (Linux x86-64), obj64 (Izanagi's)
     if not decomp_objs:
         die("no p4decomp objects in the objects file")
     _, decomp_undefined, _ = nm_symbols(decomp_objs)

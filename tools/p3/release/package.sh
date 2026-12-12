@@ -3,28 +3,30 @@
 # docs/RELEASING.md says where this fits. Run it where the build products are (the build container: it needs python3, and llvm-strip / llvm-objdump
 # for Windows, strip / readelf for Linux); it writes nothing into the repository.
 #
-#   tools/p3/release/package.sh --target windows-x64|windows-i386|linux-i386 --version v0.1.0 --exe BUILD/p3pc[.exe] --out DIR
-#                               [--dlls /opt/p4win64/bin] [--llvm-mingw /opt/llvm-mingw] [--symbols DIR] [--commit SHA]
+#   tools/p3/release/package.sh --target windows-x64|windows-i386|linux-i386|linux-x64 --version v0.1.0 --exe BUILD/p3pc[.exe] --out DIR
+#                               [--dlls /opt/p4win64/bin] [--libs PREFIX/lib] [--llvm-mingw /opt/llvm-mingw] [--symbols DIR] [--commit SHA]
 #
 # The zip holds one folder, Orpheus-<version>-<target>/:
 #   p3pc[.exe]  (+ SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll)    the port and the libraries it loads; the executable has its debug info stripped
+#               (linux-x64: + libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8 beside p3pc, found first through its RUNPATH $ORIGIN: --libs is the lib/ of
+#               `sh ci/win32/build_deps.sh <prefix> /usr x86_64-linux-gnu`; linux-i386 uses the system's 32-bit libraries and ships none)
 #   QUICKSTART.txt LICENSE NOTICE THIRD_PARTY.md VERSION.txt
 #   recomplauncher.json                                                     RecompLauncher's setup file, next to the program (https://recomplauncher.com)
 #   LICENSES/ third_party/licenses/ third_party/miniz/LICENSE               the licence texts that THIRD_PARTY.md and NOTICE point at
-#   source/  (Windows)                                                      the recipe and patch of the FFmpeg DLLs (LGPL: how to rebuild and replace them)
+#   source/  (Windows, linux-x64)                                           the recipe and patch of the FFmpeg and SDL3 libraries (LGPL: how to rebuild and replace them)
 # No game data. --symbols DIR also keeps the unstripped executable there, named for the build id, so that a crash log's addresses can be resolved later.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
-target= version= exe= out= dlls= llvm=${P4PC_LLVM_MINGW:-/opt/llvm-mingw} symbols= commit=
+target= version= exe= out= dlls= libs= llvm=${P4PC_LLVM_MINGW:-/opt/llvm-mingw} symbols= commit=
 while [ $# -gt 0 ]; do
   case $1 in
     --target) target=$2; shift 2 ;; --version) version=$2; shift 2 ;; --exe) exe=$2; shift 2 ;; --out) out=$2; shift 2 ;;
-    --dlls) dlls=$2; shift 2 ;; --llvm-mingw) llvm=$2; shift 2 ;; --symbols) symbols=$2; shift 2 ;; --commit) commit=$2; shift 2 ;;
+    --dlls) dlls=$2; shift 2 ;; --libs) libs=$2; shift 2 ;; --llvm-mingw) llvm=$2; shift 2 ;; --symbols) symbols=$2; shift 2 ;; --commit) commit=$2; shift 2 ;;
     *) echo "package.sh: unknown argument $1" >&2; exit 2 ;;
   esac
 done
-case $target in windows-x64|windows-i386|linux-i386) ;; *) echo "package.sh: --target windows-x64|windows-i386|linux-i386" >&2; exit 2 ;; esac
+case $target in windows-x64|windows-i386|linux-i386|linux-x64) ;; *) echo "package.sh: --target windows-x64|windows-i386|linux-i386|linux-x64" >&2; exit 2 ;; esac
 case $version in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "package.sh: --version vX.Y.Z" >&2; exit 2 ;; esac
 [ -f "$exe" ] || { echo "package.sh: no executable $exe" >&2; exit 2; }
 [ -n "$out" ] || { echo "package.sh: --out DIR" >&2; exit 2; }
@@ -64,6 +66,46 @@ else
   exe_name=p3pc
   strip --strip-debug -o "$stage/$exe_name" "$exe"
   chmod 755 "$stage/$exe_name"
+  glibc=
+  if [ "$target" = linux-x64 ]; then
+    # SDL3 and the LGPL FFmpeg subset beside the program (its RUNPATH is $ORIGIN): the file the soname link points at, as a regular file named by its soname, so that the zip holds no symlink.
+    # A player who prefers the distribution's SDL3 (3.2 or newer) deletes libSDL3.so.0 from the folder; the program finds the system's then.
+    solibs="libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8"
+    [ -d "$libs" ] || { echo "package.sh: --libs DIR (the lib/ of: sh ci/win32/build_deps.sh <prefix> /usr x86_64-linux-gnu: $solibs)" >&2; exit 2; }
+    for l in $solibs; do
+      [ -e "$libs/$l" ] || { echo "package.sh: no $libs/$l" >&2; exit 2; }
+      cp -L "$libs/$l" "$stage/$l"
+      strip --strip-unneeded "$stage/$l"
+      chmod 755 "$stage/$l"
+    done
+    # a position independent executable (a non-PIE image sits below 64 MiB: docs/platform/linux.md), no 32-bit anything, and only the shipped libraries and glibc's own may be needed
+    [ -n "$(readelf -h "$stage/$exe_name" | grep 'Type: *DYN')" ] || { echo "package.sh: $exe is not a position independent executable (docs/platform/linux.md)" >&2; exit 1; }
+    [ -n "$(readelf -h "$stage/$exe_name" | grep 'Machine: *Advanced Micro Devices X86-64')" ] || { echo "package.sh: $exe is not an x86-64 executable" >&2; exit 1; }
+    bad=
+    for f in $exe_name $solibs; do
+      for n in $(readelf -d "$stage/$f" | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'); do
+        case " libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 ld-linux-x86-64.so.2 $solibs " in *" $n "*) ;; *) bad="$bad $f:$n" ;; esac
+      done
+    done
+    [ -z "$bad" ] || { echo "package.sh: needs libraries that are neither shipped nor glibc's:$bad" >&2; exit 1; }
+    # the oldest glibc the package runs with: the newest symbol version any of its files asks for (RecompLauncher tells a player whose glibc is older: recomplauncher.json system.linux.glibc)
+    glibc=$(for f in $exe_name $solibs; do objdump -T "$stage/$f"; done | grep -o 'GLIBC_[0-9][0-9.]*' | sed 's/^GLIBC_//' | sort -uV | tail -1)
+    [ -n "$glibc" ] || { echo "package.sh: no glibc version found" >&2; exit 1; }
+    mkdir -p "$stage/source"
+    cp "$repo/ci/win32/build_deps.sh" "$repo/ci/ffmpeg-7.1.1-hca-window-alignment.patch" "$stage/source/"
+    cat > "$stage/source/README.txt" << 'EOF'
+The libraries beside p3pc (libSDL3.so.0, libavcodec.so.61, libavutil.so.59, libswscale.so.8) were built by build_deps.sh in this folder
+(sh build_deps.sh <prefix> /usr x86_64-linux-gnu, Debian 13 "trixie", clang 19):
+* FFmpeg 7.1.1 (libavcodec, libavutil, libswscale), licensed LGPL-2.1-or-later (the text is third_party/licenses/FFmpeg-LGPL-2.1.txt), configured with
+  --disable-everything and only the decoders the game's movies and music use, with the one patch next to this file. Source:
+  https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz (sha256 733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1).
+* SDL 3.2.10 (libSDL3), zlib licence (third_party/licenses/SDL3-zlib.txt). Source: https://github.com/libsdl-org/SDL/releases/download/release-3.2.10/SDL3-3.2.10.tar.gz
+  (sha256 f87be7b4dec66db4098e9c167b2aa34e2ca10aeb5443bdde95ae03185ed513e0).
+They are shared libraries: p3pc finds them next to itself first (its RUNPATH is $ORIGIN). To replace the FFmpeg libraries, build your own with the same recipe or a
+modified FFmpeg of the same version and put the files beside p3pc; to use your distribution's SDL3 (3.2 or newer) delete libSDL3.so.0 from this folder.
+The project's own source is at https://github.com/Raikaru/Orpheus (MIT, see LICENSE and NOTICE).
+EOF
+  fi
 fi
 if [ -n "$symbols" ]; then
   mkdir -p "$symbols"
@@ -74,7 +116,18 @@ fi
 # --- the texts
 cp "$repo/docs/QUICKSTART.txt" "$stage/QUICKSTART.txt"
 cp "$repo/LICENSE" "$repo/NOTICE" "$repo/THIRD_PARTY.md" "$stage/"
-cp "$repo/recomplauncher.json" "$stage/recomplauncher.json"
+if [ -n "$glibc" ]; then
+  # one file in the repository, one glibc per Linux package: the i386 package's (the Debian 13 i386 libraries) stays as the file says, the x86-64 package says what it measured
+  python3 - "$repo/recomplauncher.json" "$stage/recomplauncher.json" "$glibc" << 'EOF'
+import json, sys
+src, dst, glibc = sys.argv[1:4]
+doc = json.load(open(src, encoding="utf-8"))
+doc["system"]["linux"]["glibc"] = glibc
+open(dst, "w", encoding="utf-8", newline="\n").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+EOF
+else
+  cp "$repo/recomplauncher.json" "$stage/recomplauncher.json"
+fi
 cp "$repo"/LICENSES/* "$stage/LICENSES/"
 cp "$repo"/third_party/licenses/* "$stage/third_party/licenses/"
 cp "$repo/third_party/miniz/LICENSE" "$stage/third_party/miniz/LICENSE"
@@ -85,6 +138,7 @@ cp "$repo/third_party/miniz/LICENSE" "$stage/third_party/miniz/LICENSE"
     windows-x64) echo 'compiler: llvm-mingw x86_64-w64-mingw32 (UCRT), clang 23.1.3' ;;
     windows-i386) echo 'compiler: llvm-mingw i686-w64-mingw32 (UCRT), clang 23.1.3' ;;
     linux-i386) echo 'compiler: clang 19.1.7 (Debian 13 trixie), i386' ;;
+    linux-x64) echo "compiler: clang 19.1.7 (Debian 13 trixie), x86-64, position independent; SDL3 3.2.10 and FFmpeg 7.1.1 (LGPL) shipped beside p3pc; needs glibc $glibc or newer" ;;
   esac
   printf 'early and incomplete: no game data is included; you need your own disc image of Persona 3 FES (USA), see QUICKSTART.txt\n'
 } > "$stage/VERSION.txt"
@@ -105,7 +159,8 @@ with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         rel = top + "/" + os.path.relpath(f, root).replace(os.sep, "/")
         info = zipfile.ZipInfo(rel, epoch)
         info.compress_type = zipfile.ZIP_DEFLATED
-        exe = os.path.basename(f) == "p3pc"
+        name = os.path.basename(f)
+        exe = name == "p3pc" or (name.startswith("lib") and ".so" in name)
         info.external_attr = ((0o755 if exe else 0o644) | 0o100000) << 16
         with open(f, "rb") as fh:
             z.writestr(info, fh.read(), compresslevel=9)

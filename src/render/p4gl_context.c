@@ -78,6 +78,25 @@ static float displayRefresh(SDL_Window *window)
     return mode != NULL ? mode->refresh_rate : 0.0f;
 }
 
+/* The display line of a crash report (p4_os_crash_detail_set): what a driver's crash at start-up was drawing to, since the log's own `display:` line only comes with the first frame.
+ * `targetW` x `targetH` is the render target the picture is drawn into (0 when it is drawn into the window directly). */
+static void crashDisplayNote(SDL_Window *window, uint32_t targetW, uint32_t targetH)
+{
+    const SDL_DisplayID display = window != NULL ? SDL_GetDisplayForWindow(window) : 0;
+    const SDL_DisplayMode *mode = display != 0 ? SDL_GetCurrentDisplayMode(display) : NULL;
+    const char *driver = SDL_GetCurrentVideoDriver();
+    int w = 0, h = 0, interval = 0;
+    char text[256], target[40] = "";
+
+    if (window == NULL || !SDL_GetWindowSizeInPixels(window, &w, &h)) w = h = 0;
+    if (!SDL_GL_GetSwapInterval(&interval)) interval = -1;
+    if (targetW != 0) snprintf(target, sizeof target, ", target %ux%u", (unsigned)targetW, (unsigned)targetH);
+    snprintf(text, sizeof text, "%s window %dx%d px%s, display %dx%d @ %.1f Hz density %.2f, swap interval %d%s", driver != NULL ? driver : "no video driver", w, h,
+             window != NULL && (SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) ? " fullscreen" : "", mode != NULL ? mode->w : 0, mode != NULL ? mode->h : 0,
+             mode != NULL ? (double)mode->refresh_rate : 0.0, mode != NULL ? (double)mode->pixel_density : 0.0, interval, target);
+    p4_os_crash_detail_set(P4_OS_CRASH_DISPLAY, text);
+}
+
 /* P4PC_GLFINISH set (and not 0): a glFinish before every swap, an experiment that is also the stopgap against the Windows kernel-pool leak (p4gl_fence.h): no backlog at all. */
 static int glFinishWanted(void)
 {
@@ -446,6 +465,7 @@ int p4gl_context_open(void)
         }
     }
     setSwapInterval();
+    crashDisplayNote(window, 0, 0);
     {
         const char *want = getenv("P4PC_OFFSCREEN");
         const P4CfgVideo *video = p4cfg_video();
@@ -470,6 +490,7 @@ int p4gl_context_open(void)
             if (!renderSize(window, p4cfg_video(), &w, &h) || p4gl_readback_target_create(w, h, 640, 448) != 0) return -1;
             sOffscreen = 1;
             fprintf(stderr, "p4gl: rendering %ux%u pixels in virtual640x448 space\n", w, h);
+            crashDisplayNote(window, w, h);
         }
         fenceConfigure(window);
         if (p4gl_fence_depth() > 0) {

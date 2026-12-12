@@ -1,5 +1,5 @@
 #!/bin/bash
-# nightly.sh: the nightly run of the story set (tools/p3/matrix.py --set story: every route of tools/p3/routes/README.md that ends by itself, on Linux i386, win32 and win64) on origin/main,
+# nightly.sh: the nightly run of the story set (tools/p3/matrix.py --set story: every route of tools/p3/routes/README.md that ends by itself, on Linux i386, win32, win64 and Linux x86-64) on origin/main,
 # against the last night that passed as the control. A route that regressed is the headline.
 #
 #   tools/p3/nightly.sh [--no-update] [--set SET]

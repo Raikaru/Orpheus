@@ -1,4 +1,4 @@
-# Two targets: Linux i386 (clang -m32) and 32-bit Windows (llvm-mingw i686-w64-mingw32, -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-win32.cmake).
+# Targets: Linux i386 (clang -m32), 32-bit Windows (llvm-mingw i686-w64-mingw32, -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-win32.cmake), the 64-bit ones below (win64, Android, Linux x86-64).
 # Port-owned code is built without -malign-double; the mirror gets it on p3decomp (070).
 # _FILE_OFFSET_BITS must be set before any header (the -include below pulls in stdint.h) or CD offsets above 2 GiB truncate.
 include("${CMAKE_SOURCE_DIR}/cmake/reproducible.cmake")
@@ -67,6 +67,26 @@ elseif(P4_ANDROID64)
   set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_posix.c")
   set(P4_PS2RAM_LINK_FLAGS)
   set(P4_PS2RAM_SRC)
+elseif(P4_LINUX64)
+  # Linux x86-64 (System V, LP64; -DP3_LINUX64=ON): clang for x86_64-linux-gnu, a position independent dynamic glibc executable. It must be a PIE: a non-PIE x86-64 image sits at 0x400000, inside the
+  # first 64 MiB, where p4_h2g_slow (src/platform/guest.c) takes a host "pointer" for an offset (the SPU2 RAM allocator's addresses) and does not translate it: the first function pointer of the
+  # executable's own image that was stored into guest memory came back as a word the function table does not know (the first Linux x86-64 run, rwc_registry.c). The guest block is mmap'ed,
+  # nothing needs a fixed address. x86-64 has SSE2 and its own float defaults; char is signed as on i386. -DP4_GUEST_CHECK=1: a host pointer that is not guest memory faults where P4_H2G
+  # meets it (include/p4pc/guest.h). The 64-bit mirror and library steps (150-port64.cmake, 065-p4rw.cmake) take their options from here, as in win64 and Android (P4_PORT64_PIC: the rewritten
+  # units are compiled -fPIC, as in the Android build; the port's sources are -fPIE).
+  set(P4_TARGET_FLAGS --target=x86_64-linux-gnu -m64 -DP4_PC=1 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -DP4_GUEST_CHECK=1 -fPIE)
+  set(P4_TARGET_LINK_FLAGS --target=x86_64-linux-gnu -m64 -pie)
+  set(P4_PORT64_OPT "O2" CACHE STRING "optimisation level of the rewritten mirror: O0 (a quick compile check), O1, O2, O3")
+  set(P4_PORT64_JOBS "2" CACHE STRING "parallel rewrites/compiles of the mirror (the build keeps at most two compiles at once)")
+  set_property(GLOBAL APPEND PROPERTY JOB_POOLS port64=${P4_PORT64_JOBS})
+  # The rewritten units are compiled for x86_64-linux-gnu; the layout assertions come from the i386 oracle (i386-linux-gnu -m32 -malign-double: tools/port64/unit64.py).
+  set(P4_X64_TARGET "--target=x86_64-linux-gnu -m64")
+  set(P4_X32_TARGET "--target=i386-linux-gnu")
+  set(P4_PORT64_ENV "${CMAKE_COMMAND}" -E env "PYTHONUTF8=1" "P4_PORT64_TARGET=${P4_X64_TARGET}" "P4_PORT64_PIC=1" "P4_PORT32_TARGET=${P4_X32_TARGET}")
+  set(P4_PORT_DEFINES _FILE_OFFSET_BITS=64)
+  set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_posix.c")
+  set(P4_PS2RAM_LINK_FLAGS)
+  set(P4_PS2RAM_SRC)
 else()
   # Linux i386 (clang -m32).
   set(P4_TARGET_FLAGS --target=i386-linux-gnu -m32 -DP4_PC=1 -mfpmath=sse -msse2 -ffp-contract=off -D_FILE_OFFSET_BITS=64)
@@ -91,7 +111,7 @@ endif()
 include_directories("${CMAKE_SOURCE_DIR}/include")
 # The forced include is C-only: the Windows build also assembles win32_ps2ram.S.
 add_compile_options("$<$<COMPILE_LANGUAGE:C>:SHELL:-include p4pc/compat.h>")
-if(NOT P4_ANDROID64)
+if(NOT P4_ANDROID64 AND NOT P4_LINUX64)
   add_compile_options(-fno-pic)
 endif()
 add_link_options(${P4_TARGET_LINK_FLAGS})

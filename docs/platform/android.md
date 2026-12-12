@@ -53,6 +53,19 @@ attached with).
 through SDL's gamepad support; the touch pad (`PadOverlay`: d-pad or analog stick, the four face buttons, L1/R1/L2/R2, Start, Select, LAYOUT) injects the keys the keyboard binding of each PS2
 button uses, hides while a controller is connected, and has a layout editor (the LAYOUT button; stored in `orpheus.ini` as `input.touch_layout`).
 
+**The end of the process.** Every `exit()` of the game goes through `__wrap_exit` (`android_main.c`), which writes the status to the log, runs the exit handlers that libmain registered
+(`__cxa_finalize` on its own `__dso_handle`: the renderer's, the log summary, the audio hash) and leaves with `_exit()`. It does **not** run the other libraries' static destructors: `exit()`
+does, while the Java UI thread, the GPU driver's threads and the render thread are still alive, and a thread that then calls into a library gets bionic's `FORTIFY: pthread_mutex_lock called on a
+destroyed mutex` and an abort (Qualcomm's gralloc keeps a function-local static `std::mutex` in `AdrenoMemInfo::GetInstance`, which every buffer query takes). That is the stack of
+Raikaru/Orpheus#1 (a Retroid Pocket 6, Snapdragon 8 Gen 2): a SIGABRT inside `libgrallocutils` that hides why the game left. `P4PC_ANDROID_EXIT=libc` leaves through `exit()` again.
+
+**Crash reports.** The native handler (`src/platform/os/os_posix.c`) replaces the system's, so a crash leaves **no tombstone**: `adb logcat -b crash` is empty, and
+`adb logcat -d -b all` has only the handler's own `p4pc` lines and the aborting library's message (tag `libc`). The report, `p4pc-crash.log` beside `boot.log` (the launcher's *Export logs* zip holds both),
+has: the signal and `build`, the `context:` line, `gpu:` (GL_VERSION | GL_RENDERER | GL_VENDOR | the window frame buffer's bits), `display:` (window size, display mode and refresh rate, swap
+interval, render target), `thread:` (tid, process, name), the registers, the unwinder's `frame` lines, on arm64 the frame-pointer chain (`fp`) and a scan of the stack for return addresses (`scan`:
+the unwinder can end early or fault, as it did inside Qualcomm's display HAL and does at the bottom of the game's coroutine stack: its step is guarded, a fault in it ends its list and
+nothing else), `threads:` (every tid and name), `exit:` when `exit()` was in progress, and the last 3 KB of `boot.log` (a library's abort message is in it: it is written to stderr first). Symbolize `frame` / `fp` / `scan` lines of libmain with the `libmain-arm64-v8a.so` kept with the release (`llvm-symbolizer --obj=...`).
+
 ## Building
 
 ```sh

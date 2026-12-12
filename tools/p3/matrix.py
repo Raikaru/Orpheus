@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""matrix.py: the proof matrix of Orpheus: one commit (and a control) built for Linux i386, win32 and win64 on the remote hosts, a set of routes run on every target,
+"""matrix.py: the proof matrix of Orpheus: one commit (and a control) built for Linux i386, win32, win64 and Linux x86-64 on the remote hosts, a set of routes run on every target,
 one table of what happened, and the comparisons that every change used to be proved with by hand (docs/p3/REMOTE.md "Proof matrix").
 
-    python tools/p3/matrix.py [--commit REV] [--control REV|none] [--set smoke|story|pictures|all|NAME,..] [--routes name,name] [--targets lx,w32,w64]
+    python tools/p3/matrix.py [--commit REV] [--control REV|none] [--set smoke|story|pictures|all|NAME,..] [--routes name,name] [--targets lx,w32,w64,l64]
                               [--out DIR] [--jobs N] [--routes-from each|new] [--no-cache] [--clean-homes] [--strict] [--dry-run]
     tools/p3/matrix.sh  ...      the same (a bash wrapper: Git Bash on the PC)
 
 What it does (every build and every game run is remote: tools/p3/remote/rbuild.sh --any-host, rrun.sh; nothing is built or run on the local machine):
- 1. builds REV for Linux i386, win32 and win64 (`rbuild.sh --head --rev`, the first free of <build-host> / <shared-host>, retried while the hosts are busy) unless the binary of that git tree is
+ 1. builds REV for Linux i386, win32, win64 and Linux x86-64 (`l64`: -DP3_LINUX64=ON, the 64-bit model with the system's x86_64 libraries) (`rbuild.sh --head --rev`, the first free of <build-host> / <shared-host>, retried while the hosts are busy) unless the binary of that git tree is
     in the cache (<cache>/bins/<tree>/<target>: a no-op commit has the tree of its parent and shares its binaries); the control (default origin/main, `none` for no control) the same way;
  2. runs the routes of the set (tools/p3/matrix-routes.tsv; the route texts are those of each commit, `git archive`d) on every target with `P4PC_TURBO=2 P4PC_INPUT_STATE_LOG=1`
     and an audio dump hashed on the host, `rrun.sh --no-pictures` (run hosts <shared-host> / <build-host>; Wine for the Windows exes), at most --jobs runs at once (the hosts' own slots and
@@ -59,11 +59,14 @@ MATRIX_HOME = os.environ.get("MATRIX_HOME", "orpheus-matrix")   # the build home
 
 W32_CMAKE = "-DCMAKE_TOOLCHAIN_FILE=/orpheus/src/cmake/toolchain-win32.cmake -DP4_WIN32_PREFIX=/opt/p4win32 -DCMAKE_C_COMPILER=/opt/llvm-mingw/bin/i686-w64-mingw32-clang"
 W64_CMAKE = "-DCMAKE_TOOLCHAIN_FILE=/orpheus/src/cmake/toolchain-win64.cmake -DP4_WIN64_PREFIX=/opt/p4win64 -DCMAKE_C_COMPILER=/opt/llvm-mingw/bin/x86_64-w64-mingw32-clang"
+L64_CMAKE = "-DP3_LINUX64=ON -DP3_UB_GUARD=fail"   # (the image's clang is the compiler config/uninit_expected.txt is reviewed against: a new finding fails the build, as on win64)
 TARGETS = {
     "lx": dict(label="Linux i386", cmake="", exe=False, rrun=[]),
     "w32": dict(label="win32 (Wine)", cmake=W32_CMAKE, exe=True, rrun=["--win32"]),
     "w64": dict(label="win64 (Wine)", cmake=W64_CMAKE, exe=True, rrun=["--win64"]),
+    "l64": dict(label="Linux x86-64", cmake=L64_CMAKE, exe=False, rrun=[]),
 }
+NATIVE_LINUX = ("lx", "l64")   # the Linux targets run natively in the container (no Wine): the time limit of the manifest applies as it is
 BUILD_HOSTS = os.environ.get("ORPHEUS_BUILD_HOSTS", os.environ.get("ORPHEUS_BUILD_HOST", "")).split()   # where the matrix builds (and so where its homes are)
 HOME_MAX_GB = float(os.environ.get("MATRIX_HOME_MAX_GB", "6"))        # the cap of the matrix's build home on a host: the oldest build directories go first (Izanagi's 30 GB rule for ~/orpheus, docs/p3/REMOTE.md "Disk limits")
 HOME_DAYS = float(os.environ.get("MATRIX_HOME_DAYS", "1"))            # a build directory of the matrix's home that no build has used for this long is removed at the end of every run
@@ -148,7 +151,7 @@ def tgt_names(spec):
     names = [t.strip() for t in spec.split(",") if t.strip()]
     for t in names:
         if t not in TARGETS:
-            raise SystemExit("matrix: unknown target %r (lx, w32, w64)" % t)
+            raise SystemExit("matrix: unknown target %r (lx, w32, w64, l64)" % t)
     return names
 
 
@@ -169,6 +172,13 @@ class Route:
                 k, _, why = part.partition("=")
                 if k.strip() in TARGETS:
                     self.known[k.strip()] = why.strip()
+        # column 12 (optional): `VAR=VAL VAR=VAL`: environment variables of the game for this route's runs (the commit's and the control's alike; `@RUN@` = the run's own directory in the container,
+        # /orpheus/run/<tag>): the routes of the cfg, fps and wide sets need P4PC_SETTINGS_TEST / P4PC_FRAMERATE / P4PC_ASPECT, which are not the game's defaults
+        self.env = {}
+        if len(f) > 11 and f[11].strip() not in ("", "-"):
+            for part in f[11].split():
+                k, _, v = part.partition("=")
+                self.env[k] = v
 
 
 def read_manifest():
@@ -216,6 +226,13 @@ class Rev:
         self.routes_dir = None      # staged tools/p3/routes of the commit
         self.bins = {}              # target -> Path of the binary (cache)
         self.prebuilt = {}          # target -> a binary somebody else built (--bin / --control-bin): used as it is, not built, not cached
+
+    def has_target(self, tgt):
+        """does this commit's tree build the target? Only l64 (-DP3_LINUX64=ON) has a start: a commit from before it would silently build the i386 executable under that name"""
+        if tgt != "l64":
+            return True
+        r = subprocess.run(["git", "-C", str(REPO), "show", "%s:cmake/p3/010-project.cmake" % self.sha], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        return "P3_LINUX64" in r.stdout
 
     def stage_routes(self, dest):
         """`git archive REV tools/p3/routes` into DEST/tools/p3/routes (the route texts and flatten.py of this commit)"""
@@ -283,7 +300,7 @@ class Matrix:
             for spec in specs or []:
                 t, _, f = spec.partition("=")
                 if t not in TARGETS or not f:
-                    raise SystemExit("matrix: --bin / --control-bin want TARGET=FILE (lx, w32, w64), got %r" % spec)
+                    raise SystemExit("matrix: --bin / --control-bin want TARGET=FILE (lx, w32, w64, l64), got %r" % spec)
                 if rev is None:
                     raise SystemExit("matrix: --control-bin without a control")
                 rev.prebuilt[t] = f
@@ -385,6 +402,10 @@ class Matrix:
         lock = threading.Lock()
 
         def build_then_run(rev, tgt):
+            if not rev.has_target(tgt):
+                log("build %s %s: %s has no such target (before the Linux x86-64 build): not built, not run" % (rev.role, tgt, rev.short))
+                self.notes.append("the control %s predates the Linux x86-64 target: l64 is not compared with it" % rev.short)
+                return True
             ok = self.build(rev, tgt)
             recs = self.make_jobs(rev, tgt)
             order = sorted(recs, key=lambda r: (not r["pictures"], -next(x for x in self.routes if x.name == r["route"]).secs))
@@ -431,7 +452,9 @@ class Matrix:
         if route.fixture:
             fp = SAVES / ("%s.save.tar" % route.fixture)
             fx = sha256_file(fp)[:16] if fp.exists() else "missing"
-        parts = [sha256_file(rev.bins[tgt]), flat_sha, fx, route.params, str(route.secs * (WINE_FACTOR if tgt != "lx" else 1)), route.end, "turbo2", "v2-pcm-hash"]
+        parts = [sha256_file(rev.bins[tgt]), flat_sha, fx, route.params, str(route.secs * (1 if tgt in NATIVE_LINUX else WINE_FACTOR)), route.end, "turbo2", "v2-pcm-hash"]
+        if route.env:
+            parts.append(" ".join("%s=%s" % kv for kv in sorted(route.env.items())))   # (only a route with an environment: the keys of the cached runs of the others stay)
         return hashlib.sha1("|".join(parts).encode()).hexdigest()[:20]
 
     def make_jobs(self, rev, tgt):
@@ -493,7 +516,7 @@ class Matrix:
         if role == "new" and self.reuse_ok(rec, route, base, rdir):
             return
         tag = self.tag(rec)
-        secs = route.secs * (WINE_FACTOR if tgt != "lx" else 1)
+        secs = route.secs * (1 if tgt in NATIVE_LINUX else WINE_FACTOR)
         pic = rec["pictures"]
         env = self.env()
         env["P4PC_TURBO"] = "1" if pic else "2"
@@ -507,6 +530,8 @@ class Matrix:
                 env[k] = v
         if route.params:
             env["ROUTE_PARAMS"] = route.params
+        for k, v in route.env.items():
+            env[k] = v.replace("@RUN@", "/orpheus/run/%s" % tag)
         cmd = [BASH, str(REMOTE / "rrun.sh"), "-t", str(secs), "-n", tag, "--no-wav", "--pictures" if pic else "--no-pictures"] + TARGETS[tgt]["rrun"] + ["--bin", str(rev.bins[tgt]).replace("\\", "/")]
         if route.fixture:
             cmd += ["--save-in", str(SAVES / ("%s.save.tar" % route.fixture)).replace("\\", "/")]
@@ -616,7 +641,7 @@ class Matrix:
                 f.unlink()
             except OSError:
                 pass
-        if host and host != "?" and re.fullmatch(r"mx[0-9a-f]{5}-[nc]-[A-Za-z0-9]+-(lx|w32|w64)", tag):
+        if host and host != "?" and re.fullmatch(r"mx[0-9a-f]{5}-[nc]-[A-Za-z0-9]+-(lx|w32|w64|l64)", tag):
             subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, "rm -rf orpheus/run/%s orpheus/run-owner/%s orpheus/wine/%s" % (tag, tag, tag)],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
 
@@ -722,7 +747,15 @@ class Matrix:
                     row["problems"].append(("fail", "%s: no audio hash" % tgt, tgt))
             # across targets: the Linux run (or the first target that ran) is the reference
             done = [t for t in route.targets if t in row["targets"] and row["targets"][t]["status"] == "done"]
-            if len(done) > 1 and not row["pictures"]:
+            if len(done) > 1 and row["pictures"]:
+                # a pictures route on more than one target (lx and l64 on <picture-host>'s Radeon): the shots of each against the first target's, pixel for pixel
+                ref = done[0]
+                for t in done[1:]:
+                    c = self.compare_pictures(row["targets"][ref], row["targets"][t])
+                    row["xt"][t] = dict(ref=ref, pictures=True, **c)
+                    if not c["identical"]:
+                        row["problems"].append(("fail", "%s vs %s: %s" % (t, ref, c["text"]), t))
+            elif len(done) > 1:
                 ref = done[0]
                 for t in done[1:]:
                     c = self.compare(row["targets"][ref], row["targets"][t])
@@ -832,7 +865,7 @@ class Matrix:
             return "(reference)" if row["xt"] and tgt == next(iter(row["xt"].values()))["ref"] else "-"
         x = row["xt"][tgt]
         if x["identical"]:
-            return "flip diff 0; state = ; audio ="
+            return x["text"] if x.get("pictures") else "flip diff 0; state = ; audio ="
         return x["text"]
 
     def write_reports(self, res, v, fails, regress, incomplete, changed):
@@ -857,7 +890,7 @@ class Matrix:
                     cs = ("DIFF: " if ctl["identical"] is False else "") + ctl["text"]
                 gx = rec.get("game_rc")
                 rows.append([name, tgt, ends, "-" if gx is None else str(gx), str(rec["steps_n"]), "{:,}".format(rec["flip"]), str(rec["traps"]),
-                             "(shots)" if row["pictures"] else (rec.get("audio") or "-")[:12], self.xt_cell(row, tgt) if not row["pictures"] else "-", cs])
+                             "(shots)" if row["pictures"] else (rec.get("audio") or "-")[:12], self.xt_cell(row, tgt), cs])
         known = [(n, t, res[n]["route"].known.get(g, "")) for n, r in res.items() for _k, t, g in r["known"]]
         fixed = [(n, g) for n, r in res.items() for g in r["fixed"]]
         self.nknown = len(known)
@@ -887,6 +920,8 @@ class Matrix:
                 diff = self.route_text_diff()
                 if diff:
                     L.append("route files that differ between the commit and the control (each ran its own): %s" % ", ".join(diff))
+        for n in sorted(set(self.notes)):
+            L.append("note: " + n)
         L.append("set %s%s; targets %s; %d of %d run(s) of the commit finished; %d s; evidence %s" % (self.a.set if not self.a.routes else "routes " + self.a.routes, "", ",".join(self.targets), nruns, ntot, el, str(self.ev)))
         for t in self.targets:
             for rev in [self.new] + ([self.ctl] if self.ctl else []):
@@ -1174,13 +1209,13 @@ def main(argv=None):
     ap.add_argument("--control", default="default", help="the control commit (default origin/main, `none` when the commit is origin/main or for no control)")
     ap.add_argument("--set", default="smoke", help="smoke | story | pictures | all | a comma list of sets (default smoke)")
     ap.add_argument("--routes", default="", help="only these routes of tools/p3/matrix-routes.tsv (comma list of names)")
-    ap.add_argument("--targets", default="lx,w32,w64", help="comma list of lx, w32, w64")
+    ap.add_argument("--targets", default="lx,w32,w64,l64", help="comma list of lx (Linux i386), w32, w64, l64 (Linux x86-64)")
     ap.add_argument("--out", default="", help="the evidence directory (default $ORPHEUS_WORK/orpheus-evidence/matrix/<stamp>-<commit>[-vs-<control>])")
     ap.add_argument("--jobs", type=int, default=3, help="game runs at once (default 3; the hosts' slots and the busy gate are rrun.sh's)")
     ap.add_argument("--build-jobs", type=int, default=2, help="builds at once (default 2: the two build hosts)")
     ap.add_argument("--build-wait", type=int, default=3 * 3600, help="how long a build may wait for a free host, seconds (default 3 h)")
     ap.add_argument("--run-wait", type=int, default=2 * 3600, help="how long a run may wait for a run host and slot beyond its own limit, seconds (default 2 h)")
-    ap.add_argument("--bin", action="append", metavar="TARGET=FILE", help="a binary of the commit under test that somebody else built (lx, w32, w64; repeatable): used as it is, not built and not cached (the run cache is keyed by its sha256 all the same)")
+    ap.add_argument("--bin", action="append", metavar="TARGET=FILE", help="a binary of the commit under test that somebody else built (lx, w32, w64, l64; repeatable): used as it is, not built and not cached (the run cache is keyed by its sha256 all the same)")
     ap.add_argument("--control-bin", action="append", metavar="TARGET=FILE", help="the same for the control")
     ap.add_argument("--routes-from", choices=["each", "new"], default="each", help="each: the control runs the route files of its own commit (default); new: the control runs the commit's route files")
     ap.add_argument("--run-env", action="append", metavar="VAR=VAL", help="an environment variable for the COMMIT's game runs (repeatable; e.g. P4PC_PORT_ARENA=6, a dev switch of the binary under test); the control's runs do not get it")

@@ -1,7 +1,7 @@
 # The tables (tools/gen_port.py tables): the function-pointer patch table, a logged trap stub for every function with no native body,
 # the absolute definitions of retail data symbols, and the game entry. Then the executable.
 if(P4_PORT64)
-  # The 64-bit tables (--ptr64 --coff64 for win64, --ptr64 --arm64 --pic for Android: 060-libraries.cmake): the function table, the traps, the retail data that is reached through p4_g2h instead of by absolute symbols; the objects
+  # The 64-bit tables (--ptr64 --coff64 for win64, --ptr64 --arm64 --pic for Android, --ptr64 --pic for Linux x86-64: 060-libraries.cmake): the function table, the traps, the retail data that is reached through p4_g2h instead of by absolute symbols; the objects
   # are the rewritten mirror (150-port64.cmake) and the port sources compiled for x64.
   file(GENERATE OUTPUT "${P4_GEN}/objects64.txt"
     CONTENT "$<JOIN:${P4_PORT64_OBJS};$<TARGET_OBJECTS:p3port>;$<TARGET_OBJECTS:p3portee>;${P4RW_OBJECTS},\n>\n")
@@ -49,6 +49,22 @@ if(P4_PORT64)
       set(P4_ANDROID_MAIN_BIND -Wl,-Bsymbolic-functions)
     endif()
     target_link_options(p3pc PRIVATE -Wl,-z,max-page-size=16384 -Wl,--build-id=none -Wl,--wrap=exit ${P4_ANDROID_MAIN_BIND})
+  elseif(P4_LINUX64)
+    # Linux x86-64: p3pc, a dynamic glibc executable like the i386 one (the 64-bit objects of the mirror, the port and the library, the 64-bit tables)
+    add_executable(p3pc src/loader.c "${P4_TABLES}" ${P4_PORT64_OBJS} $<TARGET_OBJECTS:p3port> $<TARGET_OBJECTS:p3portee> ${P4RW_OBJECTS})
+    add_dependencies(p3pc p3decomp64 p3_alias_rows)
+    if(TARGET p3_seam64)
+      add_dependencies(p3pc p3_seam64)
+    endif()
+    target_link_libraries(p3pc m ${P4_SDL3_LIB} ${P4_FFMPEG_LIBS})
+    target_compile_options(p3pc PRIVATE -fno-builtin)
+    target_compile_definitions(p3pc PRIVATE ${P4_PORT_DEFINES})
+    # The libraries beside the program are found first (RUNPATH $ORIGIN): a release package ships its own SDL3 and LGPL FFmpeg there (tools/p3/release/package.sh), whose sonames are the ones this
+    # executable names (libSDL3.so.0, libavcodec.so.61 ...); without them in the folder the system's are used. The same executable serves both, so the one the matrix tested is the one that ships.
+    target_link_options(p3pc PRIVATE "LINKER:-rpath,\$ORIGIN")
+    if(P4_LINUX64_PREFIX)
+      target_link_options(p3pc PRIVATE "LINKER:-rpath,${P4_LINUX64_PREFIX}/lib")   # (a build tree's own run against the prefix's libraries)
+    endif()
   else()
   add_executable(p3pc src/loader.c "${P4_TABLES}" ${P4_PORT64_OBJS} $<TARGET_OBJECTS:p3port> $<TARGET_OBJECTS:p3portee> ${P4RW_OBJECTS})
   add_dependencies(p3pc p3decomp64 p3_alias_rows)

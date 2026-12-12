@@ -261,3 +261,9 @@ commit they come from is not in the public Izanagi history. None contains a priv
 Seven files have a row since this sync (new in the public tree; all Orpheus's own work, MIT): `src/platform/config/p4elf_cache.{c,h}` (the boot executable's cache, keyed by name and SHA-256), `tools/p3/tests/p4iso_cache{.sh,_test.c}` and
 `tools/p3/tests/p4update_managed{.sh,_test.c}` (their tests; the `.sh` runners take the build host from `ORPHEUS_BUILD_HOST`), `config/port_symbols_named_statics.txt` (the statics the decomp's symbol lists name, gate 584). `docs/decomp_followups.md` stays removed
 (its row above). The `decomp` pin moved to a commit of github.com/Megami-Decomps/p3fes-decomp (readability renames only). No new third-party code and no new licence text.
+
+## Added by the v0.3.2 sync (2026-12-11)
+
+Four files have a row since this sync (new in the public tree; all Orpheus's own work, MIT): `docs/platform/linux.md` (the Linux x86-64 build), `config/port64l_census.txt` (its rule-count baseline), `tools/p3/census_compare.py` and
+`tools/p3/release/test_linux64.sh` (the linux-x64 package in clean Debian, Ubuntu, Fedora and Arch containers). The linux-x64 package ships SDL3 and the LGPL-only FFmpeg beside `p3pc`, built by `ci/win32/build_deps.sh` from the same sources as the Windows DLLs
+(THIRD_PARTY.md names them); no new third-party code and no new licence text. The `decomp` pin did not move.

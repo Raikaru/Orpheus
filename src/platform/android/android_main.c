@@ -142,13 +142,28 @@ failed:
 /* Every exit() of the process, the game's own (a gate's reference compare exits 0 or 1; the window close exits 0) included: libmain is linked with
  * -Wl,--wrap=exit, so the status reaches the log, where Izanagi's android_prog.py reads it (a process has no other way to report it to adb). */
 extern void __real_exit(int status) __attribute__((noreturn));
+extern void *__dso_handle; /* this library's own (crtbegin_so): what its atexit() calls were registered under */
+extern void __cxa_finalize(void *dso_handle);
 
+/* The end of the process runs this library's exit handlers (the renderer's, the logs', the audio hash) and then leaves with _exit: the static destructors of the other
+ * libraries are not run. exit() runs them all, the system's and the GPU driver's included, while the Java UI thread, the driver's own threads and ours are still alive, and a
+ * thread that calls into a library after its destructors ran gets "FORTIFY: pthread_mutex_lock called on a destroyed mutex" and an abort (Qualcomm's gralloc keeps a static
+ * std::mutex in AdrenoMemInfo::GetInstance, which every buffer query takes): a clean exit became a SIGABRT inside a vendor library, with the reason for leaving lost in
+ * the report (Raikaru/Orpheus#1, a Snapdragon 8 Gen 2). P4PC_ANDROID_EXIT=libc leaves through exit() as before. */
 __attribute__((noreturn)) void __wrap_exit(int status) {
+    const char *how = getenv("P4PC_ANDROID_EXIT");
+    char note[96];
+
+    snprintf(note, sizeof note, "exit(%d) was called by thread %ld: the process is leaving", status, (long)syscall(SYS_gettid));
+    p4_os_crash_detail_set(P4_OS_CRASH_EXIT, note); /* a fault from here on is reported as one of the exit */
     p4diag_shutdown(); /* the summary and the clean-exit line: the logger thread has only a moment after the status line */
     fprintf(stderr, "orpheus: exited with status %d\n", status);
     fflush(NULL);
     usleep(300000); /* the logger thread copies the pipe: give it the last lines */
-    __real_exit(status);
+    if (how != NULL && strcmp(how, "libc") == 0) __real_exit(status);
+    __cxa_finalize(&__dso_handle);
+    fflush(NULL); /* a handler may have written */
+    _exit(status);
 }
 
 static int sLogPipe[2] = {-1, -1};

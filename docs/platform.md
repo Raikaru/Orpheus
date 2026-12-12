@@ -30,6 +30,7 @@ Repository-relative source paths in the pages identify the implementation owners
 - [Game CRT boundary](platform/crt_boundary.md): retail bindings, caller inventories, reviewed host
   adapters and fail-closed object guards.
 - [Windows reference build](platform/windows.md): i386 address placement, toolchain and host APIs.
+- [Linux x86-64](platform/linux.md): the 64-bit Linux build (`-DP3_LINUX64=ON`, the main Linux package): why it is a PIE, its census, runtime requirements per distribution, how RecompLauncher chooses its file.
 - [macOS](platform/macos.md): the arm64 and x86_64 builds, ANGLE on Metal, the app bundle,
   Gatekeeper and what only real Macs can verify.
 - [Testing and harnesses](platform/testing.md): headless tools, capture/debug controls and gates.

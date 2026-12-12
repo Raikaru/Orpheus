@@ -3,7 +3,7 @@
 
 tools/gen_port.py tables binds a name no object defines to a function: `RwCameraBeginUpdate` (Persona 3's decomp calls it, the mirror cut its body) jumps to the P4 RenderWare
 library's `p4rw_RwCameraBeginUpdate`, `cvFs_open_image_and_add_volume` to the port's `func_0053b318`, a `func_003e1030` name to the compiled retail function. A direct call
-through the alias is adapted to the row of the alias's *name* in gen/obj64w/abi.json (tools/port64/gptr_rewrite.py adapt_call), so that row has to be the row of the function it
+through the alias is adapted to the row of the alias's *name* in gen/obj64w/abi.json (obj64l on Linux x86-64) (tools/port64/gptr_rewrite.py adapt_call), so that row has to be the row of the function it
 reaches; when the two differ a pointer reaches a callee that takes a guest word or the reverse, and the first run faults far from the cause. This reads the generated table and
 the ABI table and lists every alias whose classes (result, then each parameter: pointer / integer / float) differ from its target's.
 
@@ -16,6 +16,8 @@ import re
 import sys
 
 THUNK = re.compile(r'__asm__\(".text\\n\.globl (\w+)\\n\.def \w+\\n\.scl 2\\n\.type 32\\n\.endef\\n\w+:\\n\\tjmp (\w+)\\n"\);')
+# the ELF x86-64 form (Linux x86-64: gen_port.py thunk(): an optional `.hidden`, `.globl`, `.type name,@function`, `jmp target@PLT`); the AArch64 form (`b target`) is not read
+THUNK_ELF64 = re.compile(r'__asm__\("(?:\.hidden \w+\\n)?\.globl (\w+)\\n\.type \1,@function\\n\1:\\n\\tjmp (\w+)(?:@PLT)?\\n"\);')
 
 
 def classes(row):
@@ -46,7 +48,7 @@ def main():
         except FileNotFoundError:
             pass
     found, used, n = [], set(), 0
-    for name, target in THUNK.findall(text):
+    for name, target in THUNK.findall(text) + THUNK_ELF64.findall(text):
         n += 1
         x, y = table.get(name), table.get(target)
         cx, cy = classes(x), classes(y)

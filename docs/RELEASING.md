@@ -1,6 +1,6 @@
 # Releasing Orpheus
 
-How a release is cut, written from the first five (v0.1.0, v0.2.0, v0.2.1, v0.3.0 and v0.3.1). A release is three zip packages (Windows x64, Windows i386, Linux i386), from v0.2.0 an Android APK (arm64-v8a, step 2b),
+How a release is cut, written from the first six (v0.1.0, v0.2.0, v0.2.1, v0.3.0, v0.3.1 and v0.3.2). A release is four zip packages (Windows x64, Windows i386, **Linux x64**, the main Linux download, and Linux i386 for systems that still have the 32-bit libraries), from v0.2.0 an Android APK (arm64-v8a, step 2b),
 `SHA256SUMS.txt` and release notes, attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
 v0.1.0 and v0.2.0 were marked **pre-release**; from v0.2.1 a release is a full GitHub release, so that launchers such as RecompLauncher can install it and the update check offers it, and the README, QUICKSTART and the notes say plainly that the port is still early and incomplete.
 
@@ -10,12 +10,12 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 ## 0. Decide
 
 - The commit: the head of the public `main`, which is the verified tree (the maintainers' sync notes). Nothing is built from a working branch.
-- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release; `v0.3.0` the fourth: the in-game settings menu and the experimental 16:9 widescreen; `v0.3.1` the fifth: fixes only, the boot-executable cache keyed by SHA-256, no update request under RecompLauncher). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
+- The version `vMAJOR.MINOR.PATCH` (`v0.1.0` was the first, `v0.2.0` the second: the Android APK, the experimental 60 Hz field mode; `v0.2.1` the third: RecompLauncher support, the first full release; `v0.3.0` the fourth: the in-game settings menu and the experimental 16:9 widescreen; `v0.3.1` the fifth: fixes only, the boot-executable cache keyed by SHA-256, no update request under RecompLauncher; `v0.3.2` the sixth: the 64-bit Linux download, a clean process exit on Android, fuller crash reports). The README's status section and [docs/QUICKSTART.txt](QUICKSTART.txt) must say what is true of this commit (what works, what has been
   played, the known gaps); fix them first and sync, because the zips carry QUICKSTART.txt and the notes are written from the status.
 - The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.
 
-## 1. Build the three targets from a clean clone
+## 1. Build the four targets from a clean clone
 
 On a Linux machine with the `p4pc-ci` image ([BUILDING.md](../BUILDING.md); `localhost/p4pc-ci` on the maintainers' build hosts, run with `--cpus=2`, nice, `ninja -j2`):
 
@@ -25,14 +25,16 @@ git -C orpheus submodule update --init       # the decomp: the commit the gitlin
 # p4pin and izroot exactly as BUILDING.md says ("The RenderWare inputs")
 export P4PC_BUILD_VERSION=v0.1.0              # the release's name, at configure time
 cmake -S orpheus -B build-lx -G Ninja -DCMAKE_C_COMPILER=clang -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-lx -j2 p3pc
+cmake -S orpheus -B build-l64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON -DP3_UB_GUARD=fail -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-l64 -j2 p3pc
+sh orpheus/ci/win32/build_deps.sh $PWD/linux64deps /usr x86_64-linux-gnu      # SDL3 3.2.10 and the LGPL FFmpeg 7.1.1 of the linux-x64 package (needs patch, curl, nasm, make, cmake, ninja: the image has them; a host's older image may lack `patch`)
 cmake -S orpheus -B build-w64 ... toolchain-win64.cmake ... && ninja -C build-w64 -j2 p3pc
 cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... && ninja -C build-w32 -j2 p3pc
 ```
 
 (the full command lines are in BUILDING.md). A release build is the default build: no debug or trace option, the update check off by default (`[updates] check = 0`), heap zero-fill on.
 **Write down** the commit of the Orpheus clone, of the decomp submodule, of the two inputs, the image id (`podman image inspect`), the compiler versions and every command: they go into the release
-notes' "Built from" paragraph and `VERSION.txt` carries the Orpheus commit. Build on a host nothing else is using (one build at a time); a cold build is 10 to 15 minutes (Linux), 10 (win32) and
-25 (win64) at `-j2`.
+notes' "Built from" paragraph and `VERSION.txt` carries the Orpheus commit. Build on a host nothing else is using (one build at a time); a cold build is 10 to 15 minutes (Linux i386), 10 (win32),
+25 (win64) and 30 to 40 (Linux x64: the same rewrite and compile of the whole mirror as win64) at `-j2`.
 
 The Windows executables can equally be built natively on a Windows PC (Git Bash, llvm-mingw 20261006: [docs/p3/WINDOWS.md](p3/WINDOWS.md); the maintainers' `tools/p3/local/lbuild.sh` is that build with a compiler cache);
 the v0.1.0 Windows packages were. Either way the inputs, the commits and `P4PC_BUILD_ID` / `P4PC_BUILD_VERSION` are the same, and **the build id must be the release's: a build directory that was configured for an
@@ -41,15 +43,17 @@ earlier commit keeps its old id until CMake is re-run** (check `p3pc --version` 
 **A clean build** (v0.2.0; v0.1.0's builds were incremental) is a fresh clone of the public repository and of the two inputs (`git archive` of the pins into directories), a **fresh build directory per target, and no compiler cache**
 (the container recipe of the maintainers' `rbuild-remote.sh` without the `ccache` launcher: sources at `/orpheus/src`, the inputs read-only at `/orpheus/p4pin` and `/orpheus/izroot`, the build at `/orpheus/build`, `SOURCE_DATE_EPOCH=0`,
 `P4PC_BUILD_VERSION=<the release>` and `P4PC_CHECK_SHA=<the commit>` in the environment, `ninja -j4`), one build at a time on the host; the clone is mounted read-write (the Android Gradle step writes under `android/`). Times at `-j4` on an 8-core host shared with other jobs:
-Windows x64 18 minutes, Linux 8.5, Windows i386 8, Android 17. Check `p3pc --version` on each result: it must say the release and the first 12 hex of the commit, and not `-dirty`.
+Windows x64 18 minutes, Linux 8.5, Windows i386 8, Android 17, Linux x64 about as long as Windows x64. Check `p3pc --version` on each result: it must say the release and the first 12 hex of the commit, and not `-dirty`.
 
 **Prove that the public inputs build what the maintainers' pinned ones do** (a sync that did not move a pin repeats it on the final tree): build the same tree once more **without its `.git`** (a copy made with `tar --exclude=.git`: the build id is then `unknown`, as in the maintainers'
 pre-push guard, whose hosts have no `.git` either) with the public inputs, and compare it with the executable the guard built from the same code with the private pins. A Linux build records an MD5 of every source file in its DWARF and a GNU build id, so a scrubbed
 comment changes the file but not the code: compare after `llvm-objcopy --strip-debug --remove-section .note.gnu.build-id` (the loaded sections `.text .rodata .data` are identical before it too). The Windows executables carry no such debug info and compare whole.
-v0.2.0: the Linux executable of the public inputs and the guard's are byte-identical after that.
+v0.2.0: the Linux executable of the public inputs and the guard's are byte-identical after that. The Linux x64 executable is a Linux build too (its debug info names the source files by MD5, and the host's compiler cache decides which spelling of a file with the same preprocessed text it carries): compare it stripped the same way.
 
 The Windows packages take the four DLLs (`SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll`) from the prefix that `ci/win32/build_deps.sh` made (SDL3 3.2.10, FFmpeg 7.1.1 with the LGPL-only
 configuration and `ci/ffmpeg-7.1.1-hca-window-alignment.patch`): `/opt/p4win32` and `/opt/p4win64` in the image, `tools/p3/win/setup.sh`'s `p4win32` / `p4win64` on a Windows PC. Record their sha256 in the notes.
+The Linux x64 package takes `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8` from the `lib/` of the prefix that `sh ci/win32/build_deps.sh <prefix> /usr x86_64-linux-gnu` made in the image (the same SDL3 and FFmpeg sources, checksums, options and patch as the DLLs; built by the image's clang): record their sha256 too.
+`p3pc` is a position independent executable with the RUNPATH `$ORIGIN`, so the libraries beside it are the ones it loads, and **the executable the proof matrix tested (target `l64`, built against the system's libraries by soname) is the one that ships**: the package's libraries have the same sonames.
 
 ## 2. Package
 
@@ -58,19 +62,22 @@ configuration and `ci/ffmpeg-7.1.1-hca-window-alignment.patch`): `/opt/p4win32` 
 ```sh
 package.sh --target windows-x64  --version v0.1.0 --exe build-w64/p3pc.exe --dlls /opt/p4win64/bin --out dist --symbols dist/symbols
 package.sh --target windows-i386 --version v0.1.0 --exe build-w32/p3pc.exe --dlls /opt/p4win32/bin --out dist --symbols dist/symbols
+package.sh --target linux-x64    --version v0.1.0 --exe build-l64/p3pc --libs linux64deps/lib --out dist --symbols dist/symbols
 package.sh --target linux-i386   --version v0.1.0 --exe build-lx/p3pc                              --out dist --symbols dist/symbols
 ( cd dist && sha256sum Orpheus-v0.1.0-*.zip > SHA256SUMS.txt )
 ```
 
 Each zip is one folder `Orpheus-<version>-<target>/`: the executable (debug info stripped; the unstripped one is kept in `dist/symbols/` under the build id, to resolve the addresses of a crash
-log; not published), the DLLs (Windows), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt`, `recomplauncher.json` (from the repository root: RecompLauncher reads it next to
-the program, and only the copy in the release reaches players) and, for Windows,
-`source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL).
+log; not published), the DLLs (Windows) or `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8` (linux-x64), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt`, `recomplauncher.json` (from the repository root: RecompLauncher reads it next to
+the program, and only the copy in the release reaches players) and, for Windows and linux-x64,
+`source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL), and a linux-x64 executable that is not a position
+independent x86-64 ELF or whose libraries need anything but the shipped ones and glibc's own; it measures the glibc the files ask for (the newest `GLIBC_x.y` symbol version of `p3pc` and the four libraries: 2.38 for v0.3.2) and writes it
+into the package's `recomplauncher.json` (`system.linux.glibc`) and `VERSION.txt` (the i386 package keeps the file's value, 2.41, the Debian 13 i386 libraries'). The zip holds no symlink: each library is the file its soname names.
 **No game data**: the package holds nothing from the disc, and `package.sh` copies nothing outside the repository and the build.
 
 ## 2b. The Android package
 
-The fourth package of a release, built in the `p4pc-android` image (SDK 34, NDK 27.2.12479018, Gradle 8.7; [BUILDING.md](../BUILDING.md) "Android (arm64-v8a)") from the same clean clone and the same two inputs. Its steps, from the maintainers' notes
+The fifth package of a release, built in the `p4pc-android` image (SDK 34, NDK 27.2.12479018, Gradle 8.7; [BUILDING.md](../BUILDING.md) "Android (arm64-v8a)") from the same clean clone and the same two inputs. Its steps, from the maintainers' notes
 ([docs/platform/android.md](platform/android.md) "Releasing"):
 
 1. **Build** the unsigned release APK with the release's name and a version code that grows with every release (Android refuses to update to a lower one): `ORPHEUS_VERSION_NAME=v0.2.0 ORPHEUS_VERSION_CODE=2 APK_VARIANT=release sh tools/p3/android_apk.sh ...`
@@ -91,7 +98,10 @@ The fourth package of a release, built in the `p4pc-android` image (SDK 34, NDK 
 On a machine or container without the build setup: unzip each package into an empty directory, point the program at the disc image, and run it from there.
 
 - **Linux:** a fresh Debian 13 container with only what QUICKSTART.txt tells a player to install (`debian:trixie-slim` plus those packages; add Xvfb to stand in for a desktop when the player path, with no test
-  variable, is to be run: settings file, log files). **Windows x64 and i386:** natively on a Windows PC, unzipped into an empty folder, through `tools/p3/local/lrun.sh --bin <unzipped p3pc.exe>` (hidden window, silent,
+  variable, is to be run: settings file, log files). **Linux x64:** `tools/p3/release/test_linux64.sh <zip> <your disc image>` does all of this (podman, network for the image builds, about 15 minutes for five distributions; it prints one `OK` / `FAILED` line each); by hand: unzip with a tool that keeps the file modes (`unzip`: `p3pc` and the libraries are 0755), and run the zip in a clean container of every
+  distribution the QUICKSTART lists packages for, with only those packages and no 32-bit anything: Debian 13 (`debian:trixie-slim`), Ubuntu 24.04, Fedora (`fedora:latest`), Arch (`archlinux:latest`); `SDL_VIDEODRIVER=offscreen` for the headless smoke routes and Xvfb (`xvfb-run`) for the
+  X11 path of the player. Each must give the proof matrix's numbers (`newgame-4-18-exit.route`: 74 steps, exit 0 at flip 53,529, 0 `TRAP` lines, audio `e261520cc756...`), also with `libSDL3.so.0` deleted from the folder where the distribution has SDL3 (Arch's 3.4 was tried). A missing X11 library (libxi6) makes SDL3 3.2.10 crash on X11
+  at its start (the first Debian test image had none): the package list in QUICKSTART.txt is the tested one. **Windows x64 and i386:** natively on a Windows PC, unzipped into an empty folder, through `tools/p3/local/lrun.sh --bin <unzipped p3pc.exe>` (hidden window, silent,
   soft stop, one game at a time: [docs/p3/LOCAL-RUN.md](p3/LOCAL-RUN.md)); Wine 10 on a Linux host ([docs/p3/REMOTE.md](p3/REMOTE.md) "Windows exes under Wine") is the fallback. The only files are the zip's.
 - Headless smoke routes from the unzipped files, `P4PC_TURBO=2 P4PC_INPUT_STATE_LOG=1 P4PC_INPUT_SCRIPT=<flattened route> P4PC_AUDIO_HASH=<file>` with the disc image: `newgame-4-18-exit.route` (New Game
   to the lounge on 4/18 with the first battle: **74 steps, 53,529 flips, 0 `TRAP` lines, exit 0, audio PCM sha256 `e261520cc756...`**) and `tartarus-4-22-visit-exit.route` from the fixture
@@ -111,7 +121,9 @@ On a machine or container without the build setup: unzip each package into an em
 - **RecompLauncher** (`recomplauncher.json`): check it against the schema (`https://recomplauncher.com/schema/recomplauncher.json`, any JSON-schema validator) and that every key it
   writes still exists in `orpheus.ini`; then run the unzipped program the way the launcher starts it, `RECOMPLAUNCHER=1 RECOMPLAUNCHER_DATA=<empty folder> P4PC_ISO=<disc image>`: the
   memory card (`save/`), the settings, the logs and the shader cache (`cache/shadercache/`) must appear in that folder and nowhere else, and no update check may run. The same package
-  without those variables must behave as before (the smoke routes above).
+  without those variables must behave as before (the smoke routes above). **Which file RecompLauncher installs on a 64-bit Linux:** the schema has no platform or architecture field (`system.linux` knows `glibc` and `graphics` only); the launcher
+  scores the release's files by the words of their names (`assets.rs` of github.com/elripalda/RecompLauncher: +50 for a word of the system (`linux`), +20 for the processor (`x64`, `x86_64`, `amd64`), a zip +8 on Linux): `Orpheus-v0.3.2-linux-x64.zip` scores 78 and `Orpheus-v0.3.2-linux-i386.zip` 58, so the x64 zip is the
+  pick, and the i386 one stays in the launcher's "Change Build" list. Keep the names exactly `Orpheus-<version>-linux-x64.zip` and `...-linux-i386.zip` (a name without `x64` or `x86_64` would tie with the 32-bit one); a player who had the i386 package is moved to the x64 one by the update, which brings its own SDL3 and FFmpeg.
 - Read QUICKSTART.txt against what you saw: the data folder, the log, importing a save (`--import-save`), the settings keys.
 
 Anything missing or crashing is fixed in the packaging (`package.sh`, QUICKSTART.txt) or in the tree (a new sync, and a new build: the tested packages must be the published ones), and the test is repeated.
@@ -125,7 +137,7 @@ paragraph (commits, image, compiler). Keep the file in the maintainers' work are
 ```sh
 gh release create v0.2.1 --repo Raikaru/Orpheus --draft --target <the public main commit that was built> \
    --title "Orpheus v0.2.1" --notes-file notes.md \
-   dist/Orpheus-v0.2.1-windows-x64.zip dist/Orpheus-v0.2.1-windows-i386.zip dist/Orpheus-v0.2.1-linux-i386.zip dist/Orpheus-v0.2.1-android-arm64.apk dist/SHA256SUMS.txt
+   dist/Orpheus-v0.2.1-windows-x64.zip dist/Orpheus-v0.2.1-windows-i386.zip dist/Orpheus-v0.2.1-linux-x64.zip dist/Orpheus-v0.2.1-linux-i386.zip dist/Orpheus-v0.2.1-android-arm64.apk dist/SHA256SUMS.txt
 ```
 
 (v0.1.0 and v0.2.0 were created with `--prerelease` and a title ending in "(pre-release)".)
