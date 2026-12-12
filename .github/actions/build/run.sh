@@ -17,10 +17,9 @@ mounts=()
 if [[ -z $P4PC_BUILD_VERSION ]]; then
     mkdir -p "$root/ccache"
     mounts+=(-v "$root/ccache:/ccache")
-else
-    src=$PWD/proof
 fi
 P4PC_CHECK_SHA=$(git -C "$src" rev-parse HEAD)
+[[ $P4PC_CHECK_SHA == "${GITHUB_SHA:-$P4PC_CHECK_SHA}" ]]
 export P4PC_CHECK_SHA
 git -C "$src" submodule status
 docker image inspect --format '{{.Id}}' orpheus-build:local

@@ -38,13 +38,6 @@ cmake -S "$src" -B "$PWD" -G Ninja "${args[@]}" -DP3_P4RW_DECOMP=/orpheus/p4pin 
 ninja -j4 p3pc >build.log 2>&1 || { tail -100 build.log; exit 1; }
 grep -E '^(check_abi|rwclean_seam_abi|x64 guards):' build.log
 sha256sum "$exe" | tee hashes
-if [[ $exe == p3pc ]]; then
-    readelf --debug-dump=rawline p3pc | awk '$3 ~ /^0x[0-9a-f]+$/ && length($3) > 24 {print "line-md5", $3, $NF}' | sort -u
-    for s in .debug_info .debug_line .debug_line_str .debug_addr .debug_str .debug_abbrev; do
-        objcopy --dump-section "$s=section.bin" p3pc copy.elf
-        echo "$s $(sha256sum section.bin)"
-    done
-fi
 if [[ -z $version ]]; then
     ccache --show-stats
     bash /scripts/test.sh
@@ -57,13 +50,12 @@ case $TARGET in
     android-arm64)
         IFS=. read -r major minor patch <<< "${version#v}"
         export ORPHEUS_VERSION_CODE=$((major*1000000 + minor*1000 + patch))
-        ORPHEUS_VERSION_CODE=6
         APK_VARIANT=release ORPHEUS_VERSION_NAME=${version#v} sh "$src/tools/p3/android_apk.sh" "$src" "$PWD" /android-cache "$PWD/apk"
         cp apk/orpheus-release.apk "$out/Orpheus-$version-$TARGET-unsigned.apk"
-        sha256sum android-libs/arm64-v8a/libmain.so apk/mapping-arm64-v8a.txt "$out"/*.apk | tee -a hashes
-        sha256sum android-symbols/arm64-v8a/*.debug | tee -a hashes
+        sha256sum android-libs/arm64-v8a/*.so apk/mapping-arm64-v8a.txt "$out"/*.apk | tee -a hashes
+        sha256sum android-symbols/arm64-v8a/*.debug apk/symbols-arm64-v8a.tar.gz | tee -a hashes
         exit 0 ;;
 esac
 bash "$src/tools/p3/release/package.sh" --target "$TARGET" --version "$version" --exe "$PWD/$exe" \
     "${package[@]}" --out "$out" --commit "$P4PC_CHECK_SHA"
-sha256sum "$out/stage/Orpheus-$version-$TARGET/$exe" | tee -a hashes
+sha256sum "$out/stage/Orpheus-$version-$TARGET/$exe" "$out"/*.zip | tee -a hashes
