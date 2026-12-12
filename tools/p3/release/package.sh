@@ -36,6 +36,7 @@ stage=$out/stage/$name
 mkdir -p "$out"
 rm -rf "$stage"; mkdir -p "$stage/LICENSES" "$stage/third_party/licenses" "$stage/third_party/miniz"
 win=0; case $target in windows-*) win=1 ;; esac
+glibc=      # (set below for linux-x64 only; the Windows targets and linux-i386 keep recomplauncher.json as it is)
 
 # --- the executable, stripped of debug info (the unstripped one is kept under --symbols)
 if [ $win = 1 ]; then
