@@ -706,44 +706,29 @@ AArch64,Android-arm64,Win32,Win64,i386,x64	atoi	func_0043c6b0	retail binding	src
 AArch64,Android-arm64,Win32,Win64,i386,x64	atoi	func_0043c6b0	retail binding	src/Kosaka/k_clump/k_clumpInstance.c	K_Clump_LoadDirUpdate	docs/platform/crt_boundary.md#binding-inventory
 Win32,i386	atoi	func_0043c6b0	retail binding	src/viewer/p4pc_viewer.c	main	docs/platform/crt_boundary.md#binding-inventory
 Android-arm64,Win64,x64	atoi	func_0043c6b0	retail binding	src/viewer/p4pc_viewer.c	viewer_main	docs/platform/crt_boundary.md#binding-inventory
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_channel_layout_default	av_channel_layout_default	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_alloc	av_frame_alloc	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_alloc	av_frame_alloc	reviewed host adapter	src/movie/mpeg2_dec.c	drain	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_alloc	av_frame_alloc	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_open	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_clone	av_frame_clone	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_frame_hold	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_free	av_frame_free	reviewed host adapter	src/movie/adx_dec.c	p4adx_close	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_free	av_frame_free	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_close	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_free	av_frame_free	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_frame_release	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_free	av_frame_free	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_receive	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_free	av_frame_free	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_reset	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_move_ref	av_frame_move_ref	reviewed host adapter	src/movie/mpeg2_dec.c	drain	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_frame_unref	av_frame_unref	reviewed host adapter	src/movie/adx_dec.c	p4adx_feed	config/crt_host_adapters.json:src/movie/adx_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_mallocz	av_mallocz	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_new_packet	av_new_packet	reviewed host adapter	src/movie/adx_dec.c	p4adx_feed	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_new_packet	av_new_packet	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_send_unit	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_packet_alloc	av_packet_alloc	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_packet_alloc	av_packet_alloc	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_open	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_packet_free	av_packet_free	reviewed host adapter	src/movie/adx_dec.c	p4adx_close	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_packet_free	av_packet_free	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_close	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	av_packet_unref	av_packet_unref	reviewed host adapter	src/movie/adx_dec.c	p4adx_feed	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_packet_unref	av_packet_unref	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_send_unit	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_parser_close	av_parser_close	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_close	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_parser_init	av_parser_init	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_open	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_parser_parse2	av_parser_parse2	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_feed	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	av_parser_parse2	av_parser_parse2	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_flush	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_alloc_context3	avcodec_alloc_context3	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_alloc_context3	avcodec_alloc_context3	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_open	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_find_decoder	avcodec_find_decoder	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_find_decoder	avcodec_find_decoder	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_open	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_flush_buffers	avcodec_flush_buffers	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_end_sequence	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_flush_buffers	avcodec_flush_buffers	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_reset	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_free_context	avcodec_free_context	reviewed host adapter	src/movie/adx_dec.c	p4adx_close	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_free_context	avcodec_free_context	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_close	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_open2	avcodec_open2	reviewed host adapter	src/movie/adx_dec.c	open_decoder	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_open2	avcodec_open2	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_open	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_receive_frame	avcodec_receive_frame	reviewed host adapter	src/movie/adx_dec.c	p4adx_feed	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_receive_frame	avcodec_receive_frame	reviewed host adapter	src/movie/mpeg2_dec.c	drain	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
-AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_send_packet	avcodec_send_packet	reviewed host adapter	src/movie/adx_dec.c	p4adx_feed	config/crt_host_adapters.json:src/movie/adx_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_send_packet	avcodec_send_packet	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_end_sequence	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_send_packet	avcodec_send_packet	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_feed	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
 AArch64,Android-arm64,Win32,Win64,i386,x64	avcodec_send_packet	avcodec_send_packet	reviewed host adapter	src/movie/mpeg2_dec.c	p4mpeg2_flush	config/crt_host_adapters.json:src/movie/mpeg2_dec.c
@@ -2077,7 +2062,6 @@ Android-arm64	memcpy	memcpy	reviewed host	src/cri/sj_uni.c	sjuni_err	config/host
 AArch64,Win32,Win64,i386,x64	memcpy	memcpy	reviewed host	src/cri/sj_uni.c	sjuni_reset	config/host_symbols_allow.txt:memcpy
 Android-arm64,Win64	memcpy	memcpy	reviewed host	src/h_cdvd/h_cdvd.c	p4_ginit_1	config/host_symbols_allow.txt:memcpy
 Android-arm64,Win64	memcpy	memcpy	reviewed host	src/itfMsgProcedure_Window.c	msgWinChoicePhase	config/host_symbols_allow.txt:memcpy
-AArch64,Android-arm64,Win32,Win64,i386,x64	memcpy	memcpy	reviewed host	src/movie/adx_dec.c	open_decoder	config/host_symbols_allow.txt:memcpy
 AArch64,Android-arm64,Win32,Win64,i386,x64	memcpy	memcpy	reviewed host	src/movie/adx_dec.c	p4adx_feed	config/host_symbols_allow.txt:memcpy
 AArch64,Android-arm64,Win32,Win64,i386,x64	memcpy	memcpy	reviewed host	src/movie/adx_dec.c	p4adx_pull	config/host_symbols_allow.txt:memcpy
 AArch64,Android-arm64,Win32,Win64,i386,x64	memcpy	memcpy	reviewed host	src/movie/mpeg2_dec.c	p4mpeg2_send_unit	config/host_symbols_allow.txt:memcpy

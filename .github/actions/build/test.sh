@@ -43,6 +43,8 @@ done
     "$platform/diag/p4update_net.c" "$platform/config/p4cfg.c" "$platform/os/$os" "${libs[@]}" -o "$build/managed.exe"
 "$cc" "${flags[@]}" "$tests/cbs_import_test.c" third_party/miniz/miniz_tinfl.c -o "$build/cbs.exe"
 "$cc" "${flags[@]}" -DLODEPNG_NO_COMPILE_ENCODER -DLODEPNG_NO_COMPILE_DISK -DLODEPNG_NO_COMPILE_CPP "$tests/lodepng_test.c" third_party/lodepng/lodepng.c -o "$build/lodepng.exe"
+# the movies' ADX decoder against the PS2 decoder's arithmetic, in both rounding modes
+"$cc" "${flags[@]}" -Isrc/movie -Iengine/src/movie "$tests/adx_dec_test.c" src/movie/adx_dec.c "${libs[@]}" -Wl,-Bstatic -lpthread -Wl,-Bdynamic -lm -o "$build/adx_dec.exe"
 for test in ee_add_inline ee_libm_p3 ee_div; do
     objects=()
     case $test in
@@ -59,7 +61,7 @@ done
 cd "$build"
 "${run[@]}" "./$exe" --version | tee version.txt
 grep -F "(commit ${P4PC_CHECK_SHA:0:12})" version.txt
-for test in cache disc managed cbs mods_folder reloaded texpack lodepng ee_libm_p3 ee_div ee_add_inline; do
+for test in cache disc managed cbs mods_folder reloaded texpack lodepng adx_dec ee_libm_p3 ee_div ee_add_inline; do
     timeout 300 "${run[@]}" "./$test.exe"
 done
 timeout 300 "${run[@]}" ./modplan.exe /orpheus/src/tools/p3/tests/modplan/*.plan
