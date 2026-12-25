@@ -783,6 +783,21 @@ GPU-bound `scale:4`, `P4PC_OFFSCREEN` with no swap, render thread on/off, win32 
 render-ahead limit so a swapping loop never queues deep; **with no swap (the `P4PC_OFFSCREEN` path, or any render-to-texture-only loop) a GPU-bound loop queued +58,536 packets in 2 s and the ring held it at +15**. So the ring is right and sufficient for the process; judge a process by its own
 `p4gl_fence_report` line (frames the GPU still held, longest wait) and by `poolrun.sh`'s list of foreign GPU processes, never by the system counter alone. `docs/p3/LOCAL-RUN.md` "Via5 is system-wide" has the runs.
 
+## A port syscall that returns 0 where the EE returns the thread id: a load that never finishes (class 32; landing1 found the hang, async1 fixed it, 2026-12-22)
+
+The EE kernel's thread calls return the thread id on success (ps2autotests `tests/kernel/ee/thread/*.expected`, recorded on hardware; ps2tek). The port's kernel
+returned 0. ADXM's server pass (0x00540F60) clears the ADXM_WaitVsync handshake word only when `WakeupThread(tid) == tid`, so in the port the word stayed set for
+ever and every server pass that found the game thread in another wait (the port's frame flip is a kernel wait) queued a wakeup for it. Each queued wakeup makes one
+later ADXM_WaitVsync return at once, and the async loader (h_sfdply.c, priority 28) runs only while the game thread sleeps there. A game thread that waits for more
+than one server pass per frame (a late frame, a blocking read) never lets the loader run again: the floor entry or dialog waits for ever.
+
+Fixed at the primitive (src/platform/kernel_thread.c returns the EE values: WakeupThread, SleepThread, SuspendThread, ResumeThread, ReferThreadStatus,
+RotateThreadReadyQueue), so the retail comparisons in adxm.c work unchanged; ResumeThread's id also lets the ADXM vsync-type thread be woken as on the console (it
+has no servers to run in the port). ADXM_WaitVsync (src/cri/cri_glue.c) also waits for the server pass if something else woke it, and says so on stderr.
+
+The rule: a port kernel call returns what the console returns, success values included; check the game's callers against the console's value, never the other way
+round. Test: tools/p3/tests/adxm_vsync_host_test.sh (late frames with P4PC_LATE_FRAME_TEST, stray wakeups, a blocking read; the old kernel finishes 1 of 600 jobs).
+
 ## Uncertain, with the evidence
 
 * **CRI / audio (`src/cri/**`, `src/platform/sound`).** 28 compiled thunks of `src/cri/p4/gcc_ee_004460f0.c` (`void f(void) { g(); }` where retail forwards a0..a2; the translated ones are naked jumps),

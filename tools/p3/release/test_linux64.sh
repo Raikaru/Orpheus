@@ -3,7 +3,7 @@
 # install (plus Xvfb, which stands in for a desktop), the zip unzipped with its file modes kept, and the New Game smoke route run from it, headless, with the audio hashed. It needs podman (or docker:
 # PODMAN=docker), network access for the image builds (the runs themselves have none), python3, and your own disc image of Persona 3 FES (USA).
 #
-#   tools/p3/release/test_linux64.sh ZIP ISO [DISTRO ...]        DISTRO: debian ubuntu fedora arch arch-system-sdl3 (default: all five)
+#   tools/p3/release/test_linux64.sh ZIP ISO [DISTRO ...]        DISTRO: debian ubuntu ubuntu2204 fedora arch arch-system-sdl3 (default: all six)
 #
 # Each run must end `exit 0` at flip 53,529 with the audio PCM hash 5992b75e644e8590... (the proof matrix's numbers for newgame-4-18-exit.route: 74 steps, 0 TRAP lines): the verdict line says OK or FAILED.
 # `arch-system-sdl3` deletes libSDL3.so.0 from the folder first and runs against Arch's own SDL3 (QUICKSTART: "to use your distribution's SDL3 delete libSDL3.so.0").
@@ -12,7 +12,7 @@ set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
 zip=${1:?usage: test_linux64.sh ZIP ISO [DISTRO ...]}; iso=${2:?usage: test_linux64.sh ZIP ISO [DISTRO ...]}; shift 2
-distros=${*:-debian ubuntu fedora arch arch-system-sdl3}
+distros=${*:-debian ubuntu ubuntu2204 fedora arch arch-system-sdl3}
 work=${WORK:-$PWD/linux64-test}
 pm=${PODMAN:-podman}
 [ -f "$zip" ] && [ -f "$iso" ] || { echo "test_linux64: ZIP and ISO must be files" >&2; exit 2; }
@@ -27,14 +27,16 @@ image_for() {   # distro -> image name; builds it when it is not there
   case $d in
     debian) base=docker.io/library/debian:trixie-slim ;;
     ubuntu) base=docker.io/library/ubuntu:24.04 ;;
+    ubuntu2204) base=docker.io/library/ubuntu:22.04 ;;   # the glibc floor, 2.35 (and Linux Mint 21)
     fedora) base=docker.io/library/fedora:latest ;;
     arch|arch-system-sdl3) base=docker.io/library/archlinux:latest ;;
   esac
+  local alsa=libasound2t64; [ "$d" = ubuntu2204 ] && alsa=libasound2
   case $d in
-    debian|ubuntu) cat > "$work/Containerfile.$d" << EOF
+    debian|ubuntu|ubuntu2204) cat > "$work/Containerfile.$d" << EOF
 FROM $base
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libgl1-mesa-dri libegl-mesa0 libx11-6 libxext6 libxcursor1 libxi6 libxfixes3 libxrandr2 libxss1 libxkbcommon0 libwayland-client0 libwayland-cursor0 libwayland-egl1 libdecor-0-0 libasound2t64 libpulse0 xvfb xauth && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libgl1-mesa-dri libegl-mesa0 libx11-6 libxext6 libxcursor1 libxi6 libxfixes3 libxrandr2 libxss1 libxkbcommon0 libwayland-client0 libwayland-cursor0 libwayland-egl1 libdecor-0-0 $alsa libpulse0 xvfb xauth && rm -rf /var/lib/apt/lists/*
 EOF
       ;;
     fedora) cat > "$work/Containerfile.$d" << EOF

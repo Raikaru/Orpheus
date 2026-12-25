@@ -26,10 +26,10 @@ git -C orpheus submodule update --init       # the decomp: the commit the gitlin
 export P4PC_BUILD_VERSION=v0.1.0              # the release's name, at configure time
 cmake -S orpheus -B build-lx -G Ninja -DCMAKE_C_COMPILER=clang -DP3_MODAPI=OFF -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-lx -j2 p3pc
 cmake -S orpheus -B build-l64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON -DP3_UB_GUARD=fail -DP3_MODAPI=OFF -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-l64 -j2 p3pc
-sh orpheus/ci/win32/build_deps.sh $PWD/linux64deps /usr x86_64-linux-gnu      # SDL3 3.4.22 and the LGPL FFmpeg 7.1.6 of the linux-x64 package (needs patch, curl, nasm, make, cmake, ninja: the image has them; a host's older image may lack `patch`)
+bash orpheus/tools/p3/release/linux_libs.sh $PWD/linuxdeps      # what the two Linux zips carry: SDL3 3.4.22 and the LGPL FFmpeg 7.1.6, built inside Ubuntu 22.04, and orpheus-mods (podman, network; not inside the build container)
 cmake -S orpheus -B build-w64 ... toolchain-win64.cmake ... -DP3_MODAPI=OFF && ninja -C build-w64 -j2 p3pc
 cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... -DP3_MODAPI=OFF && ninja -C build-w32 -j2 p3pc
-python3 orpheus/tools/p3/orpheus_mods/freeze.py tools-l64 --check     # the orpheus-mods program (Linux x64), in a venv with pyinstaller==6.22.3; on a Windows PC the same for tools-w64/orpheus-mods.exe
+# the orpheus-mods program: linux_libs.sh made the Linux one (linuxdeps/tools); on a Windows PC, in a venv with pyinstaller==6.22.3, freeze.py tools-w64 --check
 ```
 
 (the full command lines are in BUILDING.md). A release build is the default build with `-DP3_MODAPI=OFF` (from v0.3.5: the mod API, a developer preview, is compiled out of every package; the Android build too; file mods and the mods gate stay): no debug or trace option, the update check off by default (`[updates] check = 0`), heap zero-fill on.
@@ -63,22 +63,23 @@ The Linux x64 package takes `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libsw
 ```sh
 package.sh --target windows-x64  --version v0.1.0 --exe build-w64/p3pc.exe --dlls /opt/p4win64/bin --tools tools-w64 --out dist --symbols dist/symbols
 package.sh --target windows-i386 --version v0.1.0 --exe build-w32/p3pc.exe --dlls /opt/p4win32/bin --out dist --symbols dist/symbols
-package.sh --target linux-x64    --version v0.1.0 --exe build-l64/p3pc --libs linux64deps/lib --tools tools-l64 --out dist --symbols dist/symbols
-package.sh --target linux-i386   --version v0.1.0 --exe build-lx/p3pc                              --out dist --symbols dist/symbols
+package.sh --target linux-x64    --version v0.1.0 --exe build-l64/p3pc --libs linuxdeps/x86_64/prefix/lib --tools linuxdeps/tools --out dist --symbols dist/symbols
+package.sh --target linux-i386   --version v0.1.0 --exe build-lx/p3pc  --libs linuxdeps/i386/prefix/lib                      --out dist --symbols dist/symbols
 ( cd dist && sha256sum Orpheus-v0.1.0-*.zip > SHA256SUMS.txt )
 ```
 
 Each zip is one folder `Orpheus-<version>-<target>/`: the executable (debug info stripped; the unstripped one is kept in `dist/symbols/` under the build id, to resolve the addresses of a crash
-log; not published), the DLLs (Windows) or `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8` (linux-x64), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt`, `recomplauncher.json` (from the repository root: RecompLauncher reads it next to
-the program, and only the copy in the release reaches players) and, for Windows and linux-x64,
+log; not published), the DLLs (Windows) or `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8` (both Linux zips; in linux-i386 the program is `p3pc-i386` and
+`p3pc` is a short script that starts it, or says which download to take on a system without 32-bit libraries), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt`, `recomplauncher.json` (from the repository root: RecompLauncher reads it next to
+the program, and only the copy in the release reaches players) and
 `source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The Windows zips also hold `pcsx2-orpheus.exe`, the launcher a mod
 manager is pointed at instead of `p3pc.exe` (Aemulus Package Manager's picker only takes a name containing "pcsx2", and a file named exactly `pcsx2.exe`
 loses the disc image from its command line: [MODS.md](MODS.md) "One-time setup"); it is a dependency of the `p3pc` target (`cmake/p3/900-link.cmake`,
 `src/platform/win32/pcsx2_orpheus.c`), stripped like the game, and `package.sh` refuses a package whose launcher is missing or imports a DLL it does not
 ship. From v0.3.5 the Windows x64 and Linux x64 zips also hold `orpheus-mods.exe` / `orpheus-mods` (`--tools DIR`: the frozen
-mod tool of `tools/p3/orpheus_mods/freeze.py`, one file with its own Python; [docs/FIRST-MOD.md](FIRST-MOD.md)); `freeze.py --check` runs it against the tool's golden cases and every example of the player docs first. The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL), and a linux-x64 executable that is not a position
-independent x86-64 ELF or whose libraries need anything but the shipped ones and glibc's own; it measures the glibc the files ask for (the newest `GLIBC_x.y` symbol version of `p3pc` and the four libraries: 2.38 for v0.3.2) and writes it
-into the package's `recomplauncher.json` (`system.linux.glibc`) and `VERSION.txt` (the i386 package keeps the file's value, 2.41, the Debian 13 i386 libraries'). The zip holds no symlink: each library is the file its soname names.
+mod tool of `tools/p3/orpheus_mods/freeze.py`, one file with its own Python; [docs/FIRST-MOD.md](FIRST-MOD.md)); `freeze.py --check` runs it against the tool's golden cases and every example of the player docs first. The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL). On Linux (both zips) it refuses an executable without the run path `$ORIGIN` (x86-64: or not position
+independent), a file that needs anything but the shipped libraries and glibc's own, and **a glibc newer than 2.35** (Ubuntu 22.04, Linux Mint 21): it measures the newest `GLIBC_x.y`
+symbol version of the program and the four libraries and writes it into the package's `recomplauncher.json` (`system.linux.glibc`) and `VERSION.txt`. The zip holds no symlink: each library is the file its soname names.
 **No game data**: the package holds nothing from the disc, and `package.sh` copies nothing outside the repository and the build.
 
 ## 2b. The Android package
@@ -101,10 +102,19 @@ The fifth package of a release, built in the `p4pc-android` image (SDK 34, NDK 2
 
 ## 3. Test the packages as a player would
 
+**First, the two Linux zips in bare containers** (no disc image; about 5 minutes and 3 GB of images):
+
+```sh
+tools/p3/release/check_linux_packages.sh dist/Orpheus-vX.Y.Z-linux-x64.zip dist/Orpheus-vX.Y.Z-linux-i386.zip      # REMOVE_IMAGES=1 on a host short of disk
+```
+
+It starts each on Ubuntu 22.04, 24.04 and 26.04, Debian stable, Fedora, Arch and SteamOS with nothing installed for it: the program must run and take its four libraries from its folder; the 32-bit
+one must also say which download to take where there is no 32-bit C library. **Every line must say OK** (v0.3.9 failed it: the 32-bit zip carried no SDL3 or FFmpeg, and the 64-bit one needed glibc 2.38).
+
 On a machine or container without the build setup: unzip each package into an empty directory, point the program at the disc image, and run it from there.
 
 - **Linux:** a fresh Debian 13 container with only what QUICKSTART.txt tells a player to install (`debian:trixie-slim` plus those packages; add Xvfb to stand in for a desktop when the player path, with no test
-  variable, is to be run: settings file, log files). **Linux x64:** `tools/p3/release/test_linux64.sh <zip> <your disc image>` does all of this (podman, network for the image builds, about 15 minutes for five distributions; it prints one `OK` / `FAILED` line each); by hand: unzip with a tool that keeps the file modes (`unzip`: `p3pc` and the libraries are 0755), and run the zip in a clean container of every
+  variable, is to be run: settings file, log files). **Linux x64:** `tools/p3/release/test_linux64.sh <zip> <your disc image>` does all of this (podman, network for the image builds, about 18 minutes for six distributions; it prints one `OK` / `FAILED` line each); by hand: unzip with a tool that keeps the file modes (`unzip`: `p3pc` and the libraries are 0755), and run the zip in a clean container of every
   distribution the QUICKSTART lists packages for, with only those packages and no 32-bit anything: Debian 13 (`debian:trixie-slim`), Ubuntu 24.04, Fedora (`fedora:latest`), Arch (`archlinux:latest`); `SDL_VIDEODRIVER=offscreen` for the headless smoke routes and Xvfb (`xvfb-run`) for the
   X11 path of the player. Each must give the proof matrix's numbers (`newgame-4-18-exit.route`: 74 steps, exit 0 at flip 53,529, 0 `TRAP` lines, audio `5992b75e644e...`), also with `libSDL3.so.0` deleted from the folder where the distribution has SDL3 (Arch's 3.4 was tried). A missing X11 library (libxi6) makes SDL3 3.2.10 crash on X11
   at its start (the first Debian test image had none): the package list in QUICKSTART.txt is the tested one. **Windows x64 and i386:** natively on a Windows PC, unzipped into an empty folder, through `tools/p3/local/lrun.sh --bin <unzipped p3pc.exe>` (hidden window, silent,
@@ -127,7 +137,9 @@ On a machine or container without the build setup: unzip each package into an em
 - **RecompLauncher** (`recomplauncher.json`): check it against the schema (`https://recomplauncher.com/schema/recomplauncher.json`, any JSON-schema validator) and that every key it
   writes still exists in `orpheus.ini`; then run the unzipped program the way the launcher starts it, `RECOMPLAUNCHER=1 RECOMPLAUNCHER_DATA=<empty folder> P4PC_ISO=<disc image>`: the
   memory card (`save/`), the settings, the logs and the shader cache (`cache/shadercache/`) must appear in that folder and nowhere else, and no update check may run. The same package
-  without those variables must behave as before (the smoke routes above). **Which file RecompLauncher installs on a 64-bit Linux:** the schema has no platform or architecture field (`system.linux` knows `glibc` and `graphics` only); the launcher
+  without those variables must behave as before (the smoke routes above). **Which file RecompLauncher installs on a 64-bit Linux:** the one its catalog's pattern for us names (step "After publishing" above; without a pattern it would score the names, and x64 wins).
+  A player cannot choose between the x64 and i386 zips in the launcher ("Change Build" offers only the Linux build or the Windows one through Proton), and an installed game is offered an update only by a new tag.
+  Keep the names exactly `Orpheus-<version>-linux-x64.zip` and `...-linux-i386.zip`.
   scores the release's files by the words of their names (`assets.rs` of github.com/elripalda/RecompLauncher: +50 for a word of the system (`linux`), +20 for the processor (`x64`, `x86_64`, `amd64`), a zip +8 on Linux): `Orpheus-v0.3.2-linux-x64.zip` scores 78 and `Orpheus-v0.3.2-linux-i386.zip` 58, so the x64 zip is the
   pick, and the i386 one stays in the launcher's "Change Build" list. Keep the names exactly `Orpheus-<version>-linux-x64.zip` and `...-linux-i386.zip` (a name without `x64` or `x86_64` would tie with the 32-bit one); a player who had the i386 package is moved to the x64 one by the update, which brings its own SDL3 and FFmpeg.
 - Read QUICKSTART.txt against what you saw: the data folder, the log, importing a save (`--import-save`), the settings keys.
@@ -155,6 +167,18 @@ the commit the binaries were built from (`git rev-parse v0.2.1^{commit}`; it is 
 
 **The update check** ([docs/platform/diagnostics.md](platform/diagnostics.md)): off by default; when a player turns it on it reads `releases/latest`, which GitHub answers with the newest release that is
 neither a draft nor a pre-release. v0.1.0 and v0.2.0 were pre-releases, so the check found nothing; v0.2.1 is the first full release, so from its publication a player on v0.2.0 who turned the check on is told that a newer release exists.
+
+### After publishing: does the store hand out the right files? (every release)
+
+RecompLauncher installs what **its catalog's file pattern** names; our listing's patterns are kept in the store's developer pages (https://recomplauncher.com/dev), not in this repository, and a
+pattern beats the launcher's own reading of the file names. Keep the five asset names exactly as they are, and after the release is public run
+
+```sh
+python3 tools/p3/release/check_catalog.py --tag vX.Y.Z --sums dist/SHA256SUMS.txt
+```
+
+Windows must get `-windows-x64.zip`, Linux `-linux-x64.zip`, Android `-android-arm64.apk`. Exit 3 means the store has not read the new release yet: run it again a few hours later, until it says `all OK`.
+Exit 1 means players get a wrong file: fix the listing at once (v0.3.9's listing gave every 64-bit Linux player the 32-bit zip, issue #11).
 
 ## 5. Could GitHub Actions do the building? (assessment, nothing added)
 

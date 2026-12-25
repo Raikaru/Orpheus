@@ -22,6 +22,8 @@ Environment overrides take precedence over the INI file.
   widescreen patch (docs/p3/WIDESCREEN.md): a 16:9 view window built by the game, the 640x448 interface stretched over the wide frame with the patch's x constants and
   0.75 scales, no renderer-side camera widening, no 4:3 layout rules; `auto` does the same on a 16:9 window and keeps the horizontal-plus camera with a centred 4:3
   interface on any other shape. The layout rules and the horizontal-plus camera below are the Persona 4 port's.
+- `video.widescreen_title` / `P4PC_WIDESCREEN_TITLE` (Persona 3, `16:9` only): `auto` (default), `on`, `off`: the title screen as the PCSX2 widescreen
+  patch lays it out. `auto` leaves it off while a file mod replaces the title screen's art (`docs/MODS.md`).
 - `video.cutscene_fov` / `P4PC_CUTSCENE_FOV`: default `matched`; only matters with a wide `video.aspect`. Event scenes (cutscenes,
   the cameras of `MT_Scene_UpdateCameraResource`) were staged for a 4:3 frame: the game parks characters just outside it, and a
   wider camera shows them walking in place. `matched` frames those scenes as PCSX2's widescreen patch does (its "zoom fix"

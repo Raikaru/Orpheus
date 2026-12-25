@@ -48,9 +48,8 @@ if [[ -z $version ]]; then
     exit 0
 fi
 case $TARGET in
-    linux-x64)
-        P4PC_DL_CACHE=$PWD/l64deps/dl sh "$src/ci/win32/build_deps.sh" "$PWD/l64deps/prefix" /usr x86_64-linux-gnu >deps.log 2>&1 || { tail -60 deps.log; exit 1; }
-        package=(--libs "$PWD/l64deps/prefix/lib") ;;
+    linux-x64) package=(--libs /orpheus/linux-libs/x86_64/prefix/lib --tools /orpheus/linux-libs/tools) ;;   # built by run.sh: tools/p3/release/linux_libs.sh
+    linux-i386) package=(--libs /orpheus/linux-libs/i386/prefix/lib) ;;
     android-arm64)
         IFS=. read -r major minor patch <<< "${version#v}"
         export ORPHEUS_VERSION_CODE=$((major*1000000 + minor*1000 + patch))

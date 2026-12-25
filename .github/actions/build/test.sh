@@ -43,6 +43,10 @@ done
     "$platform/diag/p4update_net.c" "$platform/config/p4cfg.c" "$platform/os/$os" "${libs[@]}" -o "$build/managed.exe"
 "$cc" "${flags[@]}" "$tests/cbs_import_test.c" third_party/miniz/miniz_tinfl.c -o "$build/cbs.exe"
 "$cc" "${flags[@]}" -DLODEPNG_NO_COMPILE_ENCODER -DLODEPNG_NO_COMPILE_DISK -DLODEPNG_NO_COMPILE_CPP "$tests/lodepng_test.c" third_party/lodepng/lodepng.c -o "$build/lodepng.exe"
+# every GS ALPHA value the game sets has a GL blend mapping that gives the GS result (src/render/p4gl_gsalpha.h)
+"$cc" "${flags[@]}" -Isrc/render "$tests/gs_alpha_test.c" -lm -o "$build/gsalpha.exe"
+# the environment-map pass's vertex colour is the material colour times the coefficient, as the PS2 draws it (src/render/p4gl_envcolor.h)
+"$cc" "${flags[@]}" -Isrc/render "$tests/env_color_test.c" -lm -o "$build/envcolor.exe"
 for test in ee_add_inline ee_libm_p3 ee_div; do
     objects=()
     case $test in
@@ -59,7 +63,7 @@ done
 cd "$build"
 "${run[@]}" "./$exe" --version | tee version.txt
 grep -F "(commit ${P4PC_CHECK_SHA:0:12})" version.txt
-for test in cache disc managed cbs mods_folder reloaded texpack lodepng ee_libm_p3 ee_div ee_add_inline; do
+for test in cache disc managed cbs mods_folder reloaded texpack lodepng ee_libm_p3 ee_div ee_add_inline gsalpha envcolor; do
     timeout 300 "${run[@]}" "./$test.exe"
 done
 timeout 300 "${run[@]}" ./modplan.exe /orpheus/src/tools/p3/tests/modplan/*.plan

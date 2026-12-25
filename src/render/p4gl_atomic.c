@@ -18,6 +18,7 @@
 #include "p4gl_date_rect.h"
 #include "p4gl_ring.h"
 #include "p4gl_gl.h"
+#include "p4gl_envcolor.h"
 #include "p4gl_trace.h"
 #include "p4gl_passcull.h"
 #include "p4gl_profile.h"
@@ -157,7 +158,7 @@ typedef struct P4GpuSkin {
     "#define uUvM mat3(uD[20].xyz, uD[21].xyz, uD[22].xyz)\n" \
     "#define uBlended int(uD[22].w)\n" \
     "#define uEnvMap int(uD[23].x)\n" \
-    "#define uEnvColor uD[23].y\n" \
+    "#define uEnvColor uD[23].yzw\n" \
     "#define uPrelitScale int(uD[23].z)\n"
 
 /* GPU skinning (skin_gpu_prepare): programs for a skinned draw get these pieces before the vertex body (the attributes, the bone palette block and the blend), the others
@@ -278,7 +279,7 @@ static const char kAtomicFragmentSource[] =
     "    /* Expanded portrait masks may sample beyond their image, never tile it. */\n"
     "    if (A_MODELUV && (any(lessThan(vUv, vec2(0.0))) || any(greaterThan(vUv, vec2(1.0))))) discard;\n"
     "    vec4 c = (vCol / vFogZ) * uMatColor;\n"
-    "    if (uEnvMap != 0) c = vec4(vec3(uEnvColor), 1.0);\n"
+    "    if (uEnvMap != 0) c = vec4(uEnvColor, uMatColor.a); /* p4gl_envcolor.h */\n"
     "    /* The GS interpolates and holds the vertex colour in whole steps of 1/128 (0x80 is 1.0): the texture stage multiplies the texel by that integer and\n"
     "     * shifts, so the colour the shader got as a float loses the fraction before it meets the texel. */\n"
     "    c.rgb = floor(c.rgb * 128.0 + 1.0 / 64.0) / 128.0;\n"
@@ -737,6 +738,20 @@ static void view_of_geometry(P4GeomView *v, const void *geometry, const void *mo
     v->matStride = sizeof(uint32_t);
 }
 
+/* RwEngineInstance (the engine's globals block): curCamera at +0, curWorld at +4. A world sector is drawn inside its world's camera update, so curWorld is the world the
+ * sector belongs to. RpWorld.flags follows the 8-byte RwObject; rpWORLDNORMALS is 0x10 and rpWORLDLIGHT 0x20. */
+#define P4_RW_GLOBALS 0x00960070u
+#define P4_RW_CURWORLD 4
+#define P4_WORLD_FLAGS 8
+#define P4_WORLD_LIT 0x30u
+
+static uint32_t current_world_flags(void)
+{
+    const uint32_t world = *(const uint32_t *)P4_G2H(P4_RW_GLOBALS + P4_RW_CURWORLD);
+
+    return world != 0 ? *(const uint32_t *)((const uint8_t *)P4_G2H(world) + P4_WORLD_FLAGS) : 0u;
+}
+
 /* Returns 0 when the sector has no vertices or no mesh header to draw from. */
 static int view_of_sector(P4GeomView *v, const void *sector)
 {
@@ -752,6 +767,12 @@ static int view_of_sector(P4GeomView *v, const void *sector)
     v->prelit = ptr_at(sector, P4_SECTOR_PRELIT);
     if (mesh == NULL || v->numVertices <= 0 || v->verts == NULL) {
         return 0;
+    }
+    if (v->normals != NULL && (current_world_flags() & P4_WORLD_LIT) == P4_WORLD_LIT) {
+        /* A world with rpWORLDLIGHT and normals is lit by RenderWare with the lights flagged rpLIGHTLIGHTWORLD, which add to the prelit colours as for a lit
+         * geometry. The end of The Answer is fought on such worlds (field 244): drawn from the prelit colours alone the arena's floor came out pale instead of
+         * in the scene's red light. */
+        v->flags = P4_WORLD_LIT;
     }
     v->mesh = mesh;
     v->triangles = mesh;
@@ -932,7 +953,14 @@ static inline __attribute__((always_inline)) void fill_vertices(const P4GeomView
             bmin[axis] = v->pos[axis] < bmin[axis] ? v->pos[axis] : bmin[axis];
             bmax[axis] = v->pos[axis] > bmax[axis] ? v->pos[axis] : bmax[axis];
         }
-        if (g->normals) {
+        if (g->normals && g->mesh != NULL) {
+            /* A world sector's normals are RpVertexNormal: three signed bytes (scale 1/128) and a pad byte, not three floats. */
+            const int8_t *packed = (const int8_t *)g->normals + (size_t)i * 4u;
+
+            v->nrm[0] = (float)packed[0] * (1.0f / 128.0f);
+            v->nrm[1] = (float)packed[1] * (1.0f / 128.0f);
+            v->nrm[2] = (float)packed[2] * (1.0f / 128.0f);
+        } else if (g->normals) {
             memcpy(v->nrm, (const uint8_t *)g->normals + (size_t)i * 12u, 12);
         } else {
             memset(v->nrm, 0, 12);
@@ -2187,7 +2215,7 @@ static int model_portrait_uv(P4AtomicCacheEntry *e, const float xy[8],
 }
 
 /* The lights of the scene: the game's ambient light and up to two directional lights (kwlnGetAmbientLight and the two directional lights, added to the world
- * by the field loader). RpLight: type 3 at +0, subtype at +1 (1 directional, 2 ambient), flags at +2 (bit 0 lights atomics),
+ * by the field loader). RpLight: type 3 at +0, subtype at +1 (1 directional, 2 ambient), flags at +2 (bit 0 lights atomics, bit 1 lights world sectors),
  * parent frame at +4, colour (r, g, b) floats at +24. A directional light shines along its frame's at vector. */
 /* Persona 3 has no K_Clump_GetLight*: its field lights are the kwln renderer's own (kwln.c: the ambient light, the directional light, and the
  * secondary directional light that the character lighting of k_sceneDraw.c colours); the gatherer below sorts them by subtype. */
@@ -2205,7 +2233,7 @@ typedef struct P4Lights {
 static P4Lights sLights;
 static int sPrelitUnlit; /* the geometry being drawn has prelit colours and is not RenderWare-lit: a TEXTURED draw of it scales them (uPrelitScale) */
 
-static void gather_lights(void)
+static void gather_lights(int world)
 {
     uint8_t *(*const get[3])(void) = { kwlnGetAmbientLight, kwlnGetDirectionalLight, kwlnGetSecondaryLight };
     int i;
@@ -2215,7 +2243,7 @@ static void gather_lights(void)
         const uint8_t *light = get[i]();
         float c[3];
 
-        if (light == NULL || light[0] != 3 || (light[2] & 1) == 0) {
+        if (light == NULL || light[0] != 3 || (light[2] & (world ? 2 : 1)) == 0) {
             continue;
         }
         {
@@ -2433,7 +2461,7 @@ static void draw_dual_pass(const void *mat, uint32_t first, uint32_t count, int3
 }
 
 /* The environment-map effect of RpMatFX (effect kind 2): the material draws its triangles a second time with the environment texture, added to the frame
- * (ALPHA (Cs - 0) * FIX + Cd, FIX 0x80), no alpha test, fog to black, the texture looked up by the camera-space normal and tinted by the effect's coefficient. The
+ * (ALPHA (Cs - 0) * FIX + Cd, FIX 0x80), no alpha test, fog to black, the texture looked up by the camera-space normal and tinted by the first pass's colour times the effect's coefficient (p4gl_envcolor.h). The
  * record's slot tagged type 2 holds the frame at +0 (none here), the texture at +4, the coefficient at +8, and the GS ALPHA register and FIX the pipe uses at +0x28
  * and +0x2C. The pass matters less for its colour than for its depth: it has no alpha test, so it writes depth over every pixel of the triangles, which the first
  * pass does not when its fragments fail the test under AFAIL FB_ONLY / RGB_ONLY. The rainy-morning umbrella canopies (GEQUAL 0x5f over alpha 0x39, RGB_ONLY, coefficient
@@ -2490,7 +2518,8 @@ static void draw_env_pass(const void *mat, uint32_t first, uint32_t count, int32
     savedBlended = sD[22][3];
     sD[22][3] = 1.0f; /* the pass adds to the frame */
     sD[23][0] = 1.0f;
-    sD[23][1] = 0.5f * coefficient; /* the pipe's vertex colour: 0x06 of 0x80 for the coefficient 0.1 */
+    p4gl_env_vertex_color((const uint8_t *)mat + P4_MATERIAL_COLOR, ptr_at(mat, P4_MATERIAL_TEXTURE) != NULL, coefficient,
+                          &sD[23][1]); /* the pipe's vertex colour: the first pass's colour x coefficient */
     d_flush();
     p4gl_glEnable(GL_BLEND);
     p4gl_glBlendEquation(GL_FUNC_ADD);
@@ -2825,7 +2854,7 @@ int p4gl_atomic_draw(void *atomic)
     p4gl_glUseProgram(sProgram);
     memcpy(sD[18], kLightDir, sizeof kLightDir);
     sD[13][3] = (float)(sViewerLight && gv.normals != NULL);
-    gather_lights();
+    gather_lights(sector);
     sD[10][3] = (float)geometry_lit(&gv);
     sPrelitUnlit = gv.prelit != NULL && !geometry_lit(&gv);
     memcpy(sD[12], sLights.at[0], sizeof sLights.at[0]);
@@ -3008,4 +3037,22 @@ int p4gl_atomic_draw(void *atomic)
     p4gl_frame_mask_restore();
     p4gl_depth_restore();
     return 1;
+}
+
+/* P4PC_GL_SHADERCHECK (p4gl_gl.c): every draw state's program, plain and skinned on the GPU, and the one that branches at run time. */
+void p4gl_atomic_shadercheck(int *built, int *failed)
+{
+    for (int index = 0; index < (P4_ATOMIC_VARIANTS + 1) * (1 + P4_ATOMIC_SKIN_BUCKETS); index++) {
+        if (program_select(index)) {
+            (*built)++;
+        } else {
+            (*failed)++;
+        }
+        if (sPrograms[index].program != 0) {
+            p4gl_glDeleteProgram(sPrograms[index].program);
+            sPrograms[index].program = 0;
+        }
+    }
+    sProgramKey = -1;
+    p4gl_glUseProgram(0);
 }
