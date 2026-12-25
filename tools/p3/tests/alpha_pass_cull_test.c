@@ -1,4 +1,4 @@
-/* The alpha-test pass culling decision (src/render/p4gl_passcull.h) against the fragment shader it stands for. For a grid of alpha functions, references,
+/* The alpha-test pass culling decision (engine/src/render/p4gl_passcull.h) against the fragment shader it stands for. For a grid of alpha functions, references,
  * vertex/material/texture alpha ranges, every fragment alpha the ranges allow (the range's ends and interior points, with the shader's own float round trip of
  * the vertex colour through clip W) must compare the same way the decision claims: a dropped second pass means every fragment passes, a dropped first pass
  * means every fragment fails. A decision that is too eager would change the picture; this fails first. */

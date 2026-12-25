@@ -1,3 +1,6 @@
 [submodule "decomp"]
 	path = decomp
 	url = https://github.com/Megami-Decomps/p3fes-decomp
+[submodule "engine"]
+	path = engine
+	url = https://github.com/Raikaru/PersonaPS2-engine

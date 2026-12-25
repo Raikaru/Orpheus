@@ -51,7 +51,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     mirror = os.path.join(a.gen, "decomp")
-    inc = [f"-I{a.root}/include"]
+    inc = [f"-I{a.root}/include", f"-I{a.root}/engine/include", f"-I{a.root}/engine/games/p3fes"]
     objs = []
     for unit in a.unit:
         path, uf = unit_flags(a.gen, unit)

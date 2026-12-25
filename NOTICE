@@ -27,8 +27,8 @@ text. It applies to:
 
   overrides/                       decompiled replacements for retail functions
   src/cri/                         CRI middleware functions translated from the retail asm
-  src/platform/ee_libm.c, ee_dlibm.c      the retail float and double libm cores (fdlibm), translated
-  src/platform/ps2_fpbit.c         the retail soft-float cores, translated from the asm
+  engine/src/platform/ee_libm.c, ee_dlibm.c      the retail float and double libm cores (fdlibm), translated
+  engine/src/platform/ps2_fpbit.c         the retail soft-float cores, translated from the asm
   src/platform/ee_heap.c           the retail newlib allocator (dlmalloc), translated
   src/platform/rw_*.c, cri_asm_callees.c  RenderWare and CRI functions transcribed from the retail asm
 
@@ -38,7 +38,7 @@ Third-party code with its own licence
 -------------------------------------
 THIRD_PARTY.md lists every third-party component, its licence and where its licence text is. These notices are kept as their licences require:
 
-  - fdlibm (Sun Microsystems): third_party/licenses/fdlibm-Sun.txt, for the libm cores that src/platform/ee_libm.c and ee_dlibm.c translate.
+  - fdlibm (Sun Microsystems): third_party/licenses/fdlibm-Sun.txt, for the libm cores that engine/src/platform/ee_libm.c and ee_dlibm.c translate.
   - newlib (University of California, Berkeley; AT&T): the BSD and AT&T notices in src/platform/ee_printf.c, ee_scanf.c, ee_strtod.c, ee_dtoa.c and ee_decimal.c.
   - sky2hook (tge-was-taken): parts of src/render, each marked with a comment naming the source file, reused with the permission its author gave in issue #2 of
     Raikaru/Persona4-Decompilation (the comment is cited in third_party/licenses/sky2hook-permission.txt).

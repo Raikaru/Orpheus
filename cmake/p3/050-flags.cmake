@@ -14,7 +14,7 @@ if(P4_WIN32 OR P4_WIN64)
   # MWCC packs them as the SysV/GCC layout does, and the decomp's struct-size asserts (FclShopDateBits...) say so.
   set(P4_TARGET_FLAGS -DP4_PC=1 -mfpmath=sse -msse2 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -mno-ms-bitfields)
   if(P4_WIN64)
-    # x86-64 has SSE2 and its own float defaults; -DP4_GUEST_CHECK=1: a host pointer that is not guest memory faults where P4_H2G meets it (include/p4pc/guest.h)
+    # x86-64 has SSE2 and its own float defaults; -DP4_GUEST_CHECK=1: a host pointer that is not guest memory faults where P4_H2G meets it (engine/include/p4pc/guest.h)
     set(P4_TARGET_FLAGS -DP4_PC=1 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -mno-ms-bitfields -DP4_GUEST_CHECK=1)
   endif()
   if(P4_WIN64)
@@ -30,14 +30,14 @@ if(P4_WIN32 OR P4_WIN64)
   set(P4_TARGET_LINK_FLAGS)
   set(P4_PORT_DEFINES _FILE_OFFSET_BITS=64)
   set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_win32.c")
-  # The exe image owns the PS2 RAM range (src/platform/os/win32_ps2ram.S): image base 0xF0000 with 64 KiB sections puts `.ps2ram`, forced to
+  # The exe image owns the PS2 RAM range (engine/src/platform/os/win32_ps2ram.S): image base 0xF0000 with 64 KiB sections puts `.ps2ram`, forced to
   # be the first section, at 0x00100000. No ASLR and no base relocations, so the loader maps the exe exactly there or not at all.
   # 8 MiB of stack, as the Linux build has.
   file(WRITE "${CMAKE_BINARY_DIR}/ps2ram_layout.txt" ".ps2ram\n")
   set(P4_PS2RAM_LINK_FLAGS -Wl,--image-base=0xF0000 -Wl,--section-alignment=0x10000
     -Wl,--disable-dynamicbase -Wl,--disable-reloc-section -Wl,--stack=8388608
     "-Wl,--Xlink=/sectionlayout:${CMAKE_BINARY_DIR}/ps2ram_layout.txt")
-  set(P4_PS2RAM_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/win32_ps2ram.S")
+  set(P4_PS2RAM_SRC "${CMAKE_SOURCE_DIR}/engine/src/platform/os/win32_ps2ram.S")
   if(P4_WIN64)
     # 64-bit guest memory is one block the process allocates (p4_guest_init): no section at a fixed address, no fixed image base.
     set(P4_PS2RAM_LINK_FLAGS -Wl,--stack=8388608)
@@ -72,7 +72,7 @@ elseif(P4_LINUX64)
   # first 64 MiB, where p4_h2g_slow (src/platform/guest.c) takes a host "pointer" for an offset (the SPU2 RAM allocator's addresses) and does not translate it: the first function pointer of the
   # executable's own image that was stored into guest memory came back as a word the function table does not know (the first Linux x86-64 run, rwc_registry.c). The guest block is mmap'ed,
   # nothing needs a fixed address. x86-64 has SSE2 and its own float defaults; char is signed as on i386. -DP4_GUEST_CHECK=1: a host pointer that is not guest memory faults where P4_H2G
-  # meets it (include/p4pc/guest.h). The 64-bit mirror and library steps (150-port64.cmake, 065-p4rw.cmake) take their options from here, as in win64 and Android (P4_PORT64_PIC: the rewritten
+  # meets it (engine/include/p4pc/guest.h). The 64-bit mirror and library steps (150-port64.cmake, 065-p4rw.cmake) take their options from here, as in win64 and Android (P4_PORT64_PIC: the rewritten
   # units are compiled -fPIC, as in the Android build; the port's sources are -fPIE).
   set(P4_TARGET_FLAGS --target=x86_64-linux-gnu -m64 -DP4_PC=1 -ffp-contract=off -D_FILE_OFFSET_BITS=64 -DP4_GUEST_CHECK=1 -fPIE)
   set(P4_TARGET_LINK_FLAGS --target=x86_64-linux-gnu -m64 -pie)
@@ -109,6 +109,17 @@ if(P4_DEBUG_INFO)
   add_compile_options(-${P4_DEBUG_INFO})
 endif()
 include_directories("${CMAKE_SOURCE_DIR}/include")
+# The engine shared with Izanagi (the `engine` submodule, docs/engine.md): its public headers and Persona 3's retail addresses for it.
+set(P3_ENGINE_DIR "${CMAKE_SOURCE_DIR}/engine")
+if(NOT EXISTS "${P3_ENGINE_DIR}/games/p3fes/ps2e/game_addrs.h")
+  message(FATAL_ERROR "the engine submodule is missing: git submodule update --init engine")
+endif()
+include_directories("${P3_ENGINE_DIR}/include" "${P3_ENGINE_DIR}/games/p3fes")
+# Private header directories of the port's own C, the engine's first: an engine source finds the game's headers here and the reverse.
+set(P3_ENGINE_PRIVATE_INCS "${P3_ENGINE_DIR}/src" "${CMAKE_SOURCE_DIR}/src")
+foreach(_p3_ed platform platform/files platform/memcard platform/os platform/sound platform/diag movie render cri viewer)
+  list(APPEND P3_ENGINE_PRIVATE_INCS "${P3_ENGINE_DIR}/src/${_p3_ed}" "${CMAKE_SOURCE_DIR}/src/${_p3_ed}")
+endforeach()
 # The forced include is C-only: the Windows build also assembles win32_ps2ram.S.
 add_compile_options("$<$<COMPILE_LANGUAGE:C>:SHELL:-include p4pc/compat.h>")
 if(NOT P4_ANDROID64 AND NOT P4_LINUX64)

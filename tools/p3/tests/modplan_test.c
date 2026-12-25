@@ -4,7 +4,7 @@
  * canonical plan byte for byte (the data cases: golden inputs -> golden plans; MODPLAN_BLESS=1 writes the missing goldens of data-* cases,
  * review the diff before committing); the units check the data calculus (docs/p3/MODAPI-DATA.md) on its own.
  *
- *   cc -Iinclude -Isrc/platform/mod tools/p3/tests/modplan_test.c src/platform/mod/modplan.c src/platform/content_digest.c -o modplan_test
+ *   cc -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc/platform/mod tools/p3/tests/modplan_test.c src/platform/mod/modplan.c engine/src/platform/content_digest.c -o modplan_test
  *   ./modplan_test tools/p3/tests/modplan/<every .plan file>
  *
  * With `--explain FILE` it prints the plan of one input (what `p3pc --orpheus-mods plan --explain --input FILE` prints). */

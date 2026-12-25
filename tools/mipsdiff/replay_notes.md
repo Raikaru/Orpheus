@@ -26,7 +26,7 @@ pages, global windows, VU0 registers). The golden data (`golden9`, the per-call 
   recording and the native does not, the native is wrong; where it answers like the native, state is missing. `00415bc0` (slerp): the native
   differs in 9 of 12 calls, the interpreter is exact or within tolerance on all 12 (EE truncation under cancellation).
 - The replay loads recorded function pointers in engine data (`0x00887xxx` vtables) as the port's functions at those retail addresses, the
-  sky driver's VU0 multiplies in the engine vector slots included (`0x00402390..0x00402570`, `src/platform/rw_skytran.c`). The interpreter side
+  sky driver's VU0 multiplies in the engine vector slots included (`0x00402390..0x00402570`, `engine/src/platform/rw_skytran.c`). The interpreter side
   (`-E`, and the rerun that turns a difference the retail code reproduces into an inconclusive call) starts from the recorded VU0 registers, as
   the native does. Over the 27 recorded sets `0048a460` and `0048a510` are exact wherever the camera page was recorded (267 and 276 calls; the
   generic C vector functions the port used before left 77 calls of `0048a460` within tolerance) and inconclusive where it was not; `0048a650`

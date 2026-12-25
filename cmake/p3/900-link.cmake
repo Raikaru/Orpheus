@@ -38,7 +38,6 @@ if(P4_PORT64)
     endif()
     target_link_libraries(p3pc m dl log android ${P4_SDL3_LIB} ${P4_FFMPEG_LIBS})
     target_compile_options(p3pc PRIVATE -fno-builtin)
-    target_include_directories(p3pc PRIVATE src/platform/files)
     target_compile_definitions(p3pc PRIVATE ${P4_PORT_DEFINES})
     # 16 KiB pages (Android 15 devices), no build id (the same bytes from any host), exit() wrapped so that the status reaches the log (android_main.c). Every call between the game's own
     # translation units went through a PLT stub and a GOT load (a global function of a shared library can be interposed): nothing is interposed (libmain.so exports no name that libc, libm,
@@ -53,7 +52,7 @@ if(P4_PORT64)
     # that the setup screen does not load the game (SDL, FFmpeg) to use them. It rides along with libmain.so (tools/p3/android_apk.sh packs both).
     add_library(p3disccheck SHARED src/platform/android/disc_check_jni.c src/platform/files/disc_check.c src/platform/files/iso9660.c)
     set_target_properties(p3disccheck PROPERTIES OUTPUT_NAME disccheck)
-    target_include_directories(p3disccheck PRIVATE include src/platform/files)
+    target_include_directories(p3disccheck PRIVATE include ${P3_ENGINE_PRIVATE_INCS})
     target_compile_definitions(p3disccheck PRIVATE ${P4_PORT_DEFINES})
     target_link_options(p3disccheck PRIVATE -Wl,-z,max-page-size=16384 -Wl,--build-id=none)
     add_dependencies(p3pc p3disccheck)
@@ -114,6 +113,9 @@ else()
   endif()
   p4_ps2_exe(p3pc)
 endif()
+
+# The loader includes platform headers by their path under src/ ("platform/diag/p4latency.h"); the shared engine holds some of them.
+target_include_directories(p3pc PRIVATE ${P3_ENGINE_PRIVATE_INCS})
 
 # Every retail-address literal in the port code (src/, include/, overrides/) is reviewed: retargeted to the Persona 3 address with its evidence, a number
 # that is not an address, port-owned, or a logged failure (include/p4pc/p3_addr.h). A Persona 4 address left in the port reads or writes whatever
@@ -194,7 +196,7 @@ if(P3_CHECK_RWCLEAN_SEAM AND P3_RWCLEAN_ACTIVE AND P4RW_BINDINGS)
   set(_seam_deps ${P4_MIRROR_FILES} "${P4RW_BINDINGS}")
   # What the tool scans besides the mirror: the port's headers (include/) and the compiled sources of p3port / p3portee. Without these in DEPENDS an edit of a port native alone left the
   # stamp current and the guard did not run (docs/p3/RWCLEAN.md "The seam ABI guard": it was run by hand after such an edit). Generated sources (the build id) are not in it.
-  file(GLOB_RECURSE _seam_port_headers CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/include/*.h" "${CMAKE_SOURCE_DIR}/include/*.c")
+  file(GLOB_RECURSE _seam_port_headers CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/include/*.h" "${CMAKE_SOURCE_DIR}/include/*.c" "${P3_ENGINE_DIR}/include/*.h" "${P3_ENGINE_DIR}/games/p3fes/*.h")
   set(_seam_port_srcs)
   foreach(_seam_tgt p3port p3portee)
     get_target_property(_seam_tsrcs ${_seam_tgt} SOURCES)

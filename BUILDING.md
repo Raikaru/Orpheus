@@ -55,7 +55,7 @@ Without the two inputs the build links, but the RenderWare functions that Person
 ## Linux i386
 
 ```sh
-git clone --recurse-submodules https://github.com/Raikaru/Orpheus.git orpheus       # the decomp is the `decomp` submodule (an existing clone: git submodule update --init decomp)
+git clone --recurse-submodules https://github.com/Raikaru/Orpheus.git orpheus       # the decomp is the `decomp` submodule and the shared platform code the `engine` one (an existing clone: git submodule update --init)
 cmake -S orpheus -B build -G Ninja -DCMAKE_C_COMPILER=clang \
       -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot
 ninja -C build p3pc          # at most 2 parallel compiles on a small machine: ninja -j2

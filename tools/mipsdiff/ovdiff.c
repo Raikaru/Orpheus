@@ -33,7 +33,7 @@ static inline void backtrace_symbols_fd(void *const *buffer, int size, int fd) {
 #include <time.h>
 #include <unistd.h>
 
-/* The thread's float control as the port's EE mode sets it (include/p4pc/hostmath.h): MXCSR on x86, FPCR on AArch64. */
+/* The thread's float control as the port's EE mode sets it (engine/include/p4pc/hostmath.h): MXCSR on x86, FPCR on AArch64. */
 #if defined(__x86_64__) || defined(__i386__)
 #define OVD_FPU_GET() __builtin_ia32_stmxcsr()
 #define OVD_FPU_SET(v) __builtin_ia32_ldmxcsr(v)
@@ -478,7 +478,7 @@ static void ovd_call_raw(void *fn, const char *cls, char ret, const uint32_t slo
         ovd_stack_top = (uint32_t)(uintptr_t)(base + OVD_STACK_SIZE - 64);
     }
     memset((void *)(uintptr_t)(ovd_stack_top + 64 - OVD_STACK_ZERO), 0, OVD_STACK_ZERO);
-    /* The native runs in the EE float mode the port runs game code in (MXCSR round toward zero, flush-to-zero, denormals-are-zero, include/p4pc/hostmath.h);
+    /* The native runs in the EE float mode the port runs game code in (MXCSR round toward zero, flush-to-zero, denormals-are-zero, engine/include/p4pc/hostmath.h);
      * P4_OVDIFF_NEAR=1 runs it in round-to-nearest. The interpreter's host-float proof pass runs in the same mode. */
     if (chop) {
         unsigned csr = OVD_FPU_GET();
@@ -1829,7 +1829,7 @@ static void run_one(const Sig *s, unsigned ncases, unsigned only_case, Report *r
 }
 
 /* ovdiff -Q: the retail double libm cores (newlib's fdlibm, compiled by EE-GCC onto its soft-float helpers: those round toward zero, but sqrt is correctly rounded) run on the
- * interpreter against the retail soft-double bindings (src/platform/ee_dlibm.c; native-register adapters in ee_dfloat.c). The cores take the double's 64 bits in $a0
+ * interpreter against the retail soft-double bindings (engine/src/platform/ee_dlibm.c; native-register adapters in ee_dfloat.c). The cores take the double's 64 bits in $a0
  * (and $a1) and return them in $v0, none calls out of the image. Inputs are drawn from what the game passes (the acs.c volume curves, _rwImageOpen's gamma):
  * for each core the share of calls whose results are bit-identical, within one ulp of the double, and (the double is always cast to float by its callers)
  * identical as floats (converted toward zero, as retail does). Then gcc's soft-float add, subtract, multiply, divide and conversion to float against the host's operations

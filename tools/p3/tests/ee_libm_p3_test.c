@@ -1,4 +1,4 @@
-/* Cross-target check of the retail libm cores (src/platform/ee_libm.c, compiled through tools/ee_float_cc.py like in the game) in the EE float mode:
+/* Cross-target check of the retail libm cores (engine/src/platform/ee_libm.c, compiled through tools/ee_float_cc.py like in the game) in the EE float mode:
  * sinf, cosf, tanf, atanf, atan2f, floorf and sqrtf over a fixed input sweep, folded into one FNV-1a hash per function. The hashes are the same on
  * Linux i386 and 32-bit Windows (and the same as the retail interpreter's, tools/mipsdiff): a build or a float state that differs on one target (the
  * x87 control word a driver changed, a fused multiply-add, a host libm call in the middle) changes a hash. The expected values are recorded from the Linux

@@ -61,7 +61,7 @@ def arity_report(gen, findings, out):
     td = gp._typedef_classes(list(texts.values()))
     shapes = collections.defaultdict(set)
     sources = list(texts.values()) + [p.read_text(encoding="utf-8", errors="surrogateescape")
-                                      for p in sorted((gp.ROOT / "src").rglob("*.c"))]
+                                      for p in gp.engine.files(gp.engine.source_roots(), "*.c")]
     for text in sources:
         for name, is_def, ret, params, variadic in gp._scan_functions(gp._strip_literals(text), td):
             if is_def and not variadic:

@@ -20,14 +20,14 @@ done
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 DIR=orpheus-mods-folder-$$
 cd "$ROOT" || exit 2
-tar cf - include/p4pc src/platform/files src/platform/os src/platform/content_digest.c tools/p3/tests/mods_folder_test.c tools/p3/tests/reloaded_test.c \
+tar cf - include/p4pc src/platform/files src/platform/os engine/src/platform/content_digest.c tools/p3/tests/mods_folder_test.c tools/p3/tests/reloaded_test.c \
   | ssh -o BatchMode=yes "$HOST" "rm -rf ~/$DIR && mkdir -p ~/$DIR && tar xf - -C ~/$DIR" || { echo "copy to $HOST failed" >&2; exit 2; }
 ssh -o BatchMode=yes "$HOST" "cat > ~/$DIR/run.sh" <<'EOS'
 #!/bin/bash
 set -u
 cd /t
 rc=0
-LIB="src/platform/files/mods_folder.c src/platform/files/reloaded.c src/platform/files/vfs.c src/platform/files/iso9660.c src/platform/content_digest.c"
+LIB="src/platform/files/mods_folder.c src/platform/files/reloaded.c src/platform/files/vfs.c src/platform/files/iso9660.c engine/src/platform/content_digest.c"
 for tg in ${1//,/ }; do
   case $tg in
     x64) CC=clang; FL="-fPIC"; OS=src/platform/os/os_posix.c; LIBS="-lSDL3 -lm -lpthread"; RUN=""; EXE=a.out ;;

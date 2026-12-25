@@ -1,5 +1,5 @@
 # Reviewed P4 -> P3 pairs for the P4 RenderWare library that the identical-twin map cannot give: `code|data <p4 addr> <p3 addr>  # why`.
-code 003e9eb0 004cb9f0   # RwFrameRegisterPlugin: P3's port native (src/platform/rw_frame_register.c) forwards to the library's API function
+code 003e9eb0 004cb9f0   # RwFrameRegisterPlugin: P3's port native (engine/src/platform/rw_frame_register.c) forwards to the library's API function
 # P4 SDK/IOP natives re-addressed in M2 (the address-offset runs of the SDK blocks; instruction shape >= 0.95, same length): the library's calls to them
 code 003bcbc0 0048ea90   # p4only native, shape 1.00
 code 003dc490 004bdb30   # p4only native, shape 1.00
@@ -171,7 +171,7 @@ code 00528b78 0059cee8   # p4only native, shape 1.00
 code 00528b98 0059cf08   # p4only native, shape 1.00
 # names with no entry in the P4 symbol files
 name _rwDeviceGetHandle 00401450
-code 00401450 004e2f00   # P3 port native src/platform/rw_device_handle.c
+code 00401450 004e2f00   # P3 port native engine/src/platform/rw_device_handle.c
 code 00415930 004f72d0   # `jr ra; li v0,1` (src/platform/rw_plugin_wrappers.c)
 code 00415950 004f72f0   # same
 # Shape-identical small asm functions that differ only in gp-relative displacements (instruction shape with gp offsets, %hi/%lo and call targets masked: exactly one P3 function has it)

@@ -135,7 +135,7 @@
 0049ef50 same as 00498f10 (FlashCenteredStripEmitQuads: RpGeometryLock on the owner's geometry)
 003bfae0 func_003ed850 (frame sync, retail has no null test on the project) reaches a NULL parent because the frame chain's pages are not all recorded; the other calls: interpreter agrees with the native
 # Seams found by golden11 (CLAIMS.md owners; the port replaces the hardware, IOP or driver behaviour)
-004010c0 render seam: fpSystem, the RenderWare device dispatcher, is the OpenGL device (src/render/p4gl_device.c)
+004010c0 render seam: fpSystem, the RenderWare device dispatcher, is the OpenGL device (engine/src/render/p4gl_device.c)
 00422328 kernel seam: the EnableIntc wrapper keeps the interrupt enable in a host variable
 0042eae0 file seam: sceCdInit mounts the host ISO and returns 1, retail returns the drive state 2
 0042e2b8 file seam: the layer-aware file search runs on the host ISO, which a replay does not mount

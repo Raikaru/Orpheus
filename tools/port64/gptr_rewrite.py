@@ -17,7 +17,7 @@ every implicit conversion) so that:
   * every record that holds a pointer gets `_Static_assert`s of the i386 layout (size and field offsets).
 
 Registers (locals, parameters, returns) keep host pointers, so pointer arithmetic, comparisons, member access
-and calls need no rewriting. See include/p4pc/guest.h for the runtime.
+and calls need no rewriting. See engine/include/p4pc/guest.h for the runtime.
 
   gptr_rewrite.py --root <mirror root> --out <out root> [--census FILE] [--layouts layouts.json] \\
                   [--symbols decomp-root] unit.c -- <clang flags>

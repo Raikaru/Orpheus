@@ -1,4 +1,4 @@
-# The retail float libm cores (newlib, EE-GCC), translated by tools/mips2c.py into src/platform/ee_libm.c.
+# The retail float libm cores (newlib, EE-GCC), translated by tools/mips2c.py into engine/src/platform/ee_libm.c.
 # window <from> <to>: data the code reads (constants and tables), copied from the retail image.
 # Direct LWC1 displacements into a window also use its native words, including
 # logf's 0xffffffff and powf's 0x7fffffff NaN payloads; no guest image is needed.

@@ -13,7 +13,7 @@
  * `OS` lines: the old limiter with the host's tanhf.
  *
  * Build (from the repo root; any of clang -m32 / clang x86_64 / i686-w64-mingw32-clang / x86_64-w64-mingw32-clang):
- *   cc -O2 -ffp-contract=off -msse2 -mfpmath=sse(32-bit only) -Iinclude -Isrc/platform/sound tools/p4snd_detmath_test.c -o detmath_test
+ *   cc -O2 -ffp-contract=off -msse2 -mfpmath=sse(32-bit only) -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc/platform/sound -Iengine/src/platform/sound tools/p4snd_detmath_test.c -o detmath_test
  */
 #include "../src/platform/sound/p4snd_detmath.c"
 #include "../src/platform/sound/hd_bank.c"

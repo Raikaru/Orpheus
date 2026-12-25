@@ -1,4 +1,4 @@
-/* cbs_import_test: the CodeBreaker save import (src/platform/memcard/import_cbs.c) on built CBS files, and the miniz tinfl guard against
+/* cbs_import_test: the CodeBreaker save import (engine/src/platform/memcard/import_cbs.c) on built CBS files, and the miniz tinfl guard against
  * CVE-2018-12913's zero-length Huffman code (third_party/README.md "miniz": the local change from upstream 384a12dea4).
  *
  *   1. a valid CBS (zlib stored block, RC4 framing) imports, file name and bytes intact;
@@ -9,8 +9,8 @@
  *   3. the same stream through a wrapping 32 KiB dictionary (the zlib-style streaming use): unguarded, tinfl returns HAS_MORE_OUTPUT
  *      forever (the infinite loop of the CVE); guarded it fails on the first call. Bounded to 1000 calls.
  * Exit 0 and "cbs_import_test: ok (N checks)" when every check holds. */
-#include "../../../src/platform/memcard/import_cbs.c" /* the static RC4 framing (cbs_crypt) is part of what is tested */
-#include "../../../third_party/miniz/miniz_tinfl.h"
+#include "../../../engine/src/platform/memcard/import_cbs.c" /* the static RC4 framing (cbs_crypt) is part of what is tested */
+#include "miniz/miniz_tinfl.h"
 
 #include <stdint.h>
 #include <stdio.h>

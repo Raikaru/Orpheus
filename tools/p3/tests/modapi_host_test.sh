@@ -10,9 +10,9 @@ DOC_SHA256=$(sed -n "s/^P4PC_MODS_SHA256=\([0-9a-f]*\)$/\1/p" docs/p3/MODAPI.md)
 [ -n "$DOC_PACKAGE" ] && [ -n "$DOC_SHA256" ] || { echo "docs/p3/MODAPI.md: no runnable example"; exit 1; }
 export DOC_PACKAGE DOC_SHA256
 for m in -m64 -m32; do
-  clang $m -std=gnu11 -Wall -Wextra -O1 -Iinclude -Isrc/platform/mod -include p4pc/compat.h -DP3MOD_TEST_PROVIDERS -o "$out" \
+  clang $m -std=gnu11 -Wall -Wextra -O1 -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc/platform/mod -include p4pc/compat.h -DP3MOD_TEST_PROVIDERS -o "$out" \
     tools/p3/tests/modapi_host_test.c src/platform/mod/p3mod_host.c src/platform/mod/p3mod_bridge.c src/platform/mod/p3mod_registry.c \
-    src/platform/mod/p3mod_trace.c src/platform/mod/p3mod_broker.c src/platform/mod/modcaps.c src/platform/mod/modwire.c src/platform/content_digest.c
+    src/platform/mod/p3mod_trace.c src/platform/mod/p3mod_broker.c src/platform/mod/modcaps.c src/platform/mod/modwire.c engine/src/platform/content_digest.c
   echo "modapi_host_test $m:"
   "$out" | tail -n 1
   "$out" > /dev/null

@@ -29,7 +29,7 @@ def cmd(root, mirror, path, flags, target, extra):
             "-DINCLUDE_ASM(FOLDER,NAME)=", "-DINCLUDE_RODATA(FOLDER,NAME)=",
             "-Wno-error=int-conversion", "-Wno-error=incompatible-pointer-types", "-Wno-error=incompatible-function-pointer-types",
             "-Wno-error=return-mismatch", "-Wno-error=implicit-function-declaration", "-Wno-error=implicit-int",
-            f"-I{root}/include", f"-I{mirror}", f"-I{mirror}/include", f"-I{mirror}/src"] + flags + extra + [path])
+            f"-I{root}/include", f"-I{root}/engine/include", f"-I{root}/engine/games/p3fes", f"-I{mirror}", f"-I{mirror}/include", f"-I{mirror}/src"] + flags + extra + [path])
 
 
 def run(a):
@@ -118,9 +118,10 @@ def main():
             w.write(f"{p}\t{e}\n")
 
     # port-owned code (src/): same flags as the port build, no -malign-double
-    psrc = sorted(os.path.join(dp, f) for dp, _d, fs in os.walk(os.path.join(a.root, "src")) for f in fs if f.endswith(".c"))
-    pinc = [f"-I{a.root}/include", f"-I{a.root}/src/movie", f"-I{a.root}/src/render", f"-I{a.root}/src/platform/files", f"-I{a.root}/src/cri",
-            f"-I{a.root}/src/viewer", "-I/usr/include/i386-linux-gnu"]
+    psrc = sorted(os.path.join(dp, f) for tree in ("src", "engine/src")
+                  for dp, _d, fs in os.walk(os.path.join(a.root, tree)) for f in fs if f.endswith(".c"))
+    pinc = [f"-I{a.root}/include", f"-I{a.root}/engine/include", f"-I{a.root}/engine/games/p3fes", f"-I{a.root}/src/movie", f"-I{a.root}/src/render", f"-I{a.root}/src/platform/files", f"-I{a.root}/src/cri",
+            f"-I{a.root}/src/viewer", *(f"-I{a.root}/engine/src/{d}" for d in ("movie", "render", "platform", "platform/files", "cri", "viewer")), "-I/usr/include/i386-linux-gnu"]
     pbase = ["-DP4_PC=1", "-D_FILE_OFFSET_BITS=64", "-O0", "-fsyntax-only", "-Wno-everything", "-include", "p4pc/compat.h", "-std=gnu11"] + pinc
     psites, perr = {}, {}
     pjobs = [(["clang"] + T64 + pbase + WARN + [f],) for f in psrc]
