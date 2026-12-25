@@ -1,6 +1,6 @@
 # The shared engine (`engine/`)
 
-`engine/` is a submodule: [ps2port-engine](https://github.com/Raikaru/ps2port-engine), the platform code that Orpheus and Izanagi both use. Its
+`engine/` is a submodule: [PersonaPS2-engine](https://github.com/Raikaru/PersonaPS2-engine), the platform code that Orpheus and Izanagi both use. Its
 README explains the layout, the address symbols and the rules for what may go in. This page is about how Orpheus uses it.
 
 A clone needs both submodules: `git submodule update --init`.
