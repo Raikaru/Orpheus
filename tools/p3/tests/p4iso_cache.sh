@@ -30,7 +30,7 @@ done
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 DIR=orpheus-p4iso-cache-$$
 cd "$ROOT" || exit 2
-tar cf - include/p4pc src/platform/config/p4elf_cache.c src/platform/config/p4elf_cache.h src/platform/files/iso9660.c src/platform/files/iso9660.h src/platform/content_digest.c tools/p3/tests/p4iso_cache_test.c \
+tar cf - include/p4pc src/platform/config/p4elf_cache.c src/platform/config/p4elf_cache.h src/platform/files/iso9660.c engine/src/platform/files/iso9660.h engine/src/platform/content_digest.c tools/p3/tests/p4iso_cache_test.c \
   | ssh -o BatchMode=yes "$HOST" "rm -rf ~/$DIR && mkdir -p ~/$DIR && tar xf - -C ~/$DIR" || { echo "copy to $HOST failed" >&2; exit 2; }
 ssh -o BatchMode=yes "$HOST" "cat > ~/$DIR/run.sh" <<'EOS'
 #!/bin/bash
@@ -41,7 +41,7 @@ TARGETS=$1; NEG=$2; ISO=${3:-}
 # a negative control: a copy that is "the disc's" whenever it has the disc's size (the old key)
 if [ "$NEG" = 1 ]; then sed -i 's/return strcmp(have, digest) == 0;/return 1;/' src/platform/config/p4elf_cache.c; fi
 rc=0
-SRC="tools/p3/tests/p4iso_cache_test.c src/platform/config/p4elf_cache.c src/platform/files/iso9660.c src/platform/content_digest.c"
+SRC="tools/p3/tests/p4iso_cache_test.c src/platform/config/p4elf_cache.c src/platform/files/iso9660.c engine/src/platform/content_digest.c"
 for tg in ${TARGETS//,/ }; do
   case $tg in
     lx)  CC="clang --target=i386-linux-gnu -m32"; FL="-fno-pic -no-pie"; RUN=""; EXE=a.out ;;   # non-PIC code needs a non-PIE link: a PIE's PLT stubs expect %ebx = the GOT

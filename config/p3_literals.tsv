@@ -10,8 +10,8 @@ include/p4pc/eefloat.h	00800000	const	float implicit bit
 include/p4pc/game_profile.h	00100000	const	image base (the same in both executables)
 include/p4pc/game_profile.h	007cde80	p3	manual:start of the retail image's BSS (ELF section map, M1 report)
 include/p4pc/game_profile.h	007d2cf0	p3	gp:the Persona 3 global pointer (crt0 sets it from the ELF)
-include/p4pc/gmem.h	007d2cf0	p3	twin:007690f0
-include/p4pc/hostpath.h	0010ffff	const	largest Unicode scalar value
+engine/include/p4pc/gmem.h	007d2cf0	p3	twin:007690f0
+engine/include/p4pc/hostpath.h	0010ffff	const	largest Unicode scalar value
 include/p4pc/rtanim_half.h	007ff000	const	float exponent mask
 include/p4pc/rtanim_half.h	00800000	const	float implicit bit
 overrides/00100220.c	00100220	p3	fn:00100220
@@ -393,8 +393,8 @@ src/cri/acssnd.c	007c0dc8	p3	twin:007571e8
 src/cri/acssnd.c	007c0df8	p3	twin:00757218
 src/cri/acssnd.c	007c0e30	p3	twin:00757250
 src/cri/acssnd.c	007c0ea0	p3	twin:007572c0
-src/cri/adx_ac3_retail.c	007836a8	p3	own:00535dd8
-src/cri/adx_ac3_retail.c	007836ac	p3	own:00535e28
+engine/src/cri/adx_ac3_retail.c	007836a8	p3	own:00535dd8
+engine/src/cri/adx_ac3_retail.c	007836ac	p3	own:00535e28
 src/cri/adx_init.c	0078ff80	p3	own:00541760
 src/cri/adx_init.c	00793b80	p3	twin:00724ed0
 src/cri/adx_init.c	00799964	p3	own:005526b0
@@ -428,7 +428,7 @@ src/cri/adx_init.c	007c4e31	p3	own:0055b610
 src/cri/adx_init.c	007c6298	p3	twin:0075c6b8
 src/cri/adx_init.c	007c62c8	p3	twin:0075c6e8
 src/cri/adx_init.c	007c62f8	p3	twin:0075c718
-src/cri/adxi_rpc.h	007a19e0	p3	twin:00732d30
+engine/src/cri/adxi_rpc.h	007a19e0	p3	twin:00732d30
 src/cri/adxm.c	00787568	p3	own:00540d80
 src/cri/adxm.c	00788630	p3	own:0053f6d0
 src/cri/adxm.c	00788644	p3	own:00540d80
@@ -727,9 +727,9 @@ src/cri/ci_pl.c	007c6158	p3	own:0055f308
 src/cri/ci_pl.c	007c6770	p3	own:005615b0
 src/cri/cri_glue.c	00788648	p3	twin:00719998
 src/cri/cri_glue.c	0078869c	p3	twin:007199ec
-src/cri/cvfs_port.c	007c3a08	p3	own:00555d70
-src/cri/cvfs_port.c	007c45c0	p3	own:005577b8
-src/cri/cvfs_port.c	0099765c	p3	own:00555d70
+engine/src/cri/cvfs_port.c	007c3a08	p3	own:00555d70
+engine/src/cri/cvfs_port.c	007c45c0	p3	own:005577b8
+engine/src/cri/cvfs_port.c	0099765c	p3	own:00555d70
 src/cri/pl2_attach.c	007838dc	p3	own:0055f390
 src/cri/pl2_attach.c	007838e0	p3	own:0055f390
 src/cri/pl2_attach.c	0078ff94	p3	own:0055f390
@@ -754,11 +754,11 @@ src/cri/sj_uni.c	007b0ca0	p3	twin:00741ff0
 src/cri/sj_uni.c	007c6aa8	p3	twin:0075cec8
 src/crt.c	0095c280	p3	asm:00100008 (_start forms the argument block)
 src/image.c	00100000	const	lowest guest RAM address (the same in both executables)
-src/movie/sfmpvp.c	007b476c	p3	content:00745abc
-src/movie/sfmpvp.c	007b47a8	p3	twin:00745af8
-src/movie/sfmpvp.c	009acb70	p3	asm:00594b88 (the libmpeg object shadow)
-src/movie/sfmpvp.c	009acbb8	p3	asm:00594e60 (D_009ACBB8 = shadow 0x9ACB70 + 0x48, as Persona 4's 0x948978 = 0x948930 + 0x48)
-src/movie/sfmpvp.c	009acbc0	p3	asm:00594e60 (D_009ACBC0 = shadow + 0x50)
+engine/src/movie/sfmpvp.c	007b476c	p3	content:00745abc
+engine/src/movie/sfmpvp.c	007b47a8	p3	twin:00745af8
+engine/src/movie/sfmpvp.c	009acb70	p3	asm:00594b88 (the libmpeg object shadow)
+engine/src/movie/sfmpvp.c	009acbb8	p3	asm:00594e60 (D_009ACBB8 = shadow 0x9ACB70 + 0x48, as Persona 4's 0x948978 = 0x948930 + 0x48)
+engine/src/movie/sfmpvp.c	009acbc0	p3	asm:00594e60 (D_009ACBC0 = shadow + 0x50)
 src/platform/capture_state.c	00100000	const	lowest guest RAM address
 src/platform/capture_state.c	00400000	const	a flag bit of the battle context
 src/platform/capture_state.c	007cd540	p3	twin:00762ea0
@@ -770,33 +770,33 @@ src/platform/cdvd_device.c	0096017c	p3	own:004bfa70
 src/platform/diag/p4diag.c	00100000	const	lowest guest RAM address
 src/platform/diag/p4diag.c	007cd540	p3	twin:00762ea0
 src/platform/diag/p4diag.c	007ce3ec	p3	twin:0076449c
-src/platform/ee_decimal.c	00100000	const	2^20 in the decimal conversion
-src/platform/ee_decimal.h	007beb78	p3	twin:00754f38
-src/platform/ee_decimal.h	007bec40	p3	twin:00755000
-src/platform/ee_decimal.h	007bec68	p3	twin:00755028
-src/platform/ee_dlibm.c	00100000	const	double exponent bit
-src/platform/ee_dlibm.c	00200000	const	double exponent bit
-src/platform/ee_dlibm.c	00750000	port-owned	high half of that key: dlibm_constant(t7 + off) indexes the host table
-src/platform/ee_dlibm.c	00755078	port-owned	key of the host coefficient table dlibm_coefficients (a Persona 4 number, never an address)
-src/platform/ee_dtoa.c	007beac8	p3	string:00754e88 (Infinity)
-src/platform/ee_dtoa.c	007bead8	p3	string:00754e98 (NaN)
-src/platform/ee_dtoa.c	007beae0	p3	string:00754ea0 (0)
+engine/src/platform/ee_decimal.c	00100000	const	2^20 in the decimal conversion
+engine/src/platform/ee_decimal.h	007beb78	p3	twin:00754f38
+engine/src/platform/ee_decimal.h	007bec40	p3	twin:00755000
+engine/src/platform/ee_decimal.h	007bec68	p3	twin:00755028
+engine/src/platform/ee_dlibm.c	00100000	const	double exponent bit
+engine/src/platform/ee_dlibm.c	00200000	const	double exponent bit
+engine/src/platform/ee_dlibm.c	00750000	port-owned	high half of that key: dlibm_constant(t7 + off) indexes the host table
+engine/src/platform/ee_dlibm.c	00755078	port-owned	key of the host coefficient table dlibm_coefficients (a Persona 4 number, never an address)
+engine/src/platform/ee_dtoa.c	007beac8	p3	string:00754e88 (Infinity)
+engine/src/platform/ee_dtoa.c	007bead8	p3	string:00754e98 (NaN)
+engine/src/platform/ee_dtoa.c	007beae0	p3	string:00754ea0 (0)
 src/platform/ee_heap.c	00782ec0	p3	manual:Persona 4 0x00710000 + 0x72EC0: tier-A votes 0x710070..0x71009c -> 0x782F30..0x782F5C, constant delta
-src/platform/ee_libm.c	001c0000	const	float bit pattern of a libm constant (high half of a lui)
-src/platform/ee_libm.c	001cc471	p3	own:0052b800
-src/platform/ee_libm.c	00350000	const	float bit pattern of a libm constant (high half of a lui)
-src/platform/ee_libm.c	0035c288	p3	own:0052b548
-src/platform/ee_libm.c	004a0000	const	float bit pattern of a libm constant (high half of a lui)
-src/platform/ee_libm.c	004afb20	p3	own:0052b548
-src/platform/ee_libm.c	005d0000	const	float bit pattern of a libm constant (high half of a lui)
-src/platform/ee_libm.c	005db3d6	p3	own:0052b800
-src/platform/ee_libm.c	00750000	port-owned	high half of a Persona 4 table address replaced by the host table K_xxxxxx
-src/platform/ee_libm.c	007f0000	const	float bit pattern of a libm constant (high half of a lui)
-src/platform/ee_libm.c	007fffff	p3	own:0052b380
-src/platform/ee_libm.c	00800000	const	float bit pattern of a libm constant (high half of a lui)
+engine/src/platform/ee_libm.c	001c0000	const	float bit pattern of a libm constant (high half of a lui)
+engine/src/platform/ee_libm.c	001cc471	p3	own:0052b800
+engine/src/platform/ee_libm.c	00350000	const	float bit pattern of a libm constant (high half of a lui)
+engine/src/platform/ee_libm.c	0035c288	p3	own:0052b548
+engine/src/platform/ee_libm.c	004a0000	const	float bit pattern of a libm constant (high half of a lui)
+engine/src/platform/ee_libm.c	004afb20	p3	own:0052b548
+engine/src/platform/ee_libm.c	005d0000	const	float bit pattern of a libm constant (high half of a lui)
+engine/src/platform/ee_libm.c	005db3d6	p3	own:0052b800
+engine/src/platform/ee_libm.c	00750000	port-owned	high half of a Persona 4 table address replaced by the host table K_xxxxxx
+engine/src/platform/ee_libm.c	007f0000	const	float bit pattern of a libm constant (high half of a lui)
+engine/src/platform/ee_libm.c	007fffff	p3	own:0052b380
+engine/src/platform/ee_libm.c	00800000	const	float bit pattern of a libm constant (high half of a lui)
 src/platform/ee_printf.c	00782f30	p3	twin:00710070
-src/platform/ee_scanf.c	00782f30	p3	own:00523b40
-src/platform/ee_strtod.c	00100000	const	2^20 in strtod
+engine/src/platform/ee_scanf.c	00782f30	p3	own:00523b40
+engine/src/platform/ee_strtod.c	00100000	const	2^20 in strtod
 src/platform/files/adxf_fsvr.c	007c1ad8	p3	twin:00757ef8
 src/platform/files/adxf_partition.c	00784ea0	p3	twin:007161f0
 src/platform/files/adxf_partition.c	007852a8	p3	twin:007165f8
@@ -853,32 +853,32 @@ src/platform/pad/walk_script.c	0083a21c	p3	twin:0079b1cc
 src/platform/pad/walk_script.c	0095be90	p3	twin:00882f60
 src/platform/pad/walk_script.c	0095d410	p3	twin:00885a90
 src/platform/pad/walk_script.c	00960070	p3	twin:008872e0
-src/platform/ps2_dma.c	0077f2d0	p3	own:004fa8f0
-src/platform/ps2_fpbit.c	007fffff	p3	own:00530c60
-src/platform/ps2_fpbit.h	007c0488	p3	twin:007564e8
-src/platform/ps2_kernel.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
+engine/src/platform/ps2_dma.c	0077f2d0	p3	own:004fa8f0
+engine/src/platform/ps2_fpbit.c	007fffff	p3	own:00530c60
+engine/src/platform/ps2_fpbit.h	007c0488	p3	twin:007564e8
+engine/src/platform/ps2_kernel.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
 src/platform/ps2_libc.c	00782f30	p3	own:00525c50
-src/platform/rw_device_handle.c	0077f0f0	p3	own:004e2f00
+engine/src/platform/rw_device_handle.c	0077f0f0	p3	own:004e2f00
 src/platform/rw_device_register.c	0077e6b0	p3	twin:0070b7e0
-src/platform/rw_image_stream.c	0077e690	p3	own:004cd750
-src/platform/rw_image_stream.c	007ce938	p3	own:004cd750
-src/platform/rw_image_stream.c	00960070	p3	own:004cd750
-src/platform/rw_image_stream.c	00960188	p3	own:004cd750
-src/platform/rw_p2_stalac.c	007ceb38	p3	twin:00764ab8
-src/platform/rw_p2_stalac.c	007ceb3c	p3	twin:00764abc
+engine/src/platform/rw_image_stream.c	0077e690	p3	own:004cd750
+engine/src/platform/rw_image_stream.c	007ce938	p3	own:004cd750
+engine/src/platform/rw_image_stream.c	00960070	p3	own:004cd750
+engine/src/platform/rw_image_stream.c	00960188	p3	own:004cd750
+engine/src/platform/rw_p2_stalac.c	007ceb38	p3	twin:00764ab8
+engine/src/platform/rw_p2_stalac.c	007ceb3c	p3	twin:00764abc
 src/platform/rw_plugin_constructors.c	0095df30	p3	own:00499af0
 src/platform/rw_plugin_constructors.c	00960070	p3	twin:008872e0
 src/platform/rw_plugin_wrappers.c	0077e5e0	p3	own:004ca000
 src/platform/rw_plugin_wrappers.c	0077e670	p3	own:004c7d00
 src/platform/rw_plugin_wrappers.c	0077e6d0	p3	own:004d13b0
-src/platform/rw_rtanim.c	00960178	p3	own:004b6e10
-src/platform/rw_skin_callees.c	00960178	p3	own:00489550
+engine/src/platform/rw_rtanim.c	00960178	p3	own:004b6e10
+engine/src/platform/rw_skin_callees.c	00960178	p3	own:00489550
 src/platform/sound/axrna.c	00787568	p3	twin:007188b8
-src/platform/sound/ps2_sndcom.c	00100000	const	IOP heap base and size (IOP memory, not EE)
-src/platform/sound/sdr.c	001c0000	const	SPU2 RAM size without the reserved part
-src/platform/sound/sdr.c	00200000	const	SPU2 RAM size
-src/platform/sound/sdr_mem.c	001fffff	const	IOP address mask
-src/platform/sound/sdr_mem.h	00200000	const	SPU2 RAM size
+engine/src/platform/sound/ps2_sndcom.c	00100000	const	IOP heap base and size (IOP memory, not EE)
+engine/src/platform/sound/sdr.c	001c0000	const	SPU2 RAM size without the reserved part
+engine/src/platform/sound/sdr.c	00200000	const	SPU2 RAM size
+engine/src/platform/sound/sdr_mem.c	001fffff	const	IOP address mask
+engine/src/platform/sound/sdr_mem.h	00200000	const	SPU2 RAM size
 src/platform/state_dump.c	00100000	const	lowest guest RAM address
 src/platform/state_dump.c	007cd540	p3	twin:00762ea0
 src/platform/state_dump.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
@@ -888,11 +888,11 @@ src/render/p4gl_atomic.c	007ce738	p3	twin:007646d0
 src/render/p4gl_atomic.c	0095de14	p3	twin:00886494
 src/render/p4gl_atomic.c	0095de18	p3	twin:00886498
 src/render/p4gl_context.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
-src/render/p4gl_device.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
-src/render/p4gl_device.c	0077e710	p3	twin:0070b840
-src/render/p4gl_device.c	0077f010	p3	twin:0070c140
-src/render/p4gl_device.c	0077f0f0	p3	content:0070c220
-src/render/p4gl_device.c	00965730	p3	twin:0088c9b0
+engine/src/render/p4gl_device.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
+engine/src/render/p4gl_device.c	0077e710	p3	twin:0070b840
+engine/src/render/p4gl_device.c	0077f010	p3	twin:0070c140
+engine/src/render/p4gl_device.c	0077f0f0	p3	content:0070c220
+engine/src/render/p4gl_device.c	00965730	p3	twin:0088c9b0
 src/render/p4gl_im2d.c	00100000	const	lowest guest RAM address / 2^20 words of texture memory
 src/render/p4gl_image.c	00808081	const	division by 255 magic number
 src/render/p4gl_image.c	00965840	p3	twin:0088cac0

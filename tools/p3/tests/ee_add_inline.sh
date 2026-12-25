@@ -34,7 +34,7 @@ done
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 DIR=orpheus-ee-add-inline-$$
 cd "$ROOT" || exit 2
-tar cf - include/p4pc tools/ee_float_cc.py tools/build_cache.py src/platform/ee_float.c src/platform/ee_libm.c tools/p3/tests/ee_add_inline_test.c tools/p3/tests/ee_add_inline_unit.c tools/p3/tests/ee_div_test.c tools/p3/tests/ee_libm_p3_test.c tools/p3/tests/ee_libm_expect.h \
+tar cf - include/p4pc tools/ee_float_cc.py tools/build_cache.py src/platform/ee_float.c engine/src/platform/ee_libm.c tools/p3/tests/ee_add_inline_test.c tools/p3/tests/ee_add_inline_unit.c tools/p3/tests/ee_div_test.c tools/p3/tests/ee_libm_p3_test.c tools/p3/tests/ee_libm_expect.h \
   | ssh -o BatchMode=yes "$HOST" "rm -rf ~/$DIR && mkdir -p ~/$DIR && tar xf - -C ~/$DIR" || { echo "copy to $HOST failed" >&2; exit 2; }
 ssh -o BatchMode=yes "$HOST" "cat > ~/$DIR/run.sh" <<'EOS'
 #!/bin/bash
@@ -50,7 +50,7 @@ rc=0
 UNITSRC=tools/p3/tests/ee_add_inline_unit.c
 case $TEST in
   div) SRC="tools/p3/tests/ee_div_test.c src/platform/ee_float.c" ;;
-  libm) SRC="tools/p3/tests/ee_libm_p3_test.c src/platform/ee_float.c"; UNITSRC=src/platform/ee_libm.c; EXTRA="$EXTRA -Itools/p3/tests" ;;   # the retail libm cores (ee_libm.c) through the launcher: one hash per function (the parked P4 test, P3 addresses)
+  libm) SRC="tools/p3/tests/ee_libm_p3_test.c src/platform/ee_float.c"; UNITSRC=engine/src/platform/ee_libm.c; EXTRA="$EXTRA -Itools/p3/tests" ;;   # the retail libm cores (ee_libm.c) through the launcher: one hash per function (the parked P4 test, P3 addresses)
   *) SRC="tools/p3/tests/ee_add_inline_test.c src/platform/ee_float.c" ;;
 esac
 for tg in ${TARGETS//,/ }; do
@@ -64,7 +64,7 @@ for tg in ${TARGETS//,/ }; do
       # glibc) and runs under qemu-user (FPCR model: RMode round toward zero, FZ). SCALE 0 = the exhaustive part (63 million results).
       # The 32-bit ARM (VFP) target of this test is gone: Orpheus ships no 32-bit ARM build (Android is arm64-v8a only), and it linked with Zig's musl
       # cross compiler, which Orpheus's images no longer carry (docs/p3/ZIG.md).
-      CF="-O2 -g1 -fno-strict-aliasing -fwrapv -ffp-contract=off $EXTRA -Iinclude -w"
+      CF="-O2 -g1 -fno-strict-aliasing -fwrapv -ffp-contract=off $EXTRA -Iinclude -Iengine/include -Iengine/games/p3fes -w"
       UC="clang --target=aarch64-linux-gnu"
       rm -f a.out unit.o
       python3 tools/ee_float_cc.py --modes=$MODES $UC $CF -c $UNITSRC -o unit.o || { echo "launcher compile failed ($tg)"; rc=1; continue; }
@@ -77,7 +77,7 @@ for tg in ${TARGETS//,/ }; do
     arm) echo "ee_add_inline: the 32-bit ARM target was dropped (Orpheus ships no 32-bit ARM build; docs/p3/ZIG.md)"; rc=2; continue ;;
     *) echo "unknown target $tg"; rc=2; continue ;;
   esac
-  CF="-O2 -g1 -fno-strict-aliasing -fwrapv -fno-omit-frame-pointer -ffp-contract=off $FL $EXTRA -Iinclude -w"
+  CF="-O2 -g1 -fno-strict-aliasing -fwrapv -fno-omit-frame-pointer -ffp-contract=off $FL $EXTRA -Iinclude -Iengine/include -Iengine/games/p3fes -w"
   rm -f $EXE unit.o
   # the unit with the launcher (the mirror's flavour: -mno-implicit-float on the 32-bit targets, as p3decomp has it; the test also runs without, see the second unit)
   for flav in mirror plain; do

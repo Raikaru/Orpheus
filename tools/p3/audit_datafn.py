@@ -18,6 +18,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import engine  # noqa: E402
 SYM = re.compile(r"^\s*(\w+)\s*=\s*0x([0-9a-fA-F]+);\s*//\s*(.*)$", re.M)
 
 
@@ -53,12 +55,12 @@ def main():
                     names[m[1]] = int(m[2], 16)
     tables = Path(a.tables).read_text(errors="replace") if a.tables else ""
     roots = [Path(a.mirror)] if a.mirror else []
-    roots.append(ROOT / "src")
+    roots += engine.source_roots(ROOT)
     text = ""
     for r in roots:
         for p in r.rglob("*"):
             if p.suffix in (".c", ".h") and p.is_file():
-                text += COMMENT.sub(" ", p.read_text(encoding="utf-8", errors="replace"))
+                text += COMMENT.sub(" ", engine.read(p, ROOT, errors="replace"))
     bad = 0
     print("datafn: %d data-typed symbols sit at a function start" % len(names))
     for n, addr in sorted(names.items(), key=lambda kv: kv[1]):

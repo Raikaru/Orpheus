@@ -201,7 +201,7 @@ def propose(t, rows):
             if path.suffix not in cl.EXTS or not path.is_file():
                 continue
             rel = path.relative_to(ROOT).as_posix()
-            text = path.read_text(encoding="utf-8", errors="replace")
+            text = cl.engine.read(path, ROOT, errors="replace")
             if cl.GENERATED in text[:600]:
                 continue
             owner = int(path.name[:8], 16) if top == "overrides" and re.match(r"[0-9a-f]{8}", path.name) else None

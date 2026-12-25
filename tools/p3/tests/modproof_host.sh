@@ -14,7 +14,7 @@ G=tools/p3/tests/modproof/golden
 GOLDEN="plan-refusal child-interrupt-terminal save-load-cancel generation-retire retry-stale-token capabilities stub-bounds joint-handshake"
 RC=tools/p3/tests/modproof/receipts
 SRC="tools/p3/tests/modstub_client.c src/platform/mod/modwire.c src/platform/mod/modcaps.c src/platform/mod/modcodec.c
-     src/platform/mod/modbroker.c src/platform/mod/modpub.c src/platform/mod/modstate.c src/platform/content_digest.c"
+     src/platform/mod/modbroker.c src/platform/mod/modpub.c src/platform/mod/modstate.c engine/src/platform/content_digest.c"
 python3 tools/p3/modcaps_gen.py --check || rc=1
 python3 tools/p3/modschema_gen.py --check || rc=1; python3 tools/p3/modschema_gen.py --selftest || rc=1   # the data schema (A1): table vs schema.txt; with decomp/ checked out, schema.txt vs the pin
 first=""
@@ -31,7 +31,7 @@ for tg in $TARGETS; do
     [ -d "$WINEPREFIX" ] || timeout -s KILL 300 wineboot --init < /dev/null > /dev/null 2>&1
   fi
   bin="$out/modstub_client.$tg.$EXE"
-  if ! $CC -std=gnu11 -O1 -g1 -Wall -Wextra -Werror -Iinclude -Isrc/platform/mod -o "$bin" $SRC 2> "$out/cc.$tg.log"; then
+  if ! $CC -std=gnu11 -O1 -g1 -Wall -Wextra -Werror -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc/platform/mod -o "$bin" $SRC 2> "$out/cc.$tg.log"; then
     echo "modstub_client[$tg]: compile failed"; tail -30 "$out/cc.$tg.log"; rc=1; continue
   fi
   d="$out/$tg"; mkdir -p "$d"

@@ -8,15 +8,15 @@ add_library(p3port OBJECT
   src/platform/p3_addr.c
   src/platform/p3_test_hooks.c
   src/platform/ee_float.c
-  src/platform/ps2_kernel.c
+  engine/src/platform/ps2_kernel.c
   src/platform/kernel_init.c
   src/platform/kernel_heap.c
   src/platform/kernel_thread.c
-  src/platform/cri_asm_callees.c
-  src/platform/rx_heap_realloc.c
+  engine/src/platform/cri_asm_callees.c
+  engine/src/platform/rx_heap_realloc.c
   src/platform/ps2_libc.c
-  src/platform/ee_bytes.c
-  src/platform/ps2_dma.c
+  engine/src/platform/ee_bytes.c
+  engine/src/platform/ps2_dma.c
   # configuration, diagnostics, input
   src/platform/config/p4cfg.c
   src/platform/config/p3_widescreen.c
@@ -25,7 +25,7 @@ add_library(p3port OBJECT
   src/platform/config/game_profile.c
   src/platform/config/p4settings.c
   src/platform/diag/p4diag.c
-  src/platform/diag/p4latency.c
+  engine/src/platform/diag/p4latency.c
   src/platform/diag/p4latency_install.c
   src/platform/diag/p4report.c
   src/platform/diag/p4update.c
@@ -34,7 +34,7 @@ add_library(p3port OBJECT
   src/platform/pad/pad_sdl.c
   src/platform/pad/input_script.c
   src/platform/pad/walk_script.c
-  src/platform/gport.c
+  engine/src/platform/gport.c
   src/platform/p3_parked_layers.c
   src/platform/p3_iop_stubs.c
   src/platform/p3_p4rw_hooks.c
@@ -48,81 +48,81 @@ add_library(p3port OBJECT
   src/platform/mod/modplan.c
   src/platform/files/iso9660.c
   src/platform/files/disc_check.c
-  src/platform/files/io_worker.c
-  src/platform/files/sce_file.c
+  engine/src/platform/files/io_worker.c
+  engine/src/platform/files/sce_file.c
   src/platform/files/sce_cdvd.c
   src/platform/files/sce_adxf.c
   src/platform/files/adxf_partition.c
   src/platform/files/adxf_fsvr.c
   src/platform/files/rofs_host.c
-  src/platform/files/sce_rofs.c
+  engine/src/platform/files/sce_rofs.c
   # memory card
   src/platform/memcard/ps2_memcard.c
   src/platform/memcard/save_import.c
   src/platform/memcard/save_transaction.c
-  src/platform/memcard/mod_save_custody.c
-  src/platform/memcard/mod_save_format.c
-  src/platform/memcard/mod_save_hash.c
-  src/platform/memcard/import_parse.c
+  engine/src/platform/memcard/mod_save_custody.c
+  engine/src/platform/memcard/mod_save_format.c
+  engine/src/platform/memcard/mod_save_hash.c
+  engine/src/platform/memcard/import_parse.c
   src/platform/memcard/save_image.c
   src/platform/memcard/import_card.c
   src/platform/memcard/import_entry.c
-  src/platform/memcard/import_max.c
+  engine/src/platform/memcard/import_max.c
   src/platform/memcard/import_settings.c
-  src/platform/memcard/import_cbs.c
+  engine/src/platform/memcard/import_cbs.c
   third_party/miniz/miniz_tinfl.c
   # sound
-  src/platform/sound/ps2_sndcom.c
+  engine/src/platform/sound/ps2_sndcom.c
   src/platform/sound/p4snd_mixer.c
   src/platform/sound/p4snd_detmath.c
-  src/platform/sound/p4snd_reverb.c
+  engine/src/platform/sound/p4snd_reverb.c
   src/platform/sound/axrna.c
-  src/platform/sound/sdr.c
-  src/platform/sound/sdr_mem.c
-  src/platform/sound/spu_pitch.c
-  src/platform/sound/hsyn_se.c
+  engine/src/platform/sound/sdr.c
+  engine/src/platform/sound/sdr_mem.c
+  engine/src/platform/sound/spu_pitch.c
+  engine/src/platform/sound/hsyn_se.c
   src/platform/sound/hd_bank.c
-  src/platform/sound/vag.c
-  src/platform/sound/movie_audio.c
+  engine/src/platform/sound/vag.c
+  engine/src/platform/sound/movie_audio.c
   # RenderWare seams
-  src/platform/ps2_fpbit.c
-  src/platform/rw_device_handle.c
-  src/platform/rw_frame_register.c
+  engine/src/platform/ps2_fpbit.c
+  engine/src/platform/rw_device_handle.c
+  engine/src/platform/rw_frame_register.c
   src/platform/rw_plugin_constructors.c
   src/platform/rw_device_register.c
-  src/platform/gc_compat.c
-  src/platform/rw_p2_stalac.c
+  engine/src/platform/gc_compat.c
+  engine/src/platform/rw_p2_stalac.c
   src/platform/cdvd_device.c
-  src/platform/rw_image_stream.c
-  src/platform/profile.c
+  engine/src/platform/rw_image_stream.c
+  engine/src/platform/profile.c
   src/platform/state_dump.c
   src/platform/capture_state.c
-  src/platform/content_digest.c
+  engine/src/platform/content_digest.c
   # retail EE libc/libm/heap, translated from the asm
   src/platform/ee_heap.c
   src/platform/ee_dfloat.c
-  src/platform/ee_dlibm.c
-  src/platform/ee_decimal.c
-  src/platform/ee_dtoa.c
+  engine/src/platform/ee_dlibm.c
+  engine/src/platform/ee_decimal.c
+  engine/src/platform/ee_dtoa.c
   src/platform/ee_printf.c
-  src/platform/ee_strtod.c
-  src/platform/ee_scanf.c
+  engine/src/platform/ee_strtod.c
+  engine/src/platform/ee_scanf.c
   # host OS shim
   "${P4_OS_SRC}"
-  src/platform/os/restart.c
+  engine/src/platform/os/restart.c
   # the CRI middleware functions with no decomp C
-  src/movie/sfmpvp.c src/movie/mpeg2_dec.c src/movie/movie_upload.c src/movie/mwply.c src/movie/sfd_demux.c src/movie/adx_dec.c
-  src/platform/sfd_condition_guard.c
+  engine/src/movie/sfmpvp.c engine/src/movie/mpeg2_dec.c src/movie/movie_upload.c src/movie/mwply.c engine/src/movie/sfd_demux.c src/movie/adx_dec.c
+  engine/src/platform/sfd_condition_guard.c
   src/platform/dt.c
   # renderer
-  src/viewer/p4png.c third_party/miniz/miniz.c third_party/miniz/miniz_tdef.c
-  src/render/p4gl_atomic.c src/render/p4gl_camera.c src/render/p4gl_context.c src/render/p4gl_device.c src/render/p4gl_gl.c
-  src/render/p4gl_rt.c src/render/p4gl_fence.c src/render/p4gl_ring.c src/render/p4gl_profile.c src/render/p4gl_im2d.c src/render/p4gl_image.c src/render/p4gl_im3d.c
-  src/render/p4gl_mdleffect.c src/render/p4gl_native.c src/render/p4gl_nativetex.c src/render/p4gl_ptank.c src/render/p4gl_raster.c
-  src/render/p4gl_yuv.c src/render/p4gl_readback.c src/render/p4gl_state.c src/render/p4gl_rt2d.c src/render/p4tmx.c
-  src/render/p4texture_key.c src/platform/p4texture_dump.c src/platform/p4content_source.c src/platform/p4content.c
+  engine/src/viewer/p4png.c third_party/miniz/miniz.c third_party/miniz/miniz_tdef.c
+  src/render/p4gl_atomic.c src/render/p4gl_camera.c src/render/p4gl_context.c engine/src/render/p4gl_device.c src/render/p4gl_gl.c
+  src/render/p4gl_rt.c src/render/p4gl_fence.c src/render/p4gl_ring.c engine/src/render/p4gl_profile.c src/render/p4gl_im2d.c src/render/p4gl_image.c src/render/p4gl_im3d.c
+  src/render/p4gl_mdleffect.c src/render/p4gl_native.c engine/src/render/p4gl_nativetex.c src/render/p4gl_ptank.c src/render/p4gl_raster.c
+  engine/src/render/p4gl_yuv.c src/render/p4gl_readback.c src/render/p4gl_state.c src/render/p4gl_rt2d.c engine/src/render/p4tmx.c
+  engine/src/render/p4texture_key.c src/platform/p4texture_dump.c engine/src/platform/p4content_source.c engine/src/platform/p4content.c
   # Texture packs (off unless [textures] pack / P4PC_TEXTURE_PACK is set: docs/p3/TEXTURE-REPLACE.md): the runtime, the PCSX2 names, the converter
-  src/render/p4gl_texpack.c src/render/p4gl_texreplace.c src/render/p4texconv.c src/render/p4content_mips.c
+  src/render/p4gl_texpack.c src/render/p4gl_texreplace.c src/render/p4texconv.c engine/src/render/p4content_mips.c
   third_party/lodepng/lodepng.c third_party/bc7enc/bc7enc.c
 )
 set_source_files_properties(third_party/lodepng/lodepng.c PROPERTIES COMPILE_DEFINITIONS "LODEPNG_NO_COMPILE_ENCODER;LODEPNG_NO_COMPILE_DISK;LODEPNG_NO_COMPILE_CPP")
@@ -131,10 +131,10 @@ set_source_files_properties(third_party/bc7enc/bc7enc.c PROPERTIES COMPILE_OPTIO
 # Retail 0x004C4200 (RwFreeListForAllUsed) forwarded to the library's body; with the clean layer's plcore-mem the layer owns the address (its marker is a retail-address owner: gen_port's tables step
 # refuses a second provider), so the forwarding thunk is left out.
 if(NOT (P3_RWCLEAN_ACTIVE AND "plcore-mem" IN_LIST P3_RWCLEAN_SUBSYSTEMS))
-  target_sources(p3port PRIVATE src/platform/rw_freelist_thunks.c)
+  target_sources(p3port PRIVATE engine/src/platform/rw_freelist_thunks.c)
 endif()
 target_compile_definitions(p3port PRIVATE ${P4_PORT_DEFINES})
-target_include_directories(p3port PRIVATE src/movie src/render src/platform/files "${P4_FFMPEG_INC}" "${CMAKE_SOURCE_DIR}/third_party")
+target_include_directories(p3port PRIVATE ${P3_ENGINE_PRIVATE_INCS} "${P4_FFMPEG_INC}" "${CMAKE_SOURCE_DIR}/third_party")
 # the mod API host (docs/p3/MODAPI.md; option P3_MODAPI in 070-mirror.cmake): linked providers only, hard off without a package
 if(P3_MODAPI)
   target_sources(p3port PRIVATE src/platform/mod/p3mod_host.c src/platform/mod/p3mod_bridge.c src/platform/mod/p3mod_registry.c
@@ -169,7 +169,7 @@ if(P4_EE_COUNT)
   set_source_files_properties(src/platform/ee_float.c PROPERTIES COMPILE_DEFINITIONS P4PC_EE_COUNT=1)
 endif()
 
-# The build id (include/p4pc/build_id.h): which git commit, and whether the tree was dirty, this binary was built from.
+# The build id (engine/include/p4pc/build_id.h): which git commit, and whether the tree was dirty, this binary was built from.
 set(P4_BUILD_ID_C "${P4_GEN}/p4_build_id.c")
 execute_process(COMMAND "${P4_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/build_id.py" --source "${CMAKE_SOURCE_DIR}" --out "${P4_BUILD_ID_C}"
   RESULT_VARIABLE _p4_build_id_rc OUTPUT_QUIET ERROR_QUIET)
@@ -180,18 +180,18 @@ target_sources(p3port PRIVATE "${P4_BUILD_ID_C}")
 
 # CRI and RenderWare natives with float arithmetic (no decomp C): compiled through tools/ee_float_cc.py like the decomp mirror, so their
 # add/sub/div/sqrt are the EE's (include/p4pc/eefloat.h).
-file(GLOB P4_CRI_SRC CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/cri/*.c")
+file(GLOB P4_CRI_SRC CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/cri/*.c" "${P3_ENGINE_DIR}/src/cri/*.c")
 list(FILTER P4_CRI_SRC EXCLUDE REGEX "/(aixp|acs|cri_glue|nadx_coef|nadx_adxt)\.c$")
 target_sources(p3port PRIVATE ${P4_CRI_SRC})
-set(P4_PORTEE_SRCS src/cri/aixp.c src/cri/acs.c src/cri/cri_glue.c src/cri/nadx_coef.c src/cri/nadx_adxt.c src/platform/rw_skin_callees.c src/platform/rw_rtanim.c
-  src/platform/rw_rtanim_record.c src/platform/rw_normalize2.c src/platform/rw_normalize3.c src/platform/rw_skytran.c src/platform/ee_libm.c)
+set(P4_PORTEE_SRCS src/cri/aixp.c src/cri/acs.c src/cri/cri_glue.c src/cri/nadx_coef.c src/cri/nadx_adxt.c engine/src/platform/rw_skin_callees.c engine/src/platform/rw_rtanim.c
+  engine/src/platform/rw_rtanim_record.c engine/src/platform/rw_normalize2.c engine/src/platform/rw_normalize3.c engine/src/platform/rw_skytran.c engine/src/platform/ee_libm.c)
 # the port transcriptions the clean layer retires (`port_sources` of the pinned config/rw_clean.json, cmake/p3/064-rwclean.cmake): it owns their addresses
 if(P3_RWCLEAN_PORT_DROP)
   list(REMOVE_ITEM P4_PORTEE_SRCS ${P3_RWCLEAN_PORT_DROP})
 endif()
 add_library(p3portee OBJECT ${P4_PORTEE_SRCS})
 target_compile_definitions(p3portee PRIVATE ${P4_PORT_DEFINES})
-target_include_directories(p3portee PRIVATE src/movie src/render src/platform/files "${P4_FFMPEG_INC}" "${CMAKE_SOURCE_DIR}/third_party")
+target_include_directories(p3portee PRIVATE ${P3_ENGINE_PRIVATE_INCS} "${P4_FFMPEG_INC}" "${CMAKE_SOURCE_DIR}/third_party")
 if(P4_EE_FLOAT)
   set_target_properties(p3portee PROPERTIES C_COMPILER_LAUNCHER "${P4_PYTHON};${CMAKE_SOURCE_DIR}/tools/ee_float_cc.py;--modes=${P4_EE_FLOAT_OPS}")
 endif()

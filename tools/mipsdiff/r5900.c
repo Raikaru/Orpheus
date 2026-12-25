@@ -38,7 +38,7 @@ float r5900_ee_in(uint32_t b) {
 /* Results are truncated toward zero, clamped to +-Fmax, and denormal results flush to zero. */
 uint32_t r5900_ee_out(long double v) {
     if (r5900_ieee) {
-        /* host-float mode: IEEE specials, and the rounding the port's natives run in (MXCSR round toward zero, include/p4pc/hostmath.h) */
+        /* host-float mode: IEEE specials, and the rounding the port's natives run in (MXCSR round toward zero, engine/include/p4pc/hostmath.h) */
         float f = (float)v;
 
         if (f == f && !isinf(f) && fabsl((long double)f) > fabsl(v)) f = nextafterf(f, 0.0f);

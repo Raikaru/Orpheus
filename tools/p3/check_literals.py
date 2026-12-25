@@ -25,9 +25,12 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import engine  # noqa: E402
+
 LO, HI = 0x00100000, 0x009ACC80
 EXTS = (".c", ".h", ".inc", ".cpp")
-ROOTS = ("src", "include", "overrides")
+ROOTS = ("src", "include", "overrides", "engine/src", "engine/include")
 LEDGER = "config/p3_literals.tsv"
 CLASSES = {"p3", "const", "port-owned", "pending"}
 # evidence kinds of a `p3` row: what makes the value a Persona 3 address (tools/p3/audit_literals.py produces them)
@@ -140,7 +143,7 @@ def main():
             if path.suffix not in EXTS or not path.is_file():
                 continue
             rel = path.relative_to(root).as_posix()
-            text = path.read_text(encoding="utf-8", errors="replace")
+            text = engine.read(path, root, errors="replace")      # an engine file: with Persona 3's addresses in place of its EN_ symbols
             generated = GENERATED in text[:600]
             for ln, token, value, wrapper in scan(text):
                 if wrapper:

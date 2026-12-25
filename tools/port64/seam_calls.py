@@ -187,13 +187,13 @@ def collect_indirect(rw, ast):
 
 def cmd_collect(a):
     import unit64
-    flags = ["-DP4_PC=1", "-include", "p4pc/compat.h", f"-I{a.root}/include"] + a.cflag
+    flags = ["-DP4_PC=1", "-include", "p4pc/compat.h", f"-I{a.root}/include", f"-I{a.root}/engine/include", f"-I{a.root}/engine/games/p3fes"] + a.cflag
     flags = unit64.T64 + flags
     src = os.path.abspath(a.src)
     work = os.path.dirname(os.path.abspath(a.out))
     os.makedirs(work, exist_ok=True)
     ipath = os.path.join(work, os.path.basename(src) + ".seam.i")
-    root = os.path.join(os.path.abspath(a.root), "src")
+    root = unit64.port_source_root(a.root, src)
     gr.preprocess(src, flags, ipath, a.clang, (a.out + ".d", a.out))
     try:
         ast = gr.load_ast(ipath, gr.stage2_flags(flags), a.clang)

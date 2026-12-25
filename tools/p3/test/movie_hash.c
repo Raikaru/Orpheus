@@ -1,17 +1,17 @@
 /* movie_hash: the FFmpeg-dependent output of the movie player, hashed, for comparing two FFmpeg builds (an FFmpeg update must not
- * change a picture or a sample: src/render/p4gl_yuv_shader.h models the pinned libswscale exactly).
+ * change a picture or a sample: engine/src/render/p4gl_yuv_shader.h models the pinned libswscale exactly).
  *
  *   movie_hash FILE.SFD...      one line per movie, then an ALL line:
  *                               <name> pictures=N yuv=<fnv64> rgba=<fnv64> adx_frames=N adx_rate=R adx_ch=C pcm=<fnv64>
  *
- * Each movie goes through the player's own code (src/movie/sfd_demux.c, mpeg2_dec.c, adx_dec.c) as src/movie/mwply.c drives it:
+ * Each movie goes through the player's own code (engine/src/movie/sfd_demux.c, mpeg2_dec.c, adx_dec.c) as src/movie/mwply.c drives it:
  * video stream 0xE0 into p4mpeg2_feed, stream 0xC0 into p4adx_feed, every picture received in display order, a flush at the end.
  * Hashed: the decoded 4:2:0 planes (libavcodec), the libswscale RGBA of each picture (p4mpeg2_to_rgba) and the 16-bit PCM of the
  * ADX track (libavcodec's adpcm_adx). The files are read from the host file system (the SFDs copied off the disc; a stand-in for the
  * port VFS below), so the tool never needs the disc image or the game.
  *
- * Build (tools/p3/test/movie_hash.sh does it for each target): cc -O2 -Isrc/movie -Iinclude -Isrc/platform/files tools/p3/test/movie_hash.c
- *   src/movie/sfd_demux.c src/movie/mpeg2_dec.c src/movie/adx_dec.c -lavcodec -lswscale -lavutil -lpthread -lm */
+ * Build (tools/p3/test/movie_hash.sh does it for each target): cc -O2 -Isrc/movie -Iengine/src/movie -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc/platform/files -Iengine/src/platform/files tools/p3/test/movie_hash.c
+ *   engine/src/movie/sfd_demux.c engine/src/movie/mpeg2_dec.c src/movie/adx_dec.c -lavcodec -lswscale -lavutil -lpthread -lm */
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>

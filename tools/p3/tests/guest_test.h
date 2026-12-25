@@ -4,7 +4,7 @@
  * that range at its retail address (the host address IS the guest address), on a 64-bit host it reserves the
  * guest block (p4_guest_init), where the same address resolves through P4_G2H. Storage the code under test
  * reaches through a guest address (buffers, objects that hold pointers) comes from p4t_galloc, never from the
- * stack, a static or the host heap. Link tests/guest_test.c and src/platform/gport.c (and
+ * stack, a static or the host heap. Link tests/guest_test.c and engine/src/platform/gport.c (and
  * src/platform/guest.c on a 64-bit host). */
 #ifndef P4PC_TESTS_GUEST_TEST_H
 #define P4PC_TESTS_GUEST_TEST_H
