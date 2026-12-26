@@ -171,6 +171,8 @@ silently change sampler rules. Axis-aligned 2D coverage follows GS pixel cells: 
 native sample grid is normally 640x448, or 853x448 at 16:9, while guest coordinates remain
 640x448. Retail sprite sampling stays attached to the 1x sample through the UI canvas;
 enhanced camera/frame feedback keeps continuous detail and virtual-center interpolation.
+A texture pack image is read the same way, limited to the span of the 1x samples of its
+rectangle (`src/render/p4gl_packsample.h`): sampled once per 1x pixel it lost its detail.
 3D coverage stays continuous. Do not replace this with a global physical half-pixel offset.
 Im3D line widths are virtual; non-native densities expand clipped segments to quads,
 not optional GLES wide lines.

@@ -47,6 +47,10 @@ done
 "$cc" "${flags[@]}" -Isrc/render "$tests/gs_alpha_test.c" -lm -o "$build/gsalpha.exe"
 # the environment-map pass's vertex colour is the material colour times the coefficient, as the PS2 draws it (src/render/p4gl_envcolor.h)
 "$cc" "${flags[@]}" -Isrc/render "$tests/env_color_test.c" -lm -o "$build/envcolor.exe"
+# a texture pack image is read at the screen pixel above 1x, inside the PS2's own samples; the game's pictures keep the PS2 pixel (src/render/p4gl_packsample.h)
+"$cc" "${flags[@]}" -Isrc/render "$tests/pack_sample_test.c" -lm -o "$build/packsample.exe"
+# the movies' ADX decoder against the PS2 decoder's arithmetic, in both rounding modes
+"$cc" "${flags[@]}" -Isrc/movie "$tests/adx_dec_test.c" src/movie/adx_dec.c "${libs[@]}" -Wl,-Bstatic -lpthread -Wl,-Bdynamic -lm -o "$build/adx_dec.exe"
 for test in ee_add_inline ee_libm_p3 ee_div; do
     objects=()
     case $test in
@@ -63,7 +67,7 @@ done
 cd "$build"
 "${run[@]}" "./$exe" --version | tee version.txt
 grep -F "(commit ${P4PC_CHECK_SHA:0:12})" version.txt
-for test in cache disc managed cbs mods_folder reloaded texpack lodepng ee_libm_p3 ee_div ee_add_inline gsalpha envcolor; do
+for test in cache disc managed cbs mods_folder reloaded texpack lodepng adx_dec ee_libm_p3 ee_div ee_add_inline gsalpha envcolor packsample; do
     timeout 300 "${run[@]}" "./$test.exe"
 done
 timeout 300 "${run[@]}" ./modplan.exe /orpheus/src/tools/p3/tests/modplan/*.plan

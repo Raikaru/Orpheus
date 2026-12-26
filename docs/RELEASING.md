@@ -102,6 +102,16 @@ The fifth package of a release, built in the `p4pc-android` image (SDK 34, NDK 2
 
 ## 3. Test the packages as a player would
 
+**First of all, scan both Windows zips with Microsoft Defender** on a Windows PC (it only reports; nothing is unpacked or removed):
+
+```bat
+"C:\Program Files\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <full path of the zip> -DisableRemediation
+```
+
+Both must say "found no threats". Defender's `!ml` names (`Wacatac.B!ml`) are guesses of a model, and a new build can draw one: the 32-bit zips of v0.3.6 to v0.3.11 did, on `pcsx2-orpheus.exe`, while it carried
+no version information and no manifest. A flagged zip is not published until a second build of the same commit gave the same bytes and we know what it hangs on; report it to Microsoft at
+<https://www.microsoft.com/wdsi/filesubmission> ("Software developer", "Incorrectly detected"). Never change a program only so that a scanner misses it.
+
 **First, the two Linux zips in bare containers** (no disc image; about 5 minutes and 3 GB of images):
 
 ```sh
