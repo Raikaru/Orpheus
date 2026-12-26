@@ -19,6 +19,8 @@
 
 static uint32_t heap_base, heap_end;
 static P4HeapObserver heap_observer;
+static P4HeapObserver heap_free_hook;
+void p4pc_heap_free_hook(P4HeapObserver hook) { heap_free_hook = hook; }
 static int dbg_on(void);
 static void pa_reserve(size_t capacity);
 int p4pc_heap_observer(P4HeapObserver observer)
@@ -202,6 +204,7 @@ static void pa_free(void *p) {
         fprintf(stderr, "p4pc: port arena: bad free of %08x (magic %08x used %u)\n", (unsigned)P4_H2G(p), (unsigned)h->magic, (unsigned)h->used);
         return;
     }
+    if (heap_free_hook) heap_free_hook(p, pa_payload(p));
     pa_live -= h->size;
     h->used = 0;
     next = at + h->size;
@@ -456,15 +459,20 @@ static inline __attribute__((always_inline)) void *p4_malloc(size_t n) {
  * bytes; never change the EE allocator's chunk headers or allocation choices. */
 static void forget_content_allocation(void *p)
 {
-    if (heap_observer && p && !pa_owns(p)) {
+    if ((heap_observer || heap_free_hook) && p && !pa_owns(p)) {
+        size_t bytes = 0;
         if (dbg_on()) {
             hdr *h=(hdr *)((uint8_t *)p-HDR);
-            heap_observer(p,h->size);
+            bytes = h->size;
         } else {
             /* Retail free 0043e194 reads chunk size at user-4. The next
              * chunk's prev_size word is usable while this chunk is live. */
             uint32_t size=P4_G32(P4_H2G(p)-4u)&~3u;
-            if (size>=8u) heap_observer(p,size-4u);
+            if (size>=8u) bytes = size-4u;
+        }
+        if (bytes) {
+            if (heap_observer) heap_observer(p,bytes);
+            if (heap_free_hook) heap_free_hook(p,bytes);
         }
     }
 }
@@ -612,7 +620,10 @@ uint8_t *func_005209c0(void *reent, int32_t n) {
 /* _free_r(reent, p). */
 void func_0051fbb0(void *reent, uint8_t *p) {
     if (dbg_on() || pa_owns(p)) p4_free(p);
-    else p4pc_ee_heap_free(P4_H2G(reent), P4_H2G(p));
+    else {
+        forget_content_allocation(p);
+        p4pc_ee_heap_free(P4_H2G(reent), P4_H2G(p));
+    }
 }
 
 #ifdef P3_HEAP_FILL

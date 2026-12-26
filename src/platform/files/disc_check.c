@@ -150,6 +150,32 @@ static int fail(P4DiscReport *r, P4DiscStatus status, const unsigned char *head)
     return -1;
 }
 
+/* "4,594,302,976 bytes" */
+static void exact_size(long long bytes, char *out, size_t cap)
+{
+    char digits[24];
+    const int n = snprintf(digits, sizeof digits, "%lld", bytes);
+    size_t at = 0;
+
+    for (int i = 0; i < n && at + 9 < cap; i++) {
+        if (i != 0 && (n - i) % 3 == 0) out[at++] = ',';
+        out[at++] = digits[i];
+    }
+    snprintf(out + at, cap - at, " bytes");
+}
+
+/* An image's size and the size it is compared with: as a player reads them, or to the byte when the two would read the same
+ * ("4.6 GB; the US disc is 4.6 GB" says nothing and reads like a bad copy). */
+static void two_sizes(long long a, long long b, char *as, char *bs, size_t cap)
+{
+    p4_disc_format_size(a, as, cap);
+    p4_disc_format_size(b, bs, cap);
+    if (strcmp(as, bs) == 0) {
+        exact_size(a, as, cap);
+        exact_size(b, bs, cap);
+    }
+}
+
 /* The note for an image that passes but is not the retail size. */
 static void note_size(P4DiscReport *r)
 {
@@ -158,13 +184,14 @@ static void note_size(P4DiscReport *r)
     if (r->file_size == P4_GAME_DISC_BYTES && r->volume_bytes <= r->file_size) {
         return;
     }
-    p4_disc_format_size(r->file_size, have, sizeof have);
     if (r->volume_bytes > r->file_size) {
-        p4_disc_format_size(r->volume_bytes, whole, sizeof whole);
+        two_sizes(r->file_size, r->volume_bytes, have, whole, sizeof have);
         snprintf(r->warning, sizeof r->warning, "This disc image looks cut short (%s of %s). Orpheus will try to start it, but if the game stops partway, copy the file again.", have, whole);
     } else {
-        p4_disc_format_size(P4_GAME_DISC_BYTES, whole, sizeof whole);
-        snprintf(r->warning, sizeof r->warning, "This disc image is %s; the " P4_GAME_REGION_SHORT " disc is %s. Orpheus will try to start it, but if the game stops partway, copy the file again.", have, whole);
+        two_sizes(r->file_size, P4_GAME_DISC_BYTES, have, whole, sizeof have);
+        snprintf(r->warning, sizeof r->warning,
+                 "This disc image is %s; the " P4_GAME_REGION_SHORT " disc is %s. A translated or modified disc has another size: Orpheus will try to start it. If yours is unchanged and the game stops partway, copy the file again.",
+                 have, whole);
     }
 }
 

@@ -322,6 +322,10 @@ int main(int argc, char **argv)
     CHECK(make_image(IMG, s, (unsigned long long)P4_GAME_DISC_BYTES) == (unsigned long long)P4_GAME_DISC_BYTES);
     expect("the retail size, exactly", IMG, P4_DISC_OK, "", "");
     CHECK(run_check(IMG, &r) == 0 && r.warning[0] == '\0');
+    /* another size that reads the same in GB (a translated disc, Raikaru/Orpheus#7): said to the byte, and not as a bad copy */
+    CHECK(make_image(IMG, s, (unsigned long long)P4_GAME_DISC_BYTES + 2048u) == (unsigned long long)P4_GAME_DISC_BYTES + 2048u);
+    expect("a sector longer than the retail disc", IMG, P4_DISC_OK, "",
+           "This disc image is 4,594,305,024 bytes; the US disc is 4,594,302,976 bytes. A translated or modified disc has another size: Orpheus will try to start it.");
     CHECK(make_image(IMG, s, 3142743584ULL) == 3142743584ULL);
     expect("the reporter's file: 3,142,743,584 bytes", IMG, P4_DISC_INCOMPLETE, "This file is incomplete: 3.1 GB of 4.6 GB. Copy it again.", NULL);
     CHECK(make_image(IMG, s, 3142742016ULL) == 3142742016ULL);
