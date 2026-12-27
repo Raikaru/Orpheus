@@ -15,6 +15,41 @@ The rule that makes a release trustworthy: **the binaries are built from the pub
 - The build inputs are exactly the commits of BUILDING.md (Persona 4 decompilation `3a281400`, Izanagi `5aea509f`). When one moves, the maintainers re-prove that the public input builds the same
   executables as the pinned private one (the sync procedure's "Izanagi pins" step) before the move reaches BUILDING.md.
 
+## 0b. The public build check, on the commit to be released
+
+The release builds are not the public "Build checks": they are configured differently and only report a census difference. **Before anything
+is built for a release, run the whole job** (`.github/workflows/ci.yml`: `.github/actions/build` for `linux-x64` and `windows-x64`) on the
+commit, on a Linux machine with `docker`, from a clean checkout with the submodule. With podman instead, first put this `docker` on `PATH`
+(podman drops `-e NAME` when the variable is empty, docker does not, and `build.sh` needs the empty version):
+
+```sh
+mkdir -p ~/ci-bin && cat > ~/ci-bin/docker <<'EOF'
+#!/bin/bash
+args=() prev=
+for a; do [[ $prev == -e && $a != *=* && -n ${!a+x} ]] && args+=("$a=${!a}") || args+=("$a"); prev=$a; done
+exec podman "${args[@]}"
+EOF
+chmod +x ~/ci-bin/docker; export PATH=$HOME/ci-bin:$PATH
+```
+
+```sh
+git clone --recurse-submodules https://github.com/Raikaru/Orpheus.git check && cd check && git checkout --detach <commit> && git submodule update --init
+docker build -t orpheus-build:local ci
+for t in linux-x64 windows-x64; do
+  TARGET=$t P4PC_BUILD_VERSION= RUNNER_TEMP=$(mktemp -d) GITHUB_STEP_SUMMARY=/dev/null GITHUB_ACTION_PATH=$PWD/.github/actions/build \
+    bash .github/actions/build/run.sh || echo "$t FAILED"
+done
+```
+
+Both must pass. After publishing, wait until the public run of the released commit is green; a push made before it ends cancels it (v0.3.12: a
+documentation push cancelled the run of the release commit, and the next run was red).
+
+**A census difference** (`x64 guards: failed: census`) means the rewriter now applies a rule another number of times in some unit, usually
+because code was added to it. Compare that unit's rewritten source before and after (`unit64.py build ... --generate-only`); if every change
+is meant, renew the three baselines from builds of the commit: `python tools/port64/unit64.py report --dir <build>/gen/obj64l/units
+--census-refresh config/port64l_census.txt --clang clang`, the same for `obj64w` with `config/port64w_census.txt` and llvm-mingw's clang, and
+for the Android build's `obj64a` with `config/port64android_census.txt` and the NDK's clang.
+
 ## 1. Build the four targets from a clean clone
 
 On a Linux machine with the `p4pc-ci` image ([BUILDING.md](../BUILDING.md); `localhost/p4pc-ci` on the maintainers' build hosts, run with `--cpus=2`, nice, `ninja -j2`):
@@ -25,9 +60,9 @@ git -C orpheus submodule update --init       # the decomp: the commit the gitlin
 # p4pin and izroot exactly as BUILDING.md says ("The RenderWare inputs")
 export P4PC_BUILD_VERSION=v0.1.0              # the release's name, at configure time
 cmake -S orpheus -B build-lx -G Ninja -DCMAKE_C_COMPILER=clang -DP3_MODAPI=OFF -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-lx -j2 p3pc
-cmake -S orpheus -B build-l64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON -DP3_UB_GUARD=fail -DP3_MODAPI=OFF -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-l64 -j2 p3pc
+cmake -S orpheus -B build-l64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON -DP3_UB_GUARD=fail -DP3_CENSUS_CHECK=fail -DP3_MODAPI=OFF -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-l64 -j2 p3pc
 bash orpheus/tools/p3/release/linux_libs.sh $PWD/linuxdeps      # what the two Linux zips carry: SDL3 3.4.22 and the LGPL FFmpeg 7.1.6, built inside Ubuntu 22.04, and orpheus-mods (podman, network; not inside the build container)
-cmake -S orpheus -B build-w64 ... toolchain-win64.cmake ... -DP3_MODAPI=OFF && ninja -C build-w64 -j2 p3pc
+cmake -S orpheus -B build-w64 ... toolchain-win64.cmake ... -DP3_CENSUS_CHECK=fail -DP3_MODAPI=OFF && ninja -C build-w64 -j2 p3pc
 cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... -DP3_MODAPI=OFF && ninja -C build-w32 -j2 p3pc
 # the orpheus-mods program: linux_libs.sh made the Linux one (linuxdeps/tools); on a Windows PC, in a venv with pyinstaller==6.22.3, freeze.py tools-w64 --check
 ```
@@ -89,7 +124,7 @@ The fifth package of a release, built in the `p4pc-android` image (SDK 34, NDK 2
 
 1. **Build** the unsigned release APK with the release's name and a version code that grows with every release (Android refuses to update to a lower one): `ORPHEUS_VERSION_NAME=v0.2.0 ORPHEUS_VERSION_CODE=2 APK_VARIANT=release sh tools/p3/android_apk.sh ...`
    after the native build (BUILDING.md). It leaves `orpheus-release.apk` (R8-shrunk, zip-aligned, 16 KiB page aligned), the unstripped `libmain-arm64-v8a.so`, `symbols-arm64-v8a.tar.gz` and R8's `mapping-arm64-v8a.txt`.
-   Keep the last three with the release (an `llvm-addr2line` of a crash log needs the exact library); **do not publish them**. Record the NDK, the SDK and the image id like the other targets.
+   Keep the last three with the release (an `llvm-addr2line` of a crash log needs the exact library); **do not publish them**. Record the NDK, the SDK and the image id like the other targets. The build's log must show no census difference (`config/port64android_census.txt`; the public check does not build Android).
 2. **Sign** on the PC that holds the key, never on a build host: `python tools/p3/android_sign.py orpheus-release.apk --out Orpheus-v0.2.0-android-arm64.apk` (apksigner v2 and v3 schemes, then `apksigner verify`, which also checks
    the native libraries' alignment). The key is `~/.orpheus-android/orpheus-release.jks` with its password file beside it (`android_sign.py --create-key` made them: alias `orpheus`, RSA 4096, 100 years); `ORPHEUS_ANDROID_KEYSTORE`,
    `ORPHEUS_ANDROID_KEYPASS_FILE` and `ORPHEUS_APKSIGNER` (the image's `apksigner.jar`, copied out with `podman cp`) name the inputs. **Back the key and its password up outside the PC**: a release signed with another key cannot update
