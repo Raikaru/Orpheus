@@ -3,7 +3,7 @@
 # docs/RELEASING.md says where this fits. Run it where the build products are (the build container: it needs python3, and llvm-strip / llvm-objdump
 # for Windows, strip / readelf for Linux); it writes nothing into the repository.
 #
-#   tools/p3/release/package.sh --target windows-x64|windows-i386|linux-i386|linux-x64 --version v0.1.0 --exe BUILD/p3pc[.exe] --out DIR
+#   tools/p3/release/package.sh --target windows-x64|linux-i386|linux-x64 --version v0.1.0 --exe BUILD/p3pc[.exe] --out DIR
 #                               [--dlls /opt/p4win64/bin] [--libs PREFIX/lib] [--tools DIR] [--llvm-mingw /opt/llvm-mingw] [--symbols DIR] [--commit SHA]
 #
 # Linux (both targets): --libs and --tools come from `tools/p3/release/linux_libs.sh OUT` (built against an old glibc): --libs OUT/<x86_64|i386>/prefix/lib,
@@ -35,7 +35,8 @@ while [ $# -gt 0 ]; do
     *) echo "package.sh: unknown argument $1" >&2; exit 2 ;;
   esac
 done
-case $target in windows-x64|windows-i386|linux-i386|linux-x64) ;; *) echo "package.sh: --target windows-x64|windows-i386|linux-i386|linux-x64" >&2; exit 2 ;; esac
+# (no windows-i386: there is no 32-bit Windows package, Windows needs to be 64-bit; the i386 Windows build stays as a check of the code)
+case $target in windows-x64|linux-i386|linux-x64) ;; *) echo "package.sh: --target windows-x64|linux-i386|linux-x64" >&2; exit 2 ;; esac
 case $version in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "package.sh: --version vX.Y.Z" >&2; exit 2 ;; esac
 [ -f "$exe" ] || { echo "package.sh: no executable $exe" >&2; exit 2; }
 [ -n "$out" ] || { echo "package.sh: --out DIR" >&2; exit 2; }
@@ -194,7 +195,6 @@ cp "$repo/third_party/miniz/LICENSE" "$stage/third_party/miniz/LICENSE"
   printf 'built from https://github.com/Raikaru/Orpheus commit %s\n' "$commit"
   case $target in
     windows-x64) echo 'compiler: llvm-mingw x86_64-w64-mingw32 (UCRT), clang 23.1.3' ;;
-    windows-i386) echo 'compiler: llvm-mingw i686-w64-mingw32 (UCRT), clang 23.1.3' ;;
     linux-i386) echo "compiler: clang 19.1.7 (Debian 13 trixie), i386; SDL3 3.4.22 and FFmpeg 7.1.6 (LGPL, built on Ubuntu 22.04) shipped beside p3pc-i386; needs a 32-bit glibc $glibc or newer" ;;
     linux-x64) echo "compiler: clang 19.1.7 (Debian 13 trixie), x86-64, position independent; SDL3 3.4.22 and FFmpeg 7.1.6 (LGPL, built on Ubuntu 22.04) shipped beside p3pc; needs glibc $glibc or newer" ;;
   esac

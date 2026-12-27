@@ -3,6 +3,7 @@
 [Platform index](../platform.md) · [64-bit default and Windows x64](../port64.md)
 
 This page covers the **i386 reference build** (`p4pc.exe`), not the x64 player package.
+The i386 build is a check of the code and is not published: for players, Windows needs to be 64-bit.
 The shared host API is `include/p4pc/os.h`, implemented by `os_posix.c` and `os_win32.c`.
 Port code/tests use that seam rather than direct platform calls.
 

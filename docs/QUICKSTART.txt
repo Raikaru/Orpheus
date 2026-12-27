@@ -11,7 +11,7 @@ Not affiliated with or endorsed by Atlus or SEGA.
   (Windows: ImgBurn, "Create image file from disc"; Linux: dd if=/dev/sr0 of=persona3fes.iso bs=2048). Other regions, the original Persona 3 and
   the PS2 Classics releases are not supported. Details: docs/bring_your_own_iso.md in the project.
 * Windows 10 or 11 with a graphics driver that has OpenGL ES 3.0 or OpenGL 3.3 (any current NVIDIA, AMD or Intel driver); about 200 MB of memory.
-  p3pc.exe in the windows-x64 package is a 64-bit program, in the windows-i386 package a 32-bit one (it also runs on 64-bit Windows).
+  Windows needs to be 64-bit.
 * Linux, 64-bit (the linux-x64 package: the main Linux download): glibc 2.35 or newer (Ubuntu 22.04, Linux Mint 21, Debian 12, Fedora 36, Arch, SteamOS 3.5, and
   everything later), an X11 or Wayland desktop and a graphics driver with OpenGL ES 3.0 or OpenGL 3.3 (Mesa for AMD and Intel, the NVIDIA driver). It needs NO 32-bit
   libraries. SDL3 and FFmpeg come in the package (the .so files beside p3pc: keep them in that folder; to use your distribution's SDL3 3.2 or newer instead, delete

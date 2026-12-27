@@ -23,8 +23,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 
 | File | For |
 |---|---|
-| `Orpheus-<version>-windows-x64.zip` | Windows 10 or 11, 64-bit: the main target, use this one |
-| `Orpheus-<version>-windows-i386.zip` | 32-bit Windows (also runs on 64-bit Windows) |
+| `Orpheus-<version>-windows-x64.zip` | Windows 10 or 11. Windows needs to be 64-bit. |
 | `Orpheus-<version>-linux-x64.zip` | 64-bit Linux (Debian 13, Ubuntu 24.04, Fedora, Arch, SteamOS ...): the main Linux download; it needs no 32-bit libraries and carries its own SDL3 and FFmpeg (the zip's `QUICKSTART.txt` lists what the system has to provide) |
 | `Orpheus-<version>-linux-i386.zip` | the 32-bit Linux build, only for a system that still has the 32-bit libraries (the zip's `QUICKSTART.txt` lists them) |
 | `Orpheus-<version>-android-arm64.apk` | an Android 7.0 or newer phone with a 64-bit ARM processor (see "Android" below) |
@@ -75,7 +74,7 @@ What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3
 - **An in-game settings menu** (v0.3.0): the PC options are extra rows of the game's own System > Config and of the title's CONFIG, with the game's frame, cursor and fonts (read from your disc), opened with Esc, F1 or Select + Start.
   The default game is unchanged: the proof matrix (95 routes on Linux, Windows i386 and Windows x64) ends identically with the menu in the build.
 - **Mods** (v0.3.5): Persona 3 FES mods built by Aemulus Package Manager, the mods you manage in Reloaded-II and HD texture packs made for PCSX2 (P3HD), whole game files only,
-  all through one gate with a safe mode; nothing is read unless you select it ([docs/MODS.md](docs/MODS.md), [Your first mod](docs/FIRST-MOD.md)). The Windows packages include `pcsx2-orpheus.exe` for Aemulus's PCSX2.exe Path (v0.3.6), and `p3pc --texture-dump` now saves interface pictures (menus and the party panel) too.
+  all through one gate with a safe mode; nothing is read unless you select it ([docs/MODS.md](docs/MODS.md), [Your first mod](docs/FIRST-MOD.md)). The Windows package includes `pcsx2-orpheus.exe` for Aemulus's PCSX2.exe Path (v0.3.6), and `p3pc --texture-dump` now saves interface pictures (menus and the party panel) too.
 - **An experimental 16:9 widescreen** (v0.3.0, off by default, below): the game laid out for a 16:9 picture the way the community PCSX2 widescreen patch does it, compared with the patched PCSX2 in a dozen scenes.
 
 Known gaps, stated plainly:
@@ -89,7 +88,7 @@ Known gaps, stated plainly:
   output and the higher resolutions were not compared systematically ([docs/platform/performance.md](docs/platform/performance.md)). **Widescreen** was compared with the patched PCSX2 in the field, the camp, the Velvet Room, the title and the opening movie only
   (see "Experimental: 16:9 widescreen").
 - **Frame rate.** The game runs at its native 30 frames per second. The **60 Hz field mode is experimental and off by default**, and it covers the free roam only: menus, events and battles stay at 30 (see "Experimental: 60 Hz in the field").
-- **Platforms.** Linux (x86-64 and i386 builds), Windows (i386 and x64) and Android (arm64-v8a, one phone). There is no macOS, iOS, 32-bit ARM or Android x86 build. The Linux x86-64 build has been run on Debian 13 containers (X11 and headless) and not on a desktop with a GPU, a Steam Deck or the other distributions.
+- **Platforms.** Linux (x86-64 and i386 builds), Windows (64-bit) and Android (arm64-v8a, one phone). There is no macOS, iOS, 32-bit ARM or Android x86 build. The Linux x86-64 build has been run on Debian 13 containers (X11 and headless) and not on a desktop with a GPU, a Steam Deck or the other distributions.
 - Most testing was done in "turbo" mode (the game's own frame limiter off) and headless; real-time play on desktop GPUs has had little testing.
 - **Windows and GPUs:** a Windows kernel bug (`dxgkrnl`) leaks memory when a process dies with its GL context alive; see
   [docs/p3/LOCAL-RUN.md](docs/p3/LOCAL-RUN.md) before running the game unattended or in loops.
@@ -119,7 +118,7 @@ on the Tartarus floor select, the Shuffle Time panels and the Dark Hour clock, s
 
 - Your own disc image of **Persona 3 FES (USA), `SLUS-21621`**, as a plain 2048-byte-sector `.iso` (4,594,302,976 bytes), made from your own disc. Other regions
   and the PS2 Classics releases are not supported. The loader checks that `SLUS_216.21` is in the image's root.
-- **Windows:** Windows 10 or 11 and a graphics driver with OpenGL ES 3.0 or OpenGL 3.3 (any current NVIDIA, AMD or Intel driver). About 200 MB of memory.
+- **Windows:** 64-bit Windows 10 or 11 and a graphics driver with OpenGL ES 3.0 or OpenGL 3.3 (any current NVIDIA, AMD or Intel driver). About 200 MB of memory.
 - **Linux (the `linux-x64` package):** a 64-bit distribution with glibc 2.38 or newer, an X11 or Wayland desktop and a graphics driver with OpenGL ES 3.0 or OpenGL 3.3 (Mesa or NVIDIA's); no 32-bit libraries. SDL3 and FFmpeg are in the package; what the system provides is listed per distribution (Debian, Ubuntu, Fedora, Arch, SteamOS) in [docs/QUICKSTART.txt](docs/QUICKSTART.txt).
   The `linux-i386` package needs a 32-bit userland instead: the 32-bit SDL3, FFmpeg and Mesa libraries (QUICKSTART.txt names the Debian packages).
 - **Android:** Android 7.0 (API 24) or newer on a 64-bit ARM phone with OpenGL ES 3.0; about 5 GB free somewhere the file picker reaches for the disc image (it is read in place).

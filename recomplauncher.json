@@ -291,6 +291,7 @@
     }
   ],
   "system": {
+    "notes": "Windows needs to be 64-bit.",
     "windows": {
       "version": "10",
       "graphics": {

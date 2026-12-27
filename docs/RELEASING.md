@@ -1,7 +1,9 @@
 # Releasing Orpheus
 
-How a release is cut, written from the first thirteen (v0.1.0, v0.2.0, v0.2.1, v0.3.0, v0.3.1, v0.3.2, v0.3.3, v0.3.4, v0.3.5, v0.3.6, v0.3.7, v0.3.8 and v0.3.9). A release is four zip packages (Windows x64, Windows i386, **Linux x64**, the main Linux download, and Linux i386 for systems that still have the 32-bit libraries), from v0.2.0 an Android APK (arm64-v8a, step 2b),
+How a release is cut, written from the first thirteen (v0.1.0, v0.2.0, v0.2.1, v0.3.0, v0.3.1, v0.3.2, v0.3.3, v0.3.4, v0.3.5, v0.3.6, v0.3.7, v0.3.8 and v0.3.9). A release is three zip packages (Windows x64, **Linux x64**, the main Linux download, and Linux i386 for systems that still have the 32-bit libraries), from v0.2.0 an Android APK (arm64-v8a, step 2b),
 `SHA256SUMS.txt` and release notes, attached to a GitHub release of [Raikaru/Orpheus](https://github.com/Raikaru/Orpheus/releases). Players download it ([README](../README.md#download-and-play)); they never build.
+**There is no 32-bit Windows package:** Windows needs to be 64-bit. The `windows-i386` zips were taken out of v0.3.11 and v0.3.12 and no more
+are made. The 32-bit Windows build stays as a check of the code; it is not packaged or published.
 v0.1.0 and v0.2.0 were marked **pre-release**; from v0.2.1 a release is a full GitHub release, so that launchers such as RecompLauncher can install it and the update check offers it, and the README, QUICKSTART and the notes say plainly that the port is still early and incomplete.
 
 The rule that makes a release trustworthy: **the binaries are built from the public tree** (a clean clone of the commit that gets the tag, the two public inputs of
@@ -50,7 +52,7 @@ is meant, renew the three baselines from builds of the commit: `python tools/por
 --census-refresh config/port64l_census.txt --clang clang`, the same for `obj64w` with `config/port64w_census.txt` and llvm-mingw's clang, and
 for the Android build's `obj64a` with `config/port64android_census.txt` and the NDK's clang.
 
-## 1. Build the four targets from a clean clone
+## 1. Build from a clean clone
 
 On a Linux machine with the `p4pc-ci` image ([BUILDING.md](../BUILDING.md); `localhost/p4pc-ci` on the maintainers' build hosts, run with `--cpus=2`, nice, `ninja -j2`):
 
@@ -63,7 +65,7 @@ cmake -S orpheus -B build-lx -G Ninja -DCMAKE_C_COMPILER=clang -DP3_MODAPI=OFF -
 cmake -S orpheus -B build-l64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON -DP3_UB_GUARD=fail -DP3_CENSUS_CHECK=fail -DP3_MODAPI=OFF -DP3_P4RW_DECOMP=$PWD/p4pin -DP3_P4RW_IZANAGI=$PWD/izroot && ninja -C build-l64 -j2 p3pc
 bash orpheus/tools/p3/release/linux_libs.sh $PWD/linuxdeps      # what the two Linux zips carry: SDL3 3.4.22 and the LGPL FFmpeg 7.1.6, built inside Ubuntu 22.04, and orpheus-mods (podman, network; not inside the build container)
 cmake -S orpheus -B build-w64 ... toolchain-win64.cmake ... -DP3_CENSUS_CHECK=fail -DP3_MODAPI=OFF && ninja -C build-w64 -j2 p3pc
-cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... -DP3_MODAPI=OFF && ninja -C build-w32 -j2 p3pc
+cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... -DP3_MODAPI=OFF && ninja -C build-w32 -j2 p3pc      # a check only (it must build): not packaged, not published
 # the orpheus-mods program: linux_libs.sh made the Linux one (linuxdeps/tools); on a Windows PC, in a venv with pyinstaller==6.22.3, freeze.py tools-w64 --check
 ```
 
@@ -72,8 +74,8 @@ cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... -DP3_MODAPI=OFF && n
 notes' "Built from" paragraph and `VERSION.txt` carries the Orpheus commit. Build on a host nothing else is using (one build at a time); a cold build is 10 to 15 minutes (Linux i386), 10 (win32),
 25 (win64) and 30 to 40 (Linux x64: the same rewrite and compile of the whole mirror as win64) at `-j2`.
 
-The Windows executables can equally be built natively on a Windows PC (Git Bash, llvm-mingw 20261006: [docs/p3/WINDOWS.md](p3/WINDOWS.md); the maintainers' `tools/p3/local/lbuild.sh` is that build with a compiler cache);
-the v0.1.0 Windows packages were. Either way the inputs, the commits and `P4PC_BUILD_ID` / `P4PC_BUILD_VERSION` are the same, and **the build id must be the release's: a build directory that was configured for an
+The x64 Windows executable can equally be built natively on a Windows PC (Git Bash, llvm-mingw 20261006: [docs/p3/WINDOWS.md](p3/WINDOWS.md); the maintainers' `tools/p3/local/lbuild.sh` is that build with a compiler cache);
+the v0.1.0 Windows packages were. (Build the 32-bit one on a Linux host only.) Either way the inputs, the commits and `P4PC_BUILD_ID` / `P4PC_BUILD_VERSION` are the same, and **the build id must be the release's: a build directory that was configured for an
 earlier commit keeps its old id until CMake is re-run** (check `p3pc --version` on the result: it prints the release and the first 12 hex of the commit).
 
 **A clean build** (v0.2.0; v0.1.0's builds were incremental) is a fresh clone of the public repository and of the two inputs (`git archive` of the pins into directories), a **fresh build directory per target, and no compiler cache**
@@ -86,8 +88,8 @@ pre-push guard, whose hosts have no `.git` either) with the public inputs, and c
 comment changes the file but not the code: compare after `llvm-objcopy --strip-debug --remove-section .note.gnu.build-id` (the loaded sections `.text .rodata .data` are identical before it too). The Windows executables carry no such debug info and compare whole.
 v0.2.0: the Linux executable of the public inputs and the guard's are byte-identical after that. The Linux x64 executable is a Linux build too (its debug info names the source files by MD5, and the host's compiler cache decides which spelling of a file with the same preprocessed text it carries): compare it stripped the same way.
 
-The Windows packages take the four DLLs (`SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll`) from the prefix that `ci/win32/build_deps.sh` made (SDL3 3.4.22, FFmpeg 7.1.6 with the LGPL-only
-configuration and `ci/ffmpeg-7.1-hca-window-alignment.patch`): `/opt/p4win32` and `/opt/p4win64` in the image, `tools/p3/win/setup.sh`'s `p4win32` / `p4win64` on a Windows PC. Record their sha256 in the notes.
+The Windows package takes the four DLLs (`SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll`) from the prefix that `ci/win32/build_deps.sh` made (SDL3 3.4.22, FFmpeg 7.1.6 with the LGPL-only
+configuration and `ci/ffmpeg-7.1-hca-window-alignment.patch`): `/opt/p4win64` in the image, `tools/p3/win/setup.sh`'s `p4win64` on a Windows PC. Record their sha256 in the notes.
 The Linux x64 package takes `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8` from the `lib/` of the prefix that `sh ci/win32/build_deps.sh <prefix> /usr x86_64-linux-gnu` made in the image (the same SDL3 and FFmpeg sources, checksums, options and patch as the DLLs; built by the image's clang): record their sha256 too.
 `p3pc` is a position independent executable with the RUNPATH `$ORIGIN`, so the libraries beside it are the ones it loads, and **the executable the proof matrix tested (target `l64`, built against the system's libraries by soname) is the one that ships**: the package's libraries have the same sonames.
 
@@ -97,7 +99,6 @@ The Linux x64 package takes `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libsw
 
 ```sh
 package.sh --target windows-x64  --version v0.1.0 --exe build-w64/p3pc.exe --dlls /opt/p4win64/bin --tools tools-w64 --out dist --symbols dist/symbols
-package.sh --target windows-i386 --version v0.1.0 --exe build-w32/p3pc.exe --dlls /opt/p4win32/bin --out dist --symbols dist/symbols
 package.sh --target linux-x64    --version v0.1.0 --exe build-l64/p3pc --libs linuxdeps/x86_64/prefix/lib --tools linuxdeps/tools --out dist --symbols dist/symbols
 package.sh --target linux-i386   --version v0.1.0 --exe build-lx/p3pc  --libs linuxdeps/i386/prefix/lib                      --out dist --symbols dist/symbols
 ( cd dist && sha256sum Orpheus-v0.1.0-*.zip > SHA256SUMS.txt )
@@ -107,7 +108,7 @@ Each zip is one folder `Orpheus-<version>-<target>/`: the executable (debug info
 log; not published), the DLLs (Windows) or `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8` (both Linux zips; in linux-i386 the program is `p3pc-i386` and
 `p3pc` is a short script that starts it, or says which download to take on a system without 32-bit libraries), `QUICKSTART.txt`, `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `LICENSES/`, `third_party/licenses/`, `third_party/miniz/LICENSE`, `VERSION.txt`, `recomplauncher.json` (from the repository root: RecompLauncher reads it next to
 the program, and only the copy in the release reaches players) and
-`source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The Windows zips also hold `pcsx2-orpheus.exe`, the launcher a mod
+`source/` (the FFmpeg recipe and patch: the LGPL's replace-the-library condition). The Windows zip also holds `pcsx2-orpheus.exe`, the launcher a mod
 manager is pointed at instead of `p3pc.exe` (Aemulus Package Manager's picker only takes a name containing "pcsx2", and a file named exactly `pcsx2.exe`
 loses the disc image from its command line: [MODS.md](MODS.md) "One-time setup"); it is a dependency of the `p3pc` target (`cmake/p3/900-link.cmake`,
 `src/platform/win32/pcsx2_orpheus.c`), stripped like the game, and `package.sh` refuses a package whose launcher is missing or imports a DLL it does not
@@ -119,7 +120,7 @@ symbol version of the program and the four libraries and writes it into the pack
 
 ## 2b. The Android package
 
-The fifth package of a release, built in the `p4pc-android` image (SDK 34, NDK 27.2.12479018, Gradle 8.7; [BUILDING.md](../BUILDING.md) "Android (arm64-v8a)") from the same clean clone and the same two inputs. Its steps, from the maintainers' notes
+The fourth package of a release, built in the `p4pc-android` image (SDK 34, NDK 27.2.12479018, Gradle 8.7; [BUILDING.md](../BUILDING.md) "Android (arm64-v8a)") from the same clean clone and the same two inputs. Its steps, from the maintainers' notes
 ([docs/platform/android.md](platform/android.md) "Releasing"):
 
 1. **Build** the unsigned release APK with the release's name and a version code that grows with every release (Android refuses to update to a lower one): `ORPHEUS_VERSION_NAME=v0.2.0 ORPHEUS_VERSION_CODE=2 APK_VARIANT=release sh tools/p3/android_apk.sh ...`
@@ -137,14 +138,15 @@ The fifth package of a release, built in the `p4pc-android` image (SDK 34, NDK 2
 
 ## 3. Test the packages as a player would
 
-**First of all, scan both Windows zips with Microsoft Defender** on a Windows PC (it only reports; nothing is unpacked or removed):
+**First of all, scan the Windows zip with Microsoft Defender** on a Windows PC (it only reports; nothing is unpacked or removed), before
+publishing and once more a day after:
 
 ```bat
 "C:\Program Files\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <full path of the zip> -DisableRemediation
 ```
 
-Both must say "found no threats". Defender's `!ml` names (`Wacatac.B!ml`) are guesses of a model, and a new build can draw one: the 32-bit zips of v0.3.6 to v0.3.11 did, on `pcsx2-orpheus.exe`, while it carried
-no version information and no manifest. A flagged zip is not published until a second build of the same commit gave the same bytes and we know what it hangs on; report it to Microsoft at
+It must say "found no threats". Defender's `!ml` names (`Wacatac.B!ml`) are guesses of a model, and a new build, or newer signatures, can draw
+one: the 32-bit Windows zips of v0.3.6 to v0.3.12 did, and that package is no longer made. A flagged zip is not published until a second build of the same commit gave the same bytes and we know what it hangs on; report it to Microsoft at
 <https://www.microsoft.com/wdsi/filesubmission> ("Software developer", "Incorrectly detected"). Never change a program only so that a scanner misses it.
 
 **First, the two Linux zips in bare containers** (no disc image; about 5 minutes and 3 GB of images):
@@ -162,11 +164,11 @@ On a machine or container without the build setup: unzip each package into an em
   variable, is to be run: settings file, log files). **Linux x64:** `tools/p3/release/test_linux64.sh <zip> <your disc image>` does all of this (podman, network for the image builds, about 18 minutes for six distributions; it prints one `OK` / `FAILED` line each); by hand: unzip with a tool that keeps the file modes (`unzip`: `p3pc` and the libraries are 0755), and run the zip in a clean container of every
   distribution the QUICKSTART lists packages for, with only those packages and no 32-bit anything: Debian 13 (`debian:trixie-slim`), Ubuntu 24.04, Fedora (`fedora:latest`), Arch (`archlinux:latest`); `SDL_VIDEODRIVER=offscreen` for the headless smoke routes and Xvfb (`xvfb-run`) for the
   X11 path of the player. Each must give the proof matrix's numbers (`newgame-4-18-exit.route`: 74 steps, exit 0 at flip 53,529, 0 `TRAP` lines, audio `5992b75e644e...`), also with `libSDL3.so.0` deleted from the folder where the distribution has SDL3 (Arch's 3.4 was tried). A missing X11 library (libxi6) makes SDL3 3.2.10 crash on X11
-  at its start (the first Debian test image had none): the package list in QUICKSTART.txt is the tested one. **Windows x64 and i386:** natively on a Windows PC, unzipped into an empty folder, through `tools/p3/local/lrun.sh --bin <unzipped p3pc.exe>` (hidden window, silent,
-  soft stop, one game at a time: [docs/p3/LOCAL-RUN.md](p3/LOCAL-RUN.md)); Wine 10 on a Linux host ([docs/p3/REMOTE.md](p3/REMOTE.md) "Windows exes under Wine") is the fallback. The only files are the zip's.
+  at its start (the first Debian test image had none): the package list in QUICKSTART.txt is the tested one. **Windows x64:** natively on a Windows PC, unzipped into an empty folder, through `tools/p3/local/lrun.sh --bin <unzipped p3pc.exe>` (hidden window, silent,
+  soft stop, one game at a time: [docs/p3/LOCAL-RUN.md](p3/LOCAL-RUN.md)); Wine 10 on a Linux host ([docs/p3/REMOTE.md](p3/REMOTE.md) "Windows exes under Wine") is the fallback. The only files are the zip's. (The 32-bit Windows build has no package: it is tested on Linux hosts under Wine only.)
 - Headless smoke routes from the unzipped files, `P4PC_TURBO=2 P4PC_INPUT_STATE_LOG=1 P4PC_INPUT_SCRIPT=<flattened route> P4PC_AUDIO_HASH=<file>` with the disc image: `newgame-4-18-exit.route` (New Game
   to the lounge on 4/18 with the first battle: **74 steps, 53,529 flips, 0 `TRAP` lines, exit 0, audio PCM sha256 `5992b75e644e...`**) and `tartarus-4-22-visit-exit.route` from the fixture
-  `tartarus-entrance-4-22` (28 steps, 5,410 flips, audio `361ec6c979cf...`). They must be the same on all three targets, and equal to the proof matrix's numbers
+  `tartarus-entrance-4-22` (28 steps, 5,410 flips, audio `361ec6c979cf...`). They must be the same on every package, and equal to the proof matrix's numbers
   ([docs/p3/REMOTE.md](p3/REMOTE.md)). A change of game behaviour moves these numbers: then they are updated here, from the matrix, in the commit that moved them.
 - The command line of the Windows executable (`--version`, `--help`, `--import-save` with `P4PC_SAVE_DIR` pointing at a scratch folder). Since v0.2.0 its text goes to the terminal that started it (the executable joins the parent's console
   with `AttachConsole` unless stdout / stderr are redirected; started from Explorer it stays silent), and into a file with `> out.txt 2>&1` as before: test both.
@@ -200,7 +202,7 @@ paragraph (commits, image, compiler). Keep the file in the maintainers' work are
 ```sh
 gh release create v0.2.1 --repo Raikaru/Orpheus --draft --target <the public main commit that was built> \
    --title "Orpheus v0.2.1" --notes-file notes.md \
-   dist/Orpheus-v0.2.1-windows-x64.zip dist/Orpheus-v0.2.1-windows-i386.zip dist/Orpheus-v0.2.1-linux-x64.zip dist/Orpheus-v0.2.1-linux-i386.zip dist/Orpheus-v0.2.1-android-arm64.apk dist/SHA256SUMS.txt
+   dist/Orpheus-v0.2.1-windows-x64.zip dist/Orpheus-v0.2.1-linux-x64.zip dist/Orpheus-v0.2.1-linux-i386.zip dist/Orpheus-v0.2.1-android-arm64.apk dist/SHA256SUMS.txt
 ```
 
 (v0.1.0 and v0.2.0 were created with `--prerelease` and a title ending in "(pre-release)".)
@@ -222,6 +224,8 @@ pattern beats the launcher's own reading of the file names. Keep the five asset 
 python3 tools/p3/release/check_catalog.py --tag vX.Y.Z --sums dist/SHA256SUMS.txt
 ```
 
+**A day after publishing**, scan the Windows zip once more with the newest signatures (section 3): a file that passed can be flagged later.
+
 Windows must get `-windows-x64.zip`, Linux `-linux-x64.zip`, Android `-android-arm64.apk`. Exit 3 means the store has not read the new release yet: run it again a few hours later, until it says `all OK`.
 Exit 1 means players get a wrong file: fix the listing at once (v0.3.9's listing gave every 64-bit Linux player the 32-bit zip, issue #11).
 
@@ -241,6 +245,6 @@ Feasible, and cheap, but not added: a workflow can only be shown to pass by runn
   `--help` (under Wine for Windows); the smoke routes and the windowed check of section 3 stay with the maintainers, who run them on the draft's files before publishing.
 - **Identity.** An executable built there is not byte-identical to one built on the maintainers' hosts unless the image is the same (a rebuilt image gets newer Debian packages); the game state is the same
   (the proof matrix, docs/p3/REMOTE.md), but the published packages must be the tested ones, so the packages of one run are tested and published as they are.
-- **Shape of a workflow to add:** `release.yml`, `workflow_dispatch` with the version and the commit as inputs; job `image` (build or pull the image for the hash of `ci/`); jobs `lx`, `w64`, `w32` that clone the two
-  inputs, build as in section 1 and run `package.sh`; job `draft` that downloads the three zips, writes `SHA256SUMS.txt` and runs `gh release create --draft --target $commit` (add `--prerelease` for a pre-release). Needs
+- **Shape of a workflow to add:** `release.yml`, `workflow_dispatch` with the version and the commit as inputs; job `image` (build or pull the image for the hash of `ci/`); jobs `lx`, `l64`, `w64` that clone the two
+  inputs, build as in section 1 and run `package.sh`; job `draft` that downloads the zips, writes `SHA256SUMS.txt` and runs `gh release create --draft --target $commit` (add `--prerelease` for a pre-release). Needs
   `permissions: contents: write` for that job and Actions enabled for the repository. Try it on a branch first; it counts as shipped when a run passes, and then the maintainers test its draft as in section 3.
