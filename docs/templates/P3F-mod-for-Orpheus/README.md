@@ -29,7 +29,8 @@ Rules (from [MODS.md](../../MODS.md) "For mod authors"):
 - **Whole files only.** Orpheus reads the files of a mod as they are: it does not merge archive members (a folder named like
   `DATA/CAMP/PTYPNL/` next to the disc's `PTYPNL.PAK`), apply `.tbp` table patches or compile `.flow`/`.msg`. Ship the built archive
   (Aemulus's Build output) instead; Aemulus copies a whole file as it is, so the package still works there.
-- **No `.pnach` code patches.** Orpheus cannot apply PCSX2 cheats; if part of your mod needs one, say which part is missing on Orpheus.
+- **No `.pnach` code patches.** Orpheus isn't an emulator and cannot apply PCSX2 cheats. If your mod relies on one, it does not work on
+  Orpheus. If the patch only adds an extra, say which extra is missing.
 - **Only files you made or changed.** The game files are Atlus's: do not include files you did not change.
 - Turn on Reloaded-II's update support (GameBanana or GitHub) if you want players to get updates.
 

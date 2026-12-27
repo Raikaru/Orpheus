@@ -6,8 +6,10 @@ Nothing in Aemulus has to be changed or patched.
 
 Mods change game files (text, tables, models, textures, scripts, music). Orpheus loads those: **whole files at their disc paths**, as
 Aemulus's **Build** leaves them in its output folder (a downloaded package is often *not* that yet: see [what does not work](#what-does-not-work)).
-HD texture packs made for PCSX2 (such as P3HD) work too, as one texture pack folder: see [HD texture packs](p3/TEXTURE-REPLACE.md). Mods that
-also need PCSX2 code patches (`.pnach` cheats) only partly work. To make a mod yourself, start with [Your first mod](FIRST-MOD.md).
+HD texture packs made for PCSX2 (such as P3HD) work too, as one texture pack folder: see [HD texture packs](p3/TEXTURE-REPLACE.md).
+**Mods that rely on a `.pnach` file (PCSX2 cheat patches) don't work**: the feature itself is missing, even though other files of the
+mod load. Orpheus isn't an emulator. To use such a mod, play in PCSX2 ([what you can use instead](#what-you-can-use-instead)).
+To make a mod yourself, start with [Your first mod](FIRST-MOD.md).
 
 ## One switch for all mods
 
@@ -132,20 +134,37 @@ explanation). Attach them to a bug report.
 
   The game says the same: p3pc --orpheus-mods check --mods FOLDER (with the disc it plays). Nothing was started.
   ```
-- **Code patches (`.pnach`)**: PCSX2 cheats that change the game's program. Orpheus cannot apply them. A mod that ships a `cheats` folder
-  loads its files, but the part done by the patch is missing (Direct Commands, Quick Travel+, mod menus that need a patch).
-  When you launch from Aemulus, Orpheus tells you once which of your enabled packages need PCSX2.
+- **Code patches (`.pnach`)**: PCSX2 cheats that change the PS2 program inside the emulator. Orpheus isn't an emulator (it is a native
+  version of the game), so there is nothing such a patch could change, and no way to load one. **A mod that relies on a `.pnach` doesn't
+  work** (Direct Commands, Quick Travel+, mod menus that need a patch): its other files still load, but they don't give you the feature.
+  If a patch only adds an extra to a mod, the rest of the mod works and the extra is missing (as with the title screen mods below).
+  When you launch from Aemulus, Orpheus tells you once which of your enabled packages have a `.pnach` or a PCSX2 texture folder.
 - **Title screen mods at 16:9** (P3P Main Menu and the like): with `[video] aspect = 16:9` Orpheus draws the title screen as the PCSX2
   widescreen patch does. Such a mod brings art made for the game's own title screen (its `.pnach` undoes the widescreen patch there), so
   when a mod replaces `DATA/OPED/OP_TITLE.BIN`, Orpheus leaves the title screen as the game draws it. `[video] widescreen_title = on`
-  keeps the widescreen patch's title screen anyway (for a mod that only recolours the original art), `off` never uses it. The rest of the
-  mod's `.pnach` (moved logos, moon, menu position) is still not applied.
+  keeps the widescreen patch's title screen anyway (for a mod that only recolours the original art), `off` never uses it. You get the mod's
+  new art, but not what its `.pnach` does (moved logos, moon and menu position).
 - **PCSX2 texture packs inside a mod** (an Aemulus package's `texture_override` folder): Aemulus copies them to PCSX2, not to its output
   folder, so they do not come with the mods folder. Orpheus plays **one** texture pack folder (`[textures] pack` in `orpheus.ini`,
   `--textures FOLDER`, or RecompLauncher's Add-ons): a separate HD pack such as P3HD, or a `texture_override` folder on its own. A PCSX2
   pack is converted texture by texture as the game first shows each one, in the background ([HD texture packs](p3/TEXTURE-REPLACE.md));
   safe mode turns it off like every mod. A pack file that changes while the game runs stops the game at the next frame, with a message.
 - **PS2 driver modules** (`.IRX` files): Orpheus has its own; they are ignored.
+
+## What you can use instead
+
+A `.pnach` file only works inside an emulator. This is what you have in Orpheus:
+
+- **16:9 widescreen** needs no patch: it is a setting of Orpheus. Set **Picture shape** to 16:9 in the game's
+  [settings](platform/settings.md#in-game-settings) (Esc or F1), or `aspect = 16:9` under `[video]` in `orpheus.ini`. It is experimental
+  and takes effect after a restart.
+- **60 fps** needs no patch either: turn on **60 Hz field mode** there, or set `framerate = 60` under `[video]`. It is experimental, takes
+  effect after a restart and covers walking and running in the field only; menus, events and battles stay at 30
+  ([more](p3/FRAMERATE.md)).
+- **Mods made of game files** (balance changes, text, models, textures, music) work once Aemulus has built them, and HD texture packs work
+  as your texture pack.
+- **Anything else that is done by a `.pnach`** (Direct Commands, Quick Travel+, some mod menus) has no replacement in Orpheus. To use such
+  a mod, play in PCSX2.
 
 ## Tested with Orpheus
 
@@ -167,14 +186,14 @@ says what happens when the downloaded package is copied into a mods folder as it
 | [Mod Menu](https://gamebanana.com/mods/50311) | field scripts | loads | not checked | Its files load; the menu itself was not checked. |
 | [Shop Everywhere at Night](https://gamebanana.com/mods/50314) | field scripts | loads | not checked | Its files load; the night shops were not checked. |
 | [Social Link Cheat Sheet](https://gamebanana.com/mods/50310) | event text | not yet checked | not checked | Loads without errors; no Social Link event was reached in the test. |
-| [Xbox Button Prompts](https://gamebanana.com/mods/391534) | interface | partly | not checked | Its game files load; its PCSX2 texture part does not apply. Screens not reached in the test. |
+| [Xbox Button Prompts](https://gamebanana.com/mods/391534) | interface | not yet checked | not checked | Its game files load. Its PCSX2 textures don't come with them (choose their folder as your texture pack). Screens not reached in the test. |
 | [Costume Select](https://gamebanana.com/mods/316208) (Aigis Maid) | battle models | not yet checked | not checked | Loads without errors; Aigis was not in the test party. |
-| [Quick Travel+](https://gamebanana.com/mods/398163) | field scripts + `.pnach` | needs .pnach (feature missing) | needs .pnach | The travel menu needs its PCSX2 code patches (new script commands). |
-| [Direct Commands](https://gamebanana.com/mods/426860) | battle + `.pnach` | needs .pnach (feature missing) | needs .pnach | Controlling party members is a code patch; its files load but change nothing visible. |
+| [Quick Travel+](https://gamebanana.com/mods/398163) | field scripts + `.pnach` | doesn't work | doesn't work | The travel menu is in its `.pnach` patches (new script commands): its files load, but the menu is missing. |
+| [Direct Commands](https://gamebanana.com/mods/426860) | battle + `.pnach` | doesn't work | doesn't work | Controlling party members is a `.pnach` patch: its files load but change nothing visible. |
 | [P3P Cut-ins](https://gamebanana.com/mods/33847) | battle cut-ins | not checked | **works**: all its files are whole files (15 of 17; the other two are `Package.xml` and the preview) | The game reads its cut-in files in battle (the 6/6 Thebel guardians). |
-| [P3F Community Enhancement Pack](https://gamebanana.com/mods/50322) 5.99 | a collection of 17 packages | not checked | **partly**: of its default selection 78 of 207 files are read | Read as downloaded: High Quality Music, Level Up Theme (its `.pnach` part is missing), Widescreen Font Fix, Slightly Rounded UI, The Answer Compendium, Paulownia Mall QOL Pack and the two cheat sheets. Classic Title Screen, Community Widescreen Fixes, High Quality Party Portraits, Persona 3 The Movie Portraits, Healing Clocks and P3FastStart are archive folders or scripts (they need Aemulus's Build); Emulation Essentials, Render Velvet Room Background and Direct Commands are code patches. |
+| [P3F Community Enhancement Pack](https://gamebanana.com/mods/50322) 5.99 | a collection of 17 packages | not checked | **partly**: some of its packages are read (78 of the 207 files of its default selection) | Read as downloaded: High Quality Music, Level Up Theme (without what its `.pnach` does), Widescreen Font Fix, Slightly Rounded UI, The Answer Compendium, Paulownia Mall QOL Pack and the two cheat sheets. Classic Title Screen, Community Widescreen Fixes, High Quality Party Portraits, Persona 3 The Movie Portraits, Healing Clocks and P3FastStart are archive folders or scripts (they need Aemulus's Build). Emulation Essentials, Render Velvet Room Background and Direct Commands are `.pnach` patches: they don't work. |
 
-The raw-package column is from the the beginner test test (2026-12-14: a beginner copied the GameBanana packages into a folder; the game's own
+The raw-package column is from a beginner test (2026-12-14: a beginner copied the GameBanana packages into a folder; the game's own
 `mods: the game reads` lines and the pictures of the same scene without mods). Whatever the column says, `p3pc --orpheus-mods check
 --mods FOLDER` tells you for your own folder.
 
@@ -187,8 +206,10 @@ If your mod is only whole game files (no `cheats` folder, no `.pnach`, no textur
 
 > Works on Orpheus (the PC port of Persona 3 FES) via Aemulus or Reloaded-II: see https://github.com/Raikaru/Orpheus/blob/main/docs/MODS.md
 
-What makes a mod incompatible: PCSX2 code patches (`.pnach`, cheats), a rebuilt or patched game executable (`SLUS_216.21`), and PCSX2
-texture-replacement packs. If only part of your mod is a code patch, say which part is missing on Orpheus.
+What doesn't work on Orpheus: PCSX2 code patches (`.pnach`, cheats) and a rebuilt or patched game executable (`SLUS_216.21`). A PCSX2
+texture folder inside a package doesn't come with the mod either (players can choose it as their texture pack). If your mod relies on a
+code patch, say that it doesn't work on Orpheus. Only if the patch adds an extra and the rest is useful without it, say that it works
+except for that extra, and name it.
 
 ## Reloaded-II
 
@@ -240,7 +261,7 @@ RecompLauncher.
 | Whole game files (`BTL/`, `DATA/`, `BGM/`, ... in the mod's `P3F` folder): tables, scripts, messages, models, textures inside game files, music | Works |
 | An Aemulus package used as a Reloaded-II mod as it is (`Package.xml` at the top) | Works for its whole game files |
 | Files inside an archive (a folder named like `PTYPNL` next to the disc's `PTYPNL.BIN`), table patches (`.tbp`), `.flow`/`.msg` scripts | Left out: only Aemulus's Build merges those. Use the Aemulus version, or ask the author for built files |
-| PCSX2 code patches (`.pnach`) | Left out: they need PCSX2 |
+| PCSX2 code patches (`.pnach`) | Don't work: a mod that relies on one doesn't work, because Orpheus isn't an emulator. Use it in PCSX2 |
 | PCSX2 texture packs (`texture_override` in a package) | Not with the mods folder; as the one texture pack folder (`--textures`, `[textures] pack`) they work |
 | Reloaded-II code mods (a DLL), and frameworks such as Persona Essentials | Do not run: Orpheus runs no mod code |
 

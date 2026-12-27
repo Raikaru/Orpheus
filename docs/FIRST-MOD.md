@@ -125,7 +125,7 @@ The game says the same: p3pc --orpheus-mods check --mods FOLDER (with the disc i
 The reasons you can meet: *not a file of the disc* (a name the game never asks for), *one folder too deep* (the whole folder sits one
 level too low, e.g. `P3F/BTL/...`: move the inside up), *inside a folder named like a disc archive* (needs Aemulus's Build), *a table
 patch* (`.tbp`) or *a script source* (`.flow`/`.msg`) (Aemulus's Build turns those into game files), *a PCSX2 code patch* (`.pnach`:
-Orpheus cannot apply it). `orpheus-mods extract --list NAME` lists the disc's files whose path contains NAME, to find the right path.
+Orpheus isn't an emulator and cannot apply it, so a mod that relies on one doesn't work). `orpheus-mods extract --list NAME` lists the disc's files whose path contains NAME, to find the right path.
 
 ## Sharing
 

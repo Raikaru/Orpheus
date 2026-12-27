@@ -38,7 +38,7 @@ mapping. Other player keys are:
 - `[game] iso`: validated disc path; `P4PC_ISO` overrides it. See [startup](playing.md).
 - `[mods] folder` / `P4PC_MODS_DIR`: the mods folder, a folder of loose game files laid out like an Aemulus Package Manager build (empty, the default: no mods).
   A launch from Aemulus (PCSX2's arguments) or with `--mods FOLDER` sets it for that run without writing the file. `[mods] notice` is written by the game: which
-  "needs PCSX2" message the player has already seen. See [the player guide](../MODS.md) and [the contract](../p3/MODS-FILES.md).
+  list of packages with parts Orpheus leaves out (`.pnach` patches, PCSX2 texture folders) the player has already been shown. See [the player guide](../MODS.md) and [the contract](../p3/MODS-FILES.md).
 - `[mods] reloaded` / `P4PC_RELOADED`: play the mods enabled for Orpheus in Reloaded-II (empty, the default: off). `auto` finds Reloaded-II where it keeps its
   settings (Windows: `%APPDATA%\Reloaded-Mod-Loader-II`; Linux: `$WINEPREFIX`, `~/.wine`, Steam's Proton prefixes); or give Reloaded-II's folder, its
   `ReloadedII.json` or its Wine prefix. `--reloaded[=WHERE]` and a start from Reloaded-II's launcher turn it on for that run without writing the file.

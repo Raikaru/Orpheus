@@ -107,8 +107,8 @@ a PLv 51 fixture; New Game to the first battle); no load error in any run.
 | Colorful Partypanel (339818) | UI (camp/battle panel) | 4 | PTYPNL.PAK, BP_ALL.BIN | battle HUD panel colours | works |
 | Mod Menu (50311) | field script/pack | 3 | FIELD.BF, F008_003.PAC/.FPC | not checked | loads |
 | Shop Everywhere at Night (50314) | field script | 3 | F008_001.PAC | not checked (night) | loads |
-| Quick Travel+ (398163) | field scripts, sprites + 6 `.pnach` + `texture_override` | 5 | FIELD.BF, I_MES_WIN01.SPR | not checked | needs .pnach (code) |
-| Direct Commands (426860) | battle panel + `.pnach` | 4 | BP_ALL.BIN | wheel unchanged | needs .pnach (code) |
+| Quick Travel+ (398163) | field scripts, sprites + 6 `.pnach` + `texture_override` | 5 | FIELD.BF, I_MES_WIN01.SPR | not checked | doesn't work (.pnach code) |
+| Direct Commands (426860) | battle panel + `.pnach` | 4 | BP_ALL.BIN | wheel unchanged | doesn't work (.pnach code) |
 | Social Link Cheat Sheet (50310) | event text (PM1/BMD) | 158 | none (S.Link events not on the routes) | not checked | not reached |
 | Xbox Button Prompts (391534) | UI sprites + `texture_override` | 2 | none (facility screens not on the routes) | not checked | not reached; textures PCSX2-only |
 | Costume Select, Aigis Maid (316208) | battle models | 7 | none (Aigis not in the party) | not checked | not reached |
