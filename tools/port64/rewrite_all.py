@@ -35,7 +35,7 @@ def init(a):
 
 def base_flags(root, fl):
     flags = [x for x in fl if x != "-ferror-limit=0"]
-    return ["-DP4_PC=1", "-DP4_DECOMP_UNIT=1", "-include", "p4pc/compat.h", f"-I{root}/include"] + flags
+    return ["-DP4_PC=1", "-DP4_DECOMP_UNIT=1", "-include", "p4pc/compat.h", f"-I{root}/include", f"-I{root}/engine/include", f"-I{root}/engine/games/p3fes"] + flags
 
 
 def collect(job):

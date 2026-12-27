@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A literal R5900 -> C translator for float library code (the retail libm cores), used once per function to produce a faithful C translation.
 
-    python3 tools/mips2c.py --elf SLUS_217.82 --spec tools/mips2c/libm.spec -o src/platform/ee_libm.c [--objdump mipsel-linux-gnu-objdump]
+    python3 tools/mips2c.py --elf SLUS_217.82 --spec tools/mips2c/libm.spec -o engine/src/platform/ee_libm.c [--objdump mipsel-linux-gnu-objdump]
 
 The output is one C function per retail function, instruction for instruction: every general register and float register is a C local, branches are gotos
 (delay slots and branch-likely nullification are emitted as the hardware runs them), the stack frame is a local array, the data the code reads is a static

@@ -44,7 +44,7 @@ def build(tmp, name, use):
 
 
 FLAGS = [os.environ.get('CC', 'clang'), '-m32', '-std=gnu89', '-O1', '-g', '-w', '-fno-strict-aliasing', '-ferror-limit=0', '-Wno-error=incompatible-pointer-types', '-Wno-int-conversion', '-Wno-return-mismatch',
-         '-Wno-implicit-function-declaration', '-ffunction-sections', '-fdata-sections', '-fms-extensions', '-fno-builtin', '-I' + str(root / 'include'), '-I' + str(dec / 'include'), '-I' + str(dec / 'src')]
+         '-Wno-implicit-function-declaration', '-ffunction-sections', '-fdata-sections', '-fms-extensions', '-fno-builtin', '-I' + str(root / 'include'), '-I' + str(root / 'engine/include'), '-I' + str(root / 'engine/games/p3fes'), '-I' + str(dec / 'include'), '-I' + str(dec / 'src')]
 with tempfile.TemporaryDirectory() as tmp:
     r = build(tmp, 'before', [])
     print('without the rows: rc %d %s' % (r.returncode, r.stdout.strip()))

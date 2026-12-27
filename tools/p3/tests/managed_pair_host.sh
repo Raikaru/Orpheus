@@ -12,7 +12,7 @@ mkdir -p "$out"
 rc=0
 G=tools/p3/tests/managed_pair/golden.txt
 SRC="tools/p3/tests/managed_pair_test.c src/platform/memcard/managed_pair.c src/platform/memcard/managed_pair_fs.c
-     src/platform/memcard/save_image.c src/platform/mod/modwire.c src/platform/mod/modcodec.c src/platform/content_digest.c"
+     src/platform/memcard/save_image.c src/platform/mod/modwire.c src/platform/mod/modcodec.c engine/src/platform/content_digest.c"
 # CONTROL_REV (a commit, default: none): the base whose ps2_memcard.c is the control of the ordinary-card and compiled-out checks
 CONTROL=""
 if [ -n "${CONTROL_REV:-}" ]; then
@@ -38,8 +38,8 @@ for tg in $TARGETS; do
   fi
   bin="$d/managed_pair_test.$EXE"
   # the platform layer is compiled as it is (its own warnings are not this test's); the pair, its FS and the test with -Werror
-  if ! $CC -std=gnu11 -O1 -g1 -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Isrc -c -o "$d/os.o" $OS 2> "$d/cc.log" ||
-     ! $CC -std=gnu11 -O1 -g1 -Wall -Wextra -Werror -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Isrc -Isrc/platform/mod -Isrc/platform/memcard \
+  if ! $CC -std=gnu11 -O1 -g1 -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc -c -o "$d/os.o" $OS 2> "$d/cc.log" ||
+     ! $CC -std=gnu11 -O1 -g1 -Wall -Wextra -Werror -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc -Isrc/platform/mod -Isrc/platform/memcard -Iengine/src/platform/memcard \
        -o "$bin" $SRC "$d/os.o" $LIBS 2>> "$d/cc.log"; then
     echo "managed_pair_test[$tg]: compile failed"; grep -v "^$" "$d/cc.log" | grep -i "error\|managed_pair" | head -30; rc=1; continue
   fi
@@ -56,10 +56,10 @@ for tg in $TARGETS; do
   if cmp -s "$d/transcript.txt" "$G"; then echo "  [$tg] transcript: identical to the golden file ($(wc -l < "$G") lines)"
   else echo "  [$tg] transcript: DIFFERS"; diff "$G" "$d/transcript.txt" | head -20; rc=1; fi
   # the device driven like h_memcard.c (managed_route_test.c): control / off / on builds of ps2_memcard.c
-  MC="src/platform/memcard/save_transaction.c src/platform/memcard/mod_save_custody.c src/platform/memcard/mod_save_format.c
-      src/platform/memcard/mod_save_hash.c src/platform/memcard/save_image.c src/platform/mod/modwire.c src/platform/mod/modcodec.c
-      src/platform/content_digest.c"
-  MCF="-std=gnu11 -O1 -g1 -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Isrc -Isrc/platform/mod -Isrc/platform/memcard"
+  MC="src/platform/memcard/save_transaction.c engine/src/platform/memcard/mod_save_custody.c engine/src/platform/memcard/mod_save_format.c
+      engine/src/platform/memcard/mod_save_hash.c src/platform/memcard/save_image.c src/platform/mod/modwire.c src/platform/mod/modcodec.c
+      engine/src/platform/content_digest.c"
+  MCF="-std=gnu11 -O1 -g1 -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc -Isrc/platform/mod -Isrc/platform/memcard -Iengine/src/platform/memcard"
   ok_rt=1
   for v in off on control; do
     case $v in

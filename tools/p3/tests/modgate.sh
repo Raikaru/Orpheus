@@ -10,7 +10,7 @@ out=${TMPDIR:-/tmp}/modgate_test.$$
 mkdir -p "$out"
 rc=0
 CORPUS=$(ls tools/p3/tests/modplan/*.plan)
-GATE="src/platform/mod/modgate.c src/platform/mod/modplan.c src/platform/content_digest.c src/platform/files/mods_folder.c src/platform/files/reloaded.c
+GATE="src/platform/mod/modgate.c src/platform/mod/modplan.c engine/src/platform/content_digest.c src/platform/files/mods_folder.c src/platform/files/reloaded.c
       src/platform/files/vfs.c src/platform/files/iso9660.c src/platform/mod/p3mod_host.c src/platform/mod/p3mod_bridge.c src/platform/mod/p3mod_registry.c
       src/platform/mod/p3mod_trace.c src/platform/mod/p3mod_broker.c src/platform/mod/modcaps.c src/platform/mod/modwire.c"
 SCENARIOS="off safe safe-env armed drift-open drift-mount drift-tex drift-tex-worker bad-folder bad-rules rules-host-refused boot stale catalogue override-checked frozen
@@ -26,8 +26,8 @@ for tg in $TARGETS; do
          [ -d $WINEPREFIX ] || timeout -s KILL 300 wineboot --init < /dev/null > /dev/null 2>&1 ;;
     *) echo "unknown target $tg"; rc=2; continue ;;
   esac
-  CF="-std=gnu11 -O1 -g1 -Wall -Wextra -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Isrc -Isrc/platform/files -Isrc/platform/mod -include p4pc/compat.h"
-  if ! $CC $CF -o "$out/modplan_test.$tg.$EXE" tools/p3/tests/modplan_test.c src/platform/mod/modplan.c src/platform/content_digest.c 2> "$out/cc-plan.$tg.log"; then
+  CF="-std=gnu11 -O1 -g1 -Wall -Wextra -D_FILE_OFFSET_BITS=64 $FL -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc -Isrc/platform/files -Iengine/src/platform/files -Isrc/platform/mod -include p4pc/compat.h"
+  if ! $CC $CF -o "$out/modplan_test.$tg.$EXE" tools/p3/tests/modplan_test.c src/platform/mod/modplan.c engine/src/platform/content_digest.c 2> "$out/cc-plan.$tg.log"; then
     echo "modplan_test[$tg]: compile failed"; tail -20 "$out/cc-plan.$tg.log"; rc=1; continue
   fi
   if ! $CC $CF -DP3_MODAPI=1 -DP3GATE_NO_SDL=1 -DP3GATE_TEST=1 -o "$out/modgate_test.$tg.$EXE" tools/p3/tests/modgate_test.c $GATE $OS $LIBS 2> "$out/cc-gate.$tg.log"; then

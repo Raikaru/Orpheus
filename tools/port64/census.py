@@ -53,7 +53,7 @@ def main():
     for ln in open(os.path.join(a.build, "gen/units.txt")):
         path, _, fl = ln.rstrip("\n").partition("|")
         flags = [x for x in fl.split("\t") if x and x != "-ferror-limit=0" and not x.startswith("-malign") and x != "-mno-implicit-float"]
-        jobs.append((path, ["-DP4_PC=1", "-DP4_DECOMP_UNIT=1", "-include", "p4pc/compat.h", f"-I{a.root}/include"] + flags))
+        jobs.append((path, ["-DP4_PC=1", "-DP4_DECOMP_UNIT=1", "-include", "p4pc/compat.h", f"-I{a.root}/include", f"-I{a.root}/engine/include", f"-I{a.root}/engine/games/p3fes"] + flags))
     if a.limit:
         jobs = jobs[:a.limit]
     sites = collections.defaultdict(set)

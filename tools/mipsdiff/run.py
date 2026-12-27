@@ -284,7 +284,7 @@ def build(entries, callees=(), extra=(), c_impls=None):
     for s in srcs:
         is_override = os.path.normpath(s).startswith(os.path.normpath(os.path.join(ROOT, "overrides")))
         # a port source (src/...) holds many functions: it is built interposable so a call to another function of the same file reaches the logging stub
-        inc = "-Idecomp/include -Iinclude -include type.h " if is_override else "-fPIC -fsemantic-interposition " if "/src/" in s.replace("\\", "/") or ".." in s else ""
+        inc = "-Idecomp/include -Iinclude -Iengine/include -Iengine/games/p3fes -include type.h " if is_override else "-fPIC -fsemantic-interposition " if "/src/" in s.replace("\\", "/") or ".." in s else ""
         sh.append("clang --target=i386-linux-gnu -m32 -O1 -DP4_PC=1 -mfpmath=sse -msse2 -ffp-contract=off "
                   "-std=gnu89 -Wno-int-conversion -Wno-incompatible-function-pointer-types -w %s-c \"%s\" -o \"%s/o$i.o\""
                   % (inc, wsl_path(s), wsl_path(d)))

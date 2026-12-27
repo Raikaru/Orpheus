@@ -39,7 +39,7 @@ if [ $GATE = 1 ]; then
   case $gate in BUSY*) echo "disc_check.sh: ${gate#BUSY }: nothing was run"; exit 3 ;; esac
 fi
 cd "$ROOT" || exit 2
-tar cf - include/p4pc src/platform/files/disc_check.c src/platform/files/disc_check.h src/platform/files/iso9660.c src/platform/files/iso9660.h tools/p3/tests/disc_check_test.c | tar xf - -C "$W" || { echo "copy to $W failed" >&2; exit 2; }
+tar cf - include/p4pc src/platform/files/disc_check.c src/platform/files/disc_check.h src/platform/files/iso9660.c engine/src/platform/files/iso9660.h tools/p3/tests/disc_check_test.c | tar xf - -C "$W" || { echo "copy to $W failed" >&2; exit 2; }
 cat > "$W/run.sh" <<'EOS'
 #!/bin/bash
 # inside the container (p4pc-ci): /t is the test directory

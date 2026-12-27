@@ -24,7 +24,7 @@ What is checked (the game's own checks, decomp src/Main/g_data_2.c datBuildSaveI
 Pure standard library except the optional AES for .vme. Format sources (all re-implemented here, small):
   PSU/MAX/CBS/SPS/XPS/card framing: Ross Ridge's mymc ps2save.py / ps2mc docs (public domain, github.com/ps2dev/mymc), the CBS RC4 state table
   (a file-format constant, not a password) and the LZARI decoder of Haruhiko Okumura (1989, public domain; the same ports as
-  src/platform/memcard/import_max.c, import_cbs.c, import_parse.c, import_card.c in this repo), PSV: psdevwiki.com/ps3/PS2_Savedata and
+  engine/src/platform/memcard/import_max.c, import_cbs.c, import_parse.c, import_card.c in this repo), PSV: psdevwiki.com/ps3/PS2_Savedata and
   bucanero/psv-save-converter (the PS3 signature is not checked: a PSV is plain PS2 data).
 """
 import hashlib

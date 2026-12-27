@@ -28,6 +28,7 @@ import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 import build_cache
+import engine
 import p3_mirror
 sys.path.insert(0, str(Path(__file__).resolve().parent / "p3"))
 import p3_widescreen  # noqa: E402  (tools/p3/p3_widescreen.py: the 16:9 rows of docs/p3/WIDESCREEN.md)
@@ -1664,14 +1665,14 @@ class _Visibility:
     resolve against the includer's directory, the mirror roots and, failing that, any mirror header whose
     path ends with the include text (the real build searches several -I directories)."""
 
-    def __init__(self, mirror, texts, extra=None, extra_root=None):
+    def __init__(self, mirror, texts, extra=None, extra_roots=()):
         self.mirror = mirror
         self.suffix = {}
         self.texts = dict(texts)
         self.texts.update(extra or {})
         for p in self.texts:
             if p.suffix in (".h", ".inc"):
-                base = extra_root if extra_root is not None and p in (extra or {}) else mirror
+                base = next((r for r in extra_roots if r in p.parents), mirror) if p in (extra or {}) else mirror
                 parts = p.relative_to(base).as_posix().split("/")
                 for k in range(len(parts)):
                     self.suffix.setdefault("/".join(parts[k:]), []).append(p)
@@ -2171,9 +2172,9 @@ def prototype_unprototyped_declarations(mirror, root, decomp, report_path):
                    + list((mirror / "include").rglob("*.h")))
     texts = {p: p.read_text(encoding="utf-8", errors="surrogateescape") for p in paths}
     # the port's own headers and .inc fragments (include/p4pc/...) are visible to the units that include them
-    port_paths = sorted([*(root / "include").rglob("*.h"), *(root / "include").rglob("*.inc")])
-    port_headers = {p: p.read_text(encoding="utf-8", errors="surrogateescape") for p in port_paths}
-    port_texts = [p.read_text(encoding="utf-8", errors="surrogateescape") for p in sorted((root / "src").rglob("*.c"))]
+    port_paths = engine.files(engine.include_roots(root), "*.h", "*.inc")
+    port_headers = {p: engine.read(p, root) for p in port_paths}
+    port_texts = [engine.read(p, root) for p in engine.files(engine.source_roots(root), "*.c")]
     td = _typedef_classes(texts.values(), concurrent=True)
 
     # 1. one ABI signature per declared name, from every definition and typed prototype in the tree
@@ -2253,7 +2254,7 @@ def prototype_unprototyped_declarations(mirror, root, decomp, report_path):
 
     # 3. rewrite the declaration sites
     rewritten, files, ret_fixed = 0, 0, 0
-    vis = _Visibility(mirror, texts, port_headers, root / "include")
+    vis = _Visibility(mirror, texts, port_headers, engine.include_roots(root))
     for path, text in texts.items():
         if path.suffix != ".c":
             continue   # a header's declaration is seen by every includer, whose own prototypes may differ
@@ -2661,7 +2662,7 @@ def check_local_writers(mirror):
 
 # ---------------------------------------------------------------- soft-double helpers
 # The EE has no double hardware: the retail soft-double helpers (and the double libm cores behind them) take and return the 64-bit double BIT PATTERN
-# (MIPS passes it in a register pair; the port's natives in src/platform/ps2_fpbit.c, overrides/0044b310.c, src/platform/ps2_libc.c and the decomp's own
+# (MIPS passes it in a register pair; the port's natives in engine/src/platform/ps2_fpbit.c, overrides/0044b310.c, src/platform/ps2_libc.c and the decomp's own
 # gcc_ee_wrappers.c use uint64_t). The decomp declares them in every unit that uses them, mostly with a 32-bit or f64 type (`extern s32 fptodp(f32)`,
 # `u32 uVar1 = func_0044b8d8(...)`): on i386 the caller then reads half the result and passes half the argument, which turned the yaw of every moving scene
 # resource into garbage (event walkers and crowd NPCs faced +Z) and the fog puffs' alpha into noise. This pass gives every declaration of these functions the
@@ -2827,9 +2828,9 @@ VOID_DECL_RE = re.compile(r"^([ \t]*(?:extern[ \t]+)*)void([ \t]+)(\w+)([ \t]*\(
 
 def float_result_decls(mirror):
     defs = set()
-    sources = list((mirror / "src").rglob("*.c")) + list((ROOT / "overrides").glob("*.c")) + list((ROOT / "src").rglob("*.c"))
+    sources = list((mirror / "src").rglob("*.c")) + list((ROOT / "overrides").glob("*.c")) + engine.files(engine.source_roots(), "*.c")
     for f in sources:
-        t = f.read_text(encoding="utf-8", errors="surrogateescape")
+        t = engine.read(f)
         for m in FLOAT_DEF_RE.finditer(t):
             close = _split_args_at(t, m.end() - 1)[1]
             if re.match(r"\s*\{", t[close + 1:]):
@@ -4419,7 +4420,8 @@ def mirror_cache_inputs(decomp, build, mod_hooks):
                     for p in (decomp / tree).rglob("*") if p.is_file()]
     port_paths = [p for tree in ("config", "overrides")
                   for p in (ROOT / tree).rglob("*") if p.is_file()]
-    port_paths += list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").rglob("*.h"))
+    port_paths += engine.files(engine.source_roots(), "*.c") + engine.files(engine.include_roots(), "*.h")
+    port_paths += [ROOT / "engine/tools/addrs.py", ROOT / "tools/engine.py"]
     port_paths += list((ROOT / RW_CLEAN_DIR).rglob("*.h"))
     return {"decomp": str(decomp.resolve()), "build": str(build.resolve()),
             "mod_hooks": mod_hooks, "rw_clean": rw_clean_selected(build),
@@ -5383,7 +5385,7 @@ def cmd_tables(a):
         elif kind == "data" and not (image_lo <= value < image_hi):
             unplaced.append((name, f"data address 0x{value:08x} outside the retail image", rk))
         elif kind == "data" and a.ptr64:
-            unplaced.append((name, f"retail data 0x{value:08x} referenced by symbol from 64-bit code (use P4_GDATA / P4_GPDATA, include/p4pc/gmem.h)", rk))
+            unplaced.append((name, f"retail data 0x{value:08x} referenced by symbol from 64-bit code (use P4_GDATA / P4_GPDATA, engine/include/p4pc/gmem.h)", rk))
         elif kind == "data":
             data[name] = value
         else:

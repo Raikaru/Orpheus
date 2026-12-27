@@ -3,7 +3,7 @@
 
     ee_float_cc.py [--modes=div,sqrt,addhw] <clang> <args...> -c file.c -o file.o
 
-The game's float code runs with MXCSR round-toward-zero (include/p4pc/hostmath.h), which is right for multiplication but not for the other four operations: the
+The game's float code runs with MXCSR round-toward-zero (engine/include/p4pc/hostmath.h), which is right for multiplication but not for the other four operations: the
 golden traces (retail code run in PCSX2, tools/mipsdiff/replay_notes.md) show add.s/sub.s as a guard-bit truncating adder and div.s/sqrt.s rounded to nearest, with
 x / 0 and sqrt of a negative number defined. The launcher compiles the unit to unoptimised LLVM IR (the type information a source-level rewrite would need), rewrites
 exactly those operations, and compiles the IR to the object file with the same flags:

@@ -23,7 +23,7 @@ assert sorted(rows) == sorted(UNITS), 'frame_order_test: the order1 rows are gon
 un = lambda s: s.replace('\\n', '\n').replace('\\t', '\t')
 FLAGS = [os.environ.get('CC', 'clang'), '-m32', '-std=gnu89', '-O1', '-g', '-w', '-fno-strict-aliasing', '-ferror-limit=0', '-Wno-error=incompatible-pointer-types', '-Wno-int-conversion', '-Wno-return-mismatch',
          '-Wno-implicit-function-declaration', '-ffunction-sections', '-fdata-sections', '-fms-extensions', '-fno-builtin'] + \
-        ['-I' + str(p) for p in (root / 'include', dec / 'include', dec / 'src')]
+        ['-I' + str(p) for p in (root / 'include', root / 'engine/include', root / 'engine/games/p3fes', dec / 'include', dec / 'src')]
 
 
 def build(tmp, unit, fixed):

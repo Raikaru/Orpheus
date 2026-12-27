@@ -49,8 +49,8 @@ add_library(p3num STATIC "${P3L_ROOT}/src/platform/mod/script/p3num.c")
 target_include_directories(p3num PUBLIC "${P3L_ROOT}/src/platform/mod/script")
 target_compile_options(p3num PRIVATE ${P3L_FLAGS} -Wall -Wextra -Werror)
 
-add_library(p3digest STATIC "${P3L_ROOT}/src/platform/content_digest.c")
-target_include_directories(p3digest PUBLIC "${P3L_ROOT}/include")
+add_library(p3digest STATIC "${P3L_ROOT}/engine/src/platform/content_digest.c")
+target_include_directories(p3digest PUBLIC "${P3L_ROOT}/include" "${P3L_ROOT}/engine/include")
 target_compile_options(p3digest PRIVATE ${P3L_FLAGS})
 
 add_library(p3script STATIC "${P3L_ROOT}/src/platform/mod/script/p3script.cpp")

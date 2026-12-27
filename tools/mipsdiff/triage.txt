@@ -61,7 +61,7 @@
 # third round
 00414820 fixed RxHeap slot pool: on a failed realloc retail reports the error, takes the 32 slots back and returns NULL (the override retried forever), and after a successful growth it hands the slot out without testing the capacity again
 003cf610 intentional PS2AllNodeBody is replaced by the GL atomic draw (p4gl_atomic_draw crashes on random input, as the replay of 003cf140 shows by design: retail opens a sky2 DMA packet, the port does not)
-00418b18 harness the INTC enable/handler calls it makes are the port's kernel model (src/platform/ps2_kernel.c), whose state is host statics that are not restored between the interpreter run and the native run, so the second run sees the first run's state
+00418b18 harness the INTC enable/handler calls it makes are the port's kernel model (engine/src/platform/ps2_kernel.c), whose state is host statics that are not restored between the interpreter run and the native run, so the second run sees the first run's state
 003c9300 harness recursive destroy of a random node graph: the native recursion overflows the 256 KiB private native stack (crash on its guard page, 0x30000fe0) where the interpreted run ends earlier at the step limit
 003ed850 harness recursive frame sync over a random frame graph, same stack-guard crash as 003c9300 (0x30000ffc)
 003f07d0 harness palquant_new_node allocates from the free list at ctx+0x4004 through _rwFreeListAllocReal; the harness has no free list there (needs an RW engine free list)
@@ -79,7 +79,7 @@
 00392650 host a3 is a random arena word used as the hit callback; the native executes it as x86 code, the interpreter refuses the call (golden: ok on all 7 recorded calls)
 004861f0 harness the effect vtable index (*(u16 *)(record + 4)) is random: outside the real table the word is an unpatched retail pointer (0x380158 here), which the interpreter runs as MIPS code and the native jumps into as x86; the game's indices stay inside the patched table (golden replay of its 12 calls needs the heap pages, pending)
 004988c0 harness with the kind constrained to the five textures (tools/mipsdiff/domains.txt) the first callback, ThunderGeometryCreatePadded, needs a live RW engine (it crashes on its own); no golden calls
-0048a460 harness random cases never reach a valid engine vector slot: RwV3dTransformPoint (003e42a0) reads the vector module offset from random data and crashes. The recorded calls are exact through the port's VU0 vectorASMMultPointSingle (src/platform/rw_skytran.c), and calls whose camera page was not recorded are inconclusive
+0048a460 harness random cases never reach a valid engine vector slot: RwV3dTransformPoint (003e42a0) reads the vector module offset from random data and crashes. The recorded calls are exact through the port's VU0 vectorASMMultPointSingle (engine/src/platform/rw_skytran.c), and calls whose camera page was not recorded are inconclusive
 0048a510 harness the same random-case crash as 0048a460; the recorded calls are exact or, without the camera page, inconclusive
 0048a650 harness the same random-case crash as 0048a460; no recorded call holds the page of the camera's frame (camera +4), which it reads for the eye position, so every recorded call is inconclusive
 0048c4e0 harness random cases reach float-to-int saturation (the EE gives 0x7fffffff, x86 0x80000000) and a crash in mdlEffectUpdateParticleTrail whose address differs between the runs; the golden calls are exact (replay: 6 of 6 after the VU0 truncation fix)

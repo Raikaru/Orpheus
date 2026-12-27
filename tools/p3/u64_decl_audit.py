@@ -9,15 +9,18 @@ card check said "No memory card"). This lists every such declaration whose addre
 """
 import glob
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import engine  # noqa: E402
 
 
 def main():
     natives = {}
-    for p in glob.glob(str(ROOT / "src/**/*.c"), recursive=True) + glob.glob(str(ROOT / "overrides/*.c")):
-        t = open(p, encoding="utf-8", errors="replace").read()
+    for p in engine.files(engine.source_roots(ROOT), "*.c") + glob.glob(str(ROOT / "overrides/*.c")):
+        t = engine.read(p, ROOT, errors="replace")
         for m in re.finditer(r"^[A-Za-z_][\w \t\*]*?\b(func_([0-9a-f]{8}))\s*\(([^)]*)\)\s*\{", t, re.M):
             natives[m.group(2)] = (m.group(3).strip(), Path(p).relative_to(ROOT).as_posix())
     hits = {}

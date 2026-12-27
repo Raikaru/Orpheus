@@ -1,5 +1,5 @@
 /* The game heap API (include/p4pc/platform.h) for tests that link a port module using it without the boot
- * heap: blocks come from guest storage (src/platform/gport.c), which is what the real heap's blocks are. A block
+ * heap: blocks come from guest storage (engine/src/platform/gport.c), which is what the real heap's blocks are. A block
  * has a 16-byte header with its size; free is a no-op (a test process is short). */
 #include <stdint.h>
 #include <string.h>

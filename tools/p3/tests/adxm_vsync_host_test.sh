@@ -5,9 +5,9 @@
 #   podman run --rm -v "$PWD":/s -w /s localhost/p4pc-ci sh tools/p3/tests/adxm_vsync_host_test.sh
 set -e
 out=${TMPDIR:-/tmp}/adxm_vsync_test
-clang --target=x86_64-linux-gnu -m64 -std=gnu11 -O1 -g -w -fPIE -pie -DP4_PC=1 -DP4_GUEST_CHECK=1 -D_FILE_OFFSET_BITS=64 -Iinclude -include p4pc/compat.h \
-  tools/p3/tests/adxm_vsync_test.c src/cri/adxm.c src/cri/cri_glue.c src/platform/kernel_thread.c src/platform/ps2_kernel.c src/platform/guest.c \
-  src/platform/gport.c src/platform/os/os_posix.c tools/p3/tests/state_dump_test_stubs.c src/platform/state_dump.c -o "$out" -lm -lpthread
+clang --target=x86_64-linux-gnu -m64 -std=gnu11 -O1 -g -w -fPIE -pie -DP4_PC=1 -DP4_GUEST_CHECK=1 -D_FILE_OFFSET_BITS=64 -Iinclude -Iengine/include -Iengine/games/p3fes -include p4pc/compat.h \
+  tools/p3/tests/adxm_vsync_test.c src/cri/adxm.c src/cri/cri_glue.c src/platform/kernel_thread.c engine/src/platform/ps2_kernel.c src/platform/guest.c \
+  engine/src/platform/gport.c src/platform/os/os_posix.c tools/p3/tests/state_dump_test_stubs.c src/platform/state_dump.c -o "$out" -lm -lpthread
 rc=0
 run() {
   echo "== $1 LATE=$2"

@@ -22,14 +22,14 @@ struct Dl_info_stub; /* the crash handler's symbolizer: a static test binary has
 int dladdr(const void *addr, void *info) { (void)addr; (void)info; return 0; }
 int __android_log_vprint(int prio, const char *tag, const char *fmt, va_list a) { (void)prio; fprintf(stderr, "%s: ", tag); return vfprintf(stderr, fmt, a); }
 EOF
-F="-std=gnu11 -O1 -g1 -D_FILE_OFFSET_BITS=64 -fPIE -Iinclude -Isrc -Isrc/platform/mod -Isrc/platform/memcard"
+F="-std=gnu11 -O1 -g1 -D_FILE_OFFSET_BITS=64 -fPIE -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc -Isrc/platform/mod -Isrc/platform/memcard -Iengine/src/platform/memcard"
 $CC $F -c -o "$out/os.o" src/platform/os/os_posix.c 2> "$out/cc.log" || { echo "android: os_posix.c failed"; tail -20 "$out/cc.log"; exit 1; }
 SRC="src/platform/memcard/managed_pair.c src/platform/memcard/managed_pair_fs.c src/platform/memcard/save_image.c src/platform/mod/modwire.c
-     src/platform/mod/modcodec.c src/platform/content_digest.c"
+     src/platform/mod/modcodec.c engine/src/platform/content_digest.c"
 if ! $CC $F -Wall -Wextra -Werror -static -o "$out/managed_pair_test" tools/p3/tests/managed_pair_test.c $SRC "$out/os.o" "$out/android_log_stub.c" -lm 2>> "$out/cc.log"; then
   echo "android: managed_pair_test failed to build"; grep -i "error\|undefined" "$out/cc.log" | head -20; exit 1
 fi
-MC="src/platform/memcard/save_transaction.c src/platform/memcard/mod_save_custody.c src/platform/memcard/mod_save_format.c src/platform/memcard/mod_save_hash.c"
+MC="src/platform/memcard/save_transaction.c engine/src/platform/memcard/mod_save_custody.c engine/src/platform/memcard/mod_save_format.c engine/src/platform/memcard/mod_save_hash.c"
 if ! $CC $F -DP3_MODSAVE_INTERNAL=1 -static -o "$out/managed_route_test" tools/p3/tests/managed_route_test.c src/platform/memcard/ps2_memcard.c $MC \
      src/platform/memcard/managed_route.c $SRC "$out/os.o" "$out/android_log_stub.c" -lm 2>> "$out/cc.log"; then
   echo "android: managed_route_test failed to build"; grep -i "error\|undefined" "$out/cc.log" | head -20; exit 1

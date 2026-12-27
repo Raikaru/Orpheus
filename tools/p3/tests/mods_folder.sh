@@ -20,14 +20,14 @@ done
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 DIR=orpheus-mods-folder-$$
 cd "$ROOT" || exit 2
-tar cf - include/p4pc src/platform/files src/platform/os src/platform/content_digest.c src/platform/config tools/p3/tests/title_rows_test.c tools/p3/tests/mods_folder_test.c tools/p3/tests/reloaded_test.c \
+tar cf - include/p4pc src/platform/files src/platform/os engine/include/p4pc engine/src/platform/files engine/src/platform/content_digest.c src/platform/config tools/p3/tests/title_rows_test.c tools/p3/tests/mods_folder_test.c tools/p3/tests/reloaded_test.c \
   | ssh -o BatchMode=yes "$HOST" "rm -rf ~/$DIR && mkdir -p ~/$DIR && tar xf - -C ~/$DIR" || { echo "copy to $HOST failed" >&2; exit 2; }
 ssh -o BatchMode=yes "$HOST" "cat > ~/$DIR/run.sh" <<'EOS'
 #!/bin/bash
 set -u
 cd /t
 rc=0
-LIB="src/platform/files/mods_folder.c src/platform/files/reloaded.c src/platform/files/vfs.c src/platform/files/iso9660.c src/platform/content_digest.c"
+LIB="src/platform/files/mods_folder.c src/platform/files/reloaded.c src/platform/files/vfs.c src/platform/files/iso9660.c engine/src/platform/content_digest.c"
 for tg in ${1//,/ }; do
   case $tg in
     x64) CC=clang; FL="-fPIC"; OS=src/platform/os/os_posix.c; LIBS="-lSDL3 -lm -lpthread"; RUN=""; EXE=a.out ;;
@@ -43,7 +43,7 @@ for tg in ${1//,/ }; do
   fi
   for t in mods_folder_test reloaded_test; do
     rm -f $t.$EXE
-    CF="-O2 -g1 -Wall -Wextra -D_FILE_OFFSET_BITS=64 $FL -I../include -I../src -I../src/platform/files"
+    CF="-O2 -g1 -Wall -Wextra -D_FILE_OFFSET_BITS=64 $FL -I../include -I../engine/include -I../src -I../src/platform/files -I../engine/src/platform/files"
     if ! $CC $CF -o $t.$EXE ../tools/p3/tests/$t.c $(for s in $LIB $OS; do echo ../$s; done) $LIBS 2> cc-$t.log; then
       echo "$t[$tg]: compile failed"; tail -15 cc-$t.log; rc=1; continue
     fi
@@ -53,7 +53,7 @@ for tg in ${1//,/ }; do
     [ $r -eq 0 ] || { echo "$out" | grep -v '^p3pc: mods: \(replaces\|adds\)' | tail -20; rc=1; }
   done
   # issue #9: the 16:9 title rows' predicate, one process per case (the answer is latched)
-  CF="-O2 -g1 -Wall -Wextra $FL -I../include -I../src/platform/config"
+  CF="-O2 -g1 -Wall -Wextra $FL -I../include -I../engine/include -I../src/platform/config"
   rm -f title_rows_test.$EXE
   if $CC $CF -o title_rows_test.$EXE ../tools/p3/tests/title_rows_test.c ../src/platform/config/p3_widescreen.c -lm 2> cc-title.log; then
     n=$(WINEPREFIX=${WINEPREFIX:-} timeout -s KILL 300 $RUN ./title_rows_test.$EXE | tr -d '\r'); bad=0

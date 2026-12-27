@@ -27,7 +27,7 @@ for tg in $TARGETS; do
     [ -d "$WINEPREFIX" ] || timeout -s KILL 300 wineboot --init < /dev/null > /dev/null 2>&1
   fi
   bin="$out/modplan_test.$tg.$EXE"
-  if ! $CC -std=gnu11 -O1 -Iinclude -Isrc/platform/mod -o "$bin" tools/p3/tests/modplan_test.c src/platform/mod/modplan.c src/platform/content_digest.c 2> "$out/cc.$tg.log"; then
+  if ! $CC -std=gnu11 -O1 -Iinclude -Iengine/include -Iengine/games/p3fes -Isrc/platform/mod -o "$bin" tools/p3/tests/modplan_test.c src/platform/mod/modplan.c engine/src/platform/content_digest.c 2> "$out/cc.$tg.log"; then
     echo "orpheus-mods parity[$tg]: compile failed"; tail -20 "$out/cc.$tg.log"; rc=1; continue
   fi
   r=$($PY tools/p3/tests/orpheus_mods/parity.py --c "$bin" ${RUN:+--run $RUN} --fuzz "$FUZZ" --work "$out/fuzz-$tg" --keep "$out/diff-$tg" 2>&1); x=$?

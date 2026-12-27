@@ -45,13 +45,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "mipsdiff"))
+import engine  # noqa: E402
 import sigs  # noqa: E402
 
 LEDGER = ROOT / "config" / "rwclean_seam_ledger.tsv"
 FNS = ROOT / "config" / "rwclean" / "p3_fns.tsv"
 MARKER = re.compile(r"^[ \t]*//[ \t]*FUN_(P3_)?([0-9A-Fa-f]{8})\b[ \t]*(.*)$", re.M)
 SKIP_DIRS = {"third_party", "parked", "__pycache__"}
-PORT_DIRS = (("include", "port"), ("src", "port"))
+PORT_DIRS = (("include", "port"), ("src", "port"), ("engine/include", "port"), ("engine/src", "port"))
 SOURCE_DIRS = (("overrides", "override"), ("decomp/include", "decomp"), ("decomp/src", "decomp"))   # without a generated mirror: the sources it is made from
 KEYWORDS = {"if", "while", "for", "switch", "return", "sizeof", "else", "do", "case", "defined", "typedef"}
 
@@ -287,7 +288,7 @@ def walk_sources(root, mirror, port_sources):
             for fn in fs:
                 if not fn.endswith((".c", ".h")):
                     continue
-                if role == "port" and sub == "src" and port_sources is not None and (Path(dp) / fn).resolve() not in port_sources:
+                if role == "port" and sub.endswith("src") and port_sources is not None and (Path(dp) / fn).resolve() not in port_sources:
                     continue
                 yield Path(dp) / fn, role
 
@@ -305,7 +306,7 @@ def collect_views(root, mirror, port_sources, names_of, aliases, ptrs, owned_ove
             stem = path.stem
             if stem in owned_overrides:
                 continue                 # an override at an owned address is not spliced: its own definition is not a view of the layer's
-        raw = path.read_text(encoding="utf-8", errors="replace")
+        raw = engine.read(path, root, errors="replace")
         if not (name_re.search(raw) or "__asm__" in raw):
             continue
         text = sigs.strip_comments(raw)
@@ -493,7 +494,7 @@ def digest(a, root):
     files = [Path(__file__), Path(a.ledger), FNS, root / "config" / "rwclean_pin.txt", root / "tools" / "p3" / "data" / "callee_arity.tsv", root / "tools" / "p3" / "data" / "callee_float_ret.tsv",
              root / "tools" / "p3" / "data" / "retail_sigs.tsv", root / "config" / "call_traps.txt"]
     files += [Path(x) for x in (a.abi, a.bindings, a.stripped, a.port_sources) if x]
-    dirs = [root / "include", root / "src"] + ([Path(a.mirror) / "src", Path(a.mirror) / "include"] if a.mirror else [root / "overrides", root / "decomp" / "src", root / "decomp" / "include"])
+    dirs = [*engine.include_roots(root), *engine.source_roots(root)] + ([Path(a.mirror) / "src", Path(a.mirror) / "include"] if a.mirror else [root / "overrides", root / "decomp" / "src", root / "decomp" / "include"])
     for d in dirs:
         for dp, dn, fs in os.walk(d):
             dn.sort()

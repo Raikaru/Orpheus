@@ -38,8 +38,7 @@ without them, build and run a route locally and say what you ran.
 
 - Keep a change to one subject; describe what you ran and what you saw.
 - Match the style of the file you touch. Comments say why, not what.
-- By submitting a change you agree that it is licensed under the project's MIT licence ([LICENSE](LICENSE)). Code derived from the retail game's own code (reconstructions) is not licensed by this project; keep such code in `overrides/` or
-  `src/cri/` as the existing files do, and do not copy text from vendor SDKs, other decompilation projects or tools whose licence does not allow it.
+- By submitting a change you agree that it is licensed under the project's MIT licence ([LICENSE](LICENSE)). Code derived from the retail game's own code (reconstructions) is not licensed by this project; keep such code in `overrides/` or `src/cri/`, or, when Izanagi has the same code, in the shared `engine/` (listed in its `NOTICE`) as the existing files do, and do not copy text from vendor SDKs, other decompilation projects or tools whose licence does not allow it.
 
 ## Reporting bugs
 

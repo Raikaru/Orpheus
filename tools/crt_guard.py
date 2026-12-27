@@ -143,7 +143,7 @@ def relocation_callers(obj, wanted, objdump, coff32=False):
 
 def native_source(obj):
     """CMake's native source suffix; rewritten mirror objects never match."""
-    match = re.search(r"(?:^|/)CMakeFiles/[^/]+\.dir/(src/.+\.(?:c|cc|cpp))\.(?:o|obj)$",
+    match = re.search(r"(?:^|/)CMakeFiles/[^/]+\.dir/(?:engine/)?(src/.+\.(?:c|cc|cpp))\.(?:o|obj)$",
                       str(obj).replace("\\", "/"), re.IGNORECASE)
     return match[1] if match else None
 
@@ -190,7 +190,7 @@ def compile_target_objects(commands, targets, source_root, include_host=False):
         if not source.is_absolute():
             source = Path(entry["directory"]) / source
         source = source.resolve()
-        if not include_host and (source.is_relative_to(root / "src/platform") or source.is_relative_to(root / "third_party")):
+        if not include_host and (source.is_relative_to(root / "src/platform") or source.is_relative_to(root / "engine/src/platform") or source.is_relative_to(root / "third_party")):
             continue
         if any(os.path.normcase(f"/CMakeFiles/{target}.dir/").replace("\\", "/") in os.path.normcase(str(obj)).replace("\\", "/") for target in targets):
             objects.append(Path(obj))

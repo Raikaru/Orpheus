@@ -1,5 +1,5 @@
 # The 64-bit Windows build (docs/port64.md, docs/p3/WINDOWS.md "x64"): the 64-bit guest-memory model of Izanagi's player. Guest memory is one block at
-# an arbitrary address (include/p4pc/guest.h), so every unit of the mirror is rewritten (tools/port64/gptr_rewrite.py: pointer storage in guest memory is a
+# an arbitrary address (engine/include/p4pc/guest.h), so every unit of the mirror is rewritten (tools/port64/gptr_rewrite.py: pointer storage in guest memory is a
 # 4-byte guest address, loads and stores translate, retail data is reached through p4_g2h) and compiled for x86_64-w64-mingw32; the port sources are compiled
 # for it as they are. The steps are Izanagi's (cmake/sources/080, 340, 350, 360 in its tree): tools/port64/unit64.py abi (what each unit and each port source
 # defines, as pointer/integer classes), merge (one table), build (preprocess, layout oracle, rewrite, compile; a pointer/integer conversion is an error).

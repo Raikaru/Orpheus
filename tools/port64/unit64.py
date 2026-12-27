@@ -62,8 +62,14 @@ def unit_flags(gen, unit):
     sys.exit(f"unit64: {unit} is not in {gen}/units.txt")
 
 
+def port_source_root(root, src):
+    """The source tree a port source belongs to: the port's own src/ or the shared engine's."""
+    engine = os.path.join(os.path.abspath(root), "engine", "src")
+    return engine if os.path.abspath(src).startswith(engine + os.sep) else os.path.join(os.path.abspath(root), "src")
+
+
 def base_flags(root, uf):
-    return ["-DP4_PC=1", "-DP4_DECOMP_UNIT=1", "-include", "p4pc/compat.h", f"-I{root}/include"] + uf
+    return ["-DP4_PC=1", "-DP4_DECOMP_UNIT=1", "-include", "p4pc/compat.h", f"-I{root}/include", f"-I{root}/engine/include", f"-I{root}/engine/games/p3fes"] + uf
 
 
 def write_if_changed(path, text):
@@ -150,7 +156,7 @@ def cmd_abi(a):
                 raise ValueError(f"duplicate Zig function exports in {source}")
             exports.update(names)
             explicit.update(direct)
-        flags = ["-DP4_PC=1", "-include", "p4pc/compat.h", f"-I{a.root}/include"] + a.cflag
+        flags = ["-DP4_PC=1", "-include", "p4pc/compat.h", f"-I{a.root}/include", f"-I{a.root}/engine/include", f"-I{a.root}/engine/games/p3fes"] + a.cflag
         defs = gr.collect_abi(os.path.abspath(a.zig_header), T64 + flags, work,
                               os.path.abspath(a.root), a.clang, deps=(a.out + ".d", a.out),
                               declarations=exports)
@@ -165,8 +171,8 @@ def cmd_abi(a):
         raise ValueError("--zig-source requires --zig-header")
     elif a.src:
         # a port source (src/...): its non-static definitions are natives the decomp calls, and their ABI is what the decomp's call sites follow
-        flags = ["-DP4_PC=1", "-include", "p4pc/compat.h", f"-I{a.root}/include"] + a.cflag
-        defs = gr.collect_abi(os.path.abspath(a.src), T64 + flags, work, os.path.join(os.path.abspath(a.root), "src"), a.clang,
+        flags = ["-DP4_PC=1", "-include", "p4pc/compat.h", f"-I{a.root}/include", f"-I{a.root}/engine/include", f"-I{a.root}/engine/games/p3fes"] + a.cflag
+        defs = gr.collect_abi(os.path.abspath(a.src), T64 + flags, work, port_source_root(a.root, a.src), a.clang,
                               deps=(a.out + ".d", a.out))
     else:
         path, uf = unit_flags(a.gen, a.unit)
