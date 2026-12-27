@@ -88,5 +88,8 @@ void p4pc_heap_free(void *p);
  * owner is refused; NULL unregisters. The callback must not mutate guest bytes. */
 typedef void (*P4HeapObserver)(const void *pointer, size_t size);
 int p4pc_heap_observer(P4HeapObserver observer);
+/* Told the extent of every guest heap block (game or port) right before it is freed or reallocated, on whichever thread frees it: the life signal of anything the port
+ * caches by guest address. One hook (the renderer's geometry cache); it must not allocate, free or call the driver. */
+void p4pc_heap_free_hook(P4HeapObserver hook);
 
 #endif

@@ -18,6 +18,11 @@ if [[ -z $P4PC_BUILD_VERSION ]]; then
     mkdir -p "$root/ccache"
     mounts+=(-v "$root/ccache:/ccache")
 fi
+if [[ -n $P4PC_BUILD_VERSION && $TARGET == linux-* ]]; then
+    # the libraries the Linux packages carry, against an old glibc, in containers of their own (the build container has none inside it)
+    PODMAN=docker bash "$src/tools/p3/release/linux_libs.sh" "$root/linux-libs"
+    mounts+=(-v "$root/linux-libs:/orpheus/linux-libs:ro")
+fi
 P4PC_CHECK_SHA=$(git -C "$src" rev-parse HEAD)
 [[ $P4PC_CHECK_SHA == "${GITHUB_SHA:-$P4PC_CHECK_SHA}" ]]
 export P4PC_CHECK_SHA

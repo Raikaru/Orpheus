@@ -30,14 +30,14 @@ if(P4_WIN32 OR P4_WIN64)
   set(P4_TARGET_LINK_FLAGS)
   set(P4_PORT_DEFINES _FILE_OFFSET_BITS=64)
   set(P4_OS_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/os_win32.c")
-  # The exe image owns the PS2 RAM range (engine/src/platform/os/win32_ps2ram.S): image base 0xF0000 with 64 KiB sections puts `.ps2ram`, forced to
+  # The exe image owns the PS2 RAM range (src/platform/os/win32_ps2ram.S): image base 0xF0000 with 64 KiB sections puts `.ps2ram`, forced to
   # be the first section, at 0x00100000. No ASLR and no base relocations, so the loader maps the exe exactly there or not at all.
   # 8 MiB of stack, as the Linux build has.
   file(WRITE "${CMAKE_BINARY_DIR}/ps2ram_layout.txt" ".ps2ram\n")
   set(P4_PS2RAM_LINK_FLAGS -Wl,--image-base=0xF0000 -Wl,--section-alignment=0x10000
     -Wl,--disable-dynamicbase -Wl,--disable-reloc-section -Wl,--stack=8388608
     "-Wl,--Xlink=/sectionlayout:${CMAKE_BINARY_DIR}/ps2ram_layout.txt")
-  set(P4_PS2RAM_SRC "${CMAKE_SOURCE_DIR}/engine/src/platform/os/win32_ps2ram.S")
+  set(P4_PS2RAM_SRC "${CMAKE_SOURCE_DIR}/src/platform/os/win32_ps2ram.S")
   if(P4_WIN64)
     # 64-bit guest memory is one block the process allocates (p4_guest_init): no section at a fixed address, no fixed image base.
     set(P4_PS2RAM_LINK_FLAGS -Wl,--stack=8388608)

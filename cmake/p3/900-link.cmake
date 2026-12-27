@@ -1,5 +1,12 @@
 # The tables (tools/gen_port.py tables): the function-pointer patch table, a logged trap stub for every function with no native body,
 # the absolute definitions of retail data symbols, and the game entry. Then the executable.
+# What a Linux program that goes into a release package is linked with: the calls that would ask for a glibc newer than the release's
+# floor go to the older versions (src/platform/os/linux_glibc_floor.c; the floor is checked by tools/p3/release/package.sh).
+function(p4_linux_release_link target)
+  target_sources(${target} PRIVATE "${CMAKE_SOURCE_DIR}/src/platform/os/linux_glibc_floor.c")
+  target_link_options(${target} PRIVATE "LINKER:--wrap=fmod" "LINKER:--wrap=fmodf")
+endfunction()
+
 if(P4_PORT64)
   # The 64-bit tables (--ptr64 --coff64 for win64, --ptr64 --arm64 --pic for Android, --ptr64 --pic for Linux x86-64: 060-libraries.cmake): the function table, the traps, the retail data that is reached through p4_g2h instead of by absolute symbols; the objects
   # are the rewritten mirror (150-port64.cmake) and the port sources compiled for x64.
@@ -72,6 +79,7 @@ if(P4_PORT64)
     if(P4_LINUX64_PREFIX)
       target_link_options(p3pc PRIVATE "LINKER:-rpath,${P4_LINUX64_PREFIX}/lib")   # (a build tree's own run against the prefix's libraries)
     endif()
+    p4_linux_release_link(p3pc)
   else()
   add_executable(p3pc src/loader.c "${P4_TABLES}" ${P4_PORT64_OBJS} $<TARGET_OBJECTS:p3port> $<TARGET_OBJECTS:p3portee> ${P4RW_OBJECTS})
   add_dependencies(p3pc p3decomp64 p3_alias_rows)
@@ -110,6 +118,11 @@ else()
   if(P4_WIN32)
     # A GUI subsystem prevents Windows from allocating a visible console for an automated launch; main() and redirected stdio stay.
     target_link_options(p3pc PRIVATE -Wl,--subsystem,windows -Wl,-e,mainCRTStartup)
+  elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # Linux i386, like x86-64: the libraries a release package carries beside the program are the ones it loads (RUNPATH $ORIGIN and nothing else;
+    # without them in the folder the system's are used). CMake's own build-tree run path would name the build image's library directory instead.
+    set_target_properties(p3pc PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN")
+    p4_linux_release_link(p3pc)
   endif()
   p4_ps2_exe(p3pc)
 endif()
@@ -248,4 +261,33 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
   set_target_properties(p3pc_modlauncher PROPERTIES OUTPUT_NAME pcsx2-orpheus)
   target_compile_options(p3pc_modlauncher PRIVATE -Wall -Wextra)
   add_dependencies(p3pc p3pc_modlauncher)
+
+  # Both programs say what they are: version information (publisher, product, release and project address: Explorer's Details tab, and what
+  # Windows and virus scanners read) and a manifest that runs them as the user who started them (no elevation, no guessing from the file name,
+  # no UAC file redirection, as in the 64-bit build). A program without either looks like nobody's.
+  execute_process(COMMAND "${P4_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/build_id.py" --source "${CMAKE_SOURCE_DIR}" --print-version
+    OUTPUT_VARIABLE ORPHEUS_VERSION_TEXT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+  if(ORPHEUS_VERSION_TEXT MATCHES "^v([0-9]+)\\.([0-9]+)\\.([0-9]+)")
+    set(ORPHEUS_VERSION_NUMBERS "${CMAKE_MATCH_1},${CMAKE_MATCH_2},${CMAKE_MATCH_3},0")
+    set(ORPHEUS_VERSION_DOTTED "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}.0")
+  else()
+    set(ORPHEUS_VERSION_TEXT "development build")
+    set(ORPHEUS_VERSION_NUMBERS "0,0,0,0")
+    set(ORPHEUS_VERSION_DOTTED "0.0.0.0")
+  endif()
+  function(orpheus_version_resource target ORPHEUS_NAME ORPHEUS_DESCRIPTION)
+    set(dir "${CMAKE_BINARY_DIR}/res")
+    configure_file("${CMAKE_SOURCE_DIR}/src/platform/win32/orpheus.rc.in" "${dir}/${ORPHEUS_NAME}.rc" @ONLY)
+    configure_file("${CMAKE_SOURCE_DIR}/src/platform/win32/orpheus.manifest.in" "${dir}/${ORPHEUS_NAME}.manifest" @ONLY)
+    add_custom_command(OUTPUT "${dir}/${ORPHEUS_NAME}.res.o"
+      COMMAND "${CMAKE_RC_COMPILER}" -O coff -i "${ORPHEUS_NAME}.rc" -o "${ORPHEUS_NAME}.res.o"
+      DEPENDS "${dir}/${ORPHEUS_NAME}.rc" "${dir}/${ORPHEUS_NAME}.manifest"
+      WORKING_DIRECTORY "${dir}" VERBATIM)
+    target_sources(${target} PRIVATE "${dir}/${ORPHEUS_NAME}.res.o")
+  endfunction()
+  if(NOT CMAKE_RC_COMPILER)
+    enable_language(RC)
+  endif()
+  orpheus_version_resource(p3pc p3pc "Orpheus")
+  orpheus_version_resource(p3pc_modlauncher pcsx2-orpheus "Orpheus launcher for mod managers")
 endif()

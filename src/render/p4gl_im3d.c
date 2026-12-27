@@ -33,6 +33,7 @@
 #include "p4gl_profile.h"
 #include "p4gl_date_rect.h"
 #include "p4gl_gsblend.h"
+#include "p4gl_startfail.h"
 
 #define P4_IM3D_VERTEX_BYTES 36u
 #define P4_IM3D_OFF_COLOR 12u
@@ -291,6 +292,7 @@ static int ensure_ready(void)
     sProgram = p4gl_gl_build_program(kIm3DVertexSource, kIm3DFragmentSource, "Im3D");
     if (sProgram == 0) {
         sFailed = 1;
+        p4gl_core_program_failed("3D drawing");
         return 0;
     }
     im3d_locations(sProgram, &sPlainLocs);
@@ -1124,4 +1126,21 @@ void p4gl_im3d_context_lost(void)
     sLineGpuCapacity = 0;
     sUploaded = 0;
     sReady = sFailed = 0;
+}
+
+/* P4PC_GL_SHADERCHECK (p4gl_gl.c): the three Im3D programs. */
+void p4gl_im3d_shadercheck(int *built, int *failed)
+{
+    const char *const fragments[] = {kIm3DFragmentSource, kIm3DBiasFragmentSource, kIm3DExactFragmentSource};
+
+    for (int i = 0; i < 3; i++) {
+        const GLuint program = p4gl_gl_build_program(kIm3DVertexSource, fragments[i], "Im3D check");
+
+        if (program != 0) {
+            (*built)++;
+            p4gl_glDeleteProgram(program);
+        } else {
+            (*failed)++;
+        }
+    }
 }

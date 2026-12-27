@@ -48,6 +48,7 @@ add_library(p3port OBJECT
   src/platform/mod/modplan.c
   src/platform/files/iso9660.c
   src/platform/files/disc_check.c
+  src/platform/files/program_variant.c
   engine/src/platform/files/io_worker.c
   engine/src/platform/files/sce_file.c
   src/platform/files/sce_cdvd.c
@@ -117,9 +118,10 @@ add_library(p3port OBJECT
   # renderer
   engine/src/viewer/p4png.c third_party/miniz/miniz.c third_party/miniz/miniz_tdef.c
   src/render/p4gl_atomic.c src/render/p4gl_camera.c src/render/p4gl_context.c engine/src/render/p4gl_device.c src/render/p4gl_gl.c
+  src/render/p4gl_startfail.c
   src/render/p4gl_rt.c src/render/p4gl_fence.c src/render/p4gl_ring.c engine/src/render/p4gl_profile.c src/render/p4gl_im2d.c src/render/p4gl_image.c src/render/p4gl_im3d.c
   src/render/p4gl_mdleffect.c src/render/p4gl_native.c engine/src/render/p4gl_nativetex.c src/render/p4gl_ptank.c src/render/p4gl_raster.c
-  engine/src/render/p4gl_yuv.c src/render/p4gl_readback.c src/render/p4gl_state.c src/render/p4gl_rt2d.c engine/src/render/p4tmx.c
+  src/render/p4gl_yuv.c src/render/p4gl_readback.c src/render/p4gl_state.c src/render/p4gl_rt2d.c engine/src/render/p4tmx.c
   engine/src/render/p4texture_key.c src/platform/p4texture_dump.c engine/src/platform/p4content_source.c engine/src/platform/p4content.c
   # Texture packs (off unless [textures] pack / P4PC_TEXTURE_PACK is set: docs/p3/TEXTURE-REPLACE.md): the runtime, the PCSX2 names, the converter
   src/render/p4gl_texpack.c src/render/p4gl_texreplace.c src/render/p4texconv.c engine/src/render/p4content_mips.c

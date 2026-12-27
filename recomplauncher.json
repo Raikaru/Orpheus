@@ -298,7 +298,7 @@
       }
     },
     "linux": {
-      "glibc": "2.41",
+      "glibc": "2.35",
       "graphics": {
         "opengl": "3.3"
       }

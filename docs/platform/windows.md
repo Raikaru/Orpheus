@@ -19,10 +19,10 @@ Fibers share [guest float state](numeric_determinism.md), not default per-fiber 
 
 Reference guest RAM must occupy `[0x00100000, 0x02000000)`. Reserving it at runtime is
 unsafe because startup heaps/stacks/NLS mappings can already occupy it. Instead,
-`src/platform/os/win32_ps2ram.S` supplies a zero-filled writable/executable `0x1f00000`
-section. The image links at `0xf0000`, section alignment `0x10000`, without ASLR/base
+`src/platform/os/win32_ps2ram.S` supplies a zero-filled, writable, uninitialised `0x1f00000`
+section (data only: nothing in guest RAM is run, so it is not executable and takes no room in the file). The image links at `0xf0000`, section alignment `0x10000`, without ASLR/base
 relocations. lld `/sectionlayout` places `.ps2ram` first at `0x00100000`.
-`p4_os_map_fixed` verifies placement with VirtualQuery and executable permissions.
+`p4_os_map_fixed` verifies placement with VirtualQuery and sets read/write access.
 `p4_ps2_exe()` applies this only to exes/tests using fixed guest memory; unrelated tools
 need not carry 31 MiB. The EE register page uses VirtualAlloc.
 

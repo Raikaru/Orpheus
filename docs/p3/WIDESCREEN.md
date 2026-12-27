@@ -144,6 +144,9 @@ pixel for pixel the control's (the same Radeon). The commit under test differs f
 * **Unpatched layers are stretched, as in the patch**: dialogue windows, message text, most 2D fades and the like are 4/3 as wide as at 4:3. This is the patch's look, not a defect of
   the port; undoing it (a per-layer layout like the Persona 4 port's) would be a different feature.
 * **Other shapes**: 16:10, 21:9 and wider are not part of the patch. `auto` on them keeps the earlier horizontal-plus camera with the 4:3 interface in the middle.
+* The title screen's rows (`opWaitStart`, `opMenuUpdate`) ask `p3ws_title_active()`: they are off while a file mod replaces `OPED/OP_TITLE.BIN`
+  (`video.widescreen_title` = `auto`, the default; `on` / `off` override). The patch lays out the disc's own title art; a mod made for PCSX2 that replaces it
+  takes those patch lines back with its own `.pnach` (P3P Main Menu, GameBanana 433259), which Orpheus does not apply.
 * `video.movie_fit` (`zoom`, `stretch`) has no effect in Persona 3: its draw seam (`p4gl_movie_draw`) is Persona 4's and nothing calls it (`H_SfdPlay_UpdateTask` draws with `RwIm2DRenderPrimitive`); with `16:9` the movie quad is the patch's. The key is still read; there is no Config row for it and the player template does not list it.
 * The patch's `f30` trick (the flare height divided by whatever `f30` holds) is read as "the height stays 2.0"; the unaligned stores of the FMV rows are read as the right edges
   `558.75` and `609.25`.

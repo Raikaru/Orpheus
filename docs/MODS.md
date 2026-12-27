@@ -135,6 +135,11 @@ explanation). Attach them to a bug report.
 - **Code patches (`.pnach`)**: PCSX2 cheats that change the game's program. Orpheus cannot apply them. A mod that ships a `cheats` folder
   loads its files, but the part done by the patch is missing (Direct Commands, Quick Travel+, mod menus that need a patch).
   When you launch from Aemulus, Orpheus tells you once which of your enabled packages need PCSX2.
+- **Title screen mods at 16:9** (P3P Main Menu and the like): with `[video] aspect = 16:9` Orpheus draws the title screen as the PCSX2
+  widescreen patch does. Such a mod brings art made for the game's own title screen (its `.pnach` undoes the widescreen patch there), so
+  when a mod replaces `DATA/OPED/OP_TITLE.BIN`, Orpheus leaves the title screen as the game draws it. `[video] widescreen_title = on`
+  keeps the widescreen patch's title screen anyway (for a mod that only recolours the original art), `off` never uses it. The rest of the
+  mod's `.pnach` (moved logos, moon, menu position) is still not applied.
 - **PCSX2 texture packs inside a mod** (an Aemulus package's `texture_override` folder): Aemulus copies them to PCSX2, not to its output
   folder, so they do not come with the mods folder. Orpheus plays **one** texture pack folder (`[textures] pack` in `orpheus.ini`,
   `--textures FOLDER`, or RecompLauncher's Add-ons): a separate HD pack such as P3HD, or a `texture_override` folder on its own. A PCSX2

@@ -6,19 +6,23 @@
 #   tools/p3/release/package.sh --target windows-x64|windows-i386|linux-i386|linux-x64 --version v0.1.0 --exe BUILD/p3pc[.exe] --out DIR
 #                               [--dlls /opt/p4win64/bin] [--libs PREFIX/lib] [--tools DIR] [--llvm-mingw /opt/llvm-mingw] [--symbols DIR] [--commit SHA]
 #
+# Linux (both targets): --libs and --tools come from `tools/p3/release/linux_libs.sh OUT` (built against an old glibc): --libs OUT/<x86_64|i386>/prefix/lib,
+# --tools OUT/tools (linux-x64). The script refuses a package that asks the system for more than glibc's own libraries, or for a glibc newer than 2.35
+# (GLIBC_FLOOR); tools/p3/release/check_linux_packages.sh then starts the zips in bare distribution containers.
+#
 # The zip holds one folder, Orpheus-<version>-<target>/:
 #   p3pc[.exe]  (+ SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll)    the port and the libraries it loads; the executable has its debug info stripped
 #   pcsx2-orpheus.exe  (Windows)                                            the launcher Aemulus Package Manager is pointed at instead of p3pc.exe: its picker wants a name
 #               containing "pcsx2", and any name but "pcsx2.exe" gets the command line that names the disc image (docs/MODS.md step 4). It starts the
 #               p3pc.exe beside it with the arguments, folder and environment it was given and exits with the game's exit code
 #               (src/platform/win32/pcsx2_orpheus.c); a dependency of p3pc, stripped of debug info like it
-#               (linux-x64: + libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8 beside p3pc, found first through its RUNPATH $ORIGIN: --libs is the lib/ of
-#               `sh ci/win32/build_deps.sh <prefix> /usr x86_64-linux-gnu`; linux-i386 uses the system's 32-bit libraries and ships none)
+#               (Linux: + libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8 beside the program, found first through its RUNPATH $ORIGIN. linux-i386: the
+#               program is p3pc-i386, and p3pc is a short script that starts it, or says in one sentence that this system cannot run the 32-bit build)
 #   orpheus-mods[.exe]  (windows-x64, linux-x64, with --tools DIR)          the mod tool (docs/FIRST-MOD.md): one file made by tools/p3/orpheus_mods/freeze.py
 #   QUICKSTART.txt LICENSE NOTICE THIRD_PARTY.md VERSION.txt
 #   recomplauncher.json                                                     RecompLauncher's setup file, next to the program (https://recomplauncher.com)
 #   LICENSES/ third_party/licenses/ third_party/miniz/LICENSE               the licence texts that THIRD_PARTY.md and NOTICE point at
-#   source/  (Windows, linux-x64)                                           the recipe and patch of the FFmpeg and SDL3 libraries (LGPL: how to rebuild and replace them)
+#   source/                                                                 the recipe and patch of the FFmpeg and SDL3 libraries (LGPL: how to rebuild and replace them)
 # No game data. --symbols DIR also keeps the unstripped executable there, named for the build id, so that a crash log's addresses can be resolved later.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -41,7 +45,9 @@ stage=$out/stage/$name
 mkdir -p "$out"
 rm -rf "$stage"; mkdir -p "$stage/LICENSES" "$stage/third_party/licenses" "$stage/third_party/miniz"
 win=0; case $target in windows-*) win=1 ;; esac
-glibc=      # (set below for linux-x64 only; the Windows targets and linux-i386 keep recomplauncher.json as it is)
+glibc=      # (set below for the Linux targets; the Windows targets keep recomplauncher.json as it is)
+floor=${GLIBC_FLOOR:-2.35}   # the oldest glibc a Linux package may ask for: Ubuntu 22.04, Linux Mint 21
+newer_than() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]; }
 
 # --- the executable, stripped of debug info (the unstripped one is kept under --symbols)
 if [ $win = 1 ]; then
@@ -77,47 +83,80 @@ and put the DLLs beside p3pc.exe to replace these. The project's own source is a
 EOF
 else
   exe_name=p3pc
-  strip --strip-debug -o "$stage/$exe_name" "$exe"
-  chmod 755 "$stage/$exe_name"
-  glibc=
-  if [ "$target" = linux-x64 ]; then
-    # SDL3 and the LGPL FFmpeg subset beside the program (its RUNPATH is $ORIGIN): the file the soname link points at, as a regular file named by its soname, so that the zip holds no symlink.
-    # A player who prefers the distribution's SDL3 (3.2 or newer) deletes libSDL3.so.0 from the folder; the program finds the system's then.
-    solibs="libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8"
-    [ -d "$libs" ] || { echo "package.sh: --libs DIR (the lib/ of: sh ci/win32/build_deps.sh <prefix> /usr x86_64-linux-gnu: $solibs)" >&2; exit 2; }
-    for l in $solibs; do
-      [ -e "$libs/$l" ] || { echo "package.sh: no $libs/$l" >&2; exit 2; }
-      cp -L "$libs/$l" "$stage/$l"
-      strip --strip-unneeded "$stage/$l"
-      chmod 755 "$stage/$l"
+  bin=$exe_name                        # the ELF file in the package
+  case $target in
+    linux-x64) machine='Advanced Micro Devices X86-64'; loader=ld-linux-x86-64.so.2; triple=x86_64-linux-gnu; arch=x86_64 ;;
+    linux-i386) machine='Intel 80386'; loader=ld-linux.so.2; triple=i386-linux-gnu; arch=i386; bin=p3pc-i386 ;;
+  esac
+  strip --strip-debug -o "$stage/$bin" "$exe"
+  chmod 755 "$stage/$bin"
+  # SDL3 and the LGPL FFmpeg subset beside the program (its RUNPATH is $ORIGIN): the file the soname link points at, as a regular file named by its soname, so that the zip holds no symlink.
+  # A player who prefers the distribution's SDL3 (3.2 or newer) deletes libSDL3.so.0 from the folder; the program finds the system's then.
+  solibs="libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8"
+  [ -d "$libs" ] || { echo "package.sh: --libs DIR (tools/p3/release/linux_libs.sh OUT, then OUT/$arch/prefix/lib: $solibs)" >&2; exit 2; }
+  for l in $solibs; do
+    [ -e "$libs/$l" ] || { echo "package.sh: no $libs/$l" >&2; exit 2; }
+    cp -L "$libs/$l" "$stage/$l"
+    strip --strip-unneeded "$stage/$l"
+    chmod 755 "$stage/$l"
+  done
+  # the right machine, and for x86-64 a position independent executable (a non-PIE image sits below 64 MiB: docs/platform/linux.md)
+  for f in $bin $solibs; do
+    [ -n "$(readelf -h "$stage/$f" | grep "Machine: *$machine")" ] || { echo "package.sh: $f is not a $target file" >&2; exit 1; }
+  done
+  [ "$target" != linux-x64 ] || [ -n "$(readelf -h "$stage/$bin" | grep 'Type: *DYN')" ] || { echo "package.sh: $exe is not a position independent executable (docs/platform/linux.md)" >&2; exit 1; }
+  # the program looks beside itself for its libraries, and nothing but the shipped ones and glibc's own may be needed
+  [ -n "$(readelf -d "$stage/$bin" | grep 'R\(UN\)\?PATH.*\[\$ORIGIN\]')" ] || { echo "package.sh: $exe has no run path \$ORIGIN (cmake/p3/900-link.cmake)" >&2; exit 1; }
+  bad=
+  for f in $bin $solibs; do
+    for n in $(readelf -d "$stage/$f" | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'); do
+      case " libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 $loader $solibs " in *" $n "*) ;; *) bad="$bad $f:$n" ;; esac
     done
-    # a position independent executable (a non-PIE image sits below 64 MiB: docs/platform/linux.md), no 32-bit anything, and only the shipped libraries and glibc's own may be needed
-    [ -n "$(readelf -h "$stage/$exe_name" | grep 'Type: *DYN')" ] || { echo "package.sh: $exe is not a position independent executable (docs/platform/linux.md)" >&2; exit 1; }
-    [ -n "$(readelf -h "$stage/$exe_name" | grep 'Machine: *Advanced Micro Devices X86-64')" ] || { echo "package.sh: $exe is not an x86-64 executable" >&2; exit 1; }
-    bad=
-    for f in $exe_name $solibs; do
-      for n in $(readelf -d "$stage/$f" | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'); do
-        case " libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 ld-linux-x86-64.so.2 $solibs " in *" $n "*) ;; *) bad="$bad $f:$n" ;; esac
-      done
-    done
-    [ -z "$bad" ] || { echo "package.sh: needs libraries that are neither shipped nor glibc's:$bad" >&2; exit 1; }
-    # the oldest glibc the package runs with: the newest symbol version any of its files asks for (RecompLauncher tells a player whose glibc is older: recomplauncher.json system.linux.glibc)
-    glibc=$(for f in $exe_name $solibs; do objdump -T "$stage/$f"; done | grep -o 'GLIBC_[0-9][0-9.]*' | sed 's/^GLIBC_//' | sort -uV | tail -1)
-    [ -n "$glibc" ] || { echo "package.sh: no glibc version found" >&2; exit 1; }
-    mkdir -p "$stage/source"
-    cp "$repo/ci/win32/build_deps.sh" "$repo/ci/ffmpeg-7.1-hca-window-alignment.patch" "$stage/source/"
-    cat > "$stage/source/README.txt" << 'EOF'
-The libraries beside p3pc (libSDL3.so.0, libavcodec.so.61, libavutil.so.59, libswscale.so.8) were built by build_deps.sh in this folder
-(sh build_deps.sh <prefix> /usr x86_64-linux-gnu, Debian 13 "trixie", clang 19):
+  done
+  [ -z "$bad" ] || { echo "package.sh: needs libraries that are neither shipped nor glibc's:$bad" >&2; exit 1; }
+  # the oldest glibc the package runs with: the newest symbol version any of its files asks for (RecompLauncher tells a player whose glibc is older: recomplauncher.json system.linux.glibc)
+  glibc=$(for f in $bin $solibs; do objdump -T "$stage/$f"; done | grep -o 'GLIBC_[0-9][0-9.]*' | sed 's/^GLIBC_//' | sort -uV | tail -1)
+  [ -n "$glibc" ] || { echo "package.sh: no glibc version found" >&2; exit 1; }
+  if newer_than "$glibc" "$floor"; then
+    for f in $bin $solibs; do objdump -T "$stage/$f" | awk -v f="$f" '/GLIBC_/ { print f ": " $(NF-1) " " $NF }'; done | grep -F "GLIBC_$glibc" >&2
+    echo "package.sh: asks for glibc $glibc, newer than the floor $floor (libraries: linux_libs.sh; program: src/platform/os/linux_glibc_floor.c)" >&2; exit 1
+  fi
+  mkdir -p "$stage/source"
+  cp "$repo/ci/win32/build_deps.sh" "$repo/ci/ffmpeg-7.1-hca-window-alignment.patch" "$repo/tools/p3/release/linux_libs.sh" "$stage/source/"
+  sed "s/@TRIPLE@/$triple/g; s/@PROGRAM@/$bin/g" > "$stage/source/README.txt" << 'EOF'
+The libraries beside @PROGRAM@ (libSDL3.so.0, libavcodec.so.61, libavutil.so.59, libswscale.so.8) were built by build_deps.sh in this folder
+(sh build_deps.sh <prefix> /usr @TRIPLE@, inside Ubuntu 22.04: linux_libs.sh):
 * FFmpeg 7.1.6 (libavcodec, libavutil, libswscale), licensed LGPL-2.1-or-later (the text is third_party/licenses/FFmpeg-LGPL-2.1.txt), configured with
   --disable-everything and only the decoders the game's movies and music use, with the one patch next to this file. Source:
   https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz (sha256 d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f).
 * SDL 3.4.22 (libSDL3), zlib licence (third_party/licenses/SDL3-zlib.txt). Source: https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
   (sha256 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427).
-They are shared libraries: p3pc finds them next to itself first (its RUNPATH is $ORIGIN). To replace the FFmpeg libraries, build your own with the same recipe or a
-modified FFmpeg of the same version and put the files beside p3pc; to use your distribution's SDL3 (3.2 or newer) delete libSDL3.so.0 from this folder.
+They are shared libraries: @PROGRAM@ finds them next to itself first (its RUNPATH is $ORIGIN). To replace the FFmpeg libraries, build your own with the same recipe or a
+modified FFmpeg of the same version and put the files beside @PROGRAM@; to use your distribution's SDL3 (3.2 or newer) delete libSDL3.so.0 from this folder.
 The project's own source is at https://github.com/Raikaru/Orpheus (MIT, see LICENSE and NOTICE).
 EOF
+  if [ "$target" = linux-i386 ]; then
+    # A 64-bit system without the 32-bit C library cannot even start an i386 program ("cannot execute: required file not found"), and nothing inside it can
+    # say so: this script can. It starts the program, or says which download to take.
+    sed "s/@VERSION@/$version/g" > "$stage/$exe_name" << 'EOF'
+#!/bin/sh
+# Orpheus, the 32-bit build. The program is p3pc-i386 beside this file: this starts it, or says why it cannot.
+here=$(dirname -- "$(readlink -f -- "$0" 2>/dev/null || echo "$0")")
+[ -x "$here/p3pc-i386" ] || chmod +x "$here/p3pc-i386" 2>/dev/null
+if ! why=$("$here/p3pc-i386" --version 2>&1 >/dev/null); then
+    say="This is the 32-bit build of Orpheus, and this system cannot run it. Download the 64-bit build, Orpheus-@VERSION@-linux-x64.zip, from https://github.com/Raikaru/Orpheus/releases"
+    printf '%s\n(%s)\n' "$say" "$why" >&2
+    if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+        if command -v zenity >/dev/null 2>&1; then zenity --error --title=Orpheus --text="$say" 2>/dev/null
+        elif command -v kdialog >/dev/null 2>&1; then kdialog --title Orpheus --error "$say" 2>/dev/null
+        elif command -v xmessage >/dev/null 2>&1; then xmessage -center "$say" 2>/dev/null
+        fi
+    fi
+    exit 127
+fi
+exec "$here/p3pc-i386" "$@"
+EOF
+    chmod 755 "$stage/$exe_name"
   fi
 fi
 # --- the mod tool (docs/FIRST-MOD.md): the frozen orpheus-mods of tools/p3/orpheus_mods/freeze.py, x86-64 only (windows-x64, linux-x64)
@@ -136,7 +175,7 @@ fi
 cp "$repo/docs/QUICKSTART.txt" "$stage/QUICKSTART.txt"
 cp "$repo/LICENSE" "$repo/NOTICE" "$repo/THIRD_PARTY.md" "$stage/"
 if [ -n "$glibc" ]; then
-  # one file in the repository, one glibc per Linux package: the i386 package's (the Debian 13 i386 libraries) stays as the file says, the x86-64 package says what it measured
+  # one file in the repository, one glibc per Linux package: each says what it measured
   python3 - "$repo/recomplauncher.json" "$stage/recomplauncher.json" "$glibc" << 'EOF'
 import json, sys
 src, dst, glibc = sys.argv[1:4]
@@ -156,8 +195,8 @@ cp "$repo/third_party/miniz/LICENSE" "$stage/third_party/miniz/LICENSE"
   case $target in
     windows-x64) echo 'compiler: llvm-mingw x86_64-w64-mingw32 (UCRT), clang 23.1.3' ;;
     windows-i386) echo 'compiler: llvm-mingw i686-w64-mingw32 (UCRT), clang 23.1.3' ;;
-    linux-i386) echo 'compiler: clang 19.1.7 (Debian 13 trixie), i386' ;;
-    linux-x64) echo "compiler: clang 19.1.7 (Debian 13 trixie), x86-64, position independent; SDL3 3.4.22 and FFmpeg 7.1.6 (LGPL) shipped beside p3pc; needs glibc $glibc or newer" ;;
+    linux-i386) echo "compiler: clang 19.1.7 (Debian 13 trixie), i386; SDL3 3.4.22 and FFmpeg 7.1.6 (LGPL, built on Ubuntu 22.04) shipped beside p3pc-i386; needs a 32-bit glibc $glibc or newer" ;;
+    linux-x64) echo "compiler: clang 19.1.7 (Debian 13 trixie), x86-64, position independent; SDL3 3.4.22 and FFmpeg 7.1.6 (LGPL, built on Ubuntu 22.04) shipped beside p3pc; needs glibc $glibc or newer" ;;
   esac
   printf 'early and incomplete: no game data is included; you need your own disc image of Persona 3 FES (USA), see QUICKSTART.txt\n'
 } > "$stage/VERSION.txt"
@@ -179,7 +218,7 @@ with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         info = zipfile.ZipInfo(rel, epoch)
         info.compress_type = zipfile.ZIP_DEFLATED
         name = os.path.basename(f)
-        exe = name in ("p3pc", "orpheus-mods") or (name.startswith("lib") and ".so" in name)
+        exe = name in ("p3pc", "p3pc-i386", "orpheus-mods") or (name.startswith("lib") and ".so" in name)
         info.external_attr = ((0o755 if exe else 0o644) | 0o100000) << 16
         with open(f, "rb") as fh:
             z.writestr(info, fh.read(), compresslevel=9)
