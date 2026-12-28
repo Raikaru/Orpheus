@@ -43,13 +43,40 @@ PCSX2 quantization above, only while the gamepad's left stick is idle (it then o
 
 Port 0 slot 0 is the controller; port 1 reports disconnected (0). Packets are 32-byte
 DualShock 2 packets. The controller reports stable state 6 when idle and request state 5
-while negotiating. Two virtual actuator slots support the game's negotiation; actual
-host rumble output is unsupported.
+while negotiating. Two actuator slots support the game's negotiation, and both motors
+drive the open controller (below).
 
 Requests advance by **game frames**, never repeated status queries. For the boot request
 at game frame 1, mode negotiation stays busy through 9 and becomes stable at 10; actuator
 alignment starts at 11, is busy at 12 and completes at 13. The first read at 14 returns 32.
 Disconnection and counter wrapping are covered by `boot_seams` without physical devices.
+
+## Rumble
+
+The game shakes the pad the way it does on the PS2 (`src/h_pad.c`): when the leader falls,
+when boss fights and cutscenes say so (not ordinary skills), when a Tartarus enemy strikes first, and
+as a sample when CONFIG's Vibration is switched on. That CONFIG row is the player's switch;
+it is on in a new game. (The sample plays only if the setting saved so far was on already:
+the game's own behaviour.)
+
+The game names, with `scePadSetActAlign`, which byte of `scePadSetActDirect`'s data drives
+which motor (byte 0 the small one, byte 1 the large one) and calls `SetActDirect` only when a
+value changes, so a value holds until the next call. The small motor is on or off by the
+lowest bit of its value; the large one goes from 0 to 255. The game writes one number to
+both: 150 runs the large motor alone, 255 both.
+
+The open controller gets `SDL_RumbleGamepad(large * 257, small ? 0xFFFF : 0)` for 250 ms,
+renewed at every pad read. SDL ends a request only when it is pumped, and in the running game
+the pad read is what pumps it: a game that stands still in the middle of a shake leaves the
+controller at its last value until it reads again. It is quiet while a key is being bound in
+the settings, while the window has lost the focus or the app is in
+the background, and after a quit. A controller that is unplugged and plugged in again takes up
+the value the game holds at that moment. Trigger motors and pad-specific haptics are not used.
+A controller that cannot rumble is named once in the log. A program that shares a player's
+controller with another one can say when it may shake it (`p4pc_pad_set_rumble_gate`).
+
+On Android the manifest asks for `VIBRATE`, a normal permission that is granted on install
+without a question; SDL needs it to shake most controllers there.
 
 ## Automation isolation
 

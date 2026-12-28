@@ -1,0 +1,31 @@
+# lib/direct_tac.route OPUP=N: at the hero's ready wheel: Tactics, the member row N rows below the top (0 All Members), its last entry (one press up: Direct Commands), back to the wheel.
+default OP 0
+default SHOT 0
+wait wheel_ready stable=3 timeout=1500 else=^fail
+nav down until wheel=3 timeout=900 else=^fail
+press cross
+wait bstate=4 ui_ready stable=3 timeout=600 else=^fail
+nav down until tacticcur=$OP timeout=900 else=^fail
+goto s1 if ctr7>=1
+shot tac-members
+sleep 10
+label s1
+press cross
+wait bstate=5 stable=3 timeout=300 else=^fail
+sleep 40
+press up
+sleep 40
+goto s2 if ctr7>=1
+shot tac-list
+sleep 10
+label s2
+press cross
+wait bstate=4 ui_ready stable=5 timeout=600 else=^fail
+sleep 30
+goto s3 if ctr7>=1
+shot tac-set
+inc 7
+sleep 10
+label s3
+press circle
+wait bstate=0 wheel_ready stable=3 timeout=600 else=^fail

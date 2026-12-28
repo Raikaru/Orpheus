@@ -1,0 +1,26 @@
+# direct-remember.route (fixture tartarus-entrance-4-22, a real settings file with direct_commands = 1, Tactics Memory on; run it with --restart none): who is on Direct Commands is known in the next fight and after a new start of the game.
+include lib/load_slot1.route
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+teleport enemy nudge=up post=6
+wait battle timeout=900
+include lib/direct_memfight.route P=f1
+talk idle=60 until control timeout=6000 else=fail
+sleep 60
+teleport enemy off=0,120 nudge=up post=3 press=cross
+wait battle timeout=900 else=fail
+log direct second-fight
+include lib/direct_memfight.route P=f2
+talk idle=60 until control timeout=6000 else=fail
+log direct control-after
+shot end
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3

@@ -1,0 +1,12 @@
+# Probe (nothing saved): The Answer's Abyss entrance scene dump (P4PC_SCENE_LOG=1: hit boxes, procedure names), to find the doors.
+include lib/load_slot1_answer.route
+wait control timeout=3000
+hold up 12
+sleep 60
+teleport hit 3407 nudge=up post=3
+wait field=f039_003 control timeout=3000
+hold up 12
+sleep 100
+shot abyss
+sleep 4
+exit 0

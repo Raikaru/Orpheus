@@ -1,0 +1,86 @@
+# Probe (nothing saved): "Everyone's gear" (P4PC_EXTRAS=equip_all): the camp's Equip opens the member window, the hero first. His weapon
+# is changed, then the next friend's (L1 / R1), every page is looked at, the Persona page of the hero too, and the camp is closed again.
+# Fixture gf-24308-Save0-1-31 (the dorm lounge).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+shot hero
+sleep 4
+press right
+sleep 150
+shot persona
+sleep 4
+press left
+sleep 150
+press cross
+sleep 90
+shot herolist
+sleep 4
+press down
+sleep 30
+press cross
+sleep 90
+shot heroafter
+sleep 4
+press r1
+sleep 150
+shot m1
+sleep 4
+press cross
+sleep 90
+shot m1list
+sleep 4
+press down
+sleep 30
+press cross
+sleep 90
+shot m1after
+sleep 4
+press r1
+sleep 150
+shot m2
+sleep 4
+press r1
+sleep 150
+shot m3
+sleep 4
+press r1
+sleep 150
+shot m4
+sleep 4
+press l1
+sleep 150
+press l1
+sleep 150
+press l1
+sleep 150
+press l1
+sleep 150
+press l1
+sleep 150
+shot last
+sleep 4
+press cross
+sleep 60
+shot lastcross
+sleep 4
+press circle
+sleep 150
+shot root
+sleep 4
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+shot again
+sleep 4
+press circle
+sleep 150
+spam circle every=60 until control timeout=2000
+sleep 60
+shot field
+sleep 4
+exit 0

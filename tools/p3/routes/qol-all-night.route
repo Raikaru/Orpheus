@@ -1,0 +1,60 @@
+# Every switch on at once in town (P4PC_EXTRAS=all, docs/EXTRAS.md): quick travel's list in the dorm and in Paulownia Mall in the evening, the police station and Be Blue V
+# open at night, and a quick travel back. Fixture gf-p3v-15543-Save12-1-21 (Thu 1/21 Evening, the dorm lounge).
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+sleep 60
+press square
+sleep 90
+shot all-n1-list-dorm
+sleep 3
+spam circle every=60 until control timeout=1500
+sleep 30
+teleport -2 3 889 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f007_009 control timeout=3000
+teleport 1007 15 -317 nudge=right post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 60
+press down
+wait cursor=0
+press cross
+wait field=f008_001 control timeout=3000
+sleep 60
+press square
+sleep 90
+shot all-n2-list-mall
+sleep 3
+press start
+sleep 60
+shot all-n3-list-mall-shops
+sleep 3
+spam circle every=60 until control timeout=1500
+sleep 30
+teleport -590 3 -1181 nudge=up post=2
+spam cross every=40 until proc=police_box timeout=1500
+sleep 120
+press cross
+sleep 90
+shot all-n4-police-menu
+sleep 3
+spam circle every=40 until control timeout=1500
+sleep 30
+include lib/mall_door.route X=-1032 Z=-944 PROC=accessory_shop
+sleep 120
+press cross
+sleep 90
+shot all-n5-bebluev-menu
+sleep 3
+spam circle every=40 until control timeout=1500
+sleep 30
+press square
+sleep 90
+shot all-n6-list-again
+sleep 3
+press cross
+sleep 120
+talk idle=60 until control timeout=3000
+sleep 60
+shot all-n7-arrived
+exit 0

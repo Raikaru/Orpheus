@@ -7,8 +7,9 @@
  * complete asynchronously in game frames, matching retail's boot negotiation:
  * SetMainMode at frame 1 stays busy through 9; SetActAlign at 11 completes at 13,
  * so sdkPadUpdateRecord first reads the controller at frame 14, not frame 4.
- * The virtual pad exposes both actuator slots for that negotiation; actual host
- * motor output remains unsupported (SetActDirect returns failure).
+ * The virtual pad has both motors (docs/platform/input.md "Rumble"): SetActAlign
+ * says which byte of SetActDirect's data drives which one, and the values go to
+ * the open controller (pad_sdl.c).
  *
  * Packet (scePadRead, 32 bytes, DualShock 2 layout):
  *   [0] 0x00 status OK   [1] mode id (0x41 digital, 0x79 analog pressure)
@@ -42,6 +43,8 @@ static int sLastValid;
 static uint32_t sRequestEnd[P4PC_PAD_PORTS];
 static int sRequestPending[P4PC_PAD_PORTS];
 static void (*sPacketHook)(uint8_t *, size_t);
+/* scePadSetActAlign: byte i of the direct data drives motor sMotorAlign[i] (0 the small one, 1 the large one, 0xFF none). Nothing until the game says. */
+static uint8_t sMotorAlign[6] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
 
 void p4pc_pad_set_packet_hook(void (*hook)(uint8_t *, size_t))
 {
@@ -127,10 +130,11 @@ int32_t func_00511c50(int32_t port, int32_t slot, int32_t actNum, int32_t term)
 
 int32_t func_00512138(int32_t port, int32_t slot, void *align)
 {
-    (void)align;
     if (!padConnected(port, slot) || padRequestState(port) == 2) {
         return 0;
     }
+    if (align != NULL) memcpy(sMotorAlign, align, sizeof sMotorAlign);
+    p4pc_pad_sdl_rumble(0, 0); /* the game sets its pad up anew (boot, a restart): both motors stand */
     padRequest(port, 2);
     return 1;
 }
@@ -144,12 +148,21 @@ int32_t func_00511bc0(int32_t port, int32_t slot, uint16_t state)
     return padRequestState(port);
 }
 
+/* scePadSetActDirect: the two motors hold these values until the next call (the game calls only when one changes, h_pad.c H_Pad_Poll). The small motor is on or
+ * off by its value's lowest bit, the large one goes from 0 to 255. */
 int32_t func_00512070(int32_t port, int32_t slot, int8_t *actuator)
 {
-    (void)actuator;
-    (void)port;
-    (void)slot;
-    return 0; /* host rumble output is not implemented */
+    uint8_t motor[2] = { 0, 0 };
+    int i;
+
+    if (!padConnected(port, slot) || actuator == NULL) {
+        return 0;
+    }
+    for (i = 0; i < (int)sizeof sMotorAlign; i++) {
+        if (sMotorAlign[i] < 2) motor[sMotorAlign[i]] = (uint8_t)actuator[i];
+    }
+    p4pc_pad_sdl_rumble(motor[0], motor[1]);
+    return 1;
 }
 
 static void tracePad(uint16_t buttons)

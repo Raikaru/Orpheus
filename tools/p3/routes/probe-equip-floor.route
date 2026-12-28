@@ -1,0 +1,195 @@
+# Probe (nothing saved): "Everyone's gear" on a Tartarus floor (P4PC_EXTRAS=equip_all): from the Entrance to a floor with the party, the
+# camp's Equip, every page of the list gets another weapon (Cross, Down, Cross), the camp is closed and the friends' figures are looked at
+# before and after. Fixture rd-u38az6-0826-Save0-8-26.
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+hold up 6
+sleep 30
+include lib/w3_npc.route X=685 Z=938 D=70
+goto warp
+label nonpc
+log W4 no-warp-pad
+exit 5
+label warp
+sleep 100
+wait task=y_StratumParts_proc timeout=300 else=stuck
+press up
+sleep 40
+press cross
+sleep 60
+talk idle=60 until control or battle timeout=6000 else=stuck
+hold up 6
+sleep 100
+log EQ floor
+sleep 200
+shot floorbefore
+sleep 4
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p1
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p2
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p3
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p4
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p5
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p6
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p7
+sleep 4
+press r1
+sleep 90
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot p8
+sleep 4
+press circle
+sleep 150
+spam circle every=60 until control timeout=2000
+log EQ closed
+sleep 100
+shot floorafter
+sleep 4
+hold down 30
+sleep 100
+shot walk
+sleep 4
+exit 0
+label stuck
+log W4 stuck
+exit 3
+label nochoice
+log W4 no-menu
+exit 6
+label slow
+log W4 status-window-stays
+exit 7

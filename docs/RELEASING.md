@@ -48,7 +48,8 @@ documentation push cancelled the run of the release commit, and the next run was
 
 **A census difference** (`x64 guards: failed: census`) means the rewriter now applies a rule another number of times in some unit, usually
 because code was added to it. Compare that unit's rewritten source before and after (`unit64.py build ... --generate-only`); if every change
-is meant, renew the three baselines from builds of the commit: `python tools/port64/unit64.py report --dir <build>/gen/obj64l/units
+is meant, renew the three baselines from builds of the commit made with `-DP3_MODAPI=OFF`, as CI and the releases are (a default build has the
+mod API on and counts more: baselines from it fail CI): `python tools/port64/unit64.py report --dir <build>/gen/obj64l/units
 --census-refresh config/port64l_census.txt --clang clang`, the same for `obj64w` with `config/port64w_census.txt` and llvm-mingw's clang, and
 for the Android build's `obj64a` with `config/port64android_census.txt` and the NDK's clang.
 

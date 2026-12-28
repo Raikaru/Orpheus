@@ -1,0 +1,23 @@
+# fixture tartarus-entrance-6-6-strong1: the guardians of 10F with everybody on Direct Commands.
+include lib/load_slot1.route
+assert field=f032_002 control
+include lib/tartaros_gate.route
+label up10
+goto at10 if floor=10
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+goto up10
+label at10
+sleep 100
+log direct at-10F
+teleport hit 3401 nudge=up post=3
+talk idle=60 until battle timeout=600 else=fail
+include lib/direct_fight.route
+talk idle=60 until control timeout=8000 else=fail
+log direct control-after
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3

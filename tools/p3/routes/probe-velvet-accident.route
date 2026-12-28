@@ -1,0 +1,67 @@
+# Probe (nothing saved), "Choose skills" and a fusion accident: three marks, then the generator is set so that the accident roll comes up
+# (first draw 0) and the Wild Card roll does not (second draw 60000) right before Yes, and the accident's Persona is looked at.
+# The forcing only chooses the outcome of the game's own two rolls. Fixture rd-u38az6-1102-Save0-11-2.
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+press cross
+sleep 100
+press cross
+sleep 100
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 100
+press cross
+sleep 40
+press cross
+sleep 20
+press down
+sleep 20
+press cross
+sleep 20
+press down
+sleep 20
+press cross
+sleep 40
+shot card
+sleep 4
+press cross
+sleep 40
+talk idle=40 until choice_ready timeout=3000
+sleep 30
+include lib/choice_to.route N=0
+rng rp 00000000 00000000 00000000 00000000 0001d4c0 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+rng rpj 0
+rng rpk 3
+rngload
+press cross
+wait task=fclCmbEffCalc timeout=600
+log accident-effect
+sleep 60
+shot e1
+sleep 60
+shot e2
+sleep 120
+shot e3
+label pages
+talk idle=40 until choice_ready or notask=fclCmbEffCalc timeout=3000
+goto done if notask=fclCmbEffCalc
+spam up every=12 until choice_cursor=0 timeout=300
+press cross
+goto pages
+label done
+sleep 150
+shot after
+sleep 4
+# back on the spread cards with Normal Spread marked: Cross shows the stock, with the accident's Persona in it
+press cross
+sleep 200
+shot stocklist
+sleep 4
+exit 0

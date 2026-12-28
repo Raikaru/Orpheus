@@ -1,0 +1,45 @@
+# Probe (nothing saved): "Choose skills" in The Answer (P4PC_EXTRAS=choose_skills; a The Answer fixture at the Abyss entrance, f004_010,
+# gf-18286-SaveG0-3-31): the Velvet Room's door is hit box 3406 (seen from its left), then Normal Spread with the first two Personas,
+# the list, the marks and the finished card.
+include lib/load_slot1_answer.route
+wait control timeout=3000
+hold up 12
+sleep 60
+teleport hit 3406 nudge=left post=3
+sleep 40
+shot door
+sleep 4
+# the door is to the left of the box: face it
+hold left 6
+sleep 20
+shot door2
+sleep 4
+press cross
+sleep 60
+shot door3
+sleep 4
+spam cross every=40 until proc=comu_velvet_room timeout=600
+talk idle=60 until choice_ready timeout=1500
+sleep 30
+shot menu
+sleep 4
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+press cross
+sleep 120
+shot stock
+sleep 4
+press cross
+sleep 100
+press down
+sleep 30
+press cross
+sleep 120
+shot two
+sleep 4
+include lib/vr_fuse_commit_pick.route
+sleep 60
+shot new
+sleep 4
+exit 0

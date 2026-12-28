@@ -1,0 +1,95 @@
+# Probe (nothing saved): the fusion Orpheus + Narcissus of velvet-fuse.route with "Choose skills" (P4PC_EXTRAS=choose_skills; fixture
+# rd-u38az6-1102-Save0-11-2): Igor's question, the list (mark, mark, take back with Circle), the three marks, the finished card, back
+# to the list from the card, Yes, and the new Persona's status from the next spread's list.
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+press cross
+sleep 100
+press cross
+sleep 100
+press down
+sleep 20
+press down
+sleep 30
+press cross
+sleep 100
+shot ask
+sleep 4
+press cross
+sleep 40
+shot list
+sleep 4
+# Charm Boost, Magaru
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press cross
+sleep 20
+press down
+sleep 20
+shot one
+sleep 4
+press cross
+sleep 20
+shot two
+sleep 4
+# Circle takes the last one back
+press circle
+sleep 20
+shot back
+sleep 4
+press cross
+sleep 20
+# Dekunda is the third
+press down
+sleep 20
+press down
+sleep 20
+press down
+sleep 20
+press cross
+sleep 40
+shot card
+sleep 4
+press circle
+sleep 30
+shot again
+sleep 4
+# unmark and mark Dekunda again: three, the card
+press cross
+sleep 20
+press cross
+sleep 40
+shot card2
+sleep 4
+press cross
+sleep 40
+talk idle=40 until choice_ready timeout=3000
+sleep 30
+shot yesno
+sleep 4
+include lib/choice_to.route N=0
+press cross
+wait task=fclCmbEffCalc timeout=600
+label pages
+talk idle=40 until choice_ready or notask=fclCmbEffCalc timeout=3000
+goto done if notask=fclCmbEffCalc
+spam up every=12 until choice_cursor=0 timeout=300
+press cross
+goto pages
+label done
+sleep 150
+shot after
+sleep 4
+press cross
+sleep 150
+shot stock
+sleep 4
+exit 0

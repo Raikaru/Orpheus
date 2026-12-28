@@ -1,0 +1,72 @@
+# direct-mem.route ROUTE_PARAMS="LOAD=any" with a gdb script of fight_gdb.py: a long fight for the memory in use (the script logs it at every wheel). The hero waits 14 times; a friend at the wheel uses his first
+# skill and attacks in turns. With the switch off the friends play on their own: the same fight to compare with.
+default LOAD any
+include lib/load_slot1_$LOAD.route
+wait control timeout=3000 else=fail
+sleep 60
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1 else=fail
+press cross
+talk until choice_ready timeout=900 else=fail
+press cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+zero 4
+label look
+goto fight if enemy
+goto fail if ctr4>=9
+inc 4
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=300 else=look
+log direct battle
+zero 1
+zero 2
+label loop
+talk idle=40 until battle=command or battle=allout or nobattle timeout=6000 else=fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=fail
+goto hero if turn=1
+inc 2
+goto odd if ctr2>=2
+nav down until wheel=1 timeout=900 else=fail
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300 else=fail
+nav down until skillcur=0 timeout=600 else=fail
+sleep 5
+press cross
+wait battle=target timeout=400 else=back
+wait ui_ready stable=3 timeout=300 else=fail
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=fail
+goto loop
+label back
+spam circle every=30 until bstate=0 wheel_ready timeout=600 else=fail
+goto odd
+label odd
+zero 2
+include lib/bt_attack.route
+include lib/bt_first.route
+goto loop
+label hero
+inc 1
+goto over if ctr1>=15
+include lib/direct_pass.route
+goto loop
+label allout
+press circle
+sleep 30
+goto loop
+label over
+log direct control-after
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3

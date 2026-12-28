@@ -25,6 +25,7 @@
 #include "p4pc/hostpath.h"
 #include "p4pc/input_script.h"
 #include "p4pc/os.h"
+#include "p4pc/qol.h"
 
 /* ---- the options ---- */
 
@@ -294,6 +295,7 @@ int p4_settings_model_capturing(void) { return gBinding >= 0; }
 #define ROW_EXT 100  /* 100 + n: an extension row */
 #define ROW_CONTROLS (-1)
 #define ROW_SUPPORT (-2)
+#define ROW_EXTRAS (-3)
 
 static int supportAvailable(void);
 
@@ -307,12 +309,60 @@ static int available(const P4SettingsEntry *entry)
 #endif
 }
 
+/* ---- EXTRAS: Orpheus' own switches (include/p4pc/qol.h) ---- */
+
+/* The switches that have a row, in the table's order; out may be NULL. P4PC_EXTRAS_PAGE=all (settings tests only) shows the whole table. */
+static int extrasRows(int *out)
+{
+    const char *all = getenv("P4PC_EXTRAS_PAGE");
+    const int whole = all != NULL && !strcmp(all, "all") && getenv("P4PC_SETTINGS_TEST") != NULL;
+    int n = 0;
+
+    for (int i = 0; i < P4QOL_COUNT; i++) {
+        if (p4qol_info(i)->listed || whole) {
+            if (out != NULL) out[n] = i;
+            n++;
+        }
+    }
+    return n;
+}
+
+static void extrasRow(int id, P3CfgRow *row)
+{
+    snprintf(row->label, sizeof row->label, "%.47s", p4qol_info(id)->name);
+    for (char *c = row->label; *c; c++) *c = (char)toupper((unsigned char)*c);
+    row->kind = P3CFG_ROW_TOGGLE;
+    row->on = p4qol_setting(id);
+}
+
+/* Left is ON and Right is OFF, as on the game's own rows; Confirm changes it. */
+static int activateExtra(int id, int direction)
+{
+    const int on = direction < 0 ? 1 : direction > 0 ? 0 : !p4qol_setting(id);
+
+    if (p4qol_locked()) {
+        p4_settings_message("P4PC_EXTRAS is set in the environment: this row cannot change it.");
+        sound(P3CFG_SOUND_BACK);
+        return P3CFG_NOTHING;
+    }
+    if (on == p4qol_setting(id)) return P3CFG_NOTHING;
+    if (p4qol_set(id, on) != 0) {
+        p4_settings_message("Save failed. Nothing changed.");
+        sound(P3CFG_SOUND_BACK);
+        return P3CFG_NOTHING;
+    }
+    gStatus[0] = '\0';
+    sound(P3CFG_SOUND_TOGGLE);
+    return P3CFG_CHANGED;
+}
+
 /* The root view's PC rows in order. */
 static int rootRows(int *out)
 {
     int n = 0;
 
     initBuiltins();
+    if (extrasRows(NULL) > 0) out[n++] = ROW_EXTRAS; /* first: these change the game, the rows below change how it is shown */
     for (int i = 0; i < B_COUNT; i++) if (available(&gBuiltin[i])) out[n++] = i;
     for (int i = 0; i < gExtCount; i++) if (available(&gExt[i])) out[n++] = ROW_EXT + i;
 #if !defined(SDL_PLATFORM_ANDROID) && !defined(SDL_PLATFORM_IOS)
@@ -832,6 +882,7 @@ int p3cfg_count(void)
 
     if (!p3cfg_enabled()) return 0;
     if (gView == P3CFG_VIEW_CONTROLS) return CONTROLS_ROWS;
+    if (gView == P3CFG_VIEW_EXTRAS) return extrasRows(NULL);
     if (gView == P3CFG_VIEW_SUPPORT) {
         int s[S_COUNT];
 
@@ -877,6 +928,13 @@ int p3cfg_row(int index, P3CfgRow *row)
         controlsRow(index, row, NULL);
         return 0;
     }
+    if (gView == P3CFG_VIEW_EXTRAS) {
+        int e[P4QOL_COUNT];
+
+        if (index >= extrasRows(e)) return -1;
+        extrasRow(e[index], row);
+        return 0;
+    }
     if (gView == P3CFG_VIEW_SUPPORT) {
         int s[S_COUNT];
         const int n = supportRows(s);
@@ -889,7 +947,10 @@ int p3cfg_row(int index, P3CfgRow *row)
         const int n = rootRows(rows);
 
         if (index >= n) return -1;
-        if (rows[index] == ROW_CONTROLS) {
+        if (rows[index] == ROW_EXTRAS) {
+            row->kind = P3CFG_ROW_LINK;
+            snprintf(row->label, sizeof row->label, "EXTRAS");
+        } else if (rows[index] == ROW_CONTROLS) {
             row->kind = P3CFG_ROW_LINK;
             snprintf(row->label, sizeof row->label, "CONTROLS");
         } else if (rows[index] == ROW_SUPPORT) {
@@ -920,6 +981,10 @@ void p3cfg_help(int index, char *out, int capacity)
     }
     if (gView == P3CFG_VIEW_CONTROLS) {
         text = index == CONTROLS_ROWS - 1 ? "Reset every key and pad binding." : "Confirm: change it. Left: clear it. Back: cancel.";
+    } else if (gView == P3CFG_VIEW_EXTRAS) {
+        int e[P4QOL_COUNT];
+
+        if (index >= 0 && index < extrasRows(e)) text = p4qol_info(e[index])->help;
     } else if (gView == P3CFG_VIEW_SUPPORT) {
         int s[S_COUNT];
 
@@ -927,7 +992,9 @@ void p3cfg_help(int index, char *out, int capacity)
     } else if (index >= 0 && index < rootRows(rows)) {
         const int code = rows[index];
 
-        if (code == ROW_CONTROLS) {
+        if (code == ROW_EXTRAS) {
+            text = "Optional changes that make play easier. All off at first.";
+        } else if (code == ROW_CONTROLS) {
             text = "Keys and pad buttons.";
         } else if (code == ROW_SUPPORT) {
             text = "Crash report, update check.";
@@ -982,6 +1049,13 @@ int p3cfg_activate(int index, int direction)
         gActionRow = index;
         return activateControl(index, direction);
     }
+    if (gView == P3CFG_VIEW_EXTRAS) {
+        int e[P4QOL_COUNT];
+
+        if (index >= extrasRows(e)) return P3CFG_NOTHING;
+        gActionRow = index;
+        return activateExtra(e[index], direction);
+    }
     if (gView == P3CFG_VIEW_SUPPORT) {
         int s[S_COUNT];
 
@@ -994,9 +1068,9 @@ int p3cfg_activate(int index, int direction)
         const int code = rows[index];
         const P4SettingsEntry *entry;
 
-        if (code == ROW_CONTROLS || code == ROW_SUPPORT) {
+        if (code == ROW_EXTRAS || code == ROW_CONTROLS || code == ROW_SUPPORT) {
             if (direction != 0) return P3CFG_NOTHING;
-            gView = code == ROW_CONTROLS ? P3CFG_VIEW_CONTROLS : P3CFG_VIEW_SUPPORT;
+            gView = code == ROW_EXTRAS ? P3CFG_VIEW_EXTRAS : code == ROW_CONTROLS ? P3CFG_VIEW_CONTROLS : P3CFG_VIEW_SUPPORT;
             if (gView == P3CFG_VIEW_SUPPORT) supportRefresh(1);
             sound(P3CFG_SOUND_OK);
             return P3CFG_ENTERED;

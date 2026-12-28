@@ -1,0 +1,32 @@
+# Probe (nothing saved): The Answer's Velvet Room from the lounge (fixture gf-18286-SaveG0-3-31): the lounge's door to the Abyss, the
+# Velvet Room's door there (hit box 3402), Fuse Personas.
+include lib/load_slot1_answer.route
+wait control timeout=3000
+hold up 12
+sleep 60
+teleport hit 3407 nudge=up post=3
+wait field=f039_003 control timeout=3000
+hold up 12
+sleep 60
+shot abyss
+sleep 4
+teleport hit 3402 nudge=left post=3 press=cross
+sleep 60
+shot door
+sleep 4
+spam cross every=40 until proc=comu_velvet_room timeout=600
+talk idle=40 until choice_ready timeout=1500
+sleep 30
+shot velvet
+sleep 4
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+shot spreads
+sleep 4
+press cross
+sleep 100
+shot cards
+sleep 4
+exit 0

@@ -1041,9 +1041,10 @@ int p4mods_aemulus_notice(const char *mods_dir, char *message, size_t cap)
     (void)mods_dir;
     if (named)
         snprintf(message, cap,
-                 "Some of your Aemulus packages change the game with something Orpheus cannot load:\n\n%s\n\n"
-                 "Their game files still load. The parts that need PCSX2 (code patches, texture packs) are left out, "
-                 "so those packages may not fully work. Everything else in your mods folder is used.",
+                 "Some of your Aemulus packages have parts that only the PCSX2 emulator can use:\n\n%s\n\n"
+                 "Orpheus isn't an emulator. A mod that relies on a code patch (.pnach) doesn't work here: its feature is missing, "
+                 "even though the mod's other files load. To use such a mod, play in PCSX2. A package's PCSX2 texture folder is not "
+                 "used either; you can choose it as your texture pack. Everything else in your mods folder is used.",
                  names);
     return named;
 }

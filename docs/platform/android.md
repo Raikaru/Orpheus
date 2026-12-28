@@ -27,7 +27,7 @@ and the tools that read the objects (`gen_port.py tables`, `p4rw_bind.py`) take 
 
 ## Not carried over (Izanagi has them; Orpheus has no counterpart)
 
-* Mods (`P4ModsActivity`, `ModInstaller`, bundled mods), the update check (`UpdateCheck`, the `INTERNET` permission: the app asks for no permission at all), Golden mode.
+* Mods (`P4ModsActivity`, `ModInstaller`, bundled mods), the update check (`UpdateCheck`, the `INTERNET` permission; the only one the app asks for is `VIBRATE`, for a controller's rumble), Golden mode.
 * The scheduling hooks of `android_main.c` that hang on `p4pc_flip_observer` (frame-rate hint, ADPF session, thermal log, clock hold): the game thread's priority
   (`P4PC_GAME_NICE`, default -4) is kept.
 * Android keyboard detection for the Controls list (`p4_settings_android_keyboard_*`): the Config rows themselves are Orpheus's own (`docs/platform/settings.md`, "In-game settings"); on a phone the Controls list is left out (no keyboard to bind) and so are the desktop window rows. The touch pad's **CONFIG** pill sends F1, which opens them (the pill is in the `feat/android` pad overlay, `PadOverlay`); the screen is the game's own, driven by the pad overlay's d-pad and buttons: no touch row selection.

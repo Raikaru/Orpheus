@@ -1,0 +1,72 @@
+# Quick travel's list in the dorm, in Paulownia Mall and at Iwatodai Station by day, with the other switches on: the doors of the place one stands in are listed. Fixture
+# gf-p3v-15534-Save3-8-4 (8/4 afternoon, the dorm lounge). The log's "qtravel: list" lines are the lists.
+include lib/load_slot1_any.route
+wait field=f007_002 control timeout=3000
+sleep 90
+log doors dorm
+press square
+sleep 90
+shot doors-1-dorm
+sleep 3
+press start
+sleep 60
+shot doors-2-dorm-shops
+sleep 3
+spam circle every=60 until control timeout=1500
+sleep 30
+press square
+sleep 90
+press select
+sleep 30
+press down
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 240
+wait field=f008_001 control timeout=1500
+sleep 60
+log doors mall
+press square
+sleep 90
+shot doors-3-mall
+sleep 3
+press start
+sleep 60
+shot doors-4-mall-shops
+sleep 3
+spam circle every=60 until control timeout=1500
+sleep 30
+press square
+sleep 90
+press select
+sleep 30
+press down
+sleep 14
+press down
+sleep 14
+press cross
+sleep 30
+press cross
+sleep 240
+wait field=f009_002 control timeout=1500
+sleep 60
+log doors station
+press square
+sleep 90
+shot doors-5-station
+sleep 3
+press start
+sleep 60
+shot doors-6-station-shops
+sleep 3
+spam circle every=60 until control timeout=1500
+sleep 30
+press square
+sleep 90
+press select
+sleep 30
+shot doors-7-map
+sleep 3
+spam circle every=60 until control timeout=1500
+exit 0

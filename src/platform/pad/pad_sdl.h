@@ -130,6 +130,12 @@ void p4pc_pad_build_packet(const P4PadSnapshot *snap, int analog, uint8_t *out);
 /* Why p4pc_pad_sdl_init failed (SDL's error; "" when it did not); *noDisplay: the video subsystem itself did not start. */
 const char *p4pc_pad_sdl_start_error(int *noDisplay);
 
+/* Rumble (docs/platform/input.md "Rumble"): what the game asks of the DualShock 2's two motors, held until the next call. The open controller gets it, renewed by
+ * every pad read; it is quiet while a key is being bound, while the window is not the player's, and where the gate says no. */
+void p4pc_pad_sdl_rumble(uint8_t small_motor, uint8_t large_motor);
+/* May this process shake the controller now? NULL: always. For a program that shares one player's controller with another. */
+void p4pc_pad_set_rumble_gate(int (*may)(void));
+
 /* The SDL window created by p4pc_pad_sdl_init, or NULL before it. Rendering may share it. */
 struct SDL_Window *p4pc_pad_sdl_window(void);
 

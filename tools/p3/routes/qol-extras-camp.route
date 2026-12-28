@@ -1,0 +1,23 @@
+# The EXTRAS page from the camp's System > Config in the field (docs/EXTRAS.md). Fixture gf-24308-Save0-1-31; P4PC_SETTINGS_TEST=1, a P4PC_CONFIG file, P4PC_EXTRAS_PAGE=all.
+include lib/cfg_camp_open.route
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+shot extras-camp-1-root
+sleep 3
+press cross
+sleep 40
+shot extras-camp-2-page
+sleep 3
+exit 0

@@ -1,0 +1,42 @@
+# "Night shops" (docs/EXTRAS.md). Fixture gf-p3v-15543-Save12-1-21 (an original Persona 3 save in the FES layout: Thu 1/21 Evening, the dorm lounge). The police station and Be Blue V in the evening:
+# with P4PC_EXTRAS=night_shops each opens its Shop Menu, with P4PC_EXTRAS=none each says it is closed.
+include lib/load_slot1_any.route
+# the dorm's front door, the street, the Town Map: in this save's evening it has two places, the cursor on the Dorm: one `down` is Paulownia Mall
+wait field=f007_002 control timeout=3000
+teleport -2 3 889 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk idle=60 until field=f007_009 control timeout=3000
+teleport 1007 15 -317 nudge=right post=2
+spam cross every=40 until menu=townmap timeout=1500
+sleep 60
+press down
+wait cursor=0
+press cross
+wait field=f008_001 control timeout=3000
+sleep 60
+shot qol-night-1-mall
+sleep 3
+teleport -590 3 -1181 nudge=up post=2
+spam cross every=40 until proc=police_box timeout=1500
+sleep 120
+shot qol-night-2-police
+sleep 3
+press cross               # on: past the greeting to the Shop Menu; off: the line closes
+sleep 90
+shot qol-night-2b-police-menu
+sleep 3
+spam circle every=40 until control timeout=1500
+sleep 30
+include lib/mall_door.route X=-1032 Z=-944 PROC=accessory_shop
+sleep 120
+shot qol-night-3-bebluev
+sleep 3
+press cross               # on: past the greeting to the Shop Menu; off: the line closes
+sleep 90
+shot qol-night-3b-bebluev-menu
+sleep 3
+spam circle every=40 until control timeout=1500
+sleep 30
+shot qol-night-4-left
+exit 0

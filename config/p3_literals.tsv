@@ -863,6 +863,7 @@ src/platform/ps2_fpbit.c	007fffff	p3	own:00530c60
 src/platform/ps2_fpbit.h	007c0488	p3	twin:007564e8
 src/platform/ps2_kernel.c	007ce108	p3	symbol:gFrameCount (decomp symbols_recovered; kwlnUpdate increments it once per frame, as Persona 4's 0x00764290)
 src/platform/ps2_libc.c	00782f30	p3	own:00525c50
+src/platform/qtravel_check.c	00100000	const	lowest guest RAM address
 src/platform/rw_device_handle.c	0077f0f0	p3	own:004e2f00
 src/platform/rw_device_register.c	0077e6b0	p3	twin:0070b7e0
 src/platform/rw_image_stream.c	0077e690	p3	own:004cd750

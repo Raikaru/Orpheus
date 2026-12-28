@@ -1,0 +1,71 @@
+# tartarus-entrance-4-22 with a gdb script of fight_gdb.py (Yukari too far away): everybody on Direct Commands, "Request Help" from the hero's wheel, Yukari joins and takes her turns at the wheel.
+include lib/load_slot1.route
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+teleport enemy nudge=up post=6
+wait battle timeout=900
+zero 1
+zero 6
+label loop
+talk idle=40 until battle=command or battle=allout or nobattle timeout=6000 else=fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=fail
+goto hero if turn=1
+goto yukari if turn=2
+include lib/direct_pass.route
+goto loop
+label hero
+goto h1 if ctr6>=1
+inc 6
+include lib/direct_tac.route OP=0
+nav down until wheel=3 timeout=900 else=fail
+press cross
+wait bstate=4 ui_ready stable=3 timeout=600 else=fail
+sleep 20
+press down
+sleep 30
+shot support-row
+press cross
+sleep 60
+shot support-list
+sleep 5
+press down
+sleep 30
+press cross
+sleep 120
+shot help-asked
+sleep 5
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=900 else=h1
+label h1
+wait battle=command bstate=0 wheel_ready stable=3 timeout=900 else=loop
+include lib/direct_pass.route
+goto loop
+label yukari
+goto y1 if ctr1>=2
+inc 1
+log direct yukari-joined-and-has-the-wheel
+sleep 40
+shot yukari-joined
+sleep 5
+label y1
+include lib/bt_attack.route
+include lib/bt_first.route
+goto loop
+label allout
+press cross
+sleep 30
+goto loop
+label over
+log direct fight-over
+talk idle=60 until control timeout=6000 else=fail
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3

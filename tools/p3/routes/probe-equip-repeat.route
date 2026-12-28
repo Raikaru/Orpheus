@@ -1,0 +1,161 @@
+# Probe (nothing saved): "Everyone's gear" entered and left 12 times from the camp (heap growth and heap check; run with
+# P4PC_EXTRAS=equip_all P4PC_HEAP_TRACE=1 P4PC_HEAP_CHECK=1): after the first rounds no "p4pc heap: sbrk" line may appear.
+# Fixture gf-24308-Save0-1-31 (the dorm lounge).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=3000
+sleep 60
+include lib/w5_camp_open.route
+log equip-round-1
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+shot round1
+sleep 4
+press circle
+sleep 150
+log equip-round-2
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-3
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-4
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-5
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-6
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-7
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-8
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-9
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-10
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-11
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+press circle
+sleep 150
+log equip-round-12
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press right
+sleep 90
+press left
+sleep 90
+shot round12
+sleep 4
+press circle
+sleep 150
+log equip-rounds-done
+spam circle every=60 until control timeout=2000
+sleep 60
+shot field
+sleep 4
+exit 0

@@ -1,0 +1,30 @@
+# Probe (nothing saved): the Pentagon Spread of this card's Velvet Room, what it offers. From a Dark Hour fixture at the Tartarus Entrance.
+include lib/load_slot1_any.route
+include lib/vr_enter.route
+include lib/choice_to.route N=0
+press cross
+wait task=fclCombine timeout=600
+sleep 150
+shot menu
+sleep 4
+press right
+sleep 30
+press right
+sleep 30
+press right
+sleep 40
+shot penta
+sleep 4
+press cross
+sleep 120
+shot one
+sleep 4
+press cross
+sleep 150
+shot two
+sleep 4
+press cross
+sleep 150
+shot three
+sleep 4
+exit 0

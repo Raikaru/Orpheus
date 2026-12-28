@@ -2356,9 +2356,64 @@ def read_mirror_fixes(fname="mirror_fixes.txt"):
     return fixes
 
 
+def marker_names_in(text):
+    """(address, name) of each `// FUN_` marker of a unit: what cmd_tables makes the function table from."""
+    return {(int(mk[1], 16), marker_definition_name(text, mk.end())) for mk in MARKER_RE.finditer(text)}
+
+
+def marker_moves(text, rows, fname):
+    """A `// FUN_` marker gives its retail address to whatever is defined first under it. A row that puts a function or a
+    declaration between the marker and the game's function (or adds or drops a marker) hands that address to the wrong code
+    for every caller by address. `text` is the unit before its rows, `rows` are (line, old, new) in order."""
+    errors = []
+    for n, old, new in rows:
+        changed = text.replace(old, new)
+        was, now = marker_names_in(text), marker_names_in(changed)
+        if was != now:
+            moved = ", ".join(f"FUN_{a:08x} {name or '(nothing)'} -> {dict(now).get(a, '(marker gone)') or '(nothing)'}"
+                              for a, name in sorted(was - now, key=lambda e: e[0]))
+            added = ", ".join(f"new FUN_{a:08x}" for a, _ in sorted(now - was, key=lambda e: e[0]) if a not in dict(was))
+            errors.append(f"config/{fname}:{n}: {', '.join(x for x in (moved, added) if x)} (put the row's own code above the `// FUN_` "
+                          "line, or include that line in the row's text and keep it directly over the game's function)")
+        text = changed
+    return errors
+
+
+# A port fragment written against the decomp's own types (include/p4pc/<name>_game.inc, put into a unit by a row of
+# config/mirror_fixes_late.txt) becomes text of the mirror: the 64-bit rewrite then treats its guest pointers as it does the unit's own.
+PORT_FRAGMENT_RE = re.compile(r'^#include "p4pc/([a-z0-9_]+_game\.inc)"$', re.M)
+LINE_MARK_RE = re.compile(r'^#line (\d+) "([^"]*)"\n', re.M)
+
+
+def paste_port_fragments(mirror):
+    pasted = 0
+    for path in sorted((mirror / "src").rglob("*.c")):
+        text = path.read_text(encoding="utf-8", errors="surrogateescape")
+
+        def paste(m):
+            nonlocal pasted
+            pasted += 1
+            before = text[:m.start()]
+            marks = list(LINE_MARK_RE.finditer(before))
+            if marks:
+                name, line = marks[-1].group(2), int(marks[-1].group(1)) + before.count("\n", marks[-1].end())
+            else:
+                name, line = path.relative_to(mirror).as_posix(), before.count("\n") + 1
+            body = (ROOT / "include" / "p4pc" / m.group(1)).read_text(encoding="utf-8").replace("\r\n", "\n")
+            return '#line 1 "src/port/%s"\n%s\n#line %d "%s"' % (m.group(1), body, line + 1, name)
+
+        new = PORT_FRAGMENT_RE.sub(paste, text)
+        if new != text:
+            if marker_names_in(new) != marker_names_in(text):   # the same gate as for the rows (marker_moves)
+                die("%s: a port fragment stands between a `// FUN_` marker and its function" % path.name)
+            path.write_text(new, encoding="utf-8", errors="surrogateescape")
+    return pasted
+
+
 def apply_mirror_fixes(mirror, fname="mirror_fixes.txt"):
     applied = 0
     errors = []
+    before, rows = {}, {}   # unit -> its text before its first row; its rows
     for n, unit, old, new, expected in read_mirror_fixes(fname):
         path = mirror / unit
         if not path.is_file():
@@ -2371,9 +2426,16 @@ def apply_mirror_fixes(mirror, fname="mirror_fixes.txt"):
                           f"(the decomp changed?): {old[:70]!r}")
             continue
         path.write_text(text.replace(old, new), encoding="utf-8", errors="surrogateescape")
+        before.setdefault(unit, text)
+        rows.setdefault(unit, []).append((n, old, new))
         applied += 1
     if errors:
         die("mirror fix match failures:\n  " + "\n  ".join(errors))
+    for unit, text in before.items():
+        if marker_names_in(text) != marker_names_in((mirror / unit).read_text(encoding="utf-8", errors="surrogateescape")):
+            errors += marker_moves(text, rows[unit], fname)
+    if errors:
+        die("a mirror fix moves a retail address to other code:\n  " + "\n  ".join(errors))
     return applied
 
 
@@ -4620,6 +4682,8 @@ def generate_mirror(a):
     owned = contracts.run(port_owned_storage, decomp, stage, units)
     late = contracts.run(apply_mirror_fixes, stage, "mirror_fixes_late.txt", stage_name="apply_late_fixes")
     print(f"gen_port: mirror: applied {late} late fixes (config/mirror_fixes_late.txt: spellings the prototype passes produce)")
+    fragments = contracts.run(paste_port_fragments, stage)
+    print(f"gen_port: mirror: pasted {fragments} port fragments (include/p4pc/*_game.inc)")
     widescreen = contracts.run(p3_widescreen.apply, stage, stage_name="apply_widescreen_rows")
     print(f"gen_port: mirror: applied {widescreen} 16:9 rows of the PCSX2 widescreen patch (config/widescreen_sites.tsv, tools/p3/p3_widescreen.py)")
     zero_init = contracts.run(apply_mirror_fixes, stage, "mirror_zero_init.txt", stage_name="apply_zero_init")

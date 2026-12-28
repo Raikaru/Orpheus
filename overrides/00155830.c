@@ -3,13 +3,15 @@
  *
  * The retail page is seven options and CONFIRM at 33-pixel rows. In a player run (or P4PC_SETTINGS_TEST=1: p3cfg_enabled) it becomes a list of the seven retail rows, the PC rows of the
  * model (src/platform/config/p4settings.c) and CONFIRM last, shown eight rows at a time through the same frame, row plates, cursor, ON/OFF and OK sprites; a retail row keeps its own
- * label and help sprites and its own flag handling (the decomp code, untouched). A PC row's label, value and help are drawn with the game's font (the ISO's own big bold font, slot 0, tinted to the retail label colours; nothing is bundled: the retail labels are
- * pre-rendered sprites, which exist only for the seven options). A sub-list (Controls, SUPPORT) replaces the whole list. The input of the PC rows is p3cfgInput below, called from both Config states through the
+ * label and help sprites and its own flag handling (the decomp code, untouched). A PC row's label and value are set in the page's own capitals, cut from the words of the
+ * player's disc (include/p4pc/letters.h); where a text has a character they lack, and in the help line, the game's font is used (the ISO's own, tinted to the retail label
+ * colours; nothing is bundled). A sub-list (Controls, SUPPORT) replaces the whole list. The input of the PC rows is p3cfgInput below, called from both Config states through the
  * rows of config/mirror_fixes.txt; with p3cfg_enabled() false nothing here runs and the function below is the decomp's own, line for line.
  *
  * Positions come from the retail records: the rows start at y 92 (records 2, 3, 4, 5: x 87 / 87 / 388 / 388) and 93 (labels, x 95), the footer at (392, 385). */
 #include "p4pc/cfgmenu.h"
 #include "frFont.h"
+#include "p4pc/letters.h"
 
 #define P3CFG_RETAIL_ROWS 7
 #define P3CFG_SLOTS 8
@@ -269,9 +271,92 @@ static void p3cfgBoldText(const char* text, f32 x, f32 y, GsTransition* item, u3
     }
 }
 
+/* The page's own capitals (include/p4pc/letters.h): `text`, `height` tall, its top left corner at x, y (center: x is its middle), `most` wide at most (narrower when longer;
+ * 0: any width). up: standing, read from the bottom to the top; x is then its left side and y its lower end. rgb is 0xRRGGBB00. 0: a character has no letter, nothing
+ * drawn. */
+static s32 p3cfgHeavy(const char* text, f32 x, f32 y, f32 height, u32 rgb, s32 center, f32 most, s32 up, GsTransition* item)
+{
+    static const s32 order[4] = {0, 1, 3, 2};
+    RwIm2DVertex v[4];
+    P4Letter letter;
+    f32 width = p4letters_width(text);
+    f32 scale = height / P4LETTERS_HEIGHT;
+    f32 squeeze = 1.0f;
+    f32 pen = 0.0f;
+    f32 recipZ;
+    f32 z;
+    s32 i;
+
+    if (width < 0.0f) {
+        return 0;
+    }
+    width *= scale;
+    if (most > 0.0f && width > most) {
+        squeeze = most / width;
+        width = most;
+    }
+    if (center) {
+        x -= width * 0.5f;
+    }
+    x = (f32)(s32)(x + 0.5f);
+    y = (f32)(s32)(y + 0.5f);
+    recipZ = 1.0f / kwlnGetMainCamera()->nearPlane;
+    z = RwIm2DGetNearScreenZ();
+    for (; *text != '\0'; text++) {
+        f32 w;
+        f32 h;
+
+        if (*text == ' ') {
+            pen += P4LETTERS_SPACE * scale * squeeze;
+            continue;
+        }
+        if (!p4letters_get((u8)*text, &letter)) {
+            continue;
+        }
+        w = letter.w * scale * squeeze;
+        h = letter.h * scale;
+        for (i = 0; i < 4; i++) {
+            s32 k = order[i];
+            s32 right = k == 1 || k == 2;
+            s32 below = k >= 2;
+            f32 along = pen + (right ? w : 0.0f);
+            f32 down = below ? h : 0.0f;
+
+            v[i].u.els.scrVertex.x = up ? x + down : x + along;
+            v[i].u.els.scrVertex.y = up ? y - along : y + down;
+            v[i].u.els.scrVertex.z = z;
+            v[i].u.els.recipZ = recipZ;
+            v[i].u.els.u = right ? letter.u1 : letter.u0;
+            v[i].u.els.v = below ? letter.v1 : letter.v0;
+            v[i].u.els.color.r = (f32)((rgb >> 24) & 0xff);
+            v[i].u.els.color.g = (f32)((rgb >> 16) & 0xff);
+            v[i].u.els.color.b = (f32)((rgb >> 8) & 0xff);
+            v[i].u.els.color.a = (f32)(0xff - item->fadeAmount);
+        }
+        /* the states of the game's own 2D pictures (bp_rush.c, bcm_panel.c): z test, Gouraud, no z write, linear, blended, clamped */
+        RwRenderStateSet((RwRenderState)6, (void*)1);
+        RwRenderStateSet((RwRenderState)7, (void*)2);
+        RwRenderStateSet((RwRenderState)8, (void*)1);
+        RwRenderStateSet((RwRenderState)9, (void*)2);
+        RwRenderStateSet((RwRenderState)0xc, (void*)1);
+        RwRenderStateSet((RwRenderState)0xb, (void*)6);
+        RwRenderStateSet((RwRenderState)0xa, (void*)5);
+        RwRenderStateSet((RwRenderState)2, (void*)3);
+        RpSkyRenderStateSet((RpSkyRenderState)2, (void*)0x44);
+        RpSkyRenderStateSet((RpSkyRenderState)3, (void*)0x717fb);
+        RwRenderStateSet((RwRenderState)1, P4_G2H(letter.raster));
+        RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, v, 4);
+        pen += letter.advance * scale * squeeze;
+    }
+    return 1;
+}
+
 /* The same a little smaller, for the text on a value plate. */
 static void p3cfgValueText(const char* text, f32 x, f32 y, GsTransition* item, s32 fit)
 {
+    if (p3cfgHeavy(text, x - 2.0f, y + 1.0f, 13.0f, P3CFG_TINT_LIT, 1, 108.0f, 0, item)) {
+        return;
+    }
     gFrFontHeightScale = 108;
     p3cfgBoldText(text, x, y, item, P3CFG_TINT_LIT, FRFONT_ALIGN_CENTER_X | FRFONT_ALIGN_UP_30_PERCENT_HEIGHT, 112, fit);
     gFrFontHeightScale = 0;
@@ -347,6 +432,10 @@ static s32 p3cfgDrawRecord(GsTransition* item, MaestroBlobNode** resources, s32 
     P3CfgRow pc;
     char help[160];
 
+    /* the page's name at its left side, twice (records 0 and 1: the pale copy, then the dark one): in the EXTRAS list it names that list */
+    if (recordIndex < 2 && p3cfg_view() == P3CFG_VIEW_EXTRAS) {
+        return p3cfgHeavy("EXTRAS", item->position.x, item->position.y, 32.0f, recordIndex == 0 ? 0x0e8ae900u : 0x02274100u, 0, 0.0f, 1, item);
+    }
     if (recordIndex < 3 || (recordIndex > 6 && recordIndex != 99)) {
         return 0;
     }
@@ -433,7 +522,12 @@ static s32 p3cfgDrawRecord(GsTransition* item, MaestroBlobNode** resources, s32 
                     campD8DrawSprite(NULL, resources[0], row + 0x87, item->position.x, y, item->fadeAmount, item->depth);
                 }
             } else if (klass == 1 && p3cfg_row(pcIndex, &pc) == 0) {
-                p3cfgBoldText(pc.label, item->position.x + 5.0f, y + 9.0f, item, (pc.flags & P3CFG_ROW_DISABLED) != 0 ? P3CFG_TINT_GRAY : selected ? P3CFG_TINT_LIT : P3CFG_TINT_LABEL, FRFONT_ALIGN_UP_30_PERCENT_HEIGHT, 120, 17);
+                u32 tint = (pc.flags & P3CFG_ROW_DISABLED) != 0 ? P3CFG_TINT_GRAY : selected ? P3CFG_TINT_LIT : P3CFG_TINT_LABEL;
+
+                /* where and how tall the retail labels stand in their sprites */
+                if (!p3cfgHeavy(pc.label, item->position.x + 3.0f, y + 7.0f, P4LETTERS_HEIGHT, tint, 0, 282.0f, 0, item)) {
+                    p3cfgBoldText(pc.label, item->position.x + 5.0f, y + 9.0f, item, tint, FRFONT_ALIGN_UP_30_PERCENT_HEIGHT, 120, 17);
+                }
             }
         }
         return 1;

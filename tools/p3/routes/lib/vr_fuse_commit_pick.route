@@ -1,0 +1,29 @@
+# vr_fuse_commit.route with the skill picker in between: the pages and Igor's question are talked through, then each place is marked
+# with the next skill down the list until Igor asks "Is this Persona acceptable?" (Cross on the finished card asks it).
+# talk's Cross stops as soon as the picker says it is open: on its list an idle Cross would mark and unmark the row under it
+talk idle=60 until choice_ready or log=choose_skills: timeout=600
+goto picked if choice_ready
+sleep 60
+label pick
+press cross
+sleep 30
+goto picked if choice_ready
+shot picking
+press down
+sleep 20
+goto pick
+label picked
+sleep 20
+shot picked
+sleep 4
+include choice_to.route N=0
+press cross
+wait task=fclCmbEffCalc timeout=600
+label pages
+talk idle=40 until choice_ready or notask=fclCmbEffCalc timeout=3000
+goto done if notask=fclCmbEffCalc
+spam up every=12 until choice_cursor=0 timeout=300
+press cross
+goto pages
+label done
+sleep 100

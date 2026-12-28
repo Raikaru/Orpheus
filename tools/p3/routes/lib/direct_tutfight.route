@@ -1,0 +1,52 @@
+# lib/direct_tutfight.route P=prefix : a tutorial fight: every page once in a picture, then everybody at the wheel attacks; one picture of the hero's and of each friend's wheel.
+zero 1
+zero 2
+zero 5
+zero 6
+label first
+wait battle=command or nobattle timeout=3000 else=^fail
+include direct_pages.route P=$P
+label loop
+talk idle=40 until wheel_ready or battle=allout or nobattle timeout=6000 else=^fail
+goto over if nobattle
+goto aoa if battle=allout
+goto junpei if turn=5
+goto yukari if turn=2
+goto attack if ctr6>=1
+inc 6
+sleep 40
+shot $P-hero-wheel
+sleep 5
+goto attack
+label junpei
+goto attack if ctr5>=1
+inc 5
+log direct $P junpei-has-the-wheel
+sleep 40
+shot $P-junpei-wheel
+sleep 5
+goto attack
+label yukari
+goto attack if ctr2>=1
+inc 2
+log direct $P yukari-has-the-wheel
+sleep 40
+shot $P-yukari-wheel
+sleep 5
+label attack
+include bt_attack.route
+include bt_first.route
+goto loop
+label aoa
+shot $P-allout
+sleep 5
+press cross
+sleep 30
+goto loop
+label over
+log direct $P fight-over
+goto done
+label fail
+log direct tutfight-fail
+goto ^fail
+label done

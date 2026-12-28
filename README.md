@@ -34,7 +34,7 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
    ([docs/bring_your_own_iso.md](docs/bring_your_own_iso.md) says how to make one). Keep the `.iso` where it is: the game reads its files from it on every run.
 3. **Play.** Keyboard: arrow keys or WASD, `Z` `X` `C` `V` for Cross, Circle, Triangle and Square, `Enter` for Start; a game controller works as well; `F11` toggles fullscreen.
 4. **Settings are in the game.** Press **Esc** or **F1** (on a controller, hold Select and Start for about half a second), or open the camp's System > Config or the title's CONFIG as usual: after the game's own
-   options come the PC ones (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Volume, the experimental 60 Hz mode, Import save, Controls to rebind keys and pad buttons, Support for a crash report). They are
+   options come the PC ones (Fullscreen, Resolution, Picture shape, Fit to window, V-Sync, Volume, the experimental 60 Hz mode, Import save, Controls to rebind keys and pad buttons, Support for a crash report) and **EXTRAS** ([docs/EXTRAS.md](docs/EXTRAS.md)). They are
    drawn with the game's own fonts and saved to `orpheus.ini` ([what each row does and when it applies](docs/platform/settings.md#in-game-settings)).
 
 **With [RecompLauncher](https://recomplauncher.com):** the releases carry a `recomplauncher.json`, so the launcher installs and updates Orpheus, checks your disc image
@@ -46,7 +46,7 @@ Releases are full GitHub releases (from v0.2.1; v0.1.0 and v0.2.0 were marked pr
 
 **Android.** Copy `Orpheus-<version>-android-arm64.apk` to the phone and open it (the phone asks once to allow "install unknown apps" for the app you opened it from; or `adb install` it). Put the `.iso` of your own disc anywhere the phone's file picker
 reaches (internal storage, an SD card, a USB drive), start **Orpheus** and pick it: the game reads it where it is and nothing is copied. Play with the on-screen pad (its **LAYOUT** button moves and resizes the buttons) or a controller. Saves and settings are in the
-app's private folder; the app asks for no permission. It needs Android 7.0 (API 24) or newer and a 64-bit ARM phone (arm64-v8a). **It has run on one phone only** (a Galaxy S20+, Snapdragon 865, Android 13): other GPUs and Android versions are untested.
+app's private folder; the app asks you for no permission (it declares VIBRATE, so that a controller can vibrate). It needs Android 7.0 (API 24) or newer and a 64-bit ARM phone (arm64-v8a). **It has run on one phone only** (a Galaxy S20+, Snapdragon 865, Android 13): other GPUs and Android versions are untested.
 [docs/platform/android.md](docs/platform/android.md) has the details.
 
 ## Status
@@ -70,6 +70,9 @@ What works, from the milestone reports ([M1](docs/p3/M1-REPORT.md), [M2](docs/p3
   days, the fights, the floors with their saves: 11,271 scripted steps, about 1.1 million frames) ran headless on a Galaxy S20+ and **every one is identical to the desktop run** (the steps, the
   flip of every step, every state line, the end, no `TRAP` line, the audio's PCM hash). In real time on the phone the logo, the opening movie with its sound and the title run at 30 frames a second, and the touch pad draws and edits.
   A phone has not played further than that, and there is no controller test, thermal soak or second device ([docs/platform/android.md](docs/platform/android.md)).
+- **Extras** (v0.4.0): eight optional changes inspired by popular mods (direct commands, quick travel, choosing inherited skills and more), in CONFIG → EXTRAS;
+  all are off until you turn them on ([docs/EXTRAS.md](docs/EXTRAS.md)).
+- **Controller vibration** (v0.4.0) where the PlayStation 2 version vibrates; the game's own CONFIG row "Vibration" turns it off.
 - **An experimental 60 Hz field mode** (off by default, below) lowers the lag between a stick press and the hero moving from about 56 ms to about 15 ms in the field.
 - **An in-game settings menu** (v0.3.0): the PC options are extra rows of the game's own System > Config and of the title's CONFIG, with the game's frame, cursor and fonts (read from your disc), opened with Esc, F1 or Select + Start.
   The default game is unchanged: the proof matrix (95 routes on Linux, Windows i386 and Windows x64) ends identically with the menu in the build.

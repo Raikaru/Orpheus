@@ -24,6 +24,13 @@ add_library(p3port OBJECT
   src/platform/config/p4elf_cache.c
   src/platform/config/game_profile.c
   src/platform/config/p4settings.c
+  # the extras: Orpheus' own quality-of-life switches (include/p4pc/qol.h)
+  src/platform/qol.c
+  src/platform/qol_direct.c
+  # Quick travel: the walk over the field's doors and the dry run of their scripts (include/p4pc/qtravel.h)
+  src/platform/qtravel.c
+  src/platform/qtravel_check.c
+  src/platform/qtravel_dry.c
   src/platform/diag/p4diag.c
   src/platform/diag/p4latency.c
   src/platform/diag/p4latency_install.c
@@ -121,7 +128,7 @@ add_library(p3port OBJECT
   src/render/p4gl_startfail.c
   src/render/p4gl_rt.c src/render/p4gl_fence.c src/render/p4gl_ring.c src/render/p4gl_profile.c src/render/p4gl_im2d.c src/render/p4gl_image.c src/render/p4gl_im3d.c
   src/render/p4gl_mdleffect.c src/render/p4gl_native.c src/render/p4gl_nativetex.c src/render/p4gl_ptank.c src/render/p4gl_raster.c
-  src/render/p4gl_yuv.c src/render/p4gl_readback.c src/render/p4gl_state.c src/render/p4gl_rt2d.c src/render/p4tmx.c
+  src/render/p4gl_yuv.c src/render/p4gl_readback.c src/render/p4gl_state.c src/render/p4gl_rt2d.c src/render/p4tmx.c src/render/p4gl_letters.c src/render/p4gl_letters_core.c
   src/render/p4texture_key.c src/platform/p4texture_dump.c src/platform/p4content_source.c src/platform/p4content.c
   # Texture packs (off unless [textures] pack / P4PC_TEXTURE_PACK is set: docs/p3/TEXTURE-REPLACE.md): the runtime, the PCSX2 names, the converter
   src/render/p4gl_texpack.c src/render/p4gl_texreplace.c src/render/p4texconv.c src/render/p4content_mips.c

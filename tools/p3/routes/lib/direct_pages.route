@@ -1,0 +1,219 @@
+# lib/direct_pages.route P=prefix : the explanations before a wheel is ready, one picture per page (at most 36), Cross for each.
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p01
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p02
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p03
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p04
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p05
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p06
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p07
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p08
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p09
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p10
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p11
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p12
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p13
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p14
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p15
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p16
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p17
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p18
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p19
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p20
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p21
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p22
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p23
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p24
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p25
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p26
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p27
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p28
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p29
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p30
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p31
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p32
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p33
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p34
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p35
+sleep 5
+press cross
+sleep 45
+goto out if wheel_ready
+goto out if nobattle
+shot $P-p36
+sleep 5
+press cross
+label out
+log direct pages-read $P

@@ -1,0 +1,101 @@
+# direct-regen.route ROUTE_PARAMS="LOAD=any" with a gdb script of fight_gdb.py: Yukari and Mitsuru have Regenerate 3 and Invigorate 3, HP 100 and SP 50: both are paid at the start of their turn, before the wheel. HP and SP of every wheel are in the log. Ends after 4 wheels of the hero.
+default LOAD any
+include lib/load_slot1_$LOAD.route
+wait control timeout=3000 else=fail
+sleep 60
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1 else=fail
+press cross
+talk until choice_ready timeout=900 else=fail
+press cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+zero 4
+label look
+goto fight if enemy
+goto fail if ctr4>=9
+inc 4
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=300 else=look
+log direct battle
+zero 1
+zero 6
+label loop
+talk idle=40 until battle=command or battle=allout or nobattle timeout=9000 else=fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=loop
+goto hero if turn=1
+goto t2 if turn=2
+goto t3 if turn=3
+goto t4 if turn=4
+goto t5 if turn=5
+log direct wheel other
+goto pass
+label t2
+log direct wheel yukari
+sleep 20
+shot yukari-wheel
+sleep 5
+goto pass
+label t3
+log direct wheel aigis
+goto pass
+label t4
+log direct wheel mitsuru
+sleep 20
+shot mitsuru-wheel
+sleep 5
+goto pass
+label t5
+log direct wheel junpei
+goto pass
+label pass
+include lib/direct_pass.route
+goto loop
+label hero
+log direct wheel hero
+sleep 30
+goto n3 if ctr1>=3
+goto n2 if ctr1>=2
+goto n1 if ctr1>=1
+shot hero-round1
+goto counted
+label n1
+shot hero-round2
+goto counted
+label n2
+shot hero-round3
+goto counted
+label n3
+shot hero-later
+label counted
+inc 1
+sleep 5
+goto h1 if ctr6>=1
+inc 6
+include lib/direct_tac.route OP=0
+label h1
+goto alldone if ctr1>=4
+include lib/direct_pass.route
+goto loop
+label allout
+press circle
+sleep 30
+goto loop
+label alldone
+log direct regen-rounds-done
+exit 0
+label over
+log direct fight-over
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3

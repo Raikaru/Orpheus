@@ -1280,6 +1280,23 @@ void p4gl_raster_target_end(P4RwRaster *r)
 
 static void frameCopy(RasterSlot *s);
 
+/* A host picture (power-of-two RGBA8) in a raster of the port's own, not in the game's memory (src/render/p4gl_letters.c): 0, or -1. */
+int p4gl_raster_host_picture(P4RwRaster *r, const uint8_t *rgba, int32_t width, int32_t height)
+{
+    RasterSlot *s = slotClaim(r);
+
+    if (s == NULL || pow2Ceil(width) != width || pow2Ceil(height) != height) return -1;
+    memset(r, 0, sizeof *r);
+    r->width = r->originalWidth = width;
+    r->height = r->originalHeight = height;
+    r->depth = 32;
+    r->stride = r->originalStride = width * 4;
+    r->cType = P4_RASTER_TYPE_TEXTURE;
+    r->cFormat = P4_FMT_8888;
+    uploadRgba8(s, width, height, rgba);
+    return s->texture != 0 ? 0 : -1;
+}
+
 /* GL name for the raster, 0 when it has no upload yet. The Im2D draw path binds it. */
 uint32_t p4gl_raster_texture(const P4RwRaster *raster)
 {

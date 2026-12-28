@@ -1,0 +1,47 @@
+# One Tartarus fight with a dump of the game's state before and after, for the extras that change what a fight gives or takes (never_tired, shared_exp; docs/EXTRAS.md).
+# Fixture rd-u38az6-0826-Save0-8-26 (8/26, the Entrance; Aigis + Koromaru + Junpei in the party, others waiting). Up the stairs to Thebel 2F, one fight (the way smoke-fight.route
+# fights). Run with P4PC_DUMP_RAM=<prefix>; tools/p3/oracle/state_diff.py on the two images lists what the fight changed (experience, fatigue counters, conditions).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+talk idle=60 until control timeout=3000
+hold up 6
+shot qol-fight-1-floor
+sleep 3
+dump before
+label look
+goto fight if enemy
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=look
+log qol battle
+label turn
+goto over if nobattle
+talk idle=40 until battle=command or battle=allout or nobattle timeout=3000
+goto over if nobattle
+goto allout if battle=allout
+include lib/bt_attack.route
+include lib/bt_first.route
+goto turn
+label allout
+press cross
+sleep 30
+goto turn
+label over
+talk idle=60 until control timeout=3000
+sleep 30
+dump after
+sleep 3
+shot qol-fight-2-after
+exit 0
+label fail
+log qol wheel-fail
+exit 4

@@ -1,11 +1,11 @@
 /* The PC rows of Persona 3's own Config screens (docs/platform/settings.md, "In-game settings").
  *
  * The retail Config page (the camp's System > Config and the title's CONFIG) keeps its seven options and CONFIRM exactly as they are; in a player run the PC options follow the
- * seven retail rows: Fullscreen, Resolution, Picture shape, Fit, V-Sync, Volume, the experimental 60 Hz field mode, the Controls list and SUPPORT, plus the rows other
+ * seven retail rows: EXTRAS (the list of Orpheus' own switches, p4pc/qol.h), Fullscreen, Resolution, Picture shape, Fit, V-Sync, Volume, the experimental 60 Hz field mode, the Controls list and SUPPORT, plus the rows other
  * port code registers (include/p4pc/settings.h: p4_settings_register). The game-side code that draws and drives them is overrides/00155830.c, inside the decomp's own
  * Config functions; it sees nothing but this header: counts, texts and small integers, no host pointers, no SDL.
  *
- * `view` is the list the screen shows: the root (the retail rows, the PC rows, CONFIRM), or a sub-list the screen enters from a PC row (Controls, SUPPORT).
+ * `view` is the list the screen shows: the root (the retail rows, the PC rows, CONFIRM), or a sub-list the screen enters from a PC row (EXTRAS, Controls, SUPPORT).
  * All calls are game-thread only. Texts are plain ASCII (the game's font draws them); labels come uppercased, as the retail ones are. */
 #ifndef P4PC_CFGMENU_H
 #define P4PC_CFGMENU_H
@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-enum { P3CFG_VIEW_ROOT = 0, P3CFG_VIEW_CONTROLS = 1, P3CFG_VIEW_SUPPORT = 2 };
+enum { P3CFG_VIEW_ROOT = 0, P3CFG_VIEW_CONTROLS = 1, P3CFG_VIEW_SUPPORT = 2, P3CFG_VIEW_EXTRAS = 3 };
 enum { P3CFG_ROW_INFO = 0, P3CFG_ROW_TOGGLE = 1, P3CFG_ROW_VALUE = 2, P3CFG_ROW_ACTION = 3, P3CFG_ROW_LINK = 4 };
 enum { P3CFG_ROW_DISABLED = 1, P3CFG_ROW_RESTART = 2, P3CFG_ROW_NEW = 4 };
 /* The retail sound effect (H_Snd_PlaySeCue(0, 0, 0, id)) a result asks for: -1 none. */

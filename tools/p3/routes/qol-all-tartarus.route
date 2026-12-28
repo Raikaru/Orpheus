@@ -1,0 +1,122 @@
+# Every switch on at once in Tartarus (P4PC_EXTRAS=all, docs/EXTRAS.md): the stairs' floor list, everyone's gear in the camp's Equip, one fight with the friends on Direct
+# Commands, and what the fight changed (P4PC_DUMP_RAM=<prefix>: shared EXP to the friends who wait, nobody worn out). Fixture rd-u38az6-0826-Save0-8-26 (8/26, the Entrance).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+sleep 30
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+sleep 20
+talk until task=y_StratumParts_proc timeout=900
+sleep 120
+shot all-1-floors
+sleep 3
+press down
+sleep 30
+shot all-2-floors-2f
+sleep 3
+press cross
+wait notask=y_StratumParts_proc timeout=900
+talk idle=60 until control timeout=3000
+hold up 6
+sleep 100
+shot all-3-2f
+sleep 3
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+shot all-4-equip
+press r1
+sleep 90
+shot all-5-equip-friend
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot all-6-equip-changed
+sleep 3
+press circle
+sleep 100
+press circle
+sleep 60
+spam circle every=60 until control timeout=2000
+sleep 60
+dump before
+label look
+goto fight if enemy
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=200 else=look
+log all battle
+label turn
+goto over if nobattle
+talk idle=40 until battle=command or battle=allout or nobattle timeout=3000
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=fail
+goto hero if turn=1
+goto attack if ctr1>=1
+inc 1
+sleep 90
+shot all-8-friend-wheel
+sleep 10
+goto attack
+label hero
+goto attack if ctr6>=1
+inc 6
+wait wheel_ready stable=3 timeout=1500 else=fail
+nav down until wheel=3 timeout=900 else=fail
+press cross
+wait bstate=4 ui_ready stable=3 timeout=600 else=fail
+# the member list opens where Command Memory left it (this save: the last row, Support): one press down wraps to All Members
+press down
+sleep 30
+shot tac-members
+sleep 10
+press cross
+wait bstate=5 stable=3 timeout=300 else=fail
+sleep 40
+press up
+sleep 40
+shot tac-list
+sleep 10
+press cross
+wait bstate=4 ui_ready stable=5 timeout=600 else=fail
+sleep 30
+shot tac-set
+sleep 10
+press circle
+wait bstate=0 wheel_ready stable=3 timeout=600 else=fail
+label attack
+include lib/bt_attack.route
+include lib/bt_first.route
+goto turn
+label allout
+press cross
+sleep 30
+goto turn
+label over
+talk idle=60 until control timeout=3000
+sleep 30
+dump after
+sleep 3
+shot all-9-after
+exit 0
+label fail
+log all wheel-fail
+shot all-fail
+sleep 3
+exit 4

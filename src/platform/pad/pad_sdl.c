@@ -56,6 +56,7 @@ static void virtualPadUpdate(void);
 static int sInitState; /* 0 not tried, 1 ok, -1 failed */
 static int sInputMode; /* 0 player, 1 script (video only), 2 explicit virtual fixture only */
 static void (*sKeyHook)(int);
+static int sKeyboardLast; /* the player's last press was on the keyboard: hints name keys, not pad buttons */
 static int sSettingsFence;
 static int (*sSettingsEvent)(const SDL_Event *);
 static int (*sSettingsActive)(void);
@@ -81,6 +82,82 @@ void p4pc_pad_set_key_hook(void (*hook)(int))
     sKeyHook = hook;
 }
 
+/* ---- rumble (docs/platform/input.md "Rumble") ----
+ * The game's two motor values go to the open controller as SDL's two rumble motors (no trigger motors, no pad-specific effects), as a short request that every pad
+ * read renews. SDL ends a request only when it is pumped, and the running game's pump is the pad read: a game that stands still in the middle of a shake leaves the
+ * controller at its last value until it reads again. */
+#ifndef P4PC_RUMBLE_MS
+#define P4PC_RUMBLE_MS 250 /* the test takes longer requests, so a slow machine does not let one run out */
+#endif
+static uint8_t sMotorSmall, sMotorLarge; /* what the game asks */
+static int sRumbleRefused;               /* it could not: not asked again before the game's motors stood */
+static SDL_JoystickID sRumbleSaid;       /* that is said once for a controller */
+static int sAway;                        /* the window is not the player's */
+static int (*sRumbleGate)(void);
+
+void p4pc_pad_set_rumble_gate(int (*may)(void))
+{
+    sRumbleGate = may;
+}
+
+/* SDL writes to the controller only when the values change: telling one that stands to stand costs nothing. */
+static void rumbleStop(void)
+{
+    if (sGamepad != NULL) SDL_RumbleGamepad(sGamepad, 0, 0, 0);
+}
+
+/* The program ends in the middle of a shake. Closing the pad makes SDL wait (30 ms at most) until its rumble thread has written the stop. */
+static void rumbleAtExit(void)
+{
+    rumbleStop();
+    if (sGamepad != NULL) {
+        SDL_CloseGamepad(sGamepad);
+        sGamepad = NULL;
+    }
+}
+
+static void rumbleSend(void)
+{
+    static int atExit;
+    const Uint16 low = (Uint16)(sMotorLarge * 257);
+    const Uint16 high = (sMotorSmall & 1) != 0 ? 0xFFFF : 0;
+
+    if (low == 0 && high == 0) sRumbleRefused = 0;
+    /* not quiet on CONFIG's page: the game plays a sample there when its Vibration row is switched on */
+    if ((low == 0 && high == 0) || sAway || (sSettingsActive != NULL && sSettingsActive()) || (sRumbleGate != NULL && !sRumbleGate())) {
+        rumbleStop();
+        return;
+    }
+    if (sGamepad == NULL || sRumbleRefused) return;
+    if (!SDL_RumbleGamepad(sGamepad, low, high, P4PC_RUMBLE_MS)) {
+        sRumbleRefused = 1;
+        if (sRumbleSaid != SDL_GetGamepadID(sGamepad)) {
+            sRumbleSaid = SDL_GetGamepadID(sGamepad);
+            fprintf(stderr, "p4pc pad: this controller does not rumble (%s)\n", SDL_GetError());
+        }
+        return;
+    }
+    if (!atExit) atExit = atexit(rumbleAtExit) == 0;
+}
+
+void p4pc_pad_sdl_rumble(uint8_t small_motor, uint8_t large_motor)
+{
+    sMotorSmall = small_motor;
+    sMotorLarge = large_motor;
+    rumbleSend();
+}
+
+/* The window left or came back: looked at before anything else takes the event. */
+static void rumbleEvent(const SDL_Event *event)
+{
+    if (event->type == SDL_EVENT_WINDOW_FOCUS_LOST || event->type == SDL_EVENT_WILL_ENTER_BACKGROUND) {
+        sAway = 1;
+        rumbleStop();
+    } else if (event->type == SDL_EVENT_WINDOW_FOCUS_GAINED || event->type == SDL_EVENT_DID_ENTER_FOREGROUND) {
+        sAway = 0;
+    }
+}
+
 static void openGamepad(SDL_JoystickID id)
 {
     if (sGamepad != NULL) {
@@ -89,6 +166,7 @@ static void openGamepad(SDL_JoystickID id)
     sGamepad = SDL_OpenGamepad(id);
     if (sGamepad != NULL) {
         fprintf(stderr, "p4pc pad: gamepad %s\n", SDL_GetGamepadName(sGamepad));
+        sRumbleRefused = 0; /* a new controller has heard nothing yet */
     }
 }
 
@@ -162,6 +240,7 @@ static void pumpEvents(void)
     SDL_PumpEvents();
     while (SDL_PollEvent(&event)) {
         int settingsEvent = sInputMode == 0;
+        rumbleEvent(&event);
         if (!settingsEvent && getenv("P4PC_SETTINGS_TEST") != NULL) {
             if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP)
                 settingsEvent = event.key.which == P4_SETTINGS_TEST_DEVICE;
@@ -228,7 +307,11 @@ static void pumpEvents(void)
                 if (sInputMode == 0) openAnyGamepad(); /* player-only takeover */
             }
             break;
+        case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+            sKeyboardLast = 0;
+            break;
         case SDL_EVENT_KEY_DOWN:
+            if (sInputMode == 0) sKeyboardLast = 1;
             /* Session controls use queued events; gameplay input keeps its mode isolation. */
             if (!event.key.repeat && sKeyHook != NULL) {
                 sKeyHook((int)event.key.scancode);
@@ -694,6 +777,30 @@ static void loadBindings(void)
 void p4pc_pad_reload_bindings(void)
 {
     loadBindings();
+}
+
+/* What a hint calls Start or Select: the pad's (and the Android touch overlay's) own names, or, when the player is at a keyboard, the key bound to it.
+ * P4PC_BUTTON_LABELS=keyboard is for test runs, whose presses are no keyboard's. */
+const char *p4pc_pad_button_label(const char *button)
+{
+    const int start = strcmp(button, "start") == 0;
+#ifndef __ANDROID__ /* the touch overlay sends keys, and its pills read START and SELECT */
+    const char *forced = getenv("P4PC_BUTTON_LABELS");
+    size_t i;
+
+    if (sKeyboardLast || (forced != NULL && strcmp(forced, "keyboard") == 0)) {
+        for (i = 0; i < sizeof kKeys / sizeof kKeys[0]; i++) {
+            if (kKeys[i].bit == (start ? P4PC_PAD_START : P4PC_PAD_SELECT) && kKeys[i].key[0] != SDL_SCANCODE_UNKNOWN) {
+                const char *name = SDL_GetScancodeName(kKeys[i].key[0]);
+
+                if (name != NULL && name[0] != '\0') {
+                    return strcmp(name, "Return") == 0 ? "Enter" : name;
+                }
+            }
+        }
+    }
+#endif
+    return start ? "START" : "SELECT";
 }
 
 /* P4PC_AUTOPRESS: scripted presses for unattended boots. A comma-separated list of
@@ -1355,6 +1462,7 @@ void p4pc_pad_sdl_read(P4PadSnapshot *out)
             p4pc_pad_read_hook(p4_os_now_ns(), sLastPumpNs, sLastPumpNs != pumpBefore);
         }
     }
+    rumbleSend(); /* renewed, or stopped: a key being bound, a gate that has closed */
     if ((sSettingsActive && sSettingsActive()) || sSettingsFence) {
         int held = 0;
         if (sInputMode == 0) {

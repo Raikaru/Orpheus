@@ -35,6 +35,8 @@ endforeach()
 # The mirror (gen_port.py mirror) writes every file of the decomp's src/ and include/ into ${P4_GEN}/decomp. All of them are
 # outputs of one custom command, so a changed input reruns it; write-if-changed keeps unchanged outputs' mtimes.
 file(GLOB_RECURSE P4_OVERRIDES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/overrides/*")
+# port fragments pasted into mirror units (tools/gen_port.py paste_port_fragments)
+file(GLOB P3_PORT_FRAGMENTS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/include/p4pc/*_game.inc")
 file(GLOB_RECURSE P4_DECOMP_FILES CONFIGURE_DEPENDS LIST_DIRECTORIES false "${P4_DECOMP}/src/*" "${P4_DECOMP}/include/*")
 set(P4_MIRROR_FILES ${P4_UNIT_SRCS})
 foreach(f IN LISTS P4_DECOMP_FILES)
@@ -103,7 +105,7 @@ add_custom_command(
     "${CMAKE_SOURCE_DIR}/config/rw_clean.json" "${P4_GEN}/rw_clean.json"
     "${CMAKE_SOURCE_DIR}/config/port_owned.txt" "${CMAKE_SOURCE_DIR}/config/port_symbols.txt"
     "${CMAKE_SOURCE_DIR}/config/port_symbols_manual.txt" "${CMAKE_SOURCE_DIR}/config/port_symbols_statics.txt"
-    "${CMAKE_SOURCE_DIR}/config/mirror_fixes.txt" "${CMAKE_SOURCE_DIR}/config/vendor_drafts.txt" "${CMAKE_SOURCE_DIR}/config/vendor_decls.txt" "${CMAKE_SOURCE_DIR}/config/mirror_fixes_late.txt" "${CMAKE_SOURCE_DIR}/config/mirror_zero_init.txt" "${CMAKE_SOURCE_DIR}/config/widescreen_sites.tsv" "${CMAKE_SOURCE_DIR}/config/native_names.txt"
+    ${P3_PORT_FRAGMENTS} "${CMAKE_SOURCE_DIR}/config/mirror_fixes.txt" "${CMAKE_SOURCE_DIR}/config/vendor_drafts.txt" "${CMAKE_SOURCE_DIR}/config/vendor_decls.txt" "${CMAKE_SOURCE_DIR}/config/mirror_fixes_late.txt" "${CMAKE_SOURCE_DIR}/config/mirror_zero_init.txt" "${CMAKE_SOURCE_DIR}/config/widescreen_sites.tsv" "${CMAKE_SOURCE_DIR}/config/native_names.txt"
     "${CMAKE_SOURCE_DIR}/config/mirror_contracts.json" "${CMAKE_SOURCE_DIR}/config/unbound_natives.txt"
     "${CMAKE_SOURCE_DIR}/tools/gen_port.py" "${CMAKE_SOURCE_DIR}/tools/p3/p3_widescreen.py" "${CMAKE_SOURCE_DIR}/tools/p3_mirror.py" "${CMAKE_SOURCE_DIR}/tools/p3_views.py" "${CMAKE_SOURCE_DIR}/tools/p3_placed.py" "${CMAKE_SOURCE_DIR}/tools/p3_narrow.py"
     "${CMAKE_SOURCE_DIR}/tools/p3/data/function_state.tsv" "${CMAKE_SOURCE_DIR}/tools/p3/commented_statics.py"

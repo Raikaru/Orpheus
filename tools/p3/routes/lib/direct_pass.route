@@ -1,0 +1,5 @@
+# lib/direct_pass.route: whoever is at the ready wheel waits.
+nav down until wheel=6 timeout=900 else=^fail
+sleep 10
+press cross
+wait !battle=command stable=2 timeout=900 else=^fail

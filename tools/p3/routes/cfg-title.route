@@ -20,6 +20,8 @@ wait tw=H_ConfigMenuDraw:0:8 tw=H_ConfigMenuDraw:0x30:1 timeout=900
 sleep 40
 shot cfg-title-2-top
 sleep 3
+press down                # one more: the EXTRAS row stands first among the PC rows
+sleep 14
 press down
 sleep 14
 press down

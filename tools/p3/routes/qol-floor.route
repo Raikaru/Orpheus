@@ -1,0 +1,35 @@
+# "Highest floor" at the Tartarus entrance (docs/EXTRAS.md). Fixture tartarus-entrance-6-6-g (the night of 6/6, both guardians of Thebel beaten); P4PC_EXTRAS=highest_floor.
+# The stairs: Yes to "Are you ready?" opens the list; Cross takes the row under the cursor (the highest floor).
+include lib/load_slot1.route
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+sleep 20
+talk until task=y_StratumParts_proc timeout=900     # Yes, then the line the script says before the stairs
+sleep 120
+shot qol-floor-1-list
+sleep 3
+press circle
+wait notask=y_StratumParts_proc timeout=900
+talk idle=60 until control timeout=3000
+sleep 60
+shot qol-floor-2-stayed
+sleep 3
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=40 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+sleep 20
+talk until task=y_StratumParts_proc timeout=900     # Yes, then the line the script says before the stairs
+sleep 120
+press cross
+wait notask=y_StratumParts_proc timeout=900
+talk idle=60 until control timeout=6000
+sleep 100
+shot qol-floor-3-arrived
+log qol arrived
+exit 0

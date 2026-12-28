@@ -11,6 +11,8 @@ sleep 14
 log retail rows toggled: voice, vibration
 shot cfg-camp-1b-retail
 sleep 3
+press down                # past the EXTRAS row (the first of the PC rows)
+sleep 14
 press down
 sleep 14
 press down

@@ -1,0 +1,136 @@
+# lib/direct_friend.route C=counter N=name ID=pcid ITEM=item id S=row of the skill to cast (one that has an effect now, or the game refuses it) : one turn of a friend at his wheel, another thing every time: attack, first skill he can pay, item, the grey entries + L1, Escape's question; then attacks.
+goto s5 if ctr$C>=5
+goto s4 if ctr$C>=4
+goto s3 if ctr$C>=3
+goto s2 if ctr$C>=2
+goto s1 if ctr$C>=1
+goto s0
+label s5
+include bt_attack.route
+include bt_first.route
+goto done
+label s0
+inc $C
+sleep 60
+shot $N-wheel
+sleep 5
+include bt_attack.route
+sleep 20
+shot $N-aim
+sleep 5
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail
+sleep 45
+shot $N-hit
+goto done
+label s1
+inc $C
+nav down until wheel=1 timeout=900 else=^fail
+sleep 10
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300 else=noskill
+sleep 20
+shot $N-skills
+sleep 5
+nav down until skillcur=$S timeout=600 else=noskill
+sleep 5
+press cross
+wait battle=target timeout=400 else=noskill
+wait ui_ready stable=3 timeout=300 else=^fail
+sleep 20
+shot $N-skill-target
+sleep 5
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=noskill
+sleep 80
+shot $N-casts
+goto done
+label noskill
+log direct $N no-skill
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=600 else=^fail
+include direct_pass.route
+goto done
+label s2
+inc $C
+nav down until wheel=2 timeout=900 else=^fail
+sleep 10
+press cross
+wait bstate=2 ui_ready stable=3 timeout=300 else=noitem
+nav down until itemid=$ITEM timeout=900 else=noitem
+sleep 20
+shot $N-items
+sleep 5
+press cross
+wait battle=target timeout=400 else=noitem
+wait ui_ready stable=3 timeout=300 else=^fail
+sleep 20
+shot $N-item-target
+sleep 5
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=noitem
+sleep 60
+shot $N-item
+goto done
+label noitem
+log direct $N no-item
+shot $N-noitem
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=600 else=^fail
+include direct_pass.route
+goto done
+label s3
+inc $C
+nav down until wheel=3 timeout=900 else=^fail
+sleep 10
+press cross
+sleep 20
+shot $N-tactics-grey
+sleep 60
+nav down until wheel=4 timeout=900 else=^fail
+sleep 10
+press cross
+sleep 20
+shot $N-persona-grey
+sleep 60
+press l1
+sleep 60
+shot $N-analysis-target
+sleep 5
+press cross
+sleep 150
+shot $N-analysis
+sleep 5
+spam circle every=40 until battle=command bstate=0 wheel_ready timeout=1200 else=^fail
+sleep 20
+goto stillhis if turn=$ID
+log direct $N analysis-ended-his-turn
+goto done
+label stillhis
+log direct $N after-analysis-still-his-turn
+include direct_pass.route
+goto done
+label s4
+inc $C
+nav down until wheel=5 timeout=900 else=^fail
+sleep 10
+press cross
+sleep 20
+shot $N-escape1
+sleep 120
+goto closed if battle=command
+shot $N-escape-question
+sleep 5
+press circle
+wait battle=command timeout=1500 else=^fail
+wait wheel_ready stable=3 timeout=900 else=^fail
+sleep 30
+shot $N-escape-no
+log direct $N escape-asked
+label closed
+log direct $N escape-done
+include direct_pass.route
+label done
+goto end
+label fail
+log direct $N fragment-fail
+goto ^fail
+label end

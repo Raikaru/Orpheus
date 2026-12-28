@@ -85,11 +85,13 @@ normal player startup.
 
 **In-game Config.** In a player run the PC options extend the game's own **System > Config** (the camp) and the title's **CONFIG**, which share one screen. The seven retail options keep their sprites, help lines and
 behaviour (the decomp's own code, untouched); the PC rows follow them in the same list, with **CONFIRM** always last, and the list scrolls eight rows at a time through the same frame, row plates, cursor, ON/OFF pills and
-OK pills. Their labels and values are drawn with the game's own fonts from the player's ISO (the retail labels are pre-rendered sprites that exist only for the seven options, so a PC label uses the big bold font tinted
-to the retail label colours; the help line the small font): nothing is bundled and there is no second renderer.
+OK pills. Their labels and values are set in the page's own capitals, cut at run time from the words of the player's disc (the retail labels are pre-rendered pictures that exist only for the seven options;
+`include/p4pc/letters.h`; J, W, X, Z and a few signs are drawn by code in their weight), and in the EXTRAS list the word at the side reads EXTRAS. A text with a character those letters lack falls back to the game's big
+bold font in the retail label colours; the help line uses the small font. Nothing of the disc is bundled and there is no second renderer.
 
 | Row | Choices (`orpheus.ini` key) | Takes effect |
 |---|---|---|
+| EXTRAS | a list of Orpheus' own quality-of-life switches, ON / OFF, all off at first (`extras.<name>`, [EXTRAS](../EXTRAS.md)) | live |
 | FULLSCREEN | ON / OFF (`video.fullscreen`) | live, at the end of the present (desktop) |
 | RESOLUTION | Up to 3x / Original / 2x / 3x / 4x / Match window (`video.resolution`: `native:3`, `scale:1`..`4`, `native`) | live; a target the GPU refuses keeps the old one and saves nothing |
 | PICTURE SHAPE | 4:3 / 16:9 / Auto, the last two experimental (`video.aspect`) | after a restart (the row says so) |

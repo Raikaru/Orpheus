@@ -1,0 +1,127 @@
+# lib/direct_fight.route: a fight: the hero sets All Members to Direct Commands once (ctr6), everybody's turn is taken at the wheel: a friend attacks, uses his first skill, the item, tries Persona / Escape, waits (ctr1).
+default HERO attack
+default ROUNDS 4
+zero 2
+zero 1
+label loop
+talk idle=40 until battle=command or battle=allout or nobattle timeout=6000 else=^fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=^fail
+goto hero if turn=1
+log direct friend-wheel
+goto f1 if ctr1>=1
+sleep 90
+shot friend-wheel
+sleep 10
+inc 1
+goto attack
+label f1
+goto f2 if ctr1>=2
+inc 1
+nav down until wheel=1 timeout=900 else=^fail
+sleep 20
+press cross
+wait bstate=1 ui_ready stable=3 timeout=300 else=noskill
+sleep 30
+shot friend-skills
+sleep 10
+press cross
+wait battle=target timeout=400 else=^fail
+wait ui_ready stable=3 timeout=300 else=^fail
+sleep 40
+shot friend-target
+sleep 10
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail
+sleep 70
+shot friend-cast
+goto loop
+label noskill
+shot friend-noskill
+goto attack
+label f2
+goto f3 if ctr1>=3
+inc 1
+nav down until wheel=2 timeout=900 else=^fail
+sleep 20
+press cross
+wait bstate=2 ui_ready stable=3 timeout=300 else=noitem
+sleep 30
+shot friend-items
+sleep 10
+press cross
+wait battle=target timeout=400 else=noitem
+wait ui_ready stable=3 timeout=300 else=^fail
+sleep 30
+shot friend-item-target
+sleep 10
+press cross
+wait !battle=target !battle=command stable=2 timeout=900 else=^fail
+sleep 60
+shot friend-item-used
+goto loop
+label noitem
+shot friend-noitem
+spam circle every=30 until bstate=0 wheel_ready timeout=600 else=^fail
+goto attack
+label f3
+goto f4 if ctr1>=4
+inc 1
+nav down until wheel=4 timeout=900 else=^fail
+sleep 20
+press cross
+sleep 25
+shot friend-persona
+sleep 60
+nav down until wheel=5 timeout=900 else=^fail
+sleep 20
+press cross
+sleep 25
+shot friend-escape
+sleep 60
+nav down until wheel=6 timeout=900 else=^fail
+sleep 40
+shot friend-wait
+sleep 10
+press cross
+wait !battle=command stable=2 timeout=900 else=^fail
+goto loop
+label f4
+goto attack
+label hero
+goto h1 if ctr6>=1
+inc 6
+sleep 60
+shot hero-wheel
+sleep 10
+include direct_tac.route OP=0
+label h1
+goto h_$HERO
+label h_wait
+goto attack if ctr2>=$ROUNDS
+inc 2
+nav down until wheel=6 timeout=900 else=^fail
+sleep 20
+press cross
+wait !battle=command stable=2 timeout=900 else=^fail
+goto loop
+label h_attack
+label attack
+include bt_attack.route
+include bt_first.route
+goto loop
+label allout
+log direct allout
+shot allout
+sleep 10
+press cross
+sleep 30
+goto loop
+label over
+log direct fight-over
+goto done
+label fail
+log direct fragment-fail
+goto ^fail
+label done

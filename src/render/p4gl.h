@@ -208,6 +208,8 @@ void p4gl_frame_rasters_present(void);
 /* GL texture name of a raster uploaded through RASTERUNLOCK; 0 if it has none
  * (src/render/p4gl_raster.c). */
 uint32_t p4gl_raster_texture(const P4RwRaster *raster);
+/* A host picture (power-of-two RGBA8) in a raster of the port's own, not in the game's memory: 0, or -1. */
+int p4gl_raster_host_picture(P4RwRaster *raster, const uint8_t *rgba, int32_t width, int32_t height);
 /* The smallest and largest alpha byte of the raster's uploaded texture; 1 when the whole texture is known (see p4gl_raster.c), 0 for anything else. */
 int p4gl_raster_alpha_range(const P4RwRaster *raster, unsigned *lo, unsigned *hi);
 /* 1 for the draw and display frame rasters (their texture is a copy of the framebuffer). */

@@ -1,0 +1,103 @@
+# direct-each.route ROUTE_PARAMS="LOAD=any A=4 NA=mitsuru B=3 NB=aigis D=2 ND=yukari": a save at the Tartarus Entrance; the first Shadow's fight (another one with a gdb script of fight_gdb.py): everybody on Direct Commands,
+# the hero waits, each friend does everything of lib/direct_friend.route once; then exit 0.
+default LOAD any
+default D 99
+default ND nobody
+default HASB 1
+default HASD 1
+default ITEM 4001
+default SA 0
+default SB 0
+default SD 0
+include lib/load_slot1_$LOAD.route
+wait control timeout=3000 else=fail
+sleep 60
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1 else=fail
+press cross
+talk until choice_ready timeout=900 else=fail
+press cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+zero 4
+label look
+goto fight if enemy
+goto fail if ctr4>=9
+inc 4
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=300 else=look
+log direct battle
+zero 1
+zero 2
+zero 3
+zero 6
+goto hasb$HASB
+label hasb0
+inc 2
+inc 2
+inc 2
+inc 2
+inc 2
+label hasb1
+goto hasd$HASD
+label hasd0
+inc 3
+inc 3
+inc 3
+inc 3
+inc 3
+label hasd1
+label loop
+talk idle=40 until battle=command or battle=allout or nobattle timeout=9000 else=fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=fail
+goto hero if turn=1
+goto a if turn=$A
+goto b if turn=$B
+goto d if turn=$D
+log direct who
+include lib/direct_pass.route
+goto loop
+label hero
+goto h1 if ctr6>=1
+inc 6
+include lib/direct_tac.route OP=0
+label h1
+goto alldone if ctr1>=5 ctr2>=5 ctr3>=5
+include lib/direct_pass.route
+goto loop
+label a
+include lib/direct_friend.route C=1 N=$NA ID=$A ITEM=$ITEM S=$SA
+goto loop
+label b
+include lib/direct_friend.route C=2 N=$NB ID=$B ITEM=$ITEM S=$SB
+goto loop
+label d
+include lib/direct_friend.route C=3 N=$ND ID=$D ITEM=$ITEM S=$SD
+goto loop
+label allout
+shot allout
+sleep 5
+press cross
+sleep 30
+goto loop
+label alldone
+log direct every-friend-did-everything
+shot end
+exit 0
+label over
+log direct fight-over
+talk idle=60 until control timeout=6000 else=fail
+shot end
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3

@@ -4,7 +4,8 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
 
-    <!-- No permissions: the disc image comes through the document picker (a persisted URI), saves and settings live in the app's storage, and the game uses no network. -->
+    <!-- One permission, a normal one the player is not asked about: VIBRATE, for a controller's rumble (docs/platform/input.md). The disc image comes through the document picker (a persisted URI), saves and settings live in the app's storage, and the game uses no network. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
         android:label="${oAppLabel}"

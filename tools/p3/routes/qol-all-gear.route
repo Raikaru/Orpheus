@@ -1,0 +1,99 @@
+# "Everyone's gear" turned on inside the camp on a floor, with the other switches on, and the stairs' highest floor. Fixture rd-u38az6-0826-Save0-8-26 (8/26, the Entrance); a P4PC_CONFIG
+# file with every switch on but equip_all, P4PC_SETTINGS_TEST=1, P4PC_DUMP_RAM=<prefix> (flag 3108, "check the party at the entrance", must be set after the jump).
+include lib/load_slot1_any.route
+wait field=f032_002 control timeout=600
+sleep 30
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1
+press cross
+talk until choice_ready timeout=900
+press cross
+sleep 20
+talk until task=y_StratumParts_proc timeout=900
+sleep 120
+shot gear-0-list
+sleep 3
+press cross
+wait notask=y_StratumParts_proc timeout=900
+talk idle=60 until control timeout=3000
+hold up 6
+sleep 200
+dump jumped
+sleep 3
+shot gear-1-before
+sleep 3
+# the camp: System, Config, EXTRAS, Everyone's gear on
+include lib/w5_camp_open.route
+include lib/w5_camp_root_to.route N=6
+wait tw=H_CampSystemMenuDraw:0:3 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+include lib/w5_sys_to.route N=4
+wait tw=H_CampSystemMenuDraw:0:8 tw=H_CampSystemMenuDraw:0x30:1 timeout=900
+sleep 40
+spam up every=30 until tw=H_CampSystemMenuDraw:0x154:0 timeout=300
+sleep 20
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press cross
+sleep 40
+press down
+sleep 14
+press down
+sleep 14
+press down
+sleep 14
+press left
+sleep 30
+shot gear-2-on
+sleep 3
+press circle
+sleep 60
+press circle
+sleep 90
+press circle
+sleep 90
+include lib/w5_camp_root_to.route N=3
+wait task=H_CampPartyStatusDraw timeout=900
+sleep 120
+press r1
+sleep 90
+press r1
+sleep 90
+press r1
+sleep 90
+press r1
+sleep 90
+shot gear-3-junpei
+sleep 3
+press cross
+sleep 50
+press down
+sleep 10
+press cross
+sleep 60
+shot gear-4-changed
+sleep 3
+press circle
+sleep 120
+press circle
+sleep 100
+spam circle every=60 until control timeout=2000
+sleep 200
+shot gear-5-after
+sleep 3
+hold down 30
+sleep 100
+shot gear-6-walk
+sleep 3
+exit 0

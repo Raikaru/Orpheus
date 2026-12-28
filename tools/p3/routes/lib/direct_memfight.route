@@ -1,0 +1,47 @@
+# lib/direct_memfight.route P=prefix : one fight for direct-remember.route. The hero's first turn is a Wait and nothing else: if a friend gets the wheel before the hero's second one, he was remembered.
+# If nobody does, the hero sets All Members to Direct Commands then. After that everybody attacks. ctr1: hero's wheels, ctr2: a friend had the wheel.
+default P f
+zero 1
+zero 2
+label loop
+talk idle=40 until battle=command or battle=allout or nobattle timeout=6000 else=^fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=^fail
+goto hero if turn=1
+goto attack if ctr2>=1
+inc 2
+goto late if ctr1>=2
+log direct $P remembered-friend-has-the-wheel
+sleep 60
+shot $P-remembered
+sleep 10
+goto attack
+label late
+log direct $P friend-has-the-wheel-after-the-menu
+goto attack
+label hero
+inc 1
+goto second if ctr1>=2
+include direct_pass.route
+goto loop
+label second
+goto attack if ctr2>=1
+goto attack if ctr1>=3
+log direct $P nobody-remembered-setting-it-now
+zero 7
+include direct_tac.route OP=0
+label attack
+include bt_attack.route
+include bt_first.route
+goto loop
+label allout
+press cross
+sleep 30
+goto loop
+label over
+log direct $P fight-over
+goto done
+label fail
+goto ^fail
+label done

@@ -137,6 +137,7 @@ explanation). Attach them to a bug report.
 - **Code patches (`.pnach`)**: PCSX2 cheats that change the PS2 program inside the emulator. Orpheus isn't an emulator (it is a native
   version of the game), so there is nothing such a patch could change, and no way to load one. **A mod that relies on a `.pnach` doesn't
   work** (Direct Commands, Quick Travel+, mod menus that need a patch): its other files still load, but they don't give you the feature.
+  Orpheus has its own Direct Commands and Quick Travel, without a patch: CONFIG → [EXTRAS](EXTRAS.md).
   If a patch only adds an extra to a mod, the rest of the mod works and the extra is missing (as with the title screen mods below).
   When you launch from Aemulus, Orpheus tells you once which of your enabled packages have a `.pnach` or a PCSX2 texture folder.
 - **Title screen mods at 16:9** (P3P Main Menu and the like): with `[video] aspect = 16:9` Orpheus draws the title screen as the PCSX2
@@ -163,8 +164,8 @@ A `.pnach` file only works inside an emulator. This is what you have in Orpheus:
   ([more](p3/FRAMERATE.md)).
 - **Mods made of game files** (balance changes, text, models, textures, music) work once Aemulus has built them, and HD texture packs work
   as your texture pack.
-- **Anything else that is done by a `.pnach`** (Direct Commands, Quick Travel+, some mod menus) has no replacement in Orpheus. To use such
-  a mod, play in PCSX2.
+- **Direct commands and quick travel** are built into Orpheus, without any patch: turn them on in CONFIG → [EXTRAS](EXTRAS.md).
+- **Anything else that is done by a `.pnach`** (some mod menus) has no replacement in Orpheus. To use such a mod, play in PCSX2.
 
 ## Tested with Orpheus
 
@@ -188,8 +189,8 @@ says what happens when the downloaded package is copied into a mods folder as it
 | [Social Link Cheat Sheet](https://gamebanana.com/mods/50310) | event text | not yet checked | not checked | Loads without errors; no Social Link event was reached in the test. |
 | [Xbox Button Prompts](https://gamebanana.com/mods/391534) | interface | not yet checked | not checked | Its game files load. Its PCSX2 textures don't come with them (choose their folder as your texture pack). Screens not reached in the test. |
 | [Costume Select](https://gamebanana.com/mods/316208) (Aigis Maid) | battle models | not yet checked | not checked | Loads without errors; Aigis was not in the test party. |
-| [Quick Travel+](https://gamebanana.com/mods/398163) | field scripts + `.pnach` | doesn't work | doesn't work | The travel menu is in its `.pnach` patches (new script commands): its files load, but the menu is missing. |
-| [Direct Commands](https://gamebanana.com/mods/426860) | battle + `.pnach` | doesn't work | doesn't work | Controlling party members is a `.pnach` patch: its files load but change nothing visible. |
+| [Quick Travel+](https://gamebanana.com/mods/398163) | field scripts + `.pnach` | doesn't work | doesn't work | The travel menu is in its `.pnach` patches (new script commands): its files load, but the menu is missing. Use Orpheus' own [Quick travel](EXTRAS.md). |
+| [Direct Commands](https://gamebanana.com/mods/426860) | battle + `.pnach` | doesn't work | doesn't work | Controlling party members is a `.pnach` patch: its files load but change nothing visible. Use Orpheus' own [Direct commands](EXTRAS.md). |
 | [P3P Cut-ins](https://gamebanana.com/mods/33847) | battle cut-ins | not checked | **works**: all its files are whole files (15 of 17; the other two are `Package.xml` and the preview) | The game reads its cut-in files in battle (the 6/6 Thebel guardians). |
 | [P3F Community Enhancement Pack](https://gamebanana.com/mods/50322) 5.99 | a collection of 17 packages | not checked | **partly**: some of its packages are read (78 of the 207 files of its default selection) | Read as downloaded: High Quality Music, Level Up Theme (without what its `.pnach` does), Widescreen Font Fix, Slightly Rounded UI, The Answer Compendium, Paulownia Mall QOL Pack and the two cheat sheets. Classic Title Screen, Community Widescreen Fixes, High Quality Party Portraits, Persona 3 The Movie Portraits, Healing Clocks and P3FastStart are archive folders or scripts (they need Aemulus's Build). Emulation Essentials, Render Velvet Room Background and Direct Commands are `.pnach` patches: they don't work. |
 

@@ -1,0 +1,164 @@
+# direct-bosscam2.route TAC=1|0 (0: Tactics is closed in this fight, the marks come from the gdb script) A= NA= B= NB= D= ND= : a boss fight (gdb script of fight_gdb.py): the picture of every friend's wheel, of his choice of an enemy, and of the wheel he comes back to.
+default LOAD any
+default TAC 1
+default HAIM 1
+default HASB 1
+default HASD 1
+default B 98
+default NB nobody
+default D 99
+default ND nobody
+include lib/load_slot1_$LOAD.route
+wait control timeout=3000 else=fail
+sleep 60
+assert field=f032_002 control
+teleport -3 628 -663 nudge=up post=0
+wait prompt timeout=60 stable=1 else=fail
+press cross
+talk until choice_ready timeout=900 else=fail
+press cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+zero 4
+label look
+goto fight if enemy
+goto fail if ctr4>=9
+inc 4
+teleport hit 3400 nudge=up post=3 press=cross
+talk idle=60 until control timeout=3000 else=fail
+hold up 6
+goto look
+label fight
+teleport enemy off=0,120 nudge=up post=3 press=cross
+talk idle=60 until battle timeout=300 else=look
+log direct battle
+zero 1
+zero 2
+zero 3
+zero 6
+zero 5
+goto hasb$HASB
+label hasb0
+inc 2
+label hasb1
+goto hasd$HASD
+label hasd0
+inc 3
+label hasd1
+label loop
+goto alldone if ctr1>=1 ctr2>=1 ctr3>=1
+talk idle=40 until battle=command or battle=allout or nobattle timeout=9000 else=fail
+goto over if nobattle
+goto allout if battle=allout
+wait wheel_ready stable=3 timeout=1500 else=loop
+goto hero if turn=1
+goto a if turn=$A
+goto b if turn=$B
+goto d if turn=$D
+goto pass
+label hero
+inc 5
+goto rounds if ctr5>=5
+goto pass if ctr6>=1
+inc 6
+sleep 60
+shot hero-wheel
+sleep 5
+goto haim$HAIM
+label haim1
+nav down until wheel=0 timeout=900 else=fail
+sleep 10
+press cross
+wait battle=target timeout=400 else=haimback
+wait ui_ready stable=3 timeout=300 else=haimback
+sleep 45
+shot hero-aim
+sleep 5
+label haimback
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=900 else=fail
+label haim0
+goto tac$TAC
+label tac1
+include lib/direct_tac.route OP=0
+label tac0
+label pass
+include lib/direct_pass.route
+goto loop
+label a
+goto pass if ctr1>=1
+inc 1
+sleep 60
+shot $NA-wheel
+sleep 5
+nav down until wheel=0 timeout=900 else=fail
+sleep 10
+press cross
+wait battle=target timeout=400 else=back1
+wait ui_ready stable=3 timeout=300 else=back1
+sleep 45
+shot $NA-aim
+sleep 5
+label back1
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=900 else=fail
+sleep 60
+shot $NA-again
+sleep 5
+goto pass
+label b
+goto pass if ctr2>=1
+inc 2
+sleep 60
+shot $NB-wheel
+sleep 5
+nav down until wheel=0 timeout=900 else=fail
+sleep 10
+press cross
+wait battle=target timeout=400 else=back2
+wait ui_ready stable=3 timeout=300 else=back2
+sleep 45
+shot $NB-aim
+sleep 5
+label back2
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=900 else=fail
+sleep 60
+shot $NB-again
+sleep 5
+goto pass
+label d
+goto pass if ctr3>=1
+inc 3
+sleep 60
+shot $ND-wheel
+sleep 5
+nav down until wheel=0 timeout=900 else=fail
+sleep 10
+press cross
+wait battle=target timeout=400 else=back3
+wait ui_ready stable=3 timeout=300 else=back3
+sleep 45
+shot $ND-aim
+sleep 5
+label back3
+spam circle every=30 until battle=command bstate=0 wheel_ready timeout=900 else=fail
+sleep 60
+shot $ND-again
+sleep 5
+goto pass
+label allout
+press circle
+sleep 30
+goto loop
+label rounds
+log direct four-rounds-done
+shot rounds
+exit 0
+label alldone
+log direct every-wheel-seen
+exit 0
+label over
+log direct fight-over
+exit 0
+label fail
+shot fail
+sleep 5
+exit 3
