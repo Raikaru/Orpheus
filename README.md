@@ -19,14 +19,14 @@ Orpheus builds on [Izanagi](https://github.com/Raikaru/Izanagi), the same kind o
 
 ## Download and play
 
-**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`<version>` is the release, such as `v0.3.1`):
+**Download a release from the [Releases page](https://github.com/Raikaru/Orpheus/releases). You do not have to build anything.** Pick the file for your system (`vX.Y.Z` is the release, such as `v0.3.1`):
 
 | File | For |
 |---|---|
-| `Orpheus-<version>-windows-x64.zip` | Windows 10 or 11. Windows needs to be 64-bit. |
-| `Orpheus-<version>-linux-x64.zip` | 64-bit Linux (Debian 13, Ubuntu 24.04, Fedora, Arch, SteamOS ...): the main Linux download; it needs no 32-bit libraries and carries its own SDL3 and FFmpeg (the zip's `QUICKSTART.txt` lists what the system has to provide) |
-| `Orpheus-<version>-linux-i386.zip` | the 32-bit Linux build, only for a system that still has the 32-bit libraries (the zip's `QUICKSTART.txt` lists them) |
-| `Orpheus-<version>-android-arm64.apk` | an Android 7.0 or newer phone with a 64-bit ARM processor (see "Android" below) |
+| `Orpheus-vX.Y.Z-windows-x64.zip` | Windows 10 or 11. Windows needs to be 64-bit. |
+| `Orpheus-vX.Y.Z-linux-x64.zip` | 64-bit Linux (Debian 13, Ubuntu 24.04, Fedora, Arch, SteamOS ...): the main Linux download; it needs no 32-bit libraries and carries its own SDL3 and FFmpeg (the zip's `QUICKSTART.txt` lists what the system has to provide) |
+| `Orpheus-vX.Y.Z-linux-i386.zip` | the 32-bit Linux build, only for a system that still has the 32-bit libraries (the zip's `QUICKSTART.txt` lists them) |
+| `Orpheus-vX.Y.Z-android-arm64.apk` | an Android 7.0 or newer phone with a 64-bit ARM processor (see "Android" below) |
 | `SHA256SUMS.txt` | checksums of the files above |
 
 1. **Unzip** the file anywhere. It holds the program and the libraries it loads, and none of the game.
@@ -44,7 +44,7 @@ update check is off there.
 [docs/QUICKSTART.txt](docs/QUICKSTART.txt) (it is in the zip as `QUICKSTART.txt`) says more: where your saves are, how to import a PlayStation 2 save, the settings file and its main options, and how to report a bug.
 Releases are full GitHub releases (from v0.2.1; v0.1.0 and v0.2.0 were marked pre-release), so that launchers such as RecompLauncher can install and update them. The port itself is still early and incomplete, as the status below says.
 
-**Android.** Copy `Orpheus-<version>-android-arm64.apk` to the phone and open it (the phone asks once to allow "install unknown apps" for the app you opened it from; or `adb install` it). Put the `.iso` of your own disc anywhere the phone's file picker
+**Android.** Copy `Orpheus-vX.Y.Z-android-arm64.apk` to the phone and open it (the phone asks once to allow "install unknown apps" for the app you opened it from; or `adb install` it). Put the `.iso` of your own disc anywhere the phone's file picker
 reaches (internal storage, an SD card, a USB drive), start **Orpheus** and pick it: the game reads it where it is and nothing is copied. Play with the on-screen pad (its **LAYOUT** button moves and resizes the buttons) or a controller. Saves and settings are in the
 app's private folder; the app asks you for no permission (it declares VIBRATE, so that a controller can vibrate). It needs Android 7.0 (API 24) or newer and a 64-bit ARM phone (arm64-v8a). **It has run on one phone only** (a Galaxy S20+, Snapdragon 865, Android 13): other GPUs and Android versions are untested.
 [docs/platform/android.md](docs/platform/android.md) has the details.
@@ -114,7 +114,7 @@ are scripts tuned to the 30 Hz tick phase (a fixed hold into a door, a fight tha
 Set **Picture shape** to 16:9 in the in-game Config (it takes effect after a restart; or `aspect = 16:9` under `[video]` in `orpheus.ini`, or `P4PC_ASPECT=16:9`) to play with the game laid out for a 16:9 picture. It follows the community **PCSX2 widescreen patch** for the US disc
 (by nemesis2000, devina, CeruleansBlue, Arapapa, The Calculator and Alexankitty; the patch is read as a specification only: Orpheus contains none of its code and does not ship it, [THIRD_PARTY.md](THIRD_PARTY.md)): the 3D view is wider and the interface layers that the patch
 treats are re-placed, the others are stretched as in the patched PCSX2. It is **experimental**: it was compared with the patched PCSX2 in the field (the lounge, the Tartarus entrance), the camp menu with its pages, the Velvet Room, the title and the opening movie, and **not** in battle,
-on the Tartarus floor select, the Shuffle Time panels and the Dark Hour clock, so some of those may look wrong. `4:3` is the default and is unchanged. `auto` uses 16:9 when the window is about that shape and keeps the older behaviour otherwise
+on the Tartarus floor select, the Shuffle Time panels and the Dark Hour clock, so some of those may look wrong. `4:3` is the default and is unchanged. `auto` ("Match the window") takes 16:9 or 4:3, whichever leaves smaller black bars for the window the game starts in (for your whole screen, turn Fullscreen on), and centres it: 16:9 on 16:10, 21:9 and 32:9 screens, 4:3 on 3:2 and 5:4. Changing the window's shape while playing changes only the bars
 ([docs/p3/WIDESCREEN.md](docs/p3/WIDESCREEN.md): the method, the proof, the known gaps).
 
 ## Requirements
@@ -145,7 +145,7 @@ variables, which win over the file. [docs/platform/settings.md](docs/platform/se
 | `video.fullscreen`, `video.width`, `video.height`, `video.vsync` / `P4PC_FULLSCREEN`, `P4PC_WINDOW_W`, `P4PC_WINDOW_H`, `P4PC_VSYNC` | window and presentation |
 | `video.resolution` / `P4PC_RESOLUTION` | render resolution: `native`, `native:N`, `scale:N` or `WxH` (**experimental** above the native 640x448) |
 | `video.framerate` / `P4PC_FRAMERATE` | `30` (default, the game's own rate); `60` is the **experimental** field mode above |
-| `video.aspect` / `P4PC_ASPECT` | `4:3` (default); `16:9` is the **experimental** widescreen layout after the community PCSX2 patch (above; needs a restart); `auto` picks 16:9 for a window of about that shape and is experimental too |
+| `video.aspect` / `P4PC_ASPECT` | `4:3` (default); `16:9` is the **experimental** widescreen layout after the community PCSX2 patch (above; needs a restart); `auto` takes 16:9 or 4:3, whichever leaves smaller bars in the window the game starts in, and is experimental too; a ratio such as `21:9` takes one of the two the same way, by its own shape (the game has no other layout) |
 | `audio.volume`, `audio.latency` / `P4PC_VOLUME`, `P4PC_AUDIO_LATENCY` | sound |
 | `input.deadzone`, `input.kb.<button>` | pad dead zone and keyboard bindings |
 | `[updates] check` / `P4PC_UPDATE_CHECK` | `0` (default): the game never connects. `1` turns on the opt-in update check: at most one request a day to the project's GitHub releases page to see whether a newer release exists ([docs/platform/diagnostics.md](docs/platform/diagnostics.md)) |

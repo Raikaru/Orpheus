@@ -2406,11 +2406,25 @@ class Rewriter:
             key = f"{os.path.relpath(of, self.root)}:{oline}"
             name = d.get("name")
             tag = d.get("tagUsed")
+            text = self.src(f)
+            # the statement ends at the next ';' (the declaration may carry a typedef name)
+            semi = text.find(";", e)
+            # `typedef struct { ... } Name;`: Name is this record's own type only when the typedef opens this very statement (a struct declared
+            # as a member of it ends in the member's name)
+            tname = None
+            if not name and semi >= 0:
+                mt = re.search(r"\b([A-Za-z_]\w*)\s*$", text[e:semi])
+                if mt and re.search(r"\btypedef\b[^;{}]*$", text[max(0, b - 40):b]):
+                    tname = mt.group(1)
             cands = None
             if name and tag:
                 cands = self.layouts.get(f"{tag} {name}")
             if not cands:
                 cands = self.layouts.get(f"@{key}")
+            # The dump knows a struct without a tag by its typedef's name only. Asked first: a nested struct without a name that begins on the
+            # same line has this record's `@file:line` key.
+            if tname:
+                cands = self.layouts.get(tname) or cands
             if not cands:
                 self.census["record-without-oracle"] += 1
                 continue
@@ -2419,21 +2433,11 @@ class Rewriter:
             if lay is None:
                 self.census["record-oracle-ambiguous"] += 1
                 continue
-            text = self.src(f)
-            m = re.compile(r"\s*;?").match(text, e)
-            end = e
-            # the statement ends at the next ';' (the declaration may carry a typedef name)
-            semi = text.find(";", e)
             if semi < 0:
                 continue
-            tail = text[e:semi]
-            tname = None
-            if not name:
-                mt = re.search(r"\b([A-Za-z_]\w*)\s*$", tail)
-                if not mt or "typedef" not in text[max(0, b - 40):b]:
-                    self.census["record-anon-without-typedef"] += 1
-                    continue
-                tname = mt.group(1)
+            if not name and not tname:
+                self.census["record-anon-without-typedef"] += 1
+                continue
             ty = f"{tag} {name}" if name else tname
             lines = [f"\n_Static_assert(sizeof({ty}) == {lay['size']}, \"layout {ty}\");"]
             for off, fname in lay["fields"]:
@@ -2463,7 +2467,14 @@ class Rewriter:
 # -fdump-record-layouts-complete dumps each record when it is completed and ignores an `aligned` attribute that a typedef
 # adds afterwards (RwMatrix: sizeof(struct Model) is 720 and its dump says 712). The dump without -complete is of the layout
 # the compiler actually uses, so the unit is code-generated (-O0, no output) to make it lay out every record the code touches.
-LAYOUT_FLAGS = ["-S", "-emit-llvm", "-O0", "-w", "-o", os.devnull, "-Xclang", "-fdump-record-layouts"]
+# -Wno-error=int-conversion: the mirror mixes guest words and pointers, which newer clang makes an error by default even under -w (NDK 27's
+# clang 18 stops laying records out there). The dump's output is thrown away, so this reaches no object code.
+LAYOUT_FLAGS = ["-S", "-emit-llvm", "-O0", "-w", "-Wno-error=int-conversion", "-o", os.devnull, "-Xclang", "-fdump-record-layouts"]
+# A record of our own that every dump must hold, field for field. A compile that prints nothing has no record to miss, and a dump whose field
+# lines have changed form is read as records without fields (their checks vanish as "ambiguous"); neither shows in the exit code.
+PROBE = ('struct p4_layout_probe { char c; void *p; int a[2]; void (*f)(void); };\n'
+         '_Static_assert(sizeof(struct p4_layout_probe) > 1, "");\n')
+PROBE_NAME, PROBE_FIELDS = "struct p4_layout_probe", ["c", "p", "a", "f"]
 
 
 def oracle_layouts(unit, flags, clang="clang", deps=None):
@@ -2478,13 +2489,20 @@ def oracle_layouts(unit, flags, clang="clang", deps=None):
                     ipath = os.path.join(work, os.path.basename(unit) + ".i")
                     preprocess(unit, flags, ipath, clang)
                     macho_text(ipath, symbol_prefix(flags))
+                    with open(ipath, "ab") as stream:       # (-include does nothing for preprocessed input)
+                        stream.write(b"\n" + PROBE.encode())
                     diagnostics = [f for f in flags if f.startswith(("-W", "-ferror-limit"))]
                     p = subprocess.run([clang] + LAYOUT_FLAGS + stage2_flags(flags) + diagnostics + ["-x", "cpp-output", ipath],
                                        capture_output=True, text=True, errors="replace")
             else:
-                p = subprocess.run([clang] + LAYOUT_FLAGS + flags + [unit], capture_output=True, text=True, errors="replace")
+                with tempfile.TemporaryDirectory(prefix="p4-layout-probe-") as work:
+                    probe = os.path.join(work, "p4_layout_probe.h")
+                    with open(probe, "w", encoding="ascii", newline="\n") as stream:
+                        stream.write(PROBE)
+                    p = subprocess.run([clang] + LAYOUT_FLAGS + flags + ["-include", probe, unit], capture_output=True, text=True,
+                                       errors="replace")
             trace["returncode"] = p.returncode
-        return json.dumps(parse_layouts(p.stdout + p.stderr), sort_keys=True).encode("utf-8")
+        return json.dumps(checked_layouts(unit, p), sort_keys=True).encode("utf-8")
     if build_cache.enabled():
         # Only the key uses preprocessing. The producer still compiles the
         # original unit, preserving anonymous record labels and diagnostics.
@@ -2503,6 +2521,28 @@ def oracle_layouts(unit, flags, clang="clang", deps=None):
     for variants in recs.values():
         for record in variants:
             record["fields"] = [tuple(field) for field in record["fields"]]
+    return recs
+
+
+def checked_layouts(unit, p):
+    """The records of a finished dump compile `p`, or the end of the build. Records that are not in the dump get no layout check and nothing
+    else says so: clang lays no further record out after an error, and a dump in a form parse_layouts does not read gives none, or records
+    without their fields. The dump must hold the probe record as PROBE declares it; it is taken out of what is returned."""
+    if p.returncode:
+        errors = [ln for ln in p.stderr.splitlines() if " error:" in ln] or p.stderr.splitlines()
+        raise SystemExit(f"gptr_rewrite: the i386 layout dump of {unit} failed (clang exit {p.returncode}); records after an error are not "
+                         "dumped, so their layout checks would be missing:\n" + "\n".join(errors[:5]))
+    text = p.stdout + p.stderr
+    recs = parse_layouts(text)
+    dumped = text.count("*** Dumping AST Record Layout")
+    read = sum(1 for variants in recs.values() for record in variants if record["size"] is not None)
+    if dumped != read:
+        raise SystemExit(f"gptr_rewrite: the i386 layout dump of {unit} has {dumped} records and {read} could be read; the others would "
+                         "get no layout check")
+    probe = recs.pop(PROBE_NAME, None)
+    if probe is None or [name for _offset, name in probe[0]["fields"]] != PROBE_FIELDS:
+        raise SystemExit(f"gptr_rewrite: the i386 layout dump of {unit} does not hold the probe record with its fields {PROBE_FIELDS}: the "
+                         "compiler dumped nothing, or in a form parse_layouts does not read; no record of this unit could be checked")
     return recs
 
 

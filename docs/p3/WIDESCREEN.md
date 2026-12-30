@@ -1,6 +1,6 @@
 # Widescreen (video.aspect = 16:9): the game laid out for 16:9, after the community PCSX2 patch
 
-**Status: EXPERIMENTAL.** `video.aspect = 16:9` (or `auto` on a 16:9 window) makes Orpheus lay the game out for a 16:9 frame the way the community
+**Status: EXPERIMENTAL.** `video.aspect = 16:9` (or `auto` on a window nearer 16:9 than 4:3) makes Orpheus lay the game out for a 16:9 frame the way the community
 PCSX2 widescreen patch for the US disc (`SLUS-21621`, CRC `94A82AAA`) does, and it matches that patch's picture closely in the scenes of
 [Proof](#proof-against-the-patched-pcsx2) (the field, the Tartarus Entrance with its Dark Hour HUD, the camp menu with the S.LINK pages, the Velvet Room with Igor's and Elizabeth's busts and the fusion menus, the title, the opening movie).
 It stays EXPERIMENTAL because the battle HUD, the Tartarus floor select, the Shuffle Time panels, the Arcana card and the Dark Hour clock have not been compared
@@ -34,11 +34,11 @@ It is the same two things:
    853x448 sample grid, no 4:3 rule, no clipping), the 3D camera is **not** widened by the renderer any more (`p4gl_aspect_camera_begin`/`_end` return at once: the game
    already built a 16:9 view window; widening it again by the canvas's 4/3 showed the lounge 4/3 times as wide as the patch does: first test run, `remote-ws1-lounge169_lounge.png`), and the canvas stays 16:9 whatever the window does.
 
-`p3ws_active()` (`src/platform/config/p3_widescreen.c`) is decided once, when the settings are read (`16:9`) or at the first measure of the window (`auto`: within 2 % of 16:9 turns it
-on, any other shape leaves it off), and kept: the game builds its camera and places its layers for one shape of frame, which is why `video.aspect` needs a restart. With `auto` on
-another shape, or with any other `video.aspect` than `16:9`, nothing of this applies: `auto` keeps its earlier behaviour (the renderer's horizontal-plus camera with a centred
-4:3 interface; the layout rules of `src/render/p4gl_im2d.c` that were written for Persona 4 draw callbacks match nothing in Persona 3, `docs/p3/literal-audit.md`, and stay inert; the
-16:9 layout bypasses them: `im2d_canvas` forces `FILL` first).
+`p3ws_active()` (`src/platform/config/p3_widescreen.c`) is decided once, when the settings are read (`16:9`) or at the first measure of the window (`auto`: whichever of 16:9
+and 4:3 leaves less of the window in bars, so 16:9 from about 1.54:1 up), and kept: the game builds its camera and places its layers for one shape of frame, which is why
+`video.aspect` needs a restart. The presenter fits that frame into the window with black bars. A hand-written `N:M` takes one of the two the same way, by its ratio.
+When 4:3 was taken, nothing of this applies (the layout rules of `src/render/p4gl_im2d.c` that were written for Persona 4 draw callbacks match nothing in
+Persona 3, `docs/p3/literal-audit.md`, and stay inert; the 16:9 layout bypasses them: `im2d_canvas` forces `FILL` first).
 
 ## How a row is written
 
@@ -143,7 +143,7 @@ pixel for pixel the control's (the same Radeon). The commit under test differs f
   (origin/main's binary, matrix cache `0c2277d92b85e175`, draws the same two-colour page at 4:3: `remote-ws1-c2-ctl43_camp-slink.png`). With the five-link fixture the page is right (above).
 * **Unpatched layers are stretched, as in the patch**: dialogue windows, message text, most 2D fades and the like are 4/3 as wide as at 4:3. This is the patch's look, not a defect of
   the port; undoing it (a per-layer layout like the Persona 4 port's) would be a different feature.
-* **Other shapes**: 16:10, 21:9 and wider are not part of the patch. `auto` on them keeps the earlier horizontal-plus camera with the 4:3 interface in the middle.
+* **Other shapes**: 16:10, 21:9 and wider are not part of the patch. `auto` and a hand-written `N:M` take the 16:9 layout or 4:3 there, with black bars.
 * The title screen's rows (`opWaitStart`, `opMenuUpdate`) ask `p3ws_title_active()`: they are off while a file mod replaces `OPED/OP_TITLE.BIN`
   (`video.widescreen_title` = `auto`, the default; `on` / `off` override). The patch lays out the disc's own title art; a mod made for PCSX2 that replaces it
   takes those patch lines back with its own `.pnach` (P3P Main Menu, GameBanana 433259), which Orpheus does not apply.

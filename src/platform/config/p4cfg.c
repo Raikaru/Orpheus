@@ -96,7 +96,7 @@ const char *p4cfg_template(void)
            "# Internal rendering resolution: native (fitted output pixels), native:N (native, at most N times the original), WxH, or scale:N (1 to 8 times the original).\n"
            "# Left out (the default): native:3 on a computer, native:2 on a phone. Test and harness runs always draw at scale:1.\n"
            "# resolution = native:3\n"
-           "# 4:3: original picture; 16:9 (EXPERIMENTAL): the game laid out for a 16:9 frame, after the community PCSX2 widescreen patch (docs/p3/WIDESCREEN.md); auto: 16:9 on a 16:9 window, else the earlier wide camera with a centred 4:3 interface.\n"
+           "# 4:3: original picture; 16:9 (EXPERIMENTAL): the game laid out for a 16:9 frame, after the community PCSX2 widescreen patch (docs/p3/WIDESCREEN.md); auto (EXPERIMENTAL): 16:9 or 4:3, whichever leaves smaller black bars in the window; a ratio such as 21:9 takes one of the two the same way, by its own shape (the game has no other layout).\n"
            "aspect = 4:3\n"
            "# Enhanced resolutions only: native keeps the previous-frame copy that the afterimage and haze effects blend in at the original 640x448 sample grid (as the PS2 drew it, and cheaper); full copies it at the render resolution.\n"
            "feedback = native\n"

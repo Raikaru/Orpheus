@@ -16,12 +16,16 @@ Environment overrides take precedence over the INI file.
   limits), or `scale:N` (N from 1 to 8). Left out, a player run draws at `native:3` on a
   computer and `native:2` on a phone; a test or harness run at `scale:1`
   ([default resolution](#default-resolution)).
-- `video.aspect` / `P4PC_ASPECT`: default `4:3`; `16:9` gives a horizontal-plus camera
-  view with an unstretched interface, and `auto` follows drawable aspect, including ultrawide.
-  Aspect and physical resolution are independent policies. **Persona 3 (EXPERIMENTAL):** `16:9` lays the game out for a 16:9 frame itself, after the community PCSX2
-  widescreen patch (docs/p3/WIDESCREEN.md): a 16:9 view window built by the game, the 640x448 interface stretched over the wide frame with the patch's x constants and
-  0.75 scales, no renderer-side camera widening, no 4:3 layout rules; `auto` does the same on a 16:9 window and keeps the horizontal-plus camera with a centred 4:3
-  interface on any other shape. The layout rules and the horizontal-plus camera below are the Persona 4 port's.
+- `video.aspect` / `P4PC_ASPECT`: default `4:3`. Aspect and physical resolution are independent policies. **Persona 3 (EXPERIMENTAL):**
+  - `16:9` lays the game out for a 16:9 frame itself, after the community PCSX2 widescreen patch (docs/p3/WIDESCREEN.md): a 16:9 view window built by the game, the
+    640x448 interface stretched over the wide frame with the patch's x constants and 0.75 scales, no renderer-side camera widening, no 4:3 layout rules.
+  - `auto` takes `16:9` or `4:3`, whichever leaves less of the window in bars (`16:9` from about 1.54:1 up: 16:10, 21:9, 32:9; `4:3` below: 3:2, 5:4), and the picture
+    is centred with black bars. It is decided once, at the first measure of the window (a fullscreen window: the display), because the layout needs a restart: a window
+    changed while playing changes only its bars.
+  - A hand-written `N:M` (`21:9`, `16:10`) takes one of the same two layouts, chosen by its own ratio instead of the window's, centred with black bars: the game has
+    no other layout, and the ratio widens nothing. The log says which layout `auto` or a ratio took (`p3pc: picture shape ...`).
+
+  The layout rules below are the Persona 4 port's.
 - `video.widescreen_title` / `P4PC_WIDESCREEN_TITLE` (Persona 3, `16:9` only): `auto` (default), `on`, `off`: the title screen as the PCSX2 widescreen
   patch lays it out. `auto` leaves it off while a file mod replaces the title screen's art (`docs/MODS.md`).
 - `video.cutscene_fov` / `P4PC_CUTSCENE_FOV`: default `matched`; only matters with a wide `video.aspect`. Event scenes (cutscenes,
@@ -29,8 +33,8 @@ Environment overrides take precedence over the INI file.
   wider camera shows them walking in place. `matched` frames those scenes as PCSX2's widescreen patch does (its "zoom fix"
   divides the event camera's field of view by 1.2578125 at 16:9: the sides show the 4:3 picture's width plus about 4 %, the top
   and bottom are cropped). The factor is derived from the aspect so the width shown stays that of the 16:9 patch: the vertical
-  view is `tan(fov/2 / 1.2578125) * (16/9) / aspect` (never wider than the scene's own), so 16:10 crops less, 21:9 and 32:9 crop
-  more. `wide` keeps the full wide view for event scenes too. Field and battle cameras are never affected.
+  view is `tan(fov/2 / 1.2578125) * (16/9) / aspect` (never wider than the scene's own). Persona 3 FES draws a wide picture only in the
+  16:9 layout (`auto` and a hand-written `N:M` take it or 4:3, with bars), so its event scenes are cropped as at 16:9 in every window. `wide` keeps the full wide view for event scenes too. Field and battle cameras are never affected.
 - `video.dynamic` / `P4PC_DYNRES`: default `off`. With `on` and `resolution = scale:2..8` the render scale moves between 1 and N
   (steps of 1/8) so that the GPU's time per frame stays under a budget of 22 ms (`P4PC_DYNRES_MS` changes it; the game ticks every 33 ms); see
   [Dynamic resolution](#dynamic-resolution). Ignored at `scale:1`, `native` and `WxH`.

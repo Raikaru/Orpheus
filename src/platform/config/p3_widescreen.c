@@ -10,6 +10,15 @@
 
 static int sState; /* 0 undecided, 1 on, -1 off */
 
+/* The game lays out for one of two frames. A shape that is neither (auto's window, a hand-written N:M) takes the one that leaves less of it in bars: 16:9 from
+ * the mean of 4:3 and 16:9 (about 1.54) up (16:10, 21:9, 32:9), 4:3 below it (3:2, 5:4). The presenter centres it. A shape of its own is no layout: beside the
+ * 4:3 middle it left black and stale squares and repeated words. */
+static void takeNearest(float shape, const char *what)
+{
+    sState = shape >= sqrtf((4.0f / 3.0f) * (16.0f / 9.0f)) ? 1 : -1;
+    fprintf(stderr, "p3pc: picture shape %s: the %s layout, black bars where the window has another shape\n", what, sState > 0 ? "16:9" : "4:3");
+}
+
 int p3ws_active(void)
 {
     if (sState == 0) {
@@ -19,6 +28,11 @@ int p3ws_active(void)
             sState = 1;
         } else if (video->aspect == P4CFG_ASPECT_4_3) {
             sState = -1;
+        } else if (video->aspect == P4CFG_ASPECT_FIXED) { /* a hand-written N:M: its own ratio, no window to wait for */
+            char what[32];
+
+            snprintf(what, sizeof what, "%.3g:1", (double)video->aspectRatio);
+            takeNearest(video->aspectRatio, what);
         } else {
             return 0; /* auto: the window has not been measured yet */
         }
@@ -32,10 +46,10 @@ void p3ws_decide_auto(int width, int height)
         return;
     }
     {
-        const float aspect = (float)width / (float)height;
-        const float wide = 16.0f / 9.0f;
+        char what[64];
 
-        sState = fabsf(aspect - wide) <= 0.02f * wide ? 1 : -1;
+        snprintf(what, sizeof what, "auto, window %dx%d", width, height);
+        takeNearest((float)width / (float)height, what);
     }
 }
 

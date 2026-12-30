@@ -252,7 +252,7 @@ static void initBuiltins(void)
     gBuiltin[B_RESOLUTION] = (P4SettingsEntry){.label = "Resolution", .format = resolutionFormat, .adjust = resolutionAdjust, .userdata = (void *)&kIndex[B_RESOLUTION],
         .key = "video.resolution", .description = "How sharp the picture is drawn."};
     gBuiltin[B_ASPECT] = (P4SettingsEntry){.label = "Picture shape", .format = aspectFormat, .adjust = aspectAdjust, .userdata = (void *)&kIndex[B_ASPECT],
-        .restart = 1, .key = "video.aspect", .description = "16:9 and Auto are experimental."};
+        .restart = 1, .key = "video.aspect", .description = "Experimental. Auto: 16:9 or 4:3."};
     gBuiltin[B_FIT] = (P4SettingsEntry){.label = "Fit to window", .format = fitFormat, .adjust = fitAdjust, .userdata = (void *)&kIndex[B_FIT],
         .key = "video.fit", .description = "How the picture fills the window."};
     gBuiltin[B_VSYNC] = (P4SettingsEntry){.label = "V-Sync", .format = vsyncFormat, .adjust = vsyncAdjust, .userdata = (void *)&kIndex[B_VSYNC],

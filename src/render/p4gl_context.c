@@ -72,7 +72,6 @@ static int sPresentBlit;
  * desktop front end sizes the window). */
 static int sPresentFit;
 static int sAspectMode; /* aspect changes take effect on restart, unlike window resizing */
-static float sAspectRatio; /* width / height of a P4CFG_ASPECT_FIXED aspect */
 /* P4PC_TEST_CONTEXT_LOSS=N: replace the GL context after the Nth presented frame, as if the system had taken it (p4gl_context_recover): the
  * test of everything that rebuilds after a loss. */
 static unsigned sTestLossFrame;
@@ -213,6 +212,24 @@ static void setSwapInterval(void)
 static void fitRect(int ww, int wh, int fit, GLint *dx, GLint *dy, GLint *dw, GLint *dh);
 static int applySettings(const P4CfgVideo *video, const char *resolution);
 
+/* auto's one measure. A fullscreen window may not have its size yet when it is first asked (the system applies it later): the display has it. */
+static int firstShape(SDL_Window *window, int *w, int *h)
+{
+#if !defined(SDL_PLATFORM_ANDROID) && !defined(SDL_PLATFORM_IOS)
+    if (p4cfg_video()->fullscreen) {
+        const SDL_DisplayID display = SDL_GetDisplayForWindow(window);
+        const SDL_DisplayMode *mode = display != 0 ? SDL_GetCurrentDisplayMode(display) : NULL;
+
+        if (mode != NULL && mode->w > 0 && mode->h > 0) {
+            *w = mode->w;
+            *h = mode->h;
+            return 1;
+        }
+    }
+#endif
+    return SDL_GetWindowSizeInPixels(window, w, h) && *w > 0 && *h > 0;
+}
+
 /* Aspect controls projection/layout, never the physical storage dimensions. */
 static void updateAspect(SDL_Window *window)
 {
@@ -221,15 +238,18 @@ static void updateAspect(SDL_Window *window)
 
     if (mode == P4CFG_ASPECT_16_9) {
         aspect = 16.0f / 9.0f;
-    } else if (mode == P4CFG_ASPECT_FIXED) {
-        aspect = sAspectRatio;
     } else if (mode == P4CFG_ASPECT_AUTO) {
-        int w = 0, h = 0;
-        if (!SDL_GetWindowSizeInPixels(window, &w, &h) || w <= 0 || h <= 0) return;
-        p3ws_decide_auto(w, h); /* once, at the first measure: 16:9 within 2 % lays the game out for 16:9 (docs/p3/WIDESCREEN.md) */
-        aspect = (float)w / (float)h;
+        static int decided;
+
+        if (!decided) { /* once: 16:9 or 4:3, as the game lays out for one of them (docs/p3/WIDESCREEN.md). A window that changes later changes its bars */
+            int w = 0, h = 0;
+            if (!firstShape(window, &w, &h)) return;
+            p3ws_decide_auto(w, h);
+            decided = 1;
+        }
     }
-    /* The 16:9 layout is the game's own (the patch's rows): its frame is 16:9 whatever the window does later; the presenter fits it */
+    /* The 16:9 layout is the game's own (the patch's rows): its frame is 16:9 whatever the window does later; the presenter fits it. auto and a hand-written
+     * N:M take that or 4:3 (p3_widescreen.c), never a shape of their own */
     if (p3ws_active()) aspect = 16.0f / 9.0f;
     p4gl_aspect_set(mode == P4CFG_ASPECT_4_3 ? 1.0f : aspect * 0.75f);
 }
@@ -387,7 +407,7 @@ static void registerAspectSetting(void)
     static int registered;
     static const P4SettingsEntry entry = {
         .label = "Picture shape", .format = aspectFormat, .adjust = aspectAdjust,
-        .restart = 1, .key = "video.aspect", .description = "16:9 and Auto are experimental."
+        .restart = 1, .key = "video.aspect", .description = "Experimental. Auto: 16:9 or 4:3."
     };
     if (!registered) {
         registered = p4_settings_register(&entry) == 0;
@@ -499,7 +519,6 @@ int p4gl_context_open(void)
         sPresentBlit = video->blit;
         sPresentFit = video->fit;
         sAspectMode = video->aspect;
-        sAspectRatio = video->aspectRatio;
 
         sTestLossFrame = getenv("P4PC_TEST_CONTEXT_LOSS") != NULL ? (unsigned)atoi(getenv("P4PC_TEST_CONTEXT_LOSS")) : 0u;
         {

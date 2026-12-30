@@ -51,6 +51,11 @@ done
 python3 "$tests/mirror_marker_test.py"
 # nor may a port fragment (include/p4pc/*_game.inc) be pasted there
 python3 "$tests/port_fragment_test.py"
+# the 64-bit rewriter's layout checks: a dump that fails or cannot be read stops the build, on each 64-bit target's i386 compile (the clang
+# this build's rewriter runs)
+python3 "$tests/layout_oracle_test.py" --cache "$build/CMakeCache.txt"
+# video.aspect = auto and a hand-written N:M take the game's 16:9 or 4:3 layout, never a shape of their own
+timeout 300 python3 "$tests/wide_auto_test.py"
 # "Choose skills": every skill the game's draw can give is offered; "Everyone's gear": the member list, who can be changed, the floor's figures
 # (they run what they build, so with the build machine's own compiler: $cc is the cross compiler on windows-x64)
 timeout 300 python3 "$tests/qol_skills_test.py" --cc cc

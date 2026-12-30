@@ -94,7 +94,7 @@ bold font in the retail label colours; the help line uses the small font. Nothin
 | EXTRAS | a list of Orpheus' own quality-of-life switches, ON / OFF, all off at first (`extras.<name>`, [EXTRAS](../EXTRAS.md)) | live |
 | FULLSCREEN | ON / OFF (`video.fullscreen`) | live, at the end of the present (desktop) |
 | RESOLUTION | Up to 3x / Original / 2x / 3x / 4x / Match window (`video.resolution`: `native:3`, `scale:1`..`4`, `native`) | live; a target the GPU refuses keeps the old one and saves nothing |
-| PICTURE SHAPE | 4:3 / 16:9 / Auto, the last two experimental (`video.aspect`) | after a restart (the row says so) |
+| PICTURE SHAPE | 4:3 / 16:9 / Auto, the last two experimental (`video.aspect`); Auto takes 16:9 or 4:3, whichever leaves smaller bars in this window; a ratio written into `orpheus.ini` (`aspect = 21:9`) takes one of the two the same way, by its own shape, with bars | after a restart (the row says so) |
 | FIT TO WINDOW | Keep 4:3 / Multiples / Stretch (`video.fit`) | live |
 | V-SYNC | Auto / On / Off (`video.vsync`) | live |
 | VOLUME | 0..100 % in steps of 5 (`audio.volume`) | live |

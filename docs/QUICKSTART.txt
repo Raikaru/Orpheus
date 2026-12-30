@@ -98,8 +98,9 @@ orpheus.ini is created at the first run (folder above). Environment variables of
               width, height = window size                P4PC_WINDOW_W, P4PC_WINDOW_H
               vsync = 0|1                                P4PC_VSYNC
               aspect = 4:3 (default)                     P4PC_ASPECT        16:9 is the EXPERIMENTAL widescreen (after the community PCSX2 patch), needs a restart;
-                                                                            auto picks 16:9 for a window of about that shape; battle, the floor select and
-                                                                            the Shuffle Time panels were not compared with the patched PCSX2
+                                                                            auto takes 16:9 or 4:3, whichever leaves smaller bars in the window the game starts
+                                                                            in (for your whole screen, turn Fullscreen on); battle, the floor select and the
+                                                                            Shuffle Time panels were not compared with the patched PCSX2
               resolution = native (default)              P4PC_RESOLUTION    scale:2 and the like are EXPERIMENTAL
               framerate = 30 (default)                   P4PC_FRAMERATE     60 is EXPERIMENTAL: see below
     [audio]   volume = 0..100                            P4PC_VOLUME
