@@ -168,6 +168,16 @@ where every file of this repository came from.
   community whose tooling conventions it follows.
 - **[sky2hook](https://github.com/tge-was-taken/sky2hook)** (tge-was-taken): parts of the renderer follow its RenderWare-to-OpenGL work, reused with the author's permission.
 - **[recvx-decomp](https://github.com/AshfordFamily/recvx-decomp)** (AshfordFamily, MIT): the CRI headers the decomp provides.
+- **The authors of the mods behind [EXTRAS](docs/EXTRAS.md).** The ideas for the eight extras come from their Persona 3 FES mods. Orpheus has its own code for them and ships none of the mods:
+  - [Direct Commands](https://gamebanana.com/mods/426860): Alexankitty, teolicht and TGE (original author), with FlamePurge
+  - [Quick Travel+](https://gamebanana.com/mods/398163): Primogenitor, RVRZERO, vim, Alexankitty and teolicht, after the original by Tekka
+  - [Manual Skill Inheritance](https://gamebanana.com/mods/531295): teolicht and RVRZERO
+  - [Enhanced Equipment Management](https://gamebanana.com/mods/458836) and [Share Party Experience](https://gamebanana.com/mods/533989): teolicht
+  - [Never tired](https://gamebanana.com/mods/474418): Sir Toasterpastry
+  - [Return to Highest Floor](https://gamebanana.com/mods/459400): moddaman
+  - [Shop Everywhere at Night](https://gamebanana.com/mods/50314): Tekka
+- **The community PCSX2 widescreen patch** (nemesis2000, devina, CeruleansBlue, Arapapa, The Calculator and Alexankitty): Orpheus' 16:9 mode follows the values it changes
+  ([docs/p3/WIDESCREEN.md](docs/p3/WIDESCREEN.md)).
 - Public save-file research and tools for PlayStation 2 containers (the mymc format notes by Ross Ridge, the PSV, PSU, CBS, MAX and SPS formats) informed
   [the save importer](docs/p3/SAVE-IMPORT.md); no code was copied.
 - SDL3, FFmpeg, miniz, fdlibm, newlib and the others listed in [THIRD_PARTY.md](THIRD_PARTY.md).

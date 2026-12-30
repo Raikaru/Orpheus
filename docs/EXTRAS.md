@@ -33,7 +33,7 @@ In a fight, the Tactics list has one more entry at its end: **Direct Commands**.
 - Early in Tartarus, one extra help window explains this.
 - With the switch off, or in older Orpheus, such a friend is on Act Freely.
 
-The idea comes from [Direct Commands](https://gamebanana.com/mods/426860) by Alexankitty.
+The idea comes from [Direct Commands](https://gamebanana.com/mods/426860) by Alexankitty, teolicht and TGE (original author).
 
 ## Quick travel (`quick_travel`)
 
@@ -47,7 +47,7 @@ Press Square in town, at school or in the dorm: a list of the places you can go 
 - The police station and Be Blue V are not listed at night, even with Night shops on: walk there.
 - Not available in Tartarus. In The Answer the list stays empty until you have been into the dungeon once.
 
-The idea comes from [Quick Travel+](https://gamebanana.com/mods/398163) by Primogenitor.
+The idea comes from [Quick Travel+](https://gamebanana.com/mods/398163) by Primogenitor, RVRZERO, vim, Alexankitty and teolicht, after the original by Tekka.
 
 ## Choose skills (`choose_skills`)
 
@@ -59,7 +59,7 @@ At a fusion, you choose the skills the new Persona inherits.
 - There is no list when every skill that can pass on does, or when Igor would refuse the fusion anyway.
 - Fusion accidents and Social Link experience work as before.
 
-The idea comes from [Manual Skill Inheritance](https://gamebanana.com/mods/531295) by teolicht.
+The idea comes from [Manual Skill Inheritance](https://gamebanana.com/mods/531295) by teolicht and RVRZERO.
 
 ## Everyone's gear (`equip_all`)
 
