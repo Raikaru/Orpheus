@@ -67,7 +67,7 @@ cmake -S orpheus -B build-l64 -G Ninja -DCMAKE_C_COMPILER=clang -DP3_LINUX64=ON 
 bash orpheus/tools/p3/release/linux_libs.sh $PWD/linuxdeps      # what the two Linux zips carry: SDL3 3.4.22 and the LGPL FFmpeg 7.1.6, built inside Ubuntu 22.04, and orpheus-mods (podman, network; not inside the build container)
 cmake -S orpheus -B build-w64 ... toolchain-win64.cmake ... -DP3_CENSUS_CHECK=fail -DP3_MODAPI=OFF && ninja -C build-w64 -j2 p3pc
 cmake -S orpheus -B build-w32 ... toolchain-win32.cmake ... -DP3_MODAPI=OFF && ninja -C build-w32 -j2 p3pc      # a check only (it must build): not packaged, not published
-# the orpheus-mods program: linux_libs.sh made the Linux one (linuxdeps/tools); on a Windows PC, in a venv with pyinstaller==6.22.3, freeze.py tools-w64 --check
+# orpheus-mods: linux_libs.sh made the Linux program (linuxdeps/tools); the Windows one needs no step of its own: its starter is built with p3pc (build-w64/orpheus-mods.exe) and package.sh puts its folder together
 ```
 
 (the full command lines are in BUILDING.md). A release build is the default build with `-DP3_MODAPI=OFF` (from v0.3.5: the mod API, a developer preview, is compiled out of every package; the Android build too; file mods and the mods gate stay): no debug or trace option, the update check off by default (`[updates] check = 0`), heap zero-fill on.
@@ -99,7 +99,7 @@ The Linux x64 package takes `libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libsw
 `tools/p3/release/package.sh` makes one zip per target from the build's executable (in the container: it needs `llvm-strip`, `strip`, `python3`):
 
 ```sh
-package.sh --target windows-x64  --version v0.1.0 --exe build-w64/p3pc.exe --dlls /opt/p4win64/bin --tools tools-w64 --out dist --symbols dist/symbols
+package.sh --target windows-x64  --version v0.1.0 --exe build-w64/p3pc.exe --dlls /opt/p4win64/bin --out dist --symbols dist/symbols
 package.sh --target linux-x64    --version v0.1.0 --exe build-l64/p3pc --libs linuxdeps/x86_64/prefix/lib --tools linuxdeps/tools --out dist --symbols dist/symbols
 package.sh --target linux-i386   --version v0.1.0 --exe build-lx/p3pc  --libs linuxdeps/i386/prefix/lib                      --out dist --symbols dist/symbols
 ( cd dist && sha256sum Orpheus-v0.1.0-*.zip > SHA256SUMS.txt )
@@ -113,8 +113,7 @@ the program, and only the copy in the release reaches players) and
 manager is pointed at instead of `p3pc.exe` (Aemulus Package Manager's picker only takes a name containing "pcsx2", and a file named exactly `pcsx2.exe`
 loses the disc image from its command line: [MODS.md](MODS.md) "One-time setup"); it is a dependency of the `p3pc` target (`cmake/p3/900-link.cmake`,
 `src/platform/win32/pcsx2_orpheus.c`), stripped like the game, and `package.sh` refuses a package whose launcher is missing or imports a DLL it does not
-ship. From v0.3.5 the Windows x64 and Linux x64 zips also hold `orpheus-mods.exe` / `orpheus-mods` (`--tools DIR`: the frozen
-mod tool of `tools/p3/orpheus_mods/freeze.py`, one file with its own Python; [docs/FIRST-MOD.md](FIRST-MOD.md)); `freeze.py --check` runs it against the tool's golden cases and every example of the player docs first. The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL). On Linux (both zips) it refuses an executable without the run path `$ORIGIN` (x86-64: or not position
+ship. From v0.3.5 the Windows x64 and Linux x64 zips also hold the mod tool ([docs/FIRST-MOD.md](FIRST-MOD.md)). Linux: `orpheus-mods`, one file made by `tools/p3/orpheus_mods/freeze.py` (`--tools DIR`; `freeze.py --check` runs it against the tool's golden cases and every example of the player docs first). Windows: **plain files, no self-unpacking program** (the PyInstaller one-file program of v0.3.5 to v0.4.1 was flagged by two VirusTotal scanners): `orpheus-mods.exe`, our own small C starter (built with `p3pc`, `src/platform/win32/orpheus_mods.c`), and the folder `orpheus-mods-files/` with the files of CPython's embeddable package from python.org that the tool needs (signed by the Python Software Foundation, unchanged, pinned by sha256) and the tool's sources. `package.sh` puts them together itself (`tools/p3/orpheus_mods/win_tool.py`; the python.org zip is `$P4PC_PYTHON_EMBED` of the build image, `--python-embed FILE`, or downloaded once to `dist/dl/`: without a network give the file). `tools/p3/tests/orpheus_mods_packed.sh <build-w64> <new dir>` runs the packaged program under Wine against the golden cases and the docs' examples; the public "Build checks" do (windows-x64). The script refuses a Windows executable that imports a DLL it does not ship (no MinGW runtime DLL). On Linux (both zips) it refuses an executable without the run path `$ORIGIN` (x86-64: or not position
 independent), a file that needs anything but the shipped libraries and glibc's own, and **a glibc newer than 2.35** (Ubuntu 22.04, Linux Mint 21): it measures the newest `GLIBC_x.y`
 symbol version of the program and the four libraries and writes it into the package's `recomplauncher.json` (`system.linux.glibc`) and `VERSION.txt`. The zip holds no symlink: each library is the file its soname names.
 **No game data**: the package holds nothing from the disc, and `package.sh` copies nothing outside the repository and the build.

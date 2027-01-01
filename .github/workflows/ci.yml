@@ -32,6 +32,9 @@ jobs:
           path: ${{ runner.temp }}/orpheus/ccache
           key: cc-${{ matrix.target }}-${{ hashFiles('ci/Dockerfile', 'ci/win32/**', 'ci/linux/**', 'ci/*.patch') }}-${{ github.sha }}
           restore-keys: cc-${{ matrix.target }}-${{ hashFiles('ci/Dockerfile', 'ci/win32/**', 'ci/linux/**', 'ci/*.patch') }}-
+      - name: Android launch gate
+        if: matrix.target == 'linux-x64'
+        run: python3 tools/p3/tests/android_launch_test.py
       - uses: ./.github/actions/build
         with:
           target: ${{ matrix.target }}

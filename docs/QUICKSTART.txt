@@ -120,7 +120,8 @@ enable in Reloaded-II (--reloaded or [mods] reloaded = auto) and HD texture pack
 Whole game files only: a package's unbuilt archive folders are not read. A mod that relies on a PCSX2 code patch (.pnach) does not work:
 Orpheus is not an emulator (play such a mod in PCSX2). Nothing is used unless you select it;
 p3pc --safe-mode starts once without any mod. p3pc --orpheus-mods check says how many of your mod's files the game reads. The orpheus-mods program
-in this folder (Windows x64 and Linux x64 packages) checks and makes simple mods. Guides: docs/MODS.md and docs/FIRST-MOD.md in the project.
+in this folder (Windows x64 and Linux x64 packages; on Windows keep its folder orpheus-mods-files beside it)
+checks and makes simple mods. Guides: docs/MODS.md and docs/FIRST-MOD.md in the project.
 
 6. Known problems
 -----------------

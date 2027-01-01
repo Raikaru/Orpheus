@@ -1,5 +1,6 @@
 /* See p4cfg.h. */
 #include "p4cfg.h"
+#include "p4pc/game_profile.h"
 
 #include <ctype.h>
 #include <math.h>
@@ -9,6 +10,10 @@
 
 #ifndef P4CFG_CONSOLE
 #include <SDL3/SDL.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h> /* IsWindowVisible */
+#endif
 #endif
 #include "p4pc/hostpath.h"
 
@@ -209,12 +214,25 @@ const char *p4cfg_template(void)
 
 static int sVideoDone;
 static P4CfgVideo sVideo;
+
+/* The windows of a start wait here until the game has one of its own (p4cfg_show_notices). */
+static struct {
+    const char *title;
+    char *text;
+    char key[KEY_LEN], val[VAL_LEN]; /* written to the settings once it was shown */
+} sLater[6];
+static int sLaters;
+static SDL_Window *sGameWindow;
 #endif
 
 void p4cfg_clear(void)
 {
 #ifndef P4CFG_CONSOLE
     sVideoDone = 0;
+    while (sLaters > 0) {
+        SDL_free(sLater[--sLaters].text);
+    }
+    sGameWindow = NULL;
 #endif
     sCount = 0;
     sLoaded = 0;
@@ -329,6 +347,12 @@ static void dropRetiredMods(const char *key)
     }
 }
 
+/* The one value taken whole: a folder's name may hold " #" or " ;", which would otherwise start a comment. */
+static int wholeValue(const char *key)
+{
+    return strcmp(key, "game.save_dir") == 0;
+}
+
 void p4cfg_parse_text(const char *text)
 {
     char section[KEY_LEN] = "";
@@ -371,12 +395,14 @@ void p4cfg_parse_text(const char *text)
             char *k = trim(s);
             char *v = trim(eq + 1);
             char full[KEY_LEN];
-            *(char *)inlineComment(v, v + strlen(v)) = '\0';
 
             for (char *c = k; *c != '\0'; c++) {
                 *c = (char)tolower((unsigned char)*c);
             }
             snprintf(full, sizeof full, "%s%s%s", section, section[0] != '\0' ? "." : "", k);
+            if (!wholeValue(full)) {
+                *(char *)inlineComment(v, v + strlen(v)) = '\0';
+            }
             put(full, v);
         }
     }
@@ -387,16 +413,12 @@ void p4cfg_parse_text(const char *text)
 #ifndef P4CFG_CONSOLE
 int p4cfg_player_run(void)
 {
-    static const char *const kTest[] = {"P4PC_TURBO",      "P4PC_VIRTUAL_CLOCK", "P4PC_HIDDEN_WINDOW", "P4PC_AUTOPRESS", "P4PC_AUTOPRESS_NEWGAME",
+    /* P4PC_UNATTENDED is the switch of a run no person plays. SDL_AUDIODRIVER is not one: players set it for their sound. */
+    static const char *const kTest[] = {"P4PC_UNATTENDED", "P4PC_TURBO",      "P4PC_VIRTUAL_CLOCK", "P4PC_HIDDEN_WINDOW", "P4PC_AUTOPRESS", "P4PC_AUTOPRESS_NEWGAME",
                                         "P4PC_AUTOPRESS_LOAD", "P4PC_CAPTURE_FRAMES", "P4PC_CAPTURE_STATE", "P4PC_START_BATTLE", "P4PC_START_MENU", "P4PC_CONFIG",
                                         "P4PC_WALK_SCRIPT",   "P4PC_BATTLE_DRIVER",   "P4PC_TITLE_FRAME"};
     const char *drv = getenv("SDL_VIDEODRIVER");
-    const char *audio = getenv("SDL_AUDIODRIVER"); /* every unattended run asks for the dummy driver */
     size_t i;
-
-    if (audio != NULL && audio[0] != '\0') {
-        return 0;
-    }
 
     for (i = 0; i < sizeof kTest / sizeof kTest[0]; i++) {
         if (getenv(kTest[i]) != NULL) {
@@ -404,6 +426,358 @@ int p4cfg_player_run(void)
         }
     }
     return !(drv != NULL && (strcmp(drv, "offscreen") == 0 || strcmp(drv, "dummy") == 0));
+}
+
+/* ---- the memory card folder ---------------------------------------------------------------- */
+
+/* The folders of a save root that keep saves in slots of their own (a mod's own card: docs/p3/MANAGED-SAVES.md), beside the cards mc0 and mc1. A slot is a folder with the
+ * file `current` and generation folders g* that hold the game's files. SLOT_DEPTH: how far below one of these a slot may lie (<key>/<card>/journey-<NN>). */
+static const char *const kSlotFolders[] = {
+    "orpheus-managed/v1",
+};
+#define SLOT_DEPTH 3
+
+typedef struct {
+    const char *folder;
+    SDL_Time newest; /* 0: no save */
+    int depth;       /* how many folders further down a slot is looked for */
+} SaveScan;
+
+static void dated(SaveScan *scan, SDL_Time written)
+{
+    SDL_Time t = 1, now = 0;
+
+    (void)SDL_GetCurrentTime(&now);
+    /* a date in the future says nothing: it must neither come back at every start nor hide the saves made after it */
+    if (written > t && written <= now) {
+        t = written;
+    }
+    if (t > scan->newest) {
+        scan->newest = t;
+    }
+}
+
+static SDL_EnumerationResult SDLCALL anyEntry(void *user, const char *dir, const char *name)
+{
+    SaveScan *scan = (SaveScan *)user;
+    char path[1700];
+    SDL_PathInfo info;
+
+    (void)dir;
+    dated(scan, snprintf(path, sizeof path, "%s/%s", scan->folder, name) < (int)sizeof path && SDL_GetPathInfo(path, &info) ? info.modify_time : 0);
+    return SDL_ENUM_CONTINUE;
+}
+
+static SDL_EnumerationResult SDLCALL aSave(void *user, const char *dir, const char *name)
+{
+    SaveScan *scan = (SaveScan *)user;
+    const char *card = scan->folder;
+    char path[1400];
+
+    (void)dir;
+    if (strncmp(name, P4_GAME_SAVE_PREFIX, sizeof P4_GAME_SAVE_PREFIX - 1) == 0 && snprintf(path, sizeof path, "%s/%s", card, name) < (int)sizeof path) {
+        scan->folder = path;
+        (void)SDL_EnumerateDirectory(path, anyEntry, scan);
+        scan->folder = card;
+    }
+    return SDL_ENUM_CONTINUE;
+}
+
+/* In a generation of a slot only the game's own save counts: not the icons, the manifest, the mods' parts or a file never written. */
+static SDL_EnumerationResult SDLCALL aSlotFile(void *user, const char *dir, const char *name)
+{
+    SaveScan *scan = (SaveScan *)user;
+    char path[1700];
+    SDL_PathInfo info;
+
+    (void)dir;
+    if (strncmp(name, P4_GAME_SAVE_PREFIX, sizeof P4_GAME_SAVE_PREFIX - 1) == 0 && snprintf(path, sizeof path, "%s/%s", scan->folder, name) < (int)sizeof path &&
+        SDL_GetPathInfo(path, &info) && info.type == SDL_PATHTYPE_FILE && info.size > 0) {
+        dated(scan, info.modify_time);
+    }
+    return SDL_ENUM_CONTINUE;
+}
+
+static SDL_EnumerationResult SDLCALL aGeneration(void *user, const char *dir, const char *name)
+{
+    SaveScan *scan = (SaveScan *)user;
+    const char *slot = scan->folder;
+    char path[1500];
+
+    (void)dir;
+    if (name[0] == 'g' && snprintf(path, sizeof path, "%s/%s", slot, name) < (int)sizeof path) {
+        scan->folder = path;
+        (void)SDL_EnumerateDirectory(path, aSlotFile, scan);
+        scan->folder = slot;
+    }
+    return SDL_ENUM_CONTINUE;
+}
+
+/* A slot, or a folder on the way to one. Without `current` nothing was ever saved in it (a generation still being written); a folder that cannot be read has no save. */
+static SDL_EnumerationResult SDLCALL aSlot(void *user, const char *dir, const char *name)
+{
+    SaveScan *scan = (SaveScan *)user;
+    const char *above = scan->folder;
+    char path[1400], current[1420];
+    SDL_PathInfo info;
+
+    (void)dir;
+    if (snprintf(path, sizeof path, "%s/%s", above, name) >= (int)sizeof path) {
+        return SDL_ENUM_CONTINUE;
+    }
+    scan->folder = path;
+    snprintf(current, sizeof current, "%s/current", path);
+    if (SDL_GetPathInfo(current, &info) && info.type == SDL_PATHTYPE_FILE && info.size > 0) {
+        (void)SDL_EnumerateDirectory(path, aGeneration, scan);
+    } else if (scan->depth > 0) {
+        scan->depth--;
+        (void)SDL_EnumerateDirectory(path, aSlot, scan);
+        scan->depth++;
+    }
+    scan->folder = above;
+    return SDL_ENUM_CONTINUE;
+}
+
+/* When the newest save of the game under `root` was written (a file in a save folder of a card, or the save in a slot of kSlotFolders); 0 when there is none. */
+static SDL_Time newestSave(const char *root)
+{
+    SaveScan scan = {NULL, 0, 0};
+    char card[1100];
+    int port;
+
+    for (port = 0; port < 2 && root[0] != '\0'; port++) {
+        if (snprintf(card, sizeof card, "%s/mc%d", root, port) < (int)sizeof card) {
+            scan.folder = card;
+            (void)SDL_EnumerateDirectory(card, aSave, &scan);
+        }
+    }
+    for (size_t i = 0; i < sizeof kSlotFolders / sizeof kSlotFolders[0] && root[0] != '\0'; i++) {
+        if (snprintf(card, sizeof card, "%s/%s", root, kSlotFolders[i]) < (int)sizeof card) {
+            scan.folder = card;
+            scan.depth = SLOT_DEPTH - 1; /* what aSlot is given already lies one below */
+            (void)SDL_EnumerateDirectory(card, aSlot, &scan);
+        }
+    }
+    return scan.newest;
+}
+
+/* The folder save_dir names, in `path`. 0 when it is not there, or is a memory card itself (.../mc0). */
+static int namedFolder(const char *folder, const char *kept, char *path, size_t cap)
+{
+    const int absolute = kept[0] == '/' || kept[0] == '\\' || kept[1] == ':';
+    int len = snprintf(path, cap, "%s%s", absolute ? "" : folder, kept);
+    SDL_PathInfo info;
+    size_t n;
+
+    if (len < 0 || (size_t)len >= cap) {
+        return 0;
+    }
+    for (n = (size_t)len; n > 1 && (path[n - 1] == '/' || path[n - 1] == '\\'); n--) {
+    }
+    if (n >= 4 && (path[n - 4] == '/' || path[n - 4] == '\\') && (path[n - 3] | 32) == 'm' && (path[n - 2] | 32) == 'c' && (path[n - 1] == '0' || path[n - 1] == '1')) {
+        return 0;
+    }
+    return SDL_GetPathInfo(path, &info) && info.type == SDL_PATHTYPE_DIRECTORY;
+}
+
+/* 1 when the player can see the window. */
+static int onScreen(SDL_Window *window)
+{
+    if (window == NULL || (SDL_GetWindowFlags(window) & (SDL_WINDOW_HIDDEN | SDL_WINDOW_MINIMIZED))) {
+        return 0;
+    }
+#ifdef _WIN32
+    {
+        /* SDL does not see a launcher's hidden start: Windows then ignores the first ShowWindow */
+        HWND hwnd = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
+        if (hwnd != NULL && !IsWindowVisible(hwnd)) {
+            return 0;
+        }
+    }
+#endif
+    return 1;
+}
+
+void p4cfg_notice_later(const char *title, const char *text, const char *key, const char *val)
+{
+    if (sLaters < (int)(sizeof sLater / sizeof sLater[0]) && (sLater[sLaters].text = SDL_strdup(text)) != NULL) {
+        sLater[sLaters].title = title;
+        snprintf(sLater[sLaters].key, sizeof sLater[0].key, "%s", key != NULL ? key : "");
+        snprintf(sLater[sLaters].val, sizeof sLater[0].val, "%s", val != NULL ? val : "");
+        sLaters++;
+    }
+}
+
+void p4cfg_show_notices(SDL_Window *window)
+{
+    const int seen = onScreen(window);
+    int i;
+
+    sGameWindow = window;
+    if (sLaters != 0 && !seen) {
+        fprintf(stderr, "p3pc: the game's window is not on the screen: no window now; asked again at the next start\n");
+    }
+    for (i = 0; i < sLaters; i++) {
+        if (seen && SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, sLater[i].title, sLater[i].text, window) && sLater[i].key[0] != '\0') {
+            (void)p4cfg_set_str(sLater[i].key, sLater[i].val);
+        }
+        SDL_free(sLater[i].text);
+    }
+    sLaters = 0;
+}
+
+void p4cfg_notice_now(const char *title, const char *text)
+{
+    /* before the game has a window, one is made for it: the first window of a hidden start would be the box itself, unseen and waiting */
+    SDL_Window *own = sGameWindow == NULL ? SDL_CreateWindow(title, 480, 270, 0) : NULL;
+
+    if (sGameWindow != NULL || onScreen(own)) {
+        (void)SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, title, text, own); /* no parent over the game's: this may be another thread */
+    }
+    if (own != NULL) {
+        SDL_DestroyWindow(own);
+    }
+}
+
+/* The settings key that remembers what was said about a folder: one for every spelling of it. */
+static void toldKey(const char *path, char key[KEY_LEN])
+{
+    unsigned long long h = 14695981039346656037ULL;
+    size_t i, n = strlen(path);
+
+    while (n > 1 && (path[n - 1] == '/' || path[n - 1] == '\\')) {
+        n--;
+    }
+    for (i = 0; i < n; i++) {
+        unsigned char c = path[i] == '\\' ? '/' : (unsigned char)path[i];
+#ifdef _WIN32
+        c = (unsigned char)tolower(c);
+#endif
+        h = (h ^ c) * 1099511628211ULL;
+    }
+    snprintf(key, KEY_LEN, "game.save_told_%016llx", h);
+}
+
+/* A folder that works again is told about again the next time something is wrong with it. */
+static void forgetTold(const char *about)
+{
+    char key[KEY_LEN];
+    const char *told;
+
+    toldKey(about, key);
+    told = p4cfg_get(key);
+    if (told != NULL && strcmp(told, "0") != 0) {
+        (void)p4cfg_set_str(key, "0");
+    }
+}
+
+/* In the log at every start; in a window once for a folder, and again when `date` is later than the one remembered. */
+static void tellOnce(const char *about, SDL_Time date, const char *text)
+{
+    char key[KEY_LEN], val[32];
+    const char *told;
+
+    toldKey(about, key);
+    told = p4cfg_get(key);
+    fprintf(stderr, "p3pc: saves: %s\n", text);
+    if (told == NULL || date > SDL_strtoll(told, NULL, 10)) {
+        snprintf(val, sizeof val, "%lld", (long long)date);
+        p4cfg_notice_later("Persona 3 FES: saves", text, key, val);
+    }
+}
+
+int p4cfg_save_dir(const char *folder, char *out, size_t cap)
+{
+    const char *profile = p4_host_getenv("P4PC_MODS_PROFILE");
+    const char *kept, *ini, *unused[2];
+    char usual[1100], old[1100] = "", path[1100], text[4096];
+    char inUse[KEY_LEN], there[KEY_LEN];
+    int named = 0, broken = 0, i;
+    char *cwd;
+    int n = snprintf(out, cap, "%ssave", folder);
+
+    if (n < 0 || (size_t)n >= cap || (size_t)n >= sizeof usual) {
+        return -1;
+    }
+    /* only a person's own run looks: a test run names its folder, and a developer's mod run never takes a player's card */
+    if (!p4cfg_player_run() || (profile != NULL && profile[0] != '\0' && strcmp(profile, "player") != 0)) {
+        return 0;
+    }
+    memcpy(usual, out, (size_t)n + 1);
+    /* a choice already made, or a folder the player wrote there: wherever the game is started from */
+    p4cfg_load();
+    ini = p4cfg_path() != NULL ? p4cfg_path() : "orpheus.ini";
+    kept = p4cfg_get("game.save_dir");
+    if (kept != NULL && kept[0] != '\0') {
+        if (strcmp(kept, "save") == 0) {
+            named = 1; /* the usual folder, made when the game first saves */
+        } else if (namedFolder(folder, kept, path, cap < sizeof path ? cap : sizeof path)) {
+            memcpy(out, path, strlen(path) + 1);
+            named = 1;
+            forgetTold(kept);
+        } else {
+            broken = 1; /* a drive that is not there, or a mistake: the line stays as written */
+        }
+    }
+    cwd = SDL_GetCurrentDirectory();
+    if (cwd != NULL) {
+        n = snprintf(old, sizeof old, "%sp4pc_save", cwd);
+        if (n < 0 || (size_t)n >= sizeof old || (size_t)n >= cap) {
+            old[0] = '\0';
+        }
+        SDL_free(cwd);
+    }
+    if (broken && newestSave(old) != 0) {
+        /* a line the game wrote itself (a p4pc_save) that is gone, and this folder has one: the game's folder moved, or this is another copy's */
+        size_t len = strlen(kept);
+
+        while (len > 1 && (kept[len - 1] == '/' || kept[len - 1] == '\\')) {
+            len--;
+        }
+        if (len > 9 && strncmp(kept + len - 9, "p4pc_save", 9) == 0 && (kept[len - 10] == '/' || kept[len - 10] == '\\')) {
+            snprintf(text, sizeof text,
+                     "The save folder named in the settings is not there:\n%s\n\nThe saves in this folder are used from now on:\n%s\n\nIf you only moved or renamed the game's "
+                     "folder, these are your saves. If they belong to another copy of the game, bring the first folder back and set save_dir to it, under [game] in\n%s",
+                     kept, old, ini);
+            fprintf(stderr, "p3pc: saves: %s\n", text);
+            /* the line is rewritten once the window was shown: an unseen start asks again */
+            p4cfg_notice_later("Persona 3 FES: saves", text, "game.save_dir", old);
+            memcpy(out, old, strlen(old) + 1);
+            named = 1;
+            broken = 0;
+        }
+    }
+    if (!named && newestSave(old) != 0 && newestSave(usual) == 0) {
+        memcpy(out, old, strlen(old) + 1);
+        fprintf(stderr, "p3pc: saves: using %s. An older version of Orpheus put your saves there, in the folder it was started from; there are none in %s.\n", old, usual);
+        if (!broken && p4cfg_set_str("game.save_dir", out) != 0) {
+            fprintf(stderr, "p3pc: saves: this choice could not be written to the settings\n");
+        }
+    }
+    if (broken) {
+        snprintf(text, sizeof text,
+                 "The save folder named in the settings cannot be used:\n%s\n\nIn use instead:\n%s\n\nsave_dir must name an existing folder, the one that holds mc0 (not mc0 "
+                 "itself). The line is kept as it is, in\n%s",
+                 kept, out, ini);
+        tellOnce(kept, 1, text); /* no date: once */
+    }
+    /* saves in a folder that is not in use: never a choice by date, the player is told */
+    unused[0] = usual;
+    unused[1] = old;
+    toldKey(out, inUse);
+    for (i = 0; i < 2; i++) {
+        const SDL_Time newest = newestSave(unused[i]);
+
+        toldKey(unused[i], there);
+        if (newest != 0 && strcmp(there, inUse) != 0) {
+            snprintf(text, sizeof text,
+                     "There are saves in a folder that is not in use.\n\nIn use:\n%s\n\nNot used:\n%s\n\nNothing was moved or deleted. To use those instead, close the game "
+                     "and set this line under [game] in\n%s\nsave_dir = %s",
+                     out, unused[i], ini, unused[i]);
+            tellOnce(unused[i], newest, text);
+        }
+    }
+    return 0;
 }
 
 #endif
@@ -926,7 +1300,7 @@ static int setBatchOnce(const P4CfgChange *changes, size_t count, char *why, siz
                 const char *v = eq + 1, *comment = end;
                 while (v < end && (*v == ' ' || *v == '\t'))
                     v++;
-                comment = inlineComment(v, end);
+                comment = wholeValue(changes[replacement].key) ? end : inlineComment(v, end);
                 if (comment == end && end > p && end[-1] == '\r')
                     comment--;
                 failed |= writeBytes(out, p, (size_t)(v - p));

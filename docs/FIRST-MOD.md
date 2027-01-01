@@ -1,7 +1,7 @@
 # Your first mod
 
 This page makes two small mods from nothing: **Agi hits harder** and **Agi gets a new name**. It needs your Persona 3 FES (USA) disc
-image (the one Orpheus plays), Orpheus, and the `orpheus-mods` program that comes with Orpheus (one file: `orpheus-mods.exe` on Windows,
+image (the one Orpheus plays), Orpheus, and the `orpheus-mods` program that comes with Orpheus (`orpheus-mods.exe` with its folder `orpheus-mods-files` on Windows,
 `orpheus-mods` on Linux; no Python or anything else to install). Nothing here changes your disc image or your saves.
 
 ## How a mod works in Orpheus

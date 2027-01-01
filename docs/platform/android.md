@@ -122,6 +122,11 @@ that gets the tag, tested as it is published, no game data in it, never a debug 
 
 ## Testing
 
+**A release takes no `env*`, `iso` or `elf` launch extra from the launcher other apps can start** (another app's `iso` or `elf` would run a foreign disc or program on the
+player's saves). It shows its screen instead, and Start uses the disc chosen there. The three are taken from a start under the alias `OrpheusTools`, which asks for
+`android.permission.DUMP`: adb's shell holds it, an ordinary app cannot. `android_run.py` starts that name (the launcher itself for an APK from before the alias); by hand it is
+`adb shell am start -n <application id>/io.github.raikaru.orpheus.OrpheusTools --es iso <path> --es env0 P4PC_TURBO=2`. A debug build takes them from either name.
+
 Nothing is tested in an emulator: the build hosts have no usable one (no KVM on arm64 images, and the x86 images cannot run this build), so the arm64 build runs on a **phone**, the Galaxy
 S20+ (Snapdragon 865, Adreno 650, Android 13) of the lab Izanagi (the Persona 4 port) shares with this project, attached to the maintainer's PC. `tools/p3/android_run.py` takes the phone's lock file (`ORPHEUS_PHONE_LOCK`, through
 `tools/phone_game_runner.Session`, which also restores the stay-awake setting whatever happens and yields to a higher-priority request for the phone) for one command at a time, installs the debug
@@ -213,6 +218,8 @@ Checked 2026-12-13 (a dependency audit); none of it binds the GitHub APK today, 
 
 ## Not done
 
+* The signed release driven over adb: that the shell may start `OrpheusTools` (it holds `DUMP`), that another app may not, and that `android_run.py` still installs and runs
+  a route against the signed APK. Only a device shows these.
 * A physical controller: `pad_sdl.c`'s SDL gamepad path is the desktop's; no controller was attached.
 * A sustained thermal soak (the longest real-time run is minutes) and other devices (Mali, Android 14/15).
 * The Android x86_64 / x86 and armeabi-v7a builds, a Play Store package (the AAB), Izanagi's Android mods/update UI (the Config screen's PC rows are not yet seen on a phone: built for the desktop targets, proven on Linux and Windows).

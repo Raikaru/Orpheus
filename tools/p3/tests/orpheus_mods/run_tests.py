@@ -2,15 +2,16 @@
 """The orpheus-mods tests: golden CLI outputs, the error corpus (every code of the tool's catalogue has a case), the lowered plan
 inputs (the IR golden of docs/p3/MODAPI-DATA.md §2), the generated docs and the bundled single-file tool.
 
-    python tools/p3/tests/orpheus_mods/run_tests.py [--work DIR] [--bless] [--tool EXE] [CASE...]
+    python tools/p3/tests/orpheus_mods/run_tests.py [--work DIR] [--bless] [--tool EXE [--wine]] [CASE...]
 
 Each case is a folder of cases/: `cmd` (one tool command per line, run in a copy of the folder; @PRISTINE = pristine.txt, the test
 values; @EXAMPLES = docs/mods/examples), the mod folders it names, `expected.txt` (every command's stdout and exit code) and, when a
 command writes it, `plan-input.txt` (the lowering). The parity test (parity.py) plans every plan-input.txt with the C planner too.
 Exit 0 = every case, the coverage, the docs and the bundle are as committed. --bless rewrites expected.txt / plan-input.txt (review the
-diff: a changed golden is a changed message or plan for every author). --tool EXE runs every case with a frozen orpheus-mods program
-(freeze.py: the release's single executable) instead of the source tree: the answers must be the same (the docs and bundle checks are the
-source tree's and are skipped). Nothing outside --work is written; nothing is deleted."""
+diff: a changed golden is a changed message or plan for every author). --tool EXE runs every case with a released orpheus-mods program
+(freeze.py's on Linux, win_tool.py's on Windows) instead of the source tree: the answers must be the same (the docs and bundle checks are the
+source tree's and are skipped). --wine: that program runs under Wine, which sometimes adds a line of its own: a case that is right in
+everything else is ok, and counted (wine_line.py says which three lines, and the proof that they are Wine's). Nothing outside --work is written; nothing is deleted."""
 import argparse
 import os
 import re
@@ -25,6 +26,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 TOOL = os.path.join(REPO, "tools", "p3", "orpheus_mods")
 sys.path.insert(0, TOOL)
 import lower  # noqa: E402
+import wine_line  # noqa: E402
 
 PY = sys.executable
 
@@ -66,13 +68,14 @@ def main():
     ap.add_argument("--work", default="")
     ap.add_argument("--bless", action="store_true")
     ap.add_argument("--tool", default=TOOL, help="a frozen orpheus-mods executable to run the cases with")
+    ap.add_argument("--wine", action="store_true", help="the --tool program runs under Wine: wine_line.py's three lines do not count")
     ap.add_argument("cases", nargs="*")
     a = ap.parse_args()
     work = a.work or tempfile.mkdtemp(prefix="orpheus-mods-tests-")
     os.makedirs(work, exist_ok=True)
     cases_dir = os.path.join(HERE, "cases")
     names = a.cases or sorted(os.listdir(cases_dir))
-    fails = 0
+    fails = dropped = 0
     seen_codes = set()
     for name in names:
         d = os.path.join(cases_dir, name)
@@ -90,6 +93,12 @@ def main():
                     fh.write(pin)
         else:
             exp = open(exp_path, encoding="utf-8").read() if os.path.isfile(exp_path) else None
+            if exp != out and a.wine and a.tool != TOOL:
+                rest, n = wine_line.drop(out)
+                if n and rest == exp:   # our words and every exit code are right
+                    out = rest
+                    dropped += n
+                    print("     %s: %d line(s) of Wine's own dropped (wine_line.py)" % (name, n))
             if exp != out:
                 ok = False
                 print("FAIL %s: the output differs from expected.txt" % name)
@@ -134,6 +143,8 @@ def main():
                 print("FAIL bundle: the single-file tool answers ok-agi differently")
             else:
                 print("ok   bundle: orpheus-mods.pyz gives the same answer")
+    if a.wine:
+        print("orpheus-mods tests: Wine's own lines dropped %d time(s) (wine_line.py)" % dropped)
     print("orpheus-mods tests: %s (%d cases, %d failed)" % ("ok" if fails == 0 else "FAILED", len(names), fails))
     return 1 if fails else 0
 

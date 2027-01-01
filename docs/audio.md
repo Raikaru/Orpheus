@@ -264,7 +264,8 @@ Since the an earlier batch work the ADX decode chain's translations (ADXPD, ADXB
 Sound effect banks are `SOUND/SPU/{COMSE,BSE,TEST}.{BD,HD,SQ}` in DATA.CVM; the SQ of P3 has unused sequence slots (offset 0xffffffff) that `p4sq_parse` skips and `sdr.c` refuses to play. BGM is `BGM.CVM`
 (`NN.ADX`: title 115, title menu 54, dorm 53, Dark Hour 19, battle 26), voices are `SOUND/Vnnn00n.AFS`, movie audio is the SFD's own.
 
-Capture (nothing is played on the host; the dump is taken inside the mixer, so `SDL_AUDIODRIVER=dummy` is enough):
+Capture (nothing is played on the host; the dump is taken inside the mixer, so `SDL_AUDIODRIVER=dummy` is enough; add
+`P4PC_UNATTENDED=1` when the run is not a player's):
 
 - `P4PC_AUDIO_DUMP=x.wav` writes a RIFF/WAV of everything the mixer renders (48 kHz stereo 16-bit; the header is valid after a kill).
 - `P4PC_AUDIO_FLIPS=a-b` restricts the dump to a flip window (the same `kt_flips` as the autopress script).

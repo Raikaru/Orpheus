@@ -1,3 +1,9 @@
 plugins {
     id 'com.android.application' version '8.5.2' apply false
 }
+
+// tools/p3/android_apk.sh keeps Gradle's output out of the source tree: -Porpheus.buildRoot=<dir> (unset: the usual build/ folders)
+def oBuildRoot = project.findProperty('orpheus.buildRoot')
+if (oBuildRoot) {
+    allprojects { layout.buildDirectory.set(file("${oBuildRoot}/${project.name}")) }
+}

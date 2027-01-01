@@ -26,6 +26,14 @@
             </intent-filter>
         </activity>
 
+        <!-- adb's way in (tools/p3/android_run.py): the launcher for a caller with DUMP, which the shell has and other apps cannot. A
+             release reads env* extras only from a start under this name (LaunchEnv). -->
+        <activity-alias
+            android:name=".OrpheusTools"
+            android:targetActivity=".OrpheusLauncher"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
         <!-- Never shares a task/process with SDL. -->
         <activity
             android:name=".OrpheusRestartActivity"

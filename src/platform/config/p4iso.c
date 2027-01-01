@@ -308,10 +308,11 @@ void p4iso_player_log(void)
 #endif
 }
 
-/* The memory card folder of a player: beside the settings (the game's own save screens write here); a test or a gate names its own (P4PC_SAVE_DIR). */
+/* The memory card folder of a player: beside the settings (the game's own save screens write here), or where an older version left the saves
+ * (p4cfg_save_dir); a test or a gate names its own (P4PC_SAVE_DIR). */
 static void default_save_dir(void)
 {
-    char dir[1024], *slash;
+    char dir[1024], save[1100], *slash;
 
     if (p4_host_getenv("P4PC_SAVE_DIR") != NULL && p4_host_getenv("P4PC_SAVE_DIR")[0] != '\0') {
         return;
@@ -324,8 +325,10 @@ static void default_save_dir(void)
     if (slash == NULL) {
         return;
     }
-    snprintf(slash + 1, sizeof dir - (size_t)(slash + 1 - dir), "save");
-    p4_os_setenv("P4PC_SAVE_DIR", dir, 0);
+    slash[1] = '\0';
+    if (p4cfg_save_dir(dir, save, sizeof save) == 0) {
+        p4_os_setenv("P4PC_SAVE_DIR", save, 1);
+    }
 }
 
 int p4iso_prepare(char *elf, size_t cap)
@@ -414,8 +417,7 @@ static void notice_once(const char *key, const char *notice)
 
     text_id(notice, id);
     if (p4cfg_player_run() && (seen == NULL || strcmp(seen, id) != 0)) {
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Persona 3 FES: mods", notice, NULL);
-        (void)p4cfg_set_str(key, id);
+        p4cfg_notice_later("Persona 3 FES: mods", notice, key, id);
     }
 }
 
@@ -423,7 +425,7 @@ static void notice_once(const char *key, const char *notice)
  * rest of the plan): the log lines and the player's notices, once per different text. Selects nothing itself. */
 void p4iso_mods_notices(const char *mods, const char *reloaded, int started_by_reloaded)
 {
-    char notice[2048];
+    char notice[3072]; /* the longest: Reloaded-II's list of mods and what to do about each kind of missing part */
 
     if (p3gate_safe()) {
         /* safe mode (src/platform/mod/modgate.h): no selection is read at all: not the command line's, not [mods], not a launch by Reloaded-II */

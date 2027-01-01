@@ -109,7 +109,7 @@ SAMPLER=$!
 WATCHER=$!
 trap 'kill "$SAMPLER" "$WATCHER" 2> /dev/null' EXIT
 nice -n "$NICE" podman run --rm --network=none --name "orpheus-run-$TAG" --security-opt label=disable \
-  -v "$O":/orpheus --env-file "$R/env" -e HOME=/orpheus/home -e SDL_AUDIODRIVER=dummy -w "/orpheus/run/$TAG" "${ARGS[@]}" "$IMAGE" \
+  -v "$O":/orpheus --env-file "$R/env" -e HOME=/orpheus/home -e SDL_AUDIODRIVER=dummy -e P4PC_UNATTENDED=1 -w "/orpheus/run/$TAG" "${ARGS[@]}" "$IMAGE" \
   sh -c "$IOPFX nice -n $NICE timeout -s KILL $SECS $CMD >/orpheus/run/$TAG/run.out 2>&1; echo \$? > /orpheus/run/$TAG/rc" </dev/null
 T1=$(date +%s.%N)
 kill "$SAMPLER" "$WATCHER" 2> /dev/null; wait "$SAMPLER" "$WATCHER" 2> /dev/null

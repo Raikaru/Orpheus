@@ -6579,6 +6579,8 @@ tools/p3/release/test_linux64.sh	orpheus	a	neither	0		written for Orpheus (relea
 .github/actions/build/run.sh	orpheus	a	neither	0		written for Orpheus (the public CI)	keep
 .github/actions/build/test.sh	orpheus	a	neither	0		written for Orpheus (the public CI: --version, the synthetic disc tests, the update and EE arithmetic tests)	keep
 .github/workflows/ci.yml	orpheus	a	neither	0		written for Orpheus (the public CI: Build checks on main and pull requests, Linux x64 and Windows x64)	keep
+docs/STATUS.md	orpheus	a	public	0		written for Orpheus	keep
+docs/img/orpheus-banner.png	orpheus	a	public	0		written for Orpheus	keep
 docs/p3/GL-TRACE.md	orpheus	a	neither	0		written for Orpheus (the GL submission trace, the upload caches and the shadow stencil)	keep
 docs/platform/disc_check.md	orpheus	a	neither	0		written for Orpheus (the disc image check)	keep
 src/platform/android/disc_check_jni.c	orpheus	a	neither	0		written for Orpheus (the launcher's disc image check)	keep

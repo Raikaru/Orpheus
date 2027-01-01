@@ -30,12 +30,22 @@ for t in mods_folder reloaded; do
     "$cc" "${flags[@]}" -Isrc -I"$platform/files" "$tests/${t}_test.c" "$platform/files/mods_folder.c" "$platform/files/reloaded.c" \
         "$platform/files/vfs.c" "$platform/files/iso9660.c" "$platform/content_digest.c" "$platform/os/$os" "${libs[@]}" -o "$build/$t.exe"
 done
+# whose run it is and where a player's saves and settings go (p4cfg_player_run, p4iso_prepare, --import-save): no disc
+"$cc" "${flags[@]}" -Isrc -I"$platform/config" -I"$platform/files" "$tests/savedir_test.c" "$platform/config/p4iso.c" \
+    "$platform/config/p4cfg.c" "$platform/config/p4elf_cache.c" "$platform/memcard/import_entry.c" "$platform/files/iso9660.c" "$platform/content_digest.c" \
+    "$platform/os/$os" "${libs[@]}" -o "$build/savedir.exe"
 # the launch planner (corpus + permutations) and the mods gate (safe mode, all-or-nothing, drift, boot record): tools/p3/tests/modgate.sh
 "$cc" "${flags[@]}" -I"$platform/mod" "$tests/modplan_test.c" "$platform/mod/modplan.c" "$platform/content_digest.c" -o "$build/modplan.exe"
 "$cc" "${flags[@]}" -Isrc -I"$platform/files" -I"$platform/mod" -include p4pc/compat.h -DP3_MODAPI=1 -DP3GATE_NO_SDL=1 -DP3GATE_TEST=1 \
     "$tests/modgate_test.c" "$platform/mod/modgate.c" "$platform/mod/modplan.c" "$platform/content_digest.c" "$platform/files/mods_folder.c" \
     "$platform/files/reloaded.c" "$platform/files/vfs.c" "$platform/files/iso9660.c" "$platform/mod/p3mod_host.c" "$platform/mod/p3mod_bridge.c" \
     "$platform/mod/p3mod_registry.c" "$platform/mod/p3mod_trace.c" "$platform/mod/p3mod_broker.c" "$platform/mod/modcaps.c" "$platform/mod/modwire.c" "$platform/os/$os" "${libs[@]}" -o "$build/modgate.exe"
+# the same gate with the player's settings: the save folder they name is never a developer run's card (dev-kept)
+"$cc" "${flags[@]}" -Isrc -I"$platform/files" -I"$platform/mod" -include p4pc/compat.h -DP3_MODAPI=1 -DP3GATE_TEST=1 \
+    "$tests/modgate_test.c" "$platform/mod/modgate.c" "$platform/mod/modplan.c" "$platform/content_digest.c" "$platform/files/mods_folder.c" \
+    "$platform/files/reloaded.c" "$platform/files/vfs.c" "$platform/files/iso9660.c" "$platform/mod/p3mod_host.c" "$platform/mod/p3mod_bridge.c" \
+    "$platform/mod/p3mod_registry.c" "$platform/mod/p3mod_trace.c" "$platform/mod/p3mod_broker.c" "$platform/mod/modcaps.c" "$platform/mod/modwire.c" \
+    "$platform/config/p4cfg.c" "$platform/os/$os" "${libs[@]}" -o "$build/modgate-kept.exe"
 # the texture pack converter (src/render/p4texconv.c): ASTC / BC7 error, the in-place GS alpha remap, the blob format (synthetic images, no pack)
 "$cc" "${flags[@]}" -Isrc/render -Ithird_party -w -DLODEPNG_NO_COMPILE_ENCODER -DLODEPNG_NO_COMPILE_DISK -DLODEPNG_NO_COMPILE_CPP "$tests/texpack_test.c" \
     src/render/p4texconv.c src/render/p4content_mips.c third_party/lodepng/lodepng.c third_party/bc7enc/bc7enc.c -lm -o "$build/texpack.exe"
@@ -100,6 +110,13 @@ done
 timeout 300 "${run[@]}" ./qol.exe "$build/qol-test.ini"
 timeout 300 "${run[@]}" ./qol_direct.exe
 timeout 300 "${run[@]}" ./qtravel.exe
+rm -rf "$build/savedir-work"
+for scenario in dev-kept notice; do
+    timeout 300 "${run[@]}" ./modgate-kept.exe "$build/modgate-kept-work" "$scenario"
+done
+for scenario in audio plain switch old-audio old-plain old-answer both both-unseen older future empty managed-old managed-newer managed-story managed-both managed-nothing named moddev kept kept-import import-first import-both kept-hand unplugged unplugged-both typo moved two-versions mods-notice stop-notice ownconfig; do
+    LANG=C.UTF-8 timeout 60 "${run[@]}" ./savedir.exe "$build/savedir-work" "$scenario" # Wine needs a UTF-8 locale for the folder's name
+done
 for end in quit exit; do
     timeout 300 "${run[@]}" ./rumble.exe "$end"
 done
@@ -117,4 +134,6 @@ if [[ $TARGET == windows-x64 ]]; then
     # the launcher a mod manager is pointed at (src/platform/win32/pcsx2_orpheus.c, docs/MODS.md "One-time setup"): it starts the p3pc.exe
     # beside it with the arguments, folder and environment it was given and exits with that program's exit code (tools/p3/tests/launcher.sh)
     timeout 300 bash "/orpheus/src/$tests/launcher.sh" "$cc" "$build" wine
+    # orpheus-mods as the Windows package holds it (the starter of this build, CPython's embeddable package, the tool's sources)
+    (cd /orpheus/src && timeout 900 bash "$tests/orpheus_mods_packed.sh" "$build" "$build/modtool")
 fi

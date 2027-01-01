@@ -138,13 +138,17 @@ static void say(const char *fmt, ...)
     fprintf(stderr, "p3pc: mods: %s\n", line);
 }
 
-static void notice(const char *title, const char *text)
+/* stopping: the process exits right after, so the window cannot wait for the game's */
+static void notice(const char *title, const char *text, int stopping)
 {
 #ifndef P3GATE_NO_SDL
-    if (player_run()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, title, text, NULL);
+    if (!player_run()) return;
+    if (stopping) p4cfg_notice_now(title, text);
+    else p4cfg_notice_later(title, text, NULL, NULL);
 #else
     (void)title;
     (void)text;
+    (void)stopping;
 #endif
 }
 
@@ -232,7 +236,7 @@ static void drift_stop(const char *what, const char *detail)
 #ifdef P3GATE_TEST
     g_test_stops++; /* the tests look at the decision; the game exits */
 #else
-    notice("Persona 3 FES: mods changed", text);
+    notice("Persona 3 FES: mods changed", text, 1);
     exit(5);
 #endif
 }
@@ -449,9 +453,9 @@ static int spelled_overlap(const char *x, const char *y)
 
 /* a save folder that is not, does not hold and does not lie in an ordinary one (by spelling and by the resolved paths: a folder that does
  * not exist yet resolves differently from one that does) */
-static int isolated_from(const char *dir, const char *const ordinary[2])
+static int isolated_from(const char *dir, const char *const ordinary[3])
 {
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < 3; i++)
         if (ordinary[i] != NULL && ordinary[i][0] &&
             (spelled_overlap(dir, ordinary[i]) || p4mods_overlaps(dir, ordinary[i]) || p4mods_overlaps(ordinary[i], dir)))
             return 0;
@@ -1189,12 +1193,12 @@ int p3gate_catalogue(MpInput *in)
 }
 
 /* the player's ordinary memory card folders: beside the settings (p4iso.c default_save_dir) and in the per-user folder */
-static char g_ordinary[2][P4MODS_PATH_MAX + 16];
+static char g_ordinary[3][P4MODS_PATH_MAX + 16];
 static char g_settings_dir[P4MODS_PATH_MAX];
 
 static void ordinary_saves(void)
 {
-    g_ordinary[0][0] = g_ordinary[1][0] = g_settings_dir[0] = '\0';
+    g_ordinary[0][0] = g_ordinary[1][0] = g_ordinary[2][0] = g_settings_dir[0] = '\0';
 #ifndef P3GATE_NO_SDL
     {
         const char *ini = p4cfg_path();
@@ -1216,6 +1220,13 @@ static void ordinary_saves(void)
                 if (n > 1 && (g_settings_dir[n - 1] == '/' || g_settings_dir[n - 1] == '\\')) g_settings_dir[n - 1] = '\0';
             }
             SDL_free(pref);
+        }
+        {
+            const char *kept = p4cfg_get("game.save_dir"); /* the player's card where the settings name it (p4cfg_save_dir) */
+            if (kept != NULL && kept[0]) {
+                const int absolute = kept[0] == '/' || kept[0] == '\\' || kept[1] == ':';
+                snprintf(g_ordinary[2], sizeof g_ordinary[2], "%s%s%s", absolute ? "" : g_settings_dir, absolute ? "" : "/", kept);
+            }
         }
     }
 #else
@@ -1244,6 +1255,7 @@ static int decide_profile(char *why, size_t why_cap)
     f.save_dir = env_nonempty("P4PC_SAVE_DIR");
     f.ordinary[0] = g_ordinary[0][0] ? g_ordinary[0] : NULL;
     f.ordinary[1] = g_ordinary[1][0] ? g_ordinary[1] : NULL;
+    f.ordinary[2] = g_ordinary[2][0] ? g_ordinary[2] : NULL;
     pbit = p3gate_classify(&f, &dev_saves, why, why_cap);
     if (pbit == 0) return -1;
     if (dev_saves && G.mode != MP_MODE_MANAGE) { /* the CLI writes nothing: it says what the start would do */
@@ -1491,7 +1503,7 @@ static void disarm(int code, const char *why)
     say("REFUSED %s: %s", mp_code_name(code), why);
     say("nothing is armed: every mod source is off for this run");
     write_receipt();
-    notice("Persona 3 FES: mods not started", text);
+    notice("Persona 3 FES: mods not started", text, 0);
 }
 
 /* The checks after a plan that both a start and the CLI make (the CLI prints what the start would do). 0 = go; else the refusal code. */
@@ -1643,7 +1655,7 @@ static void mount_stop(const char *detail)
 #ifdef P3GATE_TEST
     g_test_stops++;
 #else
-    notice("Persona 3 FES: mods not mounted", text);
+    notice("Persona 3 FES: mods not mounted", text, 1);
     exit(5);
 #endif
 }

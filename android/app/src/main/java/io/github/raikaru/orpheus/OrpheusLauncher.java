@@ -19,7 +19,8 @@ import java.io.File;
 /**
  * Setup screen: the user picks the disc image of their own copy of Persona 3 FES (USA) through the Storage Access Framework document picker. The grant
  * is persisted, so the next launch starts without asking. Nothing is copied; the game reads the picked document through a descriptor (OrpheusActivity),
- * and the game executable is read from the disc image. A launch with an `iso` extra (tests) skips this screen and forwards its extras to the game.
+ * and the game executable is read from the disc image. A launch with an `iso` extra (tests) skips this screen and forwards its extras to the game; a release takes
+ * that only from adb.
  *
  * After a native crash a banner (never a dialog) offers the crash report, the same zip as "Export logs".
  *
@@ -62,6 +63,7 @@ public class OrpheusLauncher extends Activity {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
         final Intent in = getIntent();
+        dropClosedExtras(in);
         if (in.hasExtra("iso")) {
             launch(in.getStringExtra("iso"), in.getStringExtra("elf"), in);
             return;
@@ -315,6 +317,20 @@ public class OrpheusLauncher extends Activity {
             android.util.Log.w("orpheus", "cannot save touch controls setting", e);
         }
         refreshTouchPad();
+    }
+
+    /** The launcher is exported, so any app writes its extras. A release drops env*, iso and elf (a foreign disc or program would run on
+     * the player's saves) unless adb started it under the tools' name: the system sets that name, and only a caller with DUMP may ask for
+     * it. The Start button uses the disc chosen here. */
+    private void dropClosedExtras(Intent in) {
+        final android.os.Bundle extras = in.getExtras();
+        if (extras == null) return;
+        final boolean debuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        for (String key : LaunchEnv.closed(debuggable, getComponentName().getClassName(), extras.keySet())) {
+            final String what = key.startsWith("env") ? String.valueOf(extras.get(key)).split("=", 2)[0] : key;
+            android.util.Log.w("orpheus", "launch extra refused, not started by adb (docs/platform/android.md): " + what);
+            in.removeExtra(key);
+        }
     }
 
     private void launch(String iso, String elf, Intent from) {

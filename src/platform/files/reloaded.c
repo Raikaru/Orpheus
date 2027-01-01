@@ -792,7 +792,7 @@ static int want_deps(ModTable *t, AnyMod *m, AnyMod **order, int *n, int cap, ch
 
 /* What in a mod's game files only Aemulus's Build or PCSX2 can use. */
 typedef struct {
-    char found[200];
+    char found[400]; /* room for every kind scan_aemulus names */
 } AemScan;
 
 static void note(AemScan *s, const char *what)
@@ -993,6 +993,7 @@ int p4reloaded_notice(const P4ReloadedPlan *plan, char *message, size_t cap)
     char names[1400] = "";
     size_t used = 0;
     int named = 0;
+    int code_patches = 0, pcsx2_textures = 0, aemulus_builds = 0; /* what some mod lacks, explained once below the list */
 
     message[0] = '\0';
     if (plan == NULL || plan->state == P4RL_OFF) return 0;
@@ -1002,13 +1003,20 @@ int p4reloaded_notice(const P4ReloadedPlan *plan, char *message, size_t cap)
     }
     for (int i = 0; i < plan->count; i++) {
         const P4ReloadedMod *m = &plan->mods[i];
-        char why[400] = "";
+        char why[600] = "";
         if (m->code && m->data[0] == '\0') snprintf(why, sizeof why, "a Reloaded code mod (DLL): Orpheus cannot run mod code");
         else if (m->data[0] == '\0') snprintf(why, sizeof why, "no Persona 3 FES files (no %s folder): nothing to load", P4RL_DATA_DIR);
         else if (m->code) snprintf(why, sizeof why, "its files load, its code (DLL) cannot run in Orpheus");
         if (m->aemulus_only[0] != '\0') {
             size_t w = strlen(why);
-            snprintf(why + w, sizeof why - w, "%s%s left out (only Aemulus or PCSX2 can use them)", w ? "; " : "", m->aemulus_only);
+            snprintf(why + w, sizeof why - w, "%smissing: %s", w ? "; " : "", m->aemulus_only);
+            /* the names scan_aemulus writes */
+            if (strstr(m->aemulus_only, "PCSX2 code patches") != NULL) code_patches = 1;
+            if (strstr(m->aemulus_only, "PCSX2 texture") != NULL) pcsx2_textures = 1;
+            if (strstr(m->aemulus_only, "table patches") != NULL || strstr(m->aemulus_only, "sprite patches") != NULL ||
+                strstr(m->aemulus_only, "binary patches") != NULL || strstr(m->aemulus_only, "script/message") != NULL ||
+                strstr(m->aemulus_only, "mods.aem") != NULL)
+                aemulus_builds = 1;
         }
         if (why[0] == '\0') continue;
         int k = snprintf(names + used, sizeof names - used, "%s- %s: %s", named ? "\n" : "", m->name[0] ? m->name : m->id, why);
@@ -1016,8 +1024,15 @@ int p4reloaded_notice(const P4ReloadedPlan *plan, char *message, size_t cap)
         named++;
     }
     if (named)
-        snprintf(message, cap, "Some of the mods enabled for Orpheus in Reloaded-II cannot fully work in Orpheus:\n\n%s\n\nEverything else of your Reloaded-II "
-                 "mods is used.", names);
+        snprintf(message, cap, "Some of the mods enabled for Orpheus in Reloaded-II cannot fully work in Orpheus:\n\n%s\n\n%s%s%sEverything else of your Reloaded-II "
+                 "mods is used.", names,
+                 code_patches ? "Orpheus isn't an emulator. A PCSX2 code patch (.pnach, cheats) doesn't work here: the feature it adds is missing, even though the "
+                                "mod's other files load. To use such a mod, play in PCSX2.\n\n"
+                              : "",
+                 pcsx2_textures ? "A PCSX2 texture folder inside a mod is not used; you can choose it as your texture pack.\n\n" : "",
+                 aemulus_builds ? "Patches and script sources need Aemulus to build them into game files, which Orpheus doesn't do. To get them, play the mod's "
+                                  "Aemulus version through Aemulus, or ask its author for built files.\n\n"
+                                : "");
     return named;
 }
 

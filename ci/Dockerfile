@@ -86,5 +86,11 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends g++-multilib \
  && rm -rf /var/lib/apt/lists/*
 
+# CPython's Windows embeddable package: what orpheus-mods.exe of the Windows package runs on (tools/p3/orpheus_mods/win_tool.py pins the same
+# file; it downloads it itself where an image has none). Last, so that it rebuilds nothing above.
+RUN curl -fsSL -o /opt/python-3.12.10-embed-amd64.zip https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip \
+ && echo "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3  /opt/python-3.12.10-embed-amd64.zip" | sha256sum -c -
+ENV P4PC_PYTHON_EMBED=/opt/python-3.12.10-embed-amd64.zip
+
 ENV CCACHE_DIR=/ccache
 WORKDIR /lane

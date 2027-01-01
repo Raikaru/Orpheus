@@ -141,10 +141,13 @@ then serves the file through the native cache (above). The steps:
 3. **Swizzle and hash.** The texels go into GS block order (the same layout `p4gl_nativetex.c` undoes) and are hashed with XXH3.
 4. **Look the name up** in an index of the pack built by scanning the folder once.
 5. **On a hit** the file's native blob (converted once, see "Converting") is uploaded as the raster's GL texture at its own size, compressed,
-   with its mip levels. UVs are normalised to TW×TH, so any scale works. The im2d/atomic sampler binds it with LINEAR_MIPMAP_LINEAR.
-   A 2D picture from the pack is read at every screen pixel above 1x, not once per PS2 pixel as the game's own 2D art is, and never
+   with its mip levels. UVs are normalised to TW×TH, so any scale works. 3D draws sample it with LINEAR_MIPMAP_LINEAR.
+   A 2D picture from the pack is read at every screen pixel, not once per PS2 pixel as the game's own 2D art is, and never
    outside the span between the PS2's first and last sample of its rectangle, so a picture cut out of a bigger sheet takes nothing
-   from its neighbour (`src/render/p4gl_packsample.h`, host test `tools/p3/tests/pack_sample_test.c`).
+   from its neighbour. 2D draws read the full-size picture only, as PCSX2 does: in the smaller mip levels a cut-out's edge is already
+   mixed with what lies beside it in the sheet (the message box had two dark rectangles that way). Where a screen pixel covers more than
+   two of the pack's texels, up to 4×4 reads inside the cut-out are averaged instead, so a picture much bigger than the screen stays
+   smooth (`src/render/p4gl_packsample.h`, host test `tools/p3/tests/pack_sample_test.c`).
 6. **On a miss** (for example, a palette change to an unreplaced variant), the original upload path is used. A previously replaced
    texture is deleted first.
 

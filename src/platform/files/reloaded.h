@@ -43,7 +43,7 @@ typedef struct P4ReloadedMod {
     int code;                   /* it names a DLL (a Reloaded code mod): that part cannot run here */
     int required_only;          /* not enabled itself: loaded because an enabled mod requires it (Reloaded-II does the same) */
     int other_app;              /* its SupportedAppId names applications, none of them this one */
-    char aemulus_only[200];     /* parts only Aemulus's Build or PCSX2 can use (".pnach code patch, tblpatches"), "" = none */
+    char aemulus_only[400];     /* parts only Aemulus's Build or PCSX2 can use (".pnach code patch, tblpatches"), "" = none */
 } P4ReloadedMod;
 
 typedef struct P4ReloadedPlan {

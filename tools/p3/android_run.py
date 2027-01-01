@@ -34,7 +34,10 @@ LOCK = os.environ.get("ORPHEUS_PHONE_LOCK", os.path.join(os.environ.get("ORPHEUS
 MAX_BATTERY_C = float(os.environ.get("ORPHEUS_PHONE_MAX_C", "42.5"))   # a run stops when the battery reads this (the S20+ throttles from about 43)
 BUSY = 3
 PKG = os.environ.get("ORPHEUS_APP_ID", "io.github.raikaru.orpheus.debug")   # the debug application unless a release APK is under test (ORPHEUS_APP_ID=io.github.raikaru.orpheus)
-LAUNCHER = PKG + "/io.github.raikaru.orpheus.OrpheusLauncher"   # (the classes keep the namespace, the debug build only has another application id)
+# The app is started under the launcher's tools' alias: a release takes the env, iso and elf extras only from that name, which asks for
+# DUMP (adb's shell has it). An APK from before the alias has only the launcher, which takes them from anyone: am_start() falls back to it.
+TOOLS = PKG + "/io.github.raikaru.orpheus.OrpheusTools"   # (the classes keep the namespace, the debug build only has another application id)
+LAUNCHER = PKG + "/io.github.raikaru.orpheus.OrpheusLauncher"
 MEDIA = "/sdcard/Android/media/%s/files" % PKG
 ISO_NAME = "p3fes-usa.iso"
 
@@ -61,6 +64,15 @@ class Phone:
             return int(out[-1]) if out else -1
         except ValueError:
             return -1
+
+
+def am_start(ph, extras=()):
+    """start the app and wait (am's -W); extras are am's own arguments. Returns what am printed."""
+    for name in (TOOLS, LAUNCHER):
+        out = ph.sh(" ".join(["am", "start", "-W", "-n", name] + list(extras)))
+        if "Error: Activity class" not in out:   # "... does not exist": this APK has no alias
+            break
+    return out
 
 
 def cmd_install(ph, a):
@@ -144,6 +156,7 @@ def cmd_live(ph, a):
     env = {"P4PC_TRAP_CONTINUE": "1", "P4PC_DIAG": "1", "P4PC_SAVE_DIR": run + "/save", "P4PC_LOG_FILE": run + "/p4pc.log", "P4PC_LOGCAT": "1", "P4PC_AUDIO_HASH": run + "/audio.hash"}
     if not a.real_audio:
         env["SDL_AUDIODRIVER"] = "dummy"
+        env["P4PC_UNATTENDED"] = "1"   # not a player's run: no settings file is written
     for kv in a.env or []:
         k, _, v = kv.partition("=")
         env[k] = v
@@ -154,10 +167,10 @@ def cmd_live(ph, a):
     transcript = []
 
     def launch():
-        args = ["am", "start", "-W", "-n", LAUNCHER, "--es", "iso", ("file://" + iso) if a.iso_uri else iso]
+        args = ["--es", "iso", ("file://" + iso) if a.iso_uri else iso]
         for i, (k, v) in enumerate(env.items()):
             args += ["--es", "env%d" % i, "'%s=%s'" % (k, v)]
-        return ph.sh(" ".join(args)).strip().splitlines()[-1:]
+        return am_start(ph, args).strip().splitlines()[-1:]
 
     try:
         for line in Path(a.script).read_text().splitlines():
@@ -190,7 +203,7 @@ def cmd_live(ph, a):
             elif op == "key":
                 ph.sh("input keyevent %s" % w[1])
             elif op == "resume":
-                transcript.append(" -> %s" % ph.sh("am start -W -n %s" % LAUNCHER).strip().splitlines()[-1:])
+                transcript.append(" -> %s" % am_start(ph).strip().splitlines()[-1:])
             elif op == "log":
                 got = ph.sh("grep -a -E '%s' '%s/p4pc.log' | tail -n 20" % (w[1], run))
                 transcript.append(got.rstrip())
@@ -257,11 +270,11 @@ def cmd_run(ph, a):
     ph.sh("svc power stayon true; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")   # (the Session's receipt restores the setting at the end, whatever happens)
     ph.sh("logcat -c")
     before = thermal(ph)
-    args = ["am", "start", "-W", "-n", LAUNCHER, "--es", "iso", iso]
+    args = ["--es", "iso", iso]
     for i, (k, v) in enumerate(env.items()):
         args += ["--es", "env%d" % i, "'%s=%s'" % (k, v)]
     t0 = time.time()
-    print(ph.sh(" ".join(args)).strip().splitlines()[-1:])
+    print(am_start(ph, args).strip().splitlines()[-1:])
     status, tail = None, ""
     log = run + "/p4pc.log"
     temps = []

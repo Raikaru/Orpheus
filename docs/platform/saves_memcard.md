@@ -205,7 +205,8 @@ p4pc --import-save BASLUS-21782Save0 --slot 3
 ```
 
 `--import-save FILE_OR_FOLDER [--slot N]` needs neither a game boot nor a disc.
-Destination is `save/mc0/` beside the settings file, or `$P4PC_SAVE_DIR/mc0/`.
+Destination is `mc0/` in the memory card folder the game uses: `$P4PC_SAVE_DIR`, else the one [`[game] save_dir`](settings.md#file-and-precedence)
+names, else `save/` beside the settings file (or an [older `p4pc_save`](playing.md) when only that holds saves). A test run, or one with `P4PC_CONFIG`, uses `./p4pc_save`, as its game does.
 Supported sources:
 
 - PS3/Apollo PS2 `.psv`, uLaunchELF/EMS `.psu`, Action Replay MAX `.max`;

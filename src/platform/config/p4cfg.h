@@ -26,6 +26,21 @@
  * separator, to be freed with SDL_free: RECOMPLAUNCHER_DATA when RecompLauncher started the game (its {data} folder, made if missing), else the
  * per-user folder SDL_GetPrefPath("Orpheus", "Persona3FES"). NULL when neither is available. */
 char *p4cfg_pref_dir(void);
+
+/* The memory card folder of a player: what `[game] save_dir` names (a relative one beside the settings), else "save" in `folder` (the settings folder, with
+ * its separator). Older versions took a player with SDL_AUDIODRIVER set for a test run and left the saves in "p4pc_save" in the current folder: saves only
+ * there are used, and save_dir records it. A save_dir that cannot be used is left as written, unless it names a p4pc_save and the current folder has one (the
+ * game's folder moved): a window names both, and the line is rewritten once it was shown. Such a line, and saves in a folder that is not in use, are logged, and queued for a window once per folder (again when the folder
+ * holds newer saves). Nothing is moved, copied or removed. A test run gets "save". 0, or -1 when the path does not fit. */
+int p4cfg_save_dir(const char *folder, char *out, size_t cap);
+
+/* A window for the player, kept until the game has its own window and then shown on top of it (p4cfg_show_notices), only when that one is on the screen: a
+ * start nobody sees never waits for a click. `key` (may be NULL) gets `val` in the settings once it was shown. */
+struct SDL_Window;
+void p4cfg_notice_later(const char *title, const char *text, const char *key, const char *val);
+void p4cfg_show_notices(struct SDL_Window *window);
+/* The same for a game about to stop: now, on a window made for it when the game has none yet. */
+void p4cfg_notice_now(const char *title, const char *text);
 #endif
 
 /* Finds and parses the file (once; later calls do nothing). Safe to call from any thread before the game starts. */

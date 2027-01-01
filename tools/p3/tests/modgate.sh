@@ -19,9 +19,9 @@ SCENARIOS="off safe safe-env armed drift-open drift-mount drift-tex drift-tex-wo
 ESCALATIONS="noarg mods aemulus reloaded elf unknown audiodriver config othersave ordinary"
 for tg in $TARGETS; do
   case $tg in
-    x64) CC="clang"; FL="-fPIC"; OS=src/platform/os/os_posix.c; LIBS="-lm -lpthread"; RUN=""; EXE=bin ;;
-    lx)  CC="clang --target=i386-linux-gnu -m32"; FL="-fno-pic -no-pie"; OS=src/platform/os/os_posix.c; LIBS="-lm -lpthread"; RUN=""; EXE=bin ;;
-    w64) CC=/opt/llvm-mingw/bin/x86_64-w64-mingw32-clang; FL="-mno-ms-bitfields -I/opt/p4win64/include"; OS=src/platform/os/os_win32.c; LIBS=""; RUN=wine; EXE=exe
+    x64) CC="clang"; FL="-fPIC"; OS=src/platform/os/os_posix.c; LIBS="-lm -lpthread"; RUN=""; EXE=bin; SDL="-lSDL3" ;;
+    lx)  CC="clang --target=i386-linux-gnu -m32"; FL="-fno-pic -no-pie"; OS=src/platform/os/os_posix.c; LIBS="-lm -lpthread"; RUN=""; EXE=bin; SDL="-lSDL3" ;;
+    w64) CC=/opt/llvm-mingw/bin/x86_64-w64-mingw32-clang; FL="-mno-ms-bitfields -I/opt/p4win64/include"; OS=src/platform/os/os_win32.c; LIBS=""; RUN=wine; EXE=exe; SDL="-L/opt/p4win64/lib -lSDL3"; cp /opt/p4win64/bin/SDL3.dll "$out/"
          export WINEPREFIX=/tmp/wp-modgate WINEDEBUG=-all WINEDLLOVERRIDES="winedbg.exe=d;mscoree,mshtml=" LANG=C.UTF-8
          [ -d $WINEPREFIX ] || timeout -s KILL 300 wineboot --init < /dev/null > /dev/null 2>&1 ;;
     *) echo "unknown target $tg"; rc=2; continue ;;
@@ -32,6 +32,15 @@ for tg in $TARGETS; do
   fi
   if ! $CC $CF -DP3_MODAPI=1 -DP3GATE_NO_SDL=1 -DP3GATE_TEST=1 -o "$out/modgate_test.$tg.$EXE" tools/p3/tests/modgate_test.c $GATE $OS $LIBS 2> "$out/cc-gate.$tg.log"; then
     echo "modgate_test[$tg]: compile failed"; tail -20 "$out/cc-gate.$tg.log"; rc=1; continue
+  fi
+  # the gate with the player's settings (no P3GATE_NO_SDL): dev-kept, notice
+  if ! $CC $CF -DP3_MODAPI=1 -DP3GATE_TEST=1 -o "$out/modgate_kept.$tg.$EXE" tools/p3/tests/modgate_test.c $GATE src/platform/config/p4cfg.c $OS $SDL $LIBS 2> "$out/cc-kept.$tg.log"; then
+    echo "modgate_test[$tg] dev-kept: compile failed"; tail -20 "$out/cc-kept.$tg.log"; rc=1
+  else
+    for s in dev-kept notice; do
+      r=$(env -i PATH="$PATH" HOME="$HOME" ${WINEPREFIX:+WINEPREFIX=$WINEPREFIX WINEDEBUG=-all} $RUN "$out/modgate_kept.$tg.$EXE" "$out/k-$tg" $s 2>&1); x=$?
+      echo "modgate_test[$tg] $s: rc=$x: $(echo "$r" | tail -1)"; [ $x = 0 ] || { echo "$r" | tail -15; rc=1; }
+    done
   fi
   grep -h 'mod/mod\(gate\|plan\)\.c.*warning' "$out"/cc-*.$tg.log && { echo "[$tg] compiler warnings in the gate/planner"; rc=1; }
   r=$($RUN "$out/modplan_test.$tg.$EXE" $CORPUS 2>&1); x=$?

@@ -234,6 +234,10 @@ int main(void)
     CHECK(mod_at(&plan, 3) && strstr(mod_at(&plan, 3)->aemulus_only, "tblpatches") != NULL && strstr(mod_at(&plan, 3)->aemulus_only, "cheats") != NULL);
     CHECK(p4reloaded_notice(&plan, msg, sizeof msg) == 2);
     CHECK(strstr(msg, "Code: a Reloaded code mod (DLL)") != NULL && strstr(msg, "UI: ") != NULL && strstr(msg, "Text") == NULL);
+    /* the player is told what is missing, why and what to do, as for the mods folder (mods_folder.c) */
+    CHECK(strstr(msg, "missing: ") != NULL && strstr(msg, "Orpheus isn't an emulator") != NULL && strstr(msg, "play in PCSX2") != NULL);
+    CHECK(strstr(msg, "ask its author for built files") != NULL && strstr(msg, "left out") == NULL);
+    CHECK(strstr(msg, "texture") == NULL); /* no mod here has a texture folder: nothing is said about one */
 
     /* its folder, the program folder, the Wine prefix */
     snprintf(where, sizeof where, "%s/one%s/drive_c/users/me/AppData/Roaming/Reloaded-Mod-Loader-II", base, pfx);

@@ -466,6 +466,7 @@ int p4pc_pad_sdl_init(void)
     loadBindings();
     if (sInputMode == 2) virtualPadInit();
     if (sInputMode == 0) openAnyGamepad();
+    p4cfg_show_notices(sWindow);
     sInitState = 1;
     return 0;
 }

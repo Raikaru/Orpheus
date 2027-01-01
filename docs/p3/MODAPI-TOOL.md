@@ -134,13 +134,24 @@ the dump now also writes `textures/p4tex-v1/pcsx2-names.txt` (`<P4TEX-V1 key> <P
 own `p4gl_texreplace_raster_key`), and `orpheus-mods texture-pack DUMP KEY --out PACK` copies the PNG under that name: a one-texture
 PCSX2-layout pack the existing reader matches (docs/p3/TEXTURE-REPLACE.md "Recolour one texture").
 
-**One executable per platform, no Python (D1 packaging).** `tools/p3/orpheus_mods/freeze.py OUT --check`: PyInstaller 6.22.3 `--onefile`
-(GPL-2.0-or-later WITH the Bootloader exception: the bootloader may ship inside a program under any licence; the tool stays MIT; CPython
-PSF-2.0) with the four config/modapi data files inside; `--check` runs the frozen program over the 80 golden cases (`run_tests.py --tool`)
-and every runnable docs example: the answers must equal the source tree's. Windows: Python 3.12.10, `orpheus-mods.exe` 8.6 MB, 80/80 cases,
-9/9 docs commands. Linux x64: built in the p4pc-ci image (Python 3.13.5, the glibc floor of the game's own Linux build), 8.5 MB, 80/80,
-9/9, and it runs outside the container (`env -i`) on the host. Piped output is UTF-8 on every system (a frozen program ignores
-`PYTHONIOENCODING`).
+**No Python to install (D1 packaging).** Two forms, one program, the same answers.
+
+*Windows:* plain files, nothing packed and nothing unpacked at a start. `orpheus-mods.exe` is our own small C program
+(`src/platform/win32/orpheus_mods.c`, built with the game by the same compiler, with the version resource of the other programs): it loads
+`python312.dll` from the folder `orpheus-mods-files` beside it and calls `Py_Main` on `boot.py` there. The folder holds five files of
+CPython 3.12.10's Windows embeddable package from python.org, unchanged and pinned by sha256 (`python312.dll`, `python312.zip`,
+`python312._pth`, `vcruntime140.dll`, `LICENSE.txt`), the tool's sources and the four data files. `tools/p3/orpheus_mods/win_tool.py`
+puts it together on any system (`tools/p3/release/package.sh` calls it for the Windows x64 package) and fails when a source imports a
+module that is not shipped. `tools/p3/tests/orpheus_mods_packed.sh BUILD OUT` runs it under Wine over the golden cases, every runnable docs
+example and the packaged program's own checks (part of the public "Build checks", windows-x64). Before v0.4.2 Windows had a PyInstaller
+one-file program, which unpacks itself with a start code that much malware shares: two VirusTotal scanners flagged it.
+
+*Linux:* one executable, `tools/p3/orpheus_mods/freeze.py OUT --check` (PyInstaller 6.22.3 `--onefile`, GPL-2.0-or-later WITH the
+Bootloader exception; CPython PSF-2.0), built in the p4pc-ci image (Python 3.13.5, the glibc floor of the game's own Linux build), 8.5 MB.
+`--check` runs it over the golden cases (`run_tests.py --tool`) and every runnable docs example. python.org has no embeddable package
+for Linux, and no scanner flags the Linux program.
+
+Piped output is UTF-8 on every system (a released program ignores `PYTHONIOENCODING`).
 
 **Runnable docs.** `tools/p3/tests/orpheus_mods/docs_examples.py` runs every ```` ```console ```` block of the player pages
 (`docs/FIRST-MOD.md`, `docs/MODS.md`, `docs/p3/TEXTURE-REPLACE.md`): `$ orpheus-mods ...` lines and their exact output, in one scratch folder

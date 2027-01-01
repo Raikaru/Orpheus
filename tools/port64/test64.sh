@@ -62,7 +62,7 @@ for t in "${TESTS[@]}"; do
     echo "BUILD FAIL $name"; tail -15 "$OUT/$name.build.log"; fail=1; continue
   fi
   # shellcheck disable=SC2086
-  P4PC_INPUT=script SDL_AUDIODRIVER=dummy timeout 300 ${P64_RUN:-} "$exe" $args >"$OUT/$name.run.log" 2>&1
+  P4PC_INPUT=script P4PC_UNATTENDED=1 SDL_AUDIODRIVER=dummy timeout 300 ${P64_RUN:-} "$exe" $args >"$OUT/$name.run.log" 2>&1
   rc=$?
   if [ $rc -eq 0 ]; then echo "PASS $name"; elif [ $rc -eq 77 ]; then echo "SKIP $name"; else echo "FAIL $name (rc=$rc)"; tail -15 "$OUT/$name.run.log"; fail=1; fi
 done

@@ -61,7 +61,7 @@ typedef struct P3GateLaunchFacts {
     const char *request;        /* P4PC_MODS_PROFILE (NULL or "" = player) */
     const char *proof;          /* P4PC_MODS_PROOF: the capability file (NULL = none) */
     const char *save_dir;       /* P4PC_SAVE_DIR (NULL = unset) */
-    const char *ordinary[2];    /* the player's ordinary memory card folders (NULL = unknown) */
+    const char *ordinary[3];    /* the player's ordinary memory card folders (NULL = unknown): beside the settings, per user, [game] save_dir */
 } P3GateLaunchFacts;
 /* The pure decision (exposed for the tests). Returns the profile bit (1 player, 2 dev, 4 proof) or 0 with the reason; *dev_saves is set to 1
  * when a dev run needs its saves moved off the ordinary folder. */

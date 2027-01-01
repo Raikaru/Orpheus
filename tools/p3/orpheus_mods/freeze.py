@@ -1,12 +1,12 @@
-"""Freeze orpheus-mods into ONE executable for players (no Python to install): orpheus-mods.exe on Windows, orpheus-mods on Linux.
+"""Freeze orpheus-mods into ONE executable for Linux players (no Python to install). Windows has no frozen program: orpheus-mods.exe is a small
+starter beside plain files (win_tool.py).
 
     python tools/p3/orpheus_mods/freeze.py OUT_DIR [--check]
 
 The freezer is PyInstaller (pinned below; GPL-2.0-or-later WITH the PyInstaller Bootloader exception, which lets the bootloader be shipped
 inside a program under any licence: the tool stays MIT; the embedded CPython is PSF-2.0, its notice goes into THIRD_PARTY_NOTICES with the
-release). It builds for the machine it runs on: run it on Windows for the .exe and on Linux (the p4pc-ci image, the same glibc floor as the
-game's own Linux build) for the Linux program. Python 3.11+ and `pip install pyinstaller==PYINSTALLER` (a virtual environment) on the
-build machine only.
+release). Run it on Linux (the p4pc-ci image, the same glibc floor as the game's own Linux build). Python 3.11+ and
+`pip install pyinstaller==PYINSTALLER` (a virtual environment) on the build machine only.
 
 What goes in: the tool's modules and the four data files the game is generated from (config/modapi: schema.txt, fields.tsv,
 constraints.tsv, capabilities.tsv) under data/, where datafiles.py looks first. --check then runs the frozen program against the tool's
@@ -29,6 +29,9 @@ def main(argv):
     if not argv or argv[0].startswith("-"):
         print(__doc__)
         return 2
+    if os.name == "nt":
+        print("freeze: there is no frozen Windows program: tools/p3/orpheus_mods/win_tool.py puts orpheus-mods.exe and its files together")
+        return 2
     out = os.path.abspath(argv[0])
     check = "--check" in argv[1:]
     sys.path.insert(0, HERE)
@@ -49,10 +52,9 @@ def main(argv):
         for d in DATA:
             with open(os.path.join(stage, "src", "data", d), "wb") as fh:
                 fh.write(datafiles.read(d))
-        sep = ";" if os.name == "nt" else ":"
         cmd = [sys.executable, "-m", "PyInstaller", "--onefile", "--noconfirm", "--clean", "--name", "orpheus-mods", "--console",
                "--distpath", out, "--workpath", os.path.join(stage, "build"), "--specpath", stage,
-               "--paths", os.path.join(stage, "src"), "--add-data", os.path.join(stage, "src", "data") + sep + "data",
+               "--paths", os.path.join(stage, "src"), "--add-data", os.path.join(stage, "src", "data") + ":data",
                "--exclude-module", "tkinter", "--exclude-module", "unittest", "--exclude-module", "pydoc",
                os.path.join(stage, "src", "__main__.py")]
         for m in MODULES:
@@ -65,7 +67,7 @@ def main(argv):
             return 1
     finally:
         shutil.rmtree(stage, ignore_errors=True)
-    exe = os.path.join(out, "orpheus-mods.exe" if os.name == "nt" else "orpheus-mods")
+    exe = os.path.join(out, "orpheus-mods")
     import hashlib
     sha = hashlib.sha256(open(exe, "rb").read()).hexdigest()
     print("freeze: wrote %s (%d bytes, sha256 %s; PyInstaller %s, Python %d.%d.%d)" % (exe, os.path.getsize(exe), sha, version, *sys.version_info[:3]))

@@ -260,7 +260,18 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
   target_compile_options(p3pc_modlauncher PRIVATE -Wall -Wextra)
   add_dependencies(p3pc p3pc_modlauncher)
 
-  # Both programs say what they are: version information (publisher, product, release and project address: Explorer's Details tab, and what
+  # orpheus-mods.exe, the mod tool's program (docs/FIRST-MOD.md): a small console starter that loads the Python in the folder beside it and
+  # runs the tool's plain source files (src/platform/win32/orpheus_mods.c; tools/p3/orpheus_mods/win_tool.py puts the folder together and
+  # tools/p3/release/package.sh copies both into the Windows x64 package). 64-bit only: the Python it loads is, and so are the packages.
+  if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    add_executable(p3pc_modtool src/platform/win32/orpheus_mods.c)
+    set_target_properties(p3pc_modtool PROPERTIES OUTPUT_NAME orpheus-mods)
+    target_compile_options(p3pc_modtool PRIVATE -Wall -Wextra -municode)
+    target_link_options(p3pc_modtool PRIVATE -municode)
+    add_dependencies(p3pc p3pc_modtool)
+  endif()
+
+  # The programs say what they are: version information (publisher, product, release and project address: Explorer's Details tab, and what
   # Windows and virus scanners read) and a manifest that runs them as the user who started them (no elevation, no guessing from the file name,
   # no UAC file redirection, as in the 64-bit build). A program without either looks like nobody's.
   execute_process(COMMAND "${P4_PYTHON}" "${CMAKE_SOURCE_DIR}/tools/build_id.py" --source "${CMAKE_SOURCE_DIR}" --print-version
@@ -274,9 +285,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(ORPHEUS_VERSION_DOTTED "0.0.0.0")
   endif()
   function(orpheus_version_resource target ORPHEUS_NAME ORPHEUS_DESCRIPTION)
+    set(manifest orpheus.manifest.in)
+    if(ARGC GREATER 3)
+      set(manifest "${ARGV3}")
+    endif()
     set(dir "${CMAKE_BINARY_DIR}/res")
     configure_file("${CMAKE_SOURCE_DIR}/src/platform/win32/orpheus.rc.in" "${dir}/${ORPHEUS_NAME}.rc" @ONLY)
-    configure_file("${CMAKE_SOURCE_DIR}/src/platform/win32/orpheus.manifest.in" "${dir}/${ORPHEUS_NAME}.manifest" @ONLY)
+    configure_file("${CMAKE_SOURCE_DIR}/src/platform/win32/${manifest}" "${dir}/${ORPHEUS_NAME}.manifest" @ONLY)
     add_custom_command(OUTPUT "${dir}/${ORPHEUS_NAME}.res.o"
       COMMAND "${CMAKE_RC_COMPILER}" -O coff -i "${ORPHEUS_NAME}.rc" -o "${ORPHEUS_NAME}.res.o"
       DEPENDS "${dir}/${ORPHEUS_NAME}.rc" "${dir}/${ORPHEUS_NAME}.manifest"
@@ -288,4 +303,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
   endif()
   orpheus_version_resource(p3pc p3pc "Orpheus")
   orpheus_version_resource(p3pc_modlauncher pcsx2-orpheus "Orpheus launcher for mod managers")
+  if(TARGET p3pc_modtool)
+    orpheus_version_resource(p3pc_modtool orpheus-mods "Orpheus mod tool" orpheus-mods.manifest.in)
+  endif()
 endif()

@@ -35,6 +35,9 @@
  * proof-ok            the harness's start (plain + capability for its scratch card): the stall fixture arms; the capability is consumed
  * dev-saves           a dev start whose saves would be the ordinary card: armed in dev, P4PC_SAVE_DIR moved to <settings>/save-dev
  * dev-mods            a dev request in a --mods start: refused (a mod manager's start is a player's)
+ * dev-kept            a dev start whose saves are the folder [game] save_dir names: moved off it. Needs the gate built with the settings (no
+ *                     P3GATE_NO_SDL, with p4cfg.c): modgate.sh builds that one for this scenario
+ * notice              a refusal in a player's start: its window waits for the game's and goes on top of it (built as dev-kept is)
  * mount-moved         the planned Aemulus folder renamed before the mount: the plan's index mounts, its first read stops (never a silent drop)
  * mount-fail          a planned layer refused at the mount: nothing mounted, the game stops (never a subset)
  * mount-lost          the staged layers lost before the mount: the mounted set differs from the plan's: stop
@@ -56,6 +59,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef P3GATE_NO_SDL
+#include <SDL3/SDL.h>
+#include "../../../src/platform/config/p4cfg.h"
+#endif
 #ifdef _WIN32
 #include <windows.h>
 #else
@@ -189,6 +196,19 @@ static void env(const char *name, const char *rel_or_value, int is_path)
     else snprintf(v, sizeof v, "%s", rel_or_value);
     p4_os_setenv(name, v, 1);
 }
+
+#ifndef P3GATE_NO_SDL
+/* stands for the player's window (SDL's own is replaced by this one) */
+static int g_boxes;
+static SDL_Window *g_box_parent;
+bool SDLCALL SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags flags, const char *title, const char *message, SDL_Window *window)
+{
+    (void)flags; (void)title; (void)message;
+    g_boxes++;
+    g_box_parent = window;
+    return true;
+}
+#endif
 
 static int env_empty(const char *name)
 {
@@ -635,6 +655,38 @@ int main(int argc, char **argv)
             p3mod_boot();
             CHECK(g_p3mod_state == P3MOD_STATE_ACTIVE);
         }
+    } else if (!strcmp(scenario, "dev-kept")) {
+        char want[1200], ini[1400];
+        snprintf(ini, sizeof ini, "[game]\nsave_dir = %s/mine\n", base);
+        put("kept.ini", ini);
+        select_package("orpheus-mod=0;id=proof.c;version=1;provider=orpheus.demo-damage;owns=damage.before_clamp;observes=trace");
+        env("P4PC_CONFIG", "kept.ini", 1);
+        env("P4PC_MODS_PROFILE", "dev", 0);
+        env("P4PC_SAVE_DIR", "mine", 1);
+        n = p3gate_begin(1, args);
+        {
+            P3GateSelection sel; /* as src/loader.c: the selection reads the settings file */
+            (void)p3gate_select_launch(P3GATE_LAUNCH_PLAIN, NULL, NULL, 0, &sel);
+        }
+        CHECK(p3gate_resolve(elf) == MP_MODE_CHECKED && p3gate_armed());
+        snprintf(want, sizeof want, "%s/save-dev", base);
+        CHECK(getenv("P4PC_SAVE_DIR") != NULL && !strcmp(getenv("P4PC_SAVE_DIR"), want));
+#ifndef P3GATE_NO_SDL
+    } else if (!strcmp(scenario, "notice")) {
+        SDL_Window *window;
+        env("XDG_DATA_HOME", "data", 1); /* a player's run, with settings of this scenario's own */
+        env("RECOMPLAUNCHER_DATA", "data", 1);
+        select_all();
+        env("P4PC_MODS_DIR", "no-such-folder", 1);
+        n = p3gate_begin(1, args);
+        CHECK(p3gate_resolve(elf) == MP_MODE_OFF);
+        CHECK(g_boxes == 0); /* no window before the game has one */
+        SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "dummy");
+        CHECK(SDL_Init(SDL_INIT_VIDEO));
+        window = SDL_CreateWindow("game", 64, 64, 0);
+        p4cfg_show_notices(window);
+        CHECK(g_boxes == 1 && window != NULL && g_box_parent == window);
+#endif
     } else if (!strcmp(scenario, "mount-moved") || !strcmp(scenario, "mount-fail") || !strcmp(scenario, "mount-lost")) {
         char from[1200], to[1200];
         select_all();

@@ -20,12 +20,17 @@ folder and the disc's boot file go in that `{data}` folder instead, and the shad
 (`p4cfg_pref_dir`); the update check is off there (`RECOMPLAUNCHER=1`): the launcher installs updates. See
 [recomplauncher.json](../../recomplauncher.json).
 
+`[game] save_dir` is the memory card folder; left out, it is `save/` beside the file (a relative path starts there). The game writes it when only
+an older [`p4pc_save`](playing.md) holds saves. The `save_told_*` lines remember which folders it
+has already told you about. The value is the rest of the line: no comment after it. `P4PC_SAVE_DIR` overrides it.
+
 `P4PC_CONFIG=<path>` selects another file; `P4PC_CONFIG=none` disables file access and
 refuses writes. Precedence is **built-in default < INI < environment**. Sections and key
 names together identify a setting. A player first run writes the commented template
 with player defaults; no test/harness/capture/headless run creates one.
-`p4cfg_player_run` excludes explicit config selection and automation environment variables,
-including `SDL_AUDIODRIVER`. CTest and boot/scene/Android runners force `P4PC_CONFIG=none`.
+`p4cfg_player_run` excludes explicit config selection (`P4PC_CONFIG`), automation environment variables, an offscreen or
+dummy video driver, and `P4PC_UNATTENDED` (the switch a test tool sets when nothing else marks its run). `SDL_AUDIODRIVER`
+is not one: a player may set it for their sound. CTest and boot/scene/Android runners force `P4PC_CONFIG=none`.
 Unknown keys are not alternate feature switches.
 
 The generated desktop player template selects a 1280x960 window, `fit=4:3` and

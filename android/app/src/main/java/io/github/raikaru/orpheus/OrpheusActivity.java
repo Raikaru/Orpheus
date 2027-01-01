@@ -25,7 +25,7 @@ import java.io.File;
  *              (src/platform/os p4_os_fopen_rb); a path is passed as is. The elf is optional: without it the game reads
  *              SLUS_216.21 from the disc image.
  *   env, env0, env1, ...   one NAME=VALUE each, set as environment variables (the P4PC_* switches the desktop builds read too: P4PC_AUTOPRESS,
- *              P4PC_CAPTURE_FRAMES, P4PC_INPUT, ...).
+ *              P4PC_CAPTURE_FRAMES, P4PC_INPUT, ...). A release takes them, as iso and elf, only from a start under the tools' alias (LaunchEnv).
  *   pad        "0" hides the touch pad.
  *   padedit    "1" opens the pad's layout editor as soon as the pad is up.
  */

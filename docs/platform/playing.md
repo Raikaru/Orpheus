@@ -20,6 +20,14 @@ The [settings file](settings.md#file-and-precedence) lives in SDL's per-user dat
 `~/.local/share/Orpheus/Persona3FES/` on Linux, `%APPDATA%\Orpheus\Persona3FES\` on Windows and
 `~/Library/Application Support/Orpheus/Persona3FES/` on macOS.
 Player saves default to its sibling `save/`, overridden by `P4PC_SAVE_DIR`.
+Older versions put the saves of a player with `SDL_AUDIODRIVER` set in a folder `p4pc_save` in the folder the game was
+started from (usually Orpheus's own). The first start (or `--import-save`) from there that finds saves only in it keeps
+using it, and writes it to `[game] save_dir`, so later starts from elsewhere use it too; a moved game folder's line is
+brought up to date, with a window that names both folders. When a folder that is not in use holds saves, or `save_dir` names a folder that cannot be used (an
+unplugged drive, a typo), a window on top of the game says which folder is in use: once for a folder, and again when it
+holds newer saves. No folder is chosen by date and nothing is moved or deleted. A start whose window is not on the screen
+only logs it. A new version unzipped into a new folder does not see the old folder's `p4pc_save`: unzip it over the old
+one, or set `save_dir` to that folder.
 On Windows, Linux and macOS, player startup redirects stdout/stderr to sibling `orpheus.log`. The previous run's log is kept
 as `orpheus.prev.log` (and as `orpheus.unclean.log` when that run did not end by itself) instead of being truncated. Android
 uses internal `boot.log` (with `boot.prev.log` and `boot.unclean.log`) plus logcat; its launcher has **Export logs**. Fatal native
@@ -31,7 +39,7 @@ git commit; `-dirty` when the tree had uncommitted changes, `unknown` when no co
 (tools/build_id.py, include/p4pc/build_id.h), never the time, so building one commit twice gives identical binaries. A build made outside git
 (a CI container) takes the commit from `P4PC_CHECK_SHA`; a packaging script can set `P4PC_BUILD_ID=<40 hex>[-dirty]`.
 
-A nonplayer run (test/harness/capture/headless switches, dummy audio, offscreen video)
+A nonplayer run (test/harness/capture/headless switches, `P4PC_UNATTENDED`, offscreen video)
 may read an existing INI but never creates it or asks for a disc. Automated tools force
 `P4PC_CONFIG=none` and isolated saves so player preferences and physical input cannot
 change their evidence.

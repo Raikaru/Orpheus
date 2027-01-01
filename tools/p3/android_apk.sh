@@ -64,17 +64,21 @@ cp "$src/ci/ffmpeg-7.1-hca-window-alignment.patch" "$assets/source/ci/"
 version_name=${ORPHEUS_VERSION_NAME:-$(git -C "$src" describe --tags --always 2>/dev/null || echo dev)}
 version_code=${ORPHEUS_VERSION_CODE:-$(git -C "$src" rev-list --count HEAD 2>/dev/null || echo 1)}
 task=assemble$(echo "$variant" | sed 's/^./\U&/')
-rm -rf "$src/android/app/build/outputs"   # AGP updates an existing APK in place and leaves the dead space of the old one in the file
-gradle --no-daemon --console=plain -p "$src/android" "$task" -Porpheus.abi="$abi" -Porpheus.libs="$libs" -Porpheus.assets="$assets" \
+# Gradle writes nothing into the source tree (build folders and project cache go under the build directory): a build host proves the tree
+# unchanged after the build and refuses the run otherwise (rbuild.sh, exit 77)
+gradle_out=$build/gradle
+rm -rf "$gradle_out/app/outputs"   # AGP updates an existing APK in place and leaves the dead space of the old one in the file
+gradle --no-daemon --console=plain -p "$src/android" --project-cache-dir "$gradle_out/project-cache" "$task" -Porpheus.buildRoot="$gradle_out" \
+  -Porpheus.abi="$abi" -Porpheus.libs="$libs" -Porpheus.assets="$assets" \
   -Porpheus.versionName="$version_name" -Porpheus.versionCode="$version_code" \
   -Porpheus.sdlJava="$deps/sdl-java/app/src/main/java" > "$build/gradle-$abi.log" 2>&1 || { tail -n 40 "$build/gradle-$abi.log"; exit 1; }
-apk=$(find "$src/android" \( -name "app-$variant.apk" -o -name "app-$variant-unsigned.apk" \) 2>/dev/null | head -n 1)
+apk=$(find "$gradle_out/app/outputs" \( -name "app-$variant.apk" -o -name "app-$variant-unsigned.apk" \) 2>/dev/null | head -n 1)
 [ -n "$apk" ] || { echo "android_apk: no APK produced"; exit 1; }
 # every native library must load on a 16 KiB-page device: PT_LOAD p_align >= 16384 in each lib/*/*.so of the APK, and each stored at a 16 KiB offset (not just zipalign's offsets)
 python3 "$src/tools/p3/check_elf_align.py" "$apk" > "$build/elf-align-$abi.log" 2>&1 || { cat "$build/elf-align-$abi.log"; echo "android_apk: a native library is not 16 KiB aligned"; exit 1; }
 tail -n 1 "$build/elf-align-$abi.log"
 cp "$apk" "$out/orpheus-$variant.apk"
 if [ "$variant" = release ]; then   # R8's mapping, for `retrace` of a release crash (keep it with the APK and the unstripped library)
-  cp "$src/android/app/build/outputs/mapping/release/mapping.txt" "$out/mapping-$abi.txt" 2>/dev/null || true
+  cp "$gradle_out/app/outputs/mapping/release/mapping.txt" "$out/mapping-$abi.txt" 2>/dev/null || true
 fi
 echo "android_apk: $out/orpheus-$variant.apk $(stat -c %s "$out/orpheus-$variant.apk") bytes ($version_name, code $version_code)"

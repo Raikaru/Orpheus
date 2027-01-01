@@ -240,6 +240,9 @@ static const char kImFragmentSource[] =
     "uniform sampler2D uTexture;\n"
     "uniform int uTextured;\n"
     "uniform int uBorder;\n"
+    "#ifdef P4_RECT_CELLS\n"
+    P4GL_PACK_SAMPLE_GLSL
+    "#endif\n"
     "uniform int uAlphaFunc;\n"
     "uniform float uAlphaRef;\n"
     "uniform int uAlphaInvert;\n"
@@ -309,7 +312,6 @@ static const char kImFragmentSource[] =
     "            vec2 p=physical*uViewport/uCellPhysical;\n"
     "            if(!identity) p=(p-uViewport*0.5-uCanvas.zw*vec2(1.0,-1.0)*uViewport*0.5)/uCanvas.xy+uViewport*0.5;\n"
     "            p-=vec2(0.5);\n"
-    "            if(uCellContinuousUV==2) p=clamp(p, p4CellSample(vCells.xy), p4CellSample(vCells.zw-vec2(1.0)));\n" /* p4gl_packsample.h */
     "            uvWeights=cellWeights(p);\n"
     "        }\n"
     "        vec3 uvq=vUVQ0*uvWeights.x+vUVQ1*uvWeights.y+vUVQ2*uvWeights.z+vUVQ3*uvWeights.w;\n"
@@ -324,6 +326,11 @@ static const char kImFragmentSource[] =
     "        vec2 texels = uVirtualTextureSize.x > 0.0 ? uVirtualTextureSize : vec2(textureSize(uTexture, 0));\n"
     "        uvq.xy += uvq.z / (texels * 64.0);\n"
     "        vec4 tx;\n"
+    "#ifdef P4_RECT_CELLS\n"
+    "        if (uCellContinuousUV == 2) {\n"
+    "            tx = p4PackSample(physical);\n" /* p4gl_packsample.h */
+    "        } else\n"
+    "#endif\n"
     "        if (uBorder != 0) {\n"
     "            tx = p4SampleBorder(uTexture, uvq.xy / uvq.z, uBorder);\n"
     "        } else {\n"
@@ -507,6 +514,9 @@ static const char kExactFragmentSource[] =
     "flat in vec4 vCells;\n"
     "uniform int uCellContinuousUV;\n"
     P4GL_CELL_SAMPLE_GLSL
+    "#ifdef P4_X_TEX\n"
+    P4GL_PACK_SAMPLE_GLSL
+    "#endif\n"
     "#endif\n"
     "#ifndef P4_X_NOALPHA\n"
     "uniform int uAlphaFunc;\n"
@@ -568,7 +578,6 @@ static const char kExactFragmentSource[] =
     "        vec2 p=physical*uViewport/uCellPhysical;\n"
     "        if(!identity) p=(p-uViewport*0.5-uCanvas.zw*vec2(1.0,-1.0)*uViewport*0.5)/uCanvas.xy+uViewport*0.5;\n"
     "        p-=vec2(0.5);\n"
-    "        if(uCellContinuousUV==2) p=clamp(p, p4CellSample(vCells.xy), p4CellSample(vCells.zw-vec2(1.0)));\n"
     "        vec4 uvWeights=cellWeights(p);\n"
     "#else\n"
     "        vec4 uvWeights=weights;\n"
@@ -577,6 +586,11 @@ static const char kExactFragmentSource[] =
     "        vec2 texels = uVirtualTextureSize.x > 0.0 ? uVirtualTextureSize : vec2(textureSize(uTexture, 0));\n"
     "        uvq.xy += uvq.z / (texels * 64.0);\n"
     "        vec4 tx;\n"
+    "#ifdef P4_X_CONT\n"
+    "        if (uCellContinuousUV == 2) {\n"
+    "            tx = p4PackSample(physical);\n"
+    "        } else\n"
+    "#endif\n"
     "        if (uBorder != 0) {\n"
     "            tx = p4SampleBorder(uTexture, uvq.xy / uvq.z, uBorder);\n"
     "        } else {\n"
@@ -1530,6 +1544,9 @@ static int im2d_prepare_texture(ImTextureState *out)
         out->virtualHeight = frame || camera ? (GLfloat)raster->height : 0;
         /* A texture pack image is read at every screen pixel too: once per PS2 pixel threw its detail away (p4gl_packsample.h) */
         out->continuous = p4gl_uv_sampling(frame || camera, p4gl_texpack_on && p4gl_raster_replaced(raster));
+        if (out->continuous == P4GL_UV_PACK_IMAGE) { /* the full-size picture only, also for a quad that is no rectangle */
+            p4gl_glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter_mode(p4gl_render_state(P4GL_RS_TEXTUREFILTER)));
+        }
         /* A frame read takes colour only (TEX0.TCC = 0) whatever the blend: the frame's alpha channel is what earlier draws left there, and with a blend that does not
          * read the source alpha it still becomes the written alpha. The battle camera-cut crossfade copies the shown frame into its texture with such a blend
          * (mdlEffectCaptureCrossfadeDisplay, ALPHA_1 0x2024) and then blends that texture by its alpha: the alpha of every HUD quad's empty texels came through as
@@ -1539,6 +1556,14 @@ static int im2d_prepare_texture(ImTextureState *out)
         out->border = p4gl_texture_border_mode();
     }
     return 1;
+}
+
+/* Whether the draw's texture is a texture pack image: its rectangles are read as p4gl_packsample.h says at 1x too. */
+static int im2d_pack_image(void)
+{
+    const uint32_t raster = p4gl_texpack_on ? p4gl_render_state(P4GL_RS_TEXTURERASTER) : 0u;
+
+    return raster != 0 && p4gl_raster_replaced((const P4RwRaster *)P4_G2H(raster));
 }
 
 /* Virtual coordinates never follow the window or physical render resolution. */
@@ -2716,7 +2741,7 @@ static int32_t im2d_draw(GLenum mode, const P4Sky2Vertex *vertices, int32_t numV
     if (width == 640 && height == 448 && !(sTargetOverrideW > 0 && sTargetOverrideH > 0)) {
         im2d_prewarm(pw, ph, nw, nh);
     }
-    if (!line && (pw != nw || ph != nh)) {
+    if (!line && (pw != nw || ph != nh || im2d_pack_image())) {
         if (!im2d_prepare_texture(&texture)) return 0;
         prepared = 1;
         im2d_exact_context(width, height, pw, ph, nw, nh, canvas, bounds, clip, &texture);

@@ -4,7 +4,7 @@
 # for Windows, strip / readelf for Linux); it writes nothing into the repository.
 #
 #   tools/p3/release/package.sh --target windows-x64|linux-i386|linux-x64 --version v0.1.0 --exe BUILD/p3pc[.exe] --out DIR
-#                               [--dlls /opt/p4win64/bin] [--libs PREFIX/lib] [--tools DIR] [--llvm-mingw /opt/llvm-mingw] [--symbols DIR] [--commit SHA]
+#                               [--dlls /opt/p4win64/bin] [--libs PREFIX/lib] [--tools DIR] [--python-embed ZIP] [--llvm-mingw /opt/llvm-mingw] [--symbols DIR] [--commit SHA]
 #
 # Linux (both targets): --libs and --tools come from `tools/p3/release/linux_libs.sh OUT` (built against an old glibc): --libs OUT/<x86_64|i386>/prefix/lib,
 # --tools OUT/tools (linux-x64). The script refuses a package that asks the system for more than glibc's own libraries, or for a glibc newer than 2.35
@@ -18,7 +18,10 @@
 #               (src/platform/win32/pcsx2_orpheus.c); a dependency of p3pc, stripped of debug info like it
 #               (Linux: + libSDL3.so.0 libavcodec.so.61 libavutil.so.59 libswscale.so.8 beside the program, found first through its RUNPATH $ORIGIN. linux-i386: the
 #               program is p3pc-i386, and p3pc is a short script that starts it, or says in one sentence that this system cannot run the 32-bit build)
-#   orpheus-mods[.exe]  (windows-x64, linux-x64, with --tools DIR)          the mod tool (docs/FIRST-MOD.md): one file made by tools/p3/orpheus_mods/freeze.py
+#   orpheus-mods.exe orpheus-mods-files/  (windows-x64)                     the mod tool (docs/FIRST-MOD.md) as plain files: our starter (built beside p3pc.exe), CPython's
+#               embeddable package from python.org (--python-embed, else $P4PC_PYTHON_EMBED, else downloaded to --out's dl/) and the tool's sources
+#               (tools/p3/orpheus_mods/win_tool.py)
+#   orpheus-mods  (linux-x64, with --tools DIR)                             the mod tool: one file made by tools/p3/orpheus_mods/freeze.py
 #   QUICKSTART.txt LICENSE NOTICE THIRD_PARTY.md VERSION.txt
 #   recomplauncher.json                                                     RecompLauncher's setup file, next to the program (https://recomplauncher.com)
 #   LICENSES/ third_party/licenses/ third_party/miniz/LICENSE               the licence texts that THIRD_PARTY.md and NOTICE point at
@@ -27,11 +30,11 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
-target= version= exe= out= dlls= libs= tools= llvm=${P4PC_LLVM_MINGW:-/opt/llvm-mingw} symbols= commit=
+target= version= exe= out= dlls= libs= tools= python_embed= llvm=${P4PC_LLVM_MINGW:-/opt/llvm-mingw} symbols= commit=
 while [ $# -gt 0 ]; do
   case $1 in
     --target) target=$2; shift 2 ;; --version) version=$2; shift 2 ;; --exe) exe=$2; shift 2 ;; --out) out=$2; shift 2 ;;
-    --dlls) dlls=$2; shift 2 ;; --libs) libs=$2; shift 2 ;; --tools) tools=$2; shift 2 ;; --llvm-mingw) llvm=$2; shift 2 ;; --symbols) symbols=$2; shift 2 ;; --commit) commit=$2; shift 2 ;;
+    --dlls) dlls=$2; shift 2 ;; --libs) libs=$2; shift 2 ;; --tools) tools=$2; shift 2 ;; --python-embed) python_embed=$2; shift 2 ;; --llvm-mingw) llvm=$2; shift 2 ;; --symbols) symbols=$2; shift 2 ;; --commit) commit=$2; shift 2 ;;
     *) echo "package.sh: unknown argument $1" >&2; exit 2 ;;
   esac
 done
@@ -60,10 +63,16 @@ if [ $win = 1 ]; then
   launcher=$(dirname "$exe")/pcsx2-orpheus.exe
   [ -f "$launcher" ] || { echo "package.sh: no $launcher (pcsx2-orpheus.exe is a dependency of the p3pc target: cmake/p3/900-link.cmake)" >&2; exit 2; }
   "$llvm/bin/llvm-strip" --strip-debug -o "$stage/pcsx2-orpheus.exe" "$launcher"
+  # The mod tool (docs/FIRST-MOD.md), x86-64 only: plain files, no self-unpacking program. Its starter is built beside p3pc.exe like the
+  # launcher; win_tool.py puts it, the Python it loads and the tool's sources into the package.
+  starter=$(dirname "$exe")/orpheus-mods.exe
+  [ -f "$starter" ] || { echo "package.sh: no $starter (orpheus-mods.exe is a dependency of the p3pc target: cmake/p3/900-link.cmake)" >&2; exit 2; }
+  python3 "$repo/tools/p3/orpheus_mods/win_tool.py" "$stage" --starter "$starter" --cache "${P4PC_DL_CACHE:-$out/dl}" ${python_embed:+--python-embed "$python_embed"}
+  "$llvm/bin/llvm-strip" --strip-debug "$stage/orpheus-mods.exe"
   for d in SDL3.dll avcodec-61.dll avutil-59.dll swscale-8.dll; do cp "$dlls/$d" "$stage/$d"; done
   # only the shipped DLLs and the system ones may be imported (no MinGW runtime DLL)
   bad=
-  for e in $exe_name pcsx2-orpheus.exe; do
+  for e in $exe_name pcsx2-orpheus.exe orpheus-mods.exe; do
     for d in $("$llvm/bin/llvm-objdump" -p "$stage/$e" | sed -n 's/^ *DLL Name: *//p' | sed 's/[[:space:]]*$//'); do
       case $(echo "$d" | tr 'A-Z' 'a-z') in
         sdl3.dll|avcodec-61.dll|avutil-59.dll|swscale-8.dll|kernel32.dll|user32.dll|api-ms-win-crt-*.dll) ;;
@@ -72,6 +81,11 @@ if [ $win = 1 ]; then
     done
   done
   [ -z "$bad" ] || { echo "package.sh: imports$bad" >&2; exit 1; }
+  # every program says whose it is (the version resource of cmake/p3/900-link.cmake: Explorer's Details tab, Windows, virus scanners)
+  for e in $exe_name pcsx2-orpheus.exe orpheus-mods.exe; do
+    python3 -c 'import sys; d = open(sys.argv[1], "rb").read(); sys.exit(not all(s.encode("utf-16-le") in d for s in ("CompanyName", "Raikaru", "FileDescription", "ProductVersion")))' "$stage/$e" ||
+      { echo "package.sh: $e has no version resource of ours" >&2; exit 1; }
+  done
   mkdir -p "$stage/source"
   cp "$repo/ci/win32/build_deps.sh" "$repo/ci/ffmpeg-7.1-hca-window-alignment.patch" "$stage/source/"
   cat > "$stage/source/README.txt" << 'EOF'
@@ -160,11 +174,15 @@ EOF
     chmod 755 "$stage/$exe_name"
   fi
 fi
-# --- the mod tool (docs/FIRST-MOD.md): the frozen orpheus-mods of tools/p3/orpheus_mods/freeze.py, x86-64 only (windows-x64, linux-x64)
+# --- the Linux mod tool (docs/FIRST-MOD.md): the frozen orpheus-mods of tools/p3/orpheus_mods/freeze.py, x86-64 only (the Windows one: above)
 if [ -n "$tools" ]; then
-  case $target in windows-x64) tool=orpheus-mods.exe ;; linux-x64) tool=orpheus-mods ;; *) echo "package.sh: --tools is for windows-x64 and linux-x64 (the tool is an x86-64 program)" >&2; exit 2 ;; esac
-  [ -f "$tools/$tool" ] || { echo "package.sh: no $tools/$tool (python3 tools/p3/orpheus_mods/freeze.py DIR --check)" >&2; exit 2; }
-  cp "$tools/$tool" "$stage/$tool"
+  case $target in
+    linux-x64)
+      [ -f "$tools/orpheus-mods" ] || { echo "package.sh: no $tools/orpheus-mods (python3 tools/p3/orpheus_mods/freeze.py DIR --check)" >&2; exit 2; }
+      cp "$tools/orpheus-mods" "$stage/orpheus-mods" ;;
+    windows-x64) echo "package.sh: --tools is not used for windows-x64: orpheus-mods is built from this tree (--exe's folder holds its starter)" >&2 ;;
+    *) echo "package.sh: --tools is for linux-x64 (the tool is an x86-64 program)" >&2; exit 2 ;;
+  esac
 fi
 if [ -n "$symbols" ]; then
   mkdir -p "$symbols"
